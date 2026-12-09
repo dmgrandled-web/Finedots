@@ -1,0 +1,23 @@
+# Secrets and private configuration: never commit these.
+# Real credentials live outside public_html on the server (e.g. ~/private/finedots-secrets.php)
+.env
+.env.*
+!.env.example
+private/
+private-config/
+**/finedots-secrets.php
+**/google-places.php
+*.pem
+*.key
+
+# Throwaway helper scripts that print or hash credentials
+**/makehash.php
+
+# Local data, logs and dependencies
+*.log
+*.sql
+*.sql.gz
+*.db
+*.sqlite
+node_modules/
+.DS_Store
