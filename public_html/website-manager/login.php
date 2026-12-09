@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?= icon_sprite() ?>
 <div class="auth">
   <section class="auth-side" aria-hidden="true">
-    <img src="<?= e(site_url('assets/images/Logos/FineDots-white-logo.png')) ?>" alt="" width="140" height="34">
+    <div class="sb-logo"><img src="<?= e(site_url('assets/images/Logos/FineDots-white-logo.png')) ?>" alt="" width="44" height="34"><span class="sb-word">FineDots <small>CMS</small></span></div>
     <div>
       <h2>Website Management Portal</h2>
       <p>Manage products, solutions, blogs, downloads and testimonials on finedots.in without editing code.</p>
