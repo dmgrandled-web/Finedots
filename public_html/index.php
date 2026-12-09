@@ -37,7 +37,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261207">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261209">
     
     <!-- ================= TAILWIND CSS ================= -->
 
@@ -1300,49 +1300,6 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             </div>
         </section>
 
-        <!-- ================= INSTAGRAM FEED ================= -->
-        <section id="instagram-feed-section" aria-labelledby="instagram-feed-title" class="bg-brand-surface border-t border-brand-light/30 py-14 lg:py-20">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                <div class="text-center mb-4 lg:mb-6">
-                    <h2 id="instagram-feed-title" class="text-3xl md:text-4xl font-black text-brand-dark font-heading tracking-tight">FineDots on Instagram</h2>
-                    <p class="text-brand-slate text-sm md:text-base font-medium mt-3">See our latest projects and updates.</p>
-                    <div class="instagram-led-divider" aria-hidden="true">
-                        <svg viewBox="0 0 132 8" width="132" height="8" focusable="false">
-                            <path d="M1 4h48m34 0h48" fill="none" stroke="#cbd5e1" stroke-width="1"/>
-                            <rect x="52" y="1" width="6" height="6" fill="#BE0509" opacity=".4"/>
-                            <rect x="63" y="1" width="6" height="6" fill="#BE0509"/>
-                            <rect x="74" y="1" width="6" height="6" fill="#BE0509" opacity=".4"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="instagram-feed-host">
-                    <feedsnap-feed
-                        id="finedots-instagram-feed"
-                        feed-id="RRpjPfvt"
-                        data-layout="grid"
-                        data-columns="3"
-                        data-columns-mobile="2"
-                        data-post-count-mobile="6"
-                        data-rows="2"
-                        aria-label="Latest Instagram posts">
-                    </feedsnap-feed>
-                </div>
-                <p id="instagram-feed-error" class="text-center text-sm text-brand-slate mt-4" role="status" hidden>
-                    The Instagram feed is temporarily unavailable.
-                </p>
-
-                <div class="mt-6 md:mt-7 lg:mt-8 flex justify-center">
-                    <a href="https://www.instagram.com/grandledofficial?igsh=MWE5ZjB0aXBxcXczeA%3D%3D"
-                       target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-xs md:text-sm font-bold tracking-widest uppercase text-white shadow-glow transition-colors hover:bg-brand-dark">
-                        <i class="ph-fill ph-instagram-logo text-lg" aria-hidden="true"></i>
-                        Follow Us on Instagram
-                    </a>
-                </div>
-            </div>
-        </section>
-
         <!-- ================= DYNAMIC FOOTER ================= -->
         <?php include __DIR__ . '/includes/footer.php'; ?>
     </main>
@@ -1417,85 +1374,11 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             grid.replaceChildren(svg);
         }
 
-        function initInstagramFeed() {
-            const section = document.getElementById('instagram-feed-section');
-            const feed = document.getElementById('finedots-instagram-feed');
-            const errorMessage = document.getElementById('instagram-feed-error');
-            if (!section || !feed) return;
-
-            let scriptRequested = false;
-            function loadFeedWidget() {
-                if (scriptRequested) return;
-                scriptRequested = true;
-
-                const script = document.createElement('script');
-                script.src = 'https://feedsnap.app/widget/feed.js';
-                script.async = true;
-                script.addEventListener('error', () => {
-                    if (errorMessage) errorMessage.hidden = false;
-                    const host = feed.closest('.instagram-feed-host');
-                    if (host) host.classList.add('is-error');
-                });
-                script.addEventListener('load', () => {
-                    customElements.whenDefined('feedsnap-feed').then(() => {
-                        const shadowRoot = feed.shadowRoot;
-                        if (!shadowRoot) return;
-
-                        const applyResponsiveConfig = () => {
-                            if (feed._loaded && feed._config) {
-                                if (typeof feed.updateConfig === 'function') {
-                                    feed.updateConfig({
-                                        ...feed._config,
-                                        post_count: 6,
-                                        post_count_mobile: 6,
-                                        columns: 3,
-                                        columns_mobile: 2,
-                                        layout_mobile: 'grid',
-                                        gap: 24,
-                                        gap_mobile: 16,
-                                        border_radius: 12,
-                                        click_behavior: 'direct',
-                                    });
-                                }
-                                const host = feed.closest('.instagram-feed-host');
-                                if (host) host.classList.add('is-loaded');
-                                observer.disconnect();
-                                return;
-                            }
-                            if (!shadowRoot.childNodes.length || shadowRoot.querySelector('.feed-error, .empty')) {
-                                const host = feed.closest('.instagram-feed-host');
-                                if (host) host.classList.add('is-error');
-                                observer.disconnect();
-                            }
-                        };
-
-                        const observer = new MutationObserver(applyResponsiveConfig);
-                        observer.observe(shadowRoot, { childList: true, subtree: true });
-                        applyResponsiveConfig();
-                    });
-                });
-                document.head.appendChild(script);
-            }
-
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver(entries => {
-                    if (entries.some(entry => entry.isIntersecting)) {
-                        observer.disconnect();
-                        loadFeedWidget();
-                    }
-                }, { rootMargin: '900px 0px', threshold: 0 });
-                observer.observe(section);
-            } else {
-                loadFeedWidget();
-            }
-        }
-
         // -----------------------------------------------------------------
         // 2. Progressive page animations
         // -----------------------------------------------------------------
         document.addEventListener('DOMContentLoaded', () => {
             initHeroDotsGrid();
-            initInstagramFeed();
             initTextReveal();
             initScrollAnimations();
 
