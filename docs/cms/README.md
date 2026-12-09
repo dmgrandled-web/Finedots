@@ -177,4 +177,5 @@ on a seeded database the import skips those items and says so.)
 3. Content migration (done): see above and [CONTENT-MAPPING.md](CONTENT-MAPPING.md).
 4. Live integration (done): see above.
 5. Integrations (done): see above.
-6. Production deployment with backups, migrations and verification.
+6. Production deployment: [PRODUCTION-RUNBOOK.md](PRODUCTION-RUNBOOK.md), the package builder
+   `tools/cms-build-deploy-package.php` and the read-only server check `tools/cms-deploy-check.php`.

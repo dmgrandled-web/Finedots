@@ -154,7 +154,7 @@ if ($pdo) {
     $say('PASS', count($other) . ' existing website tables (left untouched by the migration): ' . implode(', ', $other));
     $expected = [];
     $sql = @file_get_contents($root . '/migrations/cms/20261209_01_cms_schema.mysql.sql');
-    if ($sql !== false && preg_match_all('/CREATE TABLE IF NOT EXISTS\s+`?(\w+)`?/i', $sql, $m)) {
+    if ($sql !== false && preg_match_all('/^\s*CREATE TABLE IF NOT EXISTS\s+`?(\w+)`?/im', $sql, $m)) {
         $expected = $m[1];
     }
     $missing = array_values(array_diff($expected, $tables));

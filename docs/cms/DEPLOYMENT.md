@@ -2,7 +2,11 @@
 
 Steps 1–7 install the CMS (Phase 2–3), step 8 connects the public website (Phase 4) and step 9
 connects Google Analytics, Google Business Profile and the Zoho feed (Phase 5). The public website
-keeps working exactly as before until step 8. These steps are for when you decide
+keeps working exactly as before until step 8.
+
+For the go-live itself, follow the short ordered checklist in
+[PRODUCTION-RUNBOOK.md](PRODUCTION-RUNBOOK.md); it uses the deployment package from
+`php tools/cms-build-deploy-package.php` and the read-only server check `tools/cms-deploy-check.php`. These steps are for when you decide
 to install it on Hostinger; nothing here has been run on the live server.
 
 ## What the migration does and does not do
