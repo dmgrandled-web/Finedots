@@ -18,8 +18,8 @@ if (file_exists('index.php')) {
 
             <div class="max-w-7xl mx-auto relative z-10">
                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-4 gap-y-8 lg:gap-8 mb-10 lg:mb-16">
-                    <!-- Column 1: Logo & Info -->
-                    <div class="col-span-2 md:col-span-4 lg:col-span-2">
+                    <!-- Column 1: Logo & Info (centered while it spans the full width, below lg) -->
+                    <div class="col-span-2 md:col-span-4 lg:col-span-2 flex flex-col items-center text-center lg:block lg:text-left">
                         <a href="<?php echo $path_prefix; ?>index.php" class="flex items-center gap-2 mb-4 lg:mb-6 group hover:opacity-80 transition-opacity">
                             <img src="<?php echo $path_prefix; ?>assets/images/Logos/FineDots-white-logo.png" alt="FineDots Logo" class="h-8 w-auto object-contain" loading="lazy" decoding="async" onerror="this.style.display='none'">
                             <span class="text-2xl lg:text-3xl font-black tracking-tight text-white font-heading">FineDots</span>
