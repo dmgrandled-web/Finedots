@@ -1,0 +1,23 @@
+# Route every /api/... request into index.php as ?path=...
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /portal/api/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)$ index.php?path=$1 [QSA,L]
+</IfModule>
+
+# Never serve the source of these directly
+<FilesMatch "^(config|db|lib|merge)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

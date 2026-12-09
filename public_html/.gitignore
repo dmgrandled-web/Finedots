@@ -1,0 +1,11 @@
+.env
+.env.*
+private/
+private-config/
+finedots-secrets.php
+google-places.php
+*.log
+*.sql.gz
+*.db
+*.sqlite
+node_modules/

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Explore FineDots Case Studies and latest insights. Discover how we engineer premium LED video wall solutions for various industries.">
+    <title>Case Studies & Insights | FineDots Visual Technology</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/Logos/FineDots-Logo.ico">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#be0509',      
+                            slate: '#7b7a84',    
+                            light: '#c2c2c2',    
+                            dark: '#111111',     
+                            bg: '#ffffff',       
+                            surface: '#fafafa'   
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        heading: ['"Zoho Puvi"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(17, 17, 17, 0.05)',
+                        'glow': '0 0 30px -5px rgba(190, 5, 9, 0.4)',
+                        'glow-hover': '0 0 50px -5px rgba(190, 5, 9, 0.6)',
+                        'premium': '0 20px 40px -10px rgba(17, 17, 17, 0.08)',
+                        'card': '0 -15px 40px -10px rgba(0,0,0,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ---------------- Typography ---------------- */
+        @font-face {
+            font-family: 'Zoho Puvi';
+            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ExtraBlack Font for the Action Word */
+        @font-face {
+            font-family: 'Zoho Puvi Extrablack';
+            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .font-action {
+            font-family: 'Zoho Puvi Extrablack', sans-serif !important;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Zoho Puvi', sans-serif !important;
+        }
+
+        /* ---------------- Base Styles ---------------- */
+        body {
+            background-color: #ffffff;
+            color: #7b7a84;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            cursor: auto; /* Restored Normal Cursor */
+        }
+
+        /* ---------------- Custom Scrollbar ---------------- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #111111; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #be0509; }
+
+        /* ---------------- Navigation Glassmorphism ---------------- */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* ---------------- Infinite Text Marquee ---------------- */
+        .marquee-container { 
+            display: flex; 
+            width: max-content;
+            animation: scrollText 40s linear infinite; 
+        }
+        @keyframes scrollText { 
+            0% { transform: translateX(0); } 
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* ---------------- Hero Background Animations ---------------- */
+        @keyframes blob-float {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob-float 15s infinite alternate ease-in-out; }
+        
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 6s ease-in-out 3s infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ---------------- Hover Effects ---------------- */
+        .hover-card-depth { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s; }
+        .hover-card-depth:hover { transform: translateY(-10px); box-shadow: 0 25px 50px -12px rgba(190, 5, 9, 0.2); }
+
+        /* Initial Hide for GSAP Reveal */
+        .reveal-up { opacity: 0; transform: translateY(30px); }
+    </style>
+</head>
+<body class="selection:bg-brand-red selection:text-white relative bg-brand-surface">
+
+    <!-- ================= FLOATING NAVIGATION ================= -->
+    <header class="fixed w-full top-0 z-[60] transition-all duration-500 pt-4 px-4" id="header">
+        <nav class="max-w-7xl mx-auto nav-glass rounded-full px-5 py-3 shadow-glass transition-all duration-500 flex justify-between items-center" id="navbar">
+            
+            <!-- Logo -->
+            <a href="index.php" class="flex items-center gap-2 z-50 group hover:opacity-80 transition-opacity shrink-0">
+                <img 
+                    src="assets/images/Logos/FineDots Logo.png" 
+                    alt="FineDots Logo" 
+                    class="h-6 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                    onerror="this.style.display='none'"
+                >
+                <span class="text-xl md:text-2xl font-black tracking-tight text-brand-dark leading-none pt-0.5">FineDots</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center space-x-5 xl:space-x-7 flex-grow justify-center">
+                <a href="index.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Home<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <a href="about.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    About<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <a href="products.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Products<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <a href="solutions.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Solutions<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <!-- Active Link -->
+                <a href="case-studies.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group flex flex-col items-center text-brand-red">
+                    Case Studies
+                    <span class="absolute -bottom-2 w-1.5 h-1.5 rounded-full bg-brand-red scale-100"></span>
+                </a>
+                <a href="downloads.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Downloads<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+            </div>
+
+            <!-- Actions -->
+            <div class="hidden lg:flex items-center space-x-4 shrink-0">
+                <a href="join.php" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Join Us</a>
+                <a href="signin.php" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Sign In</a>
+                <a href="contact.php" class="bg-brand-dark text-white px-5 py-2.5 rounded-full font-bold text-[11px] tracking-widest uppercase transition-all duration-300 hover:bg-brand-red hover:shadow-glow">
+                    Get Quote
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-dark hover:text-brand-red transition-colors z-50 shadow-sm border border-brand-light/30">
+                <i class="ph ph-list text-xl" id="menu-icon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-gradient-to-br from-white/80 via-white/95 to-white/70 backdrop-blur-xl shadow-[inset_0_0_100px_rgba(255,255,255,0.5)] z-[55] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto py-10">
+        <div class="flex flex-col items-center space-y-6 text-center my-auto w-full px-6 relative z-10">
+            <a href="index.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">Home</a>
+            <a href="about.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">About Us</a>
+            <a href="products.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">Products</a>
+            <a href="solutions.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">Solutions</a>
+            <a href="case-studies.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-red">Case Studies</a>
+            <a href="downloads.php" class="mobile-link text-2xl font-black text-brand-dark hover:text-brand-red transition-colors w-full border-b border-brand-light/20 pb-3">Downloads</a>
+            <div class="flex flex-col gap-3 pt-4 w-full max-w-sm mx-auto">
+                <a href="join.php" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Join Us</a>
+                <a href="signin.php" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Sign In</a>
+            </div>
+            <a href="contact.php" class="mobile-link mt-4 bg-brand-red text-white px-10 py-4 rounded-full font-black text-sm tracking-widest uppercase shadow-glow w-full max-w-sm">Get Quote</a>
+        </div>
+    </div>
+
+    <main id="main-wrapper">
+        <!-- ================= 1. CASE STUDIES HERO SECTION ================= -->
+        <section class="relative pt-40 pb-20 md:pt-48 md:pb-32 bg-brand-dark overflow-hidden rounded-b-[3rem] md:rounded-b-[4rem] flex items-center min-h-[85vh]">
+            
+            <!-- Minimal Background Gradient -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(190,5,9,0.15),_transparent_60%)] pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left: Typography -->
+                    <div class="relative z-20 reveal-up pr-0 lg:pr-10 text-center lg:text-left flex flex-col items-center lg:items-start">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-red/10 border border-brand-red/20 rounded-full mb-6 lg:mb-8 backdrop-blur-md">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-red animate-pulse"></span>
+                            <span class="text-brand-red font-bold text-[10px] sm:text-xs tracking-[0.2em] uppercase">The FineDots Journal</span>
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-6xl lg:text-[5rem] font-black text-white font-heading tracking-tighter leading-[1.05] mb-6">
+                            Our Expertise.<br>
+                            Your <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action inline-block">Advantage.</span>
+                        </h1>
+                        
+                        <p class="text-base md:text-lg lg:text-xl text-brand-light font-medium leading-relaxed mb-8 lg:mb-10 lg:border-l-2 lg:border-brand-red lg:pl-5 max-w-xl">
+                            Explore how we deliver precision-built, bezel-free LED environments across demanding applications.
+                        </p>
+
+                        <div class="flex items-center gap-4">
+                            <button onclick="document.getElementById('featured').scrollIntoView({behavior: 'smooth'})" class="hover:opacity-80 bg-brand-red text-white px-8 py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:scale-105 shadow-glow flex items-center gap-3">
+                                Read Stories <i class="ph-bold ph-arrow-down"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Editorial Image Composition -->
+                    <div class="relative h-[400px] md:h-[500px] lg:h-[600px] w-full reveal-up hidden md:block" style="transition-delay: 0.2s;">
+                        
+                        <!-- Image 1 (Back Left) -->
+                        <div class="absolute top-[5%] left-[5%] w-[60%] h-[55%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] animate-float-delayed z-10 group">
+                            <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="../assets/images/products-images/outdoor/hero.webp" class="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-700" alt="Gallery Image 1">
+                        </div>
+                        
+                        <!-- Image 2 (Front Right) -->
+                        <div class="absolute bottom-[5%] right-[0%] w-[65%] h-[60%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8)] animate-float z-30 group backdrop-blur-sm">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="../assets/images/products-images/indoor/hero.webp" class="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-700" alt="Gallery Image 2">
+                            <!-- Overlay Label -->
+                            <div class="absolute bottom-4 right-4 z-20 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                                <span class="text-white text-[9px] font-bold tracking-widest uppercase">Retail Project</span>
+                            </div>
+                        </div>
+
+                        <!-- Accent Graphic (Top Right) -->
+                        <div class="absolute top-[15%] right-[5%] w-24 h-24 bg-brand-surface rounded-full flex items-center justify-center animate-pulse z-20 shadow-glow">
+                            <i class="ph-fill ph-quotes text-4xl text-brand-red"></i>
+                        </div>
+                        
+                        <!-- Floating Metric Card (Middle Left) -->
+                        <div class="absolute bottom-[35%] left-[0%] bg-brand-dark/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl z-40 animate-float-delayed shadow-glass transform hover:scale-105 transition-transform">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-brand-red rounded-full flex items-center justify-center shadow-glow">
+                                    <i class="ph-bold ph-trend-up text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-black text-lg font-heading">45% Boost</p>
+                                    <p class="text-brand-light text-[10px] uppercase tracking-widest">In Foot Traffic</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. FEATURED CASE STUDY ================= -->
+        <section id="featured" class="py-16 md:py-24 bg-brand-surface relative z-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                
+                <div class="flex items-center justify-between mb-10 reveal-up">
+                    <h2 class="text-3xl md:text-4xl font-black text-brand-dark font-heading">Featured Insight</h2>
+                    <span class="hidden md:inline-flex items-center gap-2 bg-brand-red/10 text-brand-red px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-red animate-pulse"></span> Latest Publication
+                    </span>
+                </div>
+
+                <div class="bg-white rounded-[2rem] border border-brand-light/30 shadow-glass hover-card-depth overflow-hidden flex flex-col lg:flex-row group reveal-up cursor-pointer">
+                    <!-- Featured Image Area -->
+                    <div class="w-full lg:w-[55%] relative h-[300px] sm:h-[400px] lg:h-auto overflow-hidden bg-brand-dark">
+                        <img 
+                            src="../blogs/images/banner/blog-1-banner.webp" 
+                            alt="Featured Case Study" 
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div>
+                        <div class="absolute top-6 left-6 flex gap-2">
+                            <span class="bg-black/50 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Corporate</span>
+                            <span class="bg-brand-red/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Outdoor</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Featured Content Area -->
+                    <div class="w-full lg:w-[45%] p-8 md:p-12 lg:p-16 flex flex-col justify-center relative">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle_at_top_right,_rgba(190,5,9,0.05),_transparent)] pointer-events-none"></div>
+                        
+                        <p class="text-brand-slate text-xs font-bold uppercase tracking-widest mb-4">Published: May 05, 2026 <span class="mx-2">•</span> 8 Min Read</p>
+                        <h3 class="text-3xl md:text-4xl font-black text-brand-dark font-heading leading-tight mb-6 transition-colors group-hover:text-brand-red">
+                            Transforming Spaces with LED Video Walls: The Future of Visual Communication
+                        </h3>
+                        <p class="text-brand-slate font-medium text-base leading-relaxed mb-10">
+                            In today’s fast-moving digital world, businesses and institutions are constantly searching for better ways to capture attention, engage audiences, and create memorable experiences.
+                        </p>
+                        
+                        <a href="../blogs/transforming-spaces-with-led-video-walls-the-future-of-visual-communication.php" class="inline-flex items-center w-max gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg group/btn">
+                            Read Full Case Study <i class="ph-bold ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= 3. RECENT PUBLICATIONS GRID (6 Cards) ================= -->
+        <section class="py-16 md:py-24 bg-white relative border-b border-brand-light/30">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                
+                <h2 class="text-3xl md:text-4xl font-black text-brand-dark font-heading mb-12 reveal-up">Recent Publications</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                    
+                    <!-- Standard Card 1 -->
+                    <div class="bg-brand-surface rounded-[2rem] border border-brand-light/30 overflow-hidden hover-card-depth group reveal-up cursor-pointer flex flex-col">
+                        <div class="relative h-[240px] overflow-hidden bg-brand-dark shrink-0">
+                            <img src="../blogs/images/banner/blog-2-banner.webp" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90" alt="Study 1">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-black/60 backdrop-blur-md text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/20">Retail</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-3">May 02, 2026</p>
+                            <h3 class="text-xl font-black text-brand-dark font-heading leading-tight mb-4 group-hover:text-brand-red transition-colors">How LED Video Walls Are Revolutionizing Retail, Worship & Advertising Spaces</h3>
+                            <p class="text-brand-slate text-sm font-medium leading-relaxed mb-6 line-clamp-3">Visual communication has become one of the most important aspects of modern business and public engagement.</p>
+                            <a href="../blogs/how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces.php" class="mt-auto inline-flex items-center text-brand-red font-bold text-xs uppercase tracking-widest gap-2 group/link hover:opacity-80">
+                                Read Story <i class="ph-bold ph-arrow-right group-hover/link:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+
+            </div>
+        </section>
+
+        <!-- ================= 4. BOTTOM CTA SECTION ================= -->
+        <section id="contact" class="py-16 md:py-24 relative bg-brand-dark overflow-hidden text-center rounded-t-[2.5rem] md:rounded-t-[4rem] z-20 shadow-[0_-20px_50px_rgba(0,0,0,0.2)]">
+            <!-- Strong Red glowing center -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-brand-red/30 blur-[80px] md:blur-[120px] rounded-full pointer-events-none animate-pulse z-0"></div>
+            
+            <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <!-- Abstract Grid Pattern -->
+                <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:32px_32px] opacity-50"></div>
+                
+                <!-- Infinite Text Marquee Background -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full overflow-hidden opacity-[0.03] pointer-events-none select-none">
+                    <div class="marquee-container flex gap-10 text-[8rem] md:text-[12rem] font-black text-white whitespace-nowrap leading-none tracking-tighter font-heading">
+                        <span>EMPOWER YOUR SPACE</span>
+                        <span>VISUAL EXCELLENCE</span>
+                        <span>EMPOWER YOUR SPACE</span>
+                        <span>VISUAL EXCELLENCE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-6 relative z-10 flex flex-col items-center reveal-up">
+                <i class="ph-bold ph-lightning text-4xl text-brand-red mb-6 animate-bounce"></i>
+                <h2 class="text-4xl md:text-5xl lg:text-[4rem] font-black text-white mb-4 tracking-tighter leading-[1.1] uppercase font-heading">
+                    Empower your <br>
+                    <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block sm:inline-block mt-2 sm:mt-0">Space.</span>
+                </h2>
+                <p class="text-base md:text-lg text-brand-light mb-8 font-medium max-w-2xl leading-relaxed">
+                    Our engineering team specializes in custom LED architecture. Let us build a bespoke visual experience tailored exactly to your environment.
+                </p>
+                
+                <a href="contact.php" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                    Start Custom Project <i class="ph-bold ph-arrow-right text-lg"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= PREMIUM FOOTER ================= -->
+    <footer class="bg-brand-dark pt-10 lg:pt-16 pb-8 px-6 lg:px-8 relative overflow-hidden z-30 border-t border-white/5">
+        <div class="absolute bottom-0 left-0 w-full text-center pointer-events-none select-none overflow-hidden translate-y-1/4">
+            <span class="text-[16vw] font-black text-white/[0.03] leading-none tracking-tighter font-heading">FINEDOTS</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-8 gap-8 lg:gap-8 mb-10 lg:mb-16">
+                <!-- Column 1: Logo & Info -->
+                <div class="lg:col-span-2">
+                    <a href="index.php" class="flex items-center gap-2 mb-4 lg:mb-6 group hover:opacity-80 transition-opacity">
+                        <img 
+                            src="assets/images/Logos/FineDots-white-logo.png" 
+                            alt="FineDots Logo" 
+                            class="h-8 w-auto object-contain"
+                            onerror="this.style.display='none'"
+                        >
+                        <span class="text-2xl lg:text-3xl font-black tracking-tight text-white font-heading">FineDots</span>
+                    </a>
+                    <p class="text-brand-slate text-xs lg:text-base font-medium leading-relaxed mb-6 lg:mb-8 max-w-sm">
+                        The architect of premium commercial LED displays. Delivering uncompromising visual excellence across India.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/grandledofficial?rdid=EgcR7mTdyovjeVkk&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17i6GZQHvB%2F#" target="_blank" aria-label="Facebook" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-facebook-logo text-lg lg:text-xl"></i></a>
+                        <a href="https://www.instagram.com/grandledofficial?igsh=MWE5ZjB0aXBxcXczeA%3D%3D" target="_blank" aria-label="Instagram" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-instagram-logo text-lg lg:text-xl"></i></a>
+                        <a href="https://wa.me/918825521101" target="_blank" aria-label="LinkedIn" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-whatsapp-logo text-lg lg:text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Home</a></li>
+                        <li><a href="about.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">About Us</a></li>
+                        <li><a href="case-studies.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Case Studies</a></li>
+                        <li><a href="downloads.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Downloads</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Portals -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Portals</h4>
+                    <ul class="space-y-3">
+                        <li><a href="join.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Join Us</a></li>
+                        <li><a href="signin.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Sign In</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Products -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Products</h4>
+                    <ul class="space-y-3">
+                        <li><a href="products/outdoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Outdoor Video Walls</a></li>
+                        <li><a href="products/indoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Indoor Video Walls</a></li>
+                        <li><a href="products/vehicle-advertising.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Vehicle Advertising</a></li>
+                        <li><a href="products/3d-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">3D Video Walls</a></li>
+                        <li><a href="products/industrial-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Industrial Displays</a></li>
+                        <li><a href="products.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Products</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 5: Solutions -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Solutions</h4>
+                    <ul class="space-y-3">
+                        <li><a href="solutions/advertising-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Advertising</a></li>
+                        <li><a href="solutions/educational-institutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Education</a></li>
+                        <li><a href="solutions/retail-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Retail</a></li>
+                        <li><a href="solutions/worship-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Worship</a></li>
+                        <li><a href="solutions/theatre-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Entertainment</a></li>
+                        <li><a href="solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 6: Contact -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Contact</h4>
+                    <ul class="space-y-3 text-brand-slate font-medium text-xs lg:text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-brand-red text-base lg:text-lg mt-0.5 shrink-0"></i>
+                            <span class="leading-relaxed">Chinnasamy Nagar, M, 3/343, Bypass,<br>behind Dharan Hospital, K R Nagar,<br>Seelanaickenpatti, Salem,<br>Tamil Nadu 636201</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-phone text-brand-red text-base lg:text-lg shrink-0"></i>
+                            <a href="tel:+918825521101" class="hover:text-white transition-colors whitespace-nowrap">+91 8825521101</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope-simple text-brand-red text-base lg:text-lg shrink-0"></i>
+                            <a href="mailto:grandledofficial@gmail.com" class="hover:text-white transition-colors whitespace-nowrap">grandledofficial@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer Strip -->
+            <div class="border-t border-white/10 pt-6 flex flex-col gap-6">
+                <!-- Row 1: Copyright (Left) and Way of Excellence (Right) -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                    <p class="text-brand-slate text-[9px] lg:text-[11px] font-bold tracking-wider uppercase">&copy; 2026 FineDots Visual Technology. All rights reserved.</p>
+                    
+                    <div class="flex items-center gap-2 text-brand-red text-[9px] lg:text-[11px] font-bold tracking-wider uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span> Way of Excellence
+                    </div>
+                </div>
+
+                <!-- Row 2: Centered Strixova Credit -->
+                <div class="flex justify-center items-center">
+                    <a href="https://www.strixova.com" target="_blank" class="text-brand-slate hover:text-brand-light text-[9px] lg:text-[11px] font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-1 group">
+                        Designed and Developed By <span class="text-white group-hover:text-brand-red transition-colors ml-1">STRIXOVA</span>
+                        <i class="ph-bold ph-arrow-up-right text-brand-red group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform text-xs lg:text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Navbar Scroll Logic
+            const header = document.getElementById('header');
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('pt-2');
+                    header.classList.remove('pt-4');
+                    navbar.classList.add('py-2', 'bg-white/95');
+                    navbar.classList.remove('py-3', 'bg-white/85');
+                } else {
+                    header.classList.add('pt-4');
+                    header.classList.remove('pt-2');
+                    navbar.classList.add('py-3', 'bg-white/85');
+                    navbar.classList.remove('py-2', 'bg-white/95');
+                }
+            });
+
+            // 2. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            let isMenuOpen = false;
+
+            function toggleMenu() {
+                isMenuOpen = !isMenuOpen;
+                if(isMenuOpen) {
+                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    menuIcon.classList.replace('ph-list', 'ph-x');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                    menuIcon.classList.replace('ph-x', 'ph-list');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // 3. Parallax Hero Effect
+            window.addEventListener('scroll', () => {
+                requestAnimationFrame(() => {
+                    const scrolled = window.scrollY;
+                    document.querySelectorAll('.parallax').forEach(el => {
+                        const speed = el.getAttribute('data-speed');
+                        if (speed) {
+                            el.style.transform = `translateY(${scrolled * speed}px)`;
+                        }
+                    });
+                });
+            });
+
+            // 4. GSAP Reveal Animations
+            gsap.utils.toArray('.reveal-up').forEach(elem => {
+                gsap.fromTo(elem, 
+                    { opacity: 0, y: 30 }, 
+                    { 
+                        scrollTrigger: { 
+                            trigger: elem, 
+                            start: "top 90%" 
+                        }, 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 0.8, 
+                        ease: "power3.out" 
+                    }
+                );
+            });
+
+        });
+    </script>
+<?php include 'includes/floating-contact.php'; ?>
+</body>
+
+</html>

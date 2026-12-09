@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Prevent indexing of sensitive and internal directories
+
+Disallow: /.vscode/
+Disallow: /includes/
+Disallow: /oldcode/
+Disallow: /php/
+Disallow: /assets.zip
+
+Sitemap location
+
+Sitemap: https://www.finedots.in/sitemap.xml

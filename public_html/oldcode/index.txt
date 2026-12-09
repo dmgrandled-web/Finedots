@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="FineDots Visual Technology Pvt Ltd is India's premier manufacturer and integrator of high-definition Indoor, Outdoor, and 3D LED video walls.">
+    <title>FineDots | Premium LED Display Architecture</title>
+    
+    <!-- ================= FAVICON ================= -->
+    <link rel="icon" type="image/x-icon" href="assets/images/Logos/FineDots-Logo.ico">
+    
+    <!-- ================= GOOGLE FONTS ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ================= TAILWIND CSS ================= -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- ================= PHOSPHOR ICONS ================= -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- ================= TAILWIND CONFIGURATION ================= -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#be0509',      
+                            slate: '#7b7a84',    
+                            light: '#c2c2c2',    
+                            dark: '#111111',     
+                            bg: '#ffffff',       
+                            surface: '#fafafa'   
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        heading: ['"Zoho Puvi"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(17, 17, 17, 0.05)',
+                        'glow': '0 0 30px -5px rgba(190, 5, 9, 0.4)',
+                        'glow-hover': '0 0 50px -5px rgba(190, 5, 9, 0.6)',
+                        'card': '0 -15px 40px -10px rgba(0,0,0,0.05)',
+                        'stack': '0 -20px 50px rgba(0,0,0,0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ================= CUSTOM CSS ARCHITECTURE ================= -->
+    <style>
+        /* ---------------- Typography ---------------- */
+        @font-face {
+            font-family: 'Zoho Puvi';
+            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ExtraBlack Font for the Action Word */
+        @font-face {
+            font-family: 'Zoho Puvi Extrablack';
+            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .font-action {
+            font-family: 'Zoho Puvi Extrablack', sans-serif !important;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Zoho Puvi', sans-serif !important;
+        }
+
+        /* ---------------- Base Styles ---------------- */
+        body {
+            background-color: #ffffff;
+            color: #7b7a84;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            cursor: auto;
+        }
+
+        /* ---------------- Custom Scrollbar ---------------- */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #111111; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #be0509; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ---------------- Navigation Glassmorphism ---------------- */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* ---------------- Hero 3-Color Gradient Text ---------------- */
+        .hero-gradient-text {
+            background: linear-gradient(90deg, #be0509 0%, #7b7a84 33%, #111111 66%, #be0509 100%);
+            background-size: 300% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradientMove 8s linear infinite;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% center; }
+            100% { background-position: -300% center; }
+        }
+
+        .outline-text { -webkit-text-stroke: 1.5px rgba(194, 194, 194, 0.4); color: transparent; }
+        .outline-text-dark { -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2); color: transparent; }
+
+        /* ---------------- Background Textures ---------------- */
+        .bg-dots { background-image: radial-gradient(#c2c2c2 1px, transparent 1px); background-size: 32px 32px; }
+        .bg-dots-dark { background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 32px 32px; }
+
+        /* ---------------- Interactive Hover Cards ---------------- */
+        .hover-card-depth { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s; }
+        .hover-card-depth:hover { transform: translateY(-10px); box-shadow: 0 25px 50px -12px rgba(190, 5, 9, 0.2); }
+
+        .transform-origin-top { transform-origin: top center; }
+
+        /* ---------------- 5-Sided 3D Pentagon CSS Architecture (Responsive) ---------------- */
+        .scene {
+            width: 100%; height: 300px; perspective: 1200px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cube { width: 260px; height: 260px; position: relative; transform-style: preserve-3d; }
+        .cube-face {
+            position: absolute; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; backface-visibility: hidden; border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+        }
+        
+        .cube-face--1 { transform: rotateY(  0deg) translateZ(180px); background: #ffffff; color: #111111;}
+        .cube-face--2 { transform: rotateY( 72deg) translateZ(180px); background: #fafafa; color: #111111;}
+        .cube-face--3 { transform: rotateY(144deg) translateZ(180px); background: #111111; color: white; border-color: rgba(255,255,255,0.1); }
+        .cube-face--4 { transform: rotateY(216deg) translateZ(180px); background: #be0509; color: white; border-color: #be0509; }
+        .cube-face--5 { transform: rotateY(288deg) translateZ(180px); background: #7b7a84; color: white; border-color: transparent; }
+        
+        @media (min-width: 768px) {
+            .scene { height: 400px; }
+            .cube { width: 350px; height: 350px; }
+            .cube-face--1 { transform: rotateY(  0deg) translateZ(240px); }
+            .cube-face--2 { transform: rotateY( 72deg) translateZ(240px); }
+            .cube-face--3 { transform: rotateY(144deg) translateZ(240px); }
+            .cube-face--4 { transform: rotateY(216deg) translateZ(240px); }
+            .cube-face--5 { transform: rotateY(288deg) translateZ(240px); }
+        }
+
+        /* ---------------- Responsive Marquee Rules ---------------- */
+        .marquee-desktop-left .marquee-content { animation: scroll-left 50s linear infinite; }
+        .marquee-desktop-right .marquee-content { animation: scroll-right 50s linear infinite; }
+        .marquee-desktop-left:hover .marquee-content, .marquee-desktop-right:hover .marquee-content { animation-play-state: paused; }
+        
+        .swipe-wrapper { overflow: hidden; width: 100%; }
+        
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+        /* ---------------- Infinite Text Marquee ---------------- */
+        .marquee-container { 
+            display: flex; 
+            width: max-content;
+            animation: scrollText 40s linear infinite; 
+        }
+        @keyframes scrollText { 
+            0% { transform: translateX(0); } 
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* ---------------- Utilities ---------------- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float { animation: float 8s ease-in-out infinite; }
+        
+        .fade-out { opacity: 0 !important; pointer-events: none !important; }
+        .video-active { border-color: #be0509 !important; background-color: rgba(190,5,9,0.05) !important; }
+        
+        .pin-container-unified {
+            width: 100%;
+            min-height: 100svh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            padding: 5rem 0 3rem 0;
+        }
+        
+        .pinned-title-wrapper {
+            position: relative;
+            width: 100%;
+            z-index: 50;
+            text-align: center;
+            margin-bottom: 3rem;
+            flex-shrink: 0;
+        }
+        
+        @media (min-width: 1024px) {
+            .pinned-title-wrapper { margin-bottom: 4rem; }
+        }
+    </style>
+</head>
+<body class="bg-brand-surface relative">
+
+    <!-- ================= 0. PRELOADER ================= -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-brand-dark flex flex-col items-center justify-center overflow-hidden">
+        <div class="relative flex flex-col items-center justify-center">
+            <img src="assets/images/Logos/FineDots-white-logo.png" alt="FineDots Logo" class="h-10 md:h-12 mb-4 opacity-0 transform translate-y-10" id="loader-logo" onerror="this.style.display='none'">
+            <h1 id="loader-text" class="text-white text-4xl md:text-7xl font-black font-heading tracking-tighter opacity-0 transform translate-y-10">
+                FineDots
+            </h1>
+            <div id="loader-line-top" class="absolute top-[-15px] left-1/2 -translate-x-1/2 w-0 h-[1px] bg-brand-red"></div>
+            <div id="loader-line-bottom" class="absolute bottom-[-15px] left-1/2 -translate-x-1/2 w-0 h-[1px] bg-brand-red"></div>
+        </div>
+        <div id="loader-progress" class="text-brand-slate font-bold text-[10px] tracking-[0.3em] mt-8 opacity-0 uppercase">Initializing...</div>
+    </div>
+
+    <!-- ================= FLOATING NAVIGATION ================= -->
+    <header class="fixed w-full top-0 z-[60] transition-all duration-500 pt-4 px-4 opacity-0 -translate-y-full" id="header">
+        <nav class="max-w-7xl mx-auto nav-glass rounded-full px-5 py-3 shadow-glass transition-all duration-500 flex justify-between items-center" id="navbar">
+            
+            <a href="index.php" class="flex items-center gap-2 z-50 group shrink-0">
+                <img src="assets/images/Logos/FineDots Logo.png" alt="FineDots Logo" class="h-6 w-auto object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'">
+                <span class="text-xl md:text-2xl font-black tracking-tight text-brand-dark leading-none pt-0.5">FineDots</span>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-5 xl:space-x-7 flex-grow justify-center">
+                <a href="index.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group flex flex-col items-center text-brand-red">
+                    Home
+                    <span class="absolute -bottom-2 w-1.5 h-1.5 rounded-full bg-brand-red scale-100"></span>
+                </a>
+                <a href="about.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    About<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <a href="products.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Products<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <a href="solutions.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Solutions<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <a href="case-studies.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Case Studies<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+                <a href="downloads.php" class="font-bold text-[11px] xl:text-[12px] tracking-widest uppercase transition-colors relative group text-brand-dark hover:text-brand-red">
+                    Downloads<span class="absolute -bottom-1 left-0 h-[2px] bg-brand-red transition-all duration-300 w-0 group-hover:w-full"></span>
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-4 shrink-0">
+                <a href="join.php" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Join Us</a>
+                <a href="signin.php" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Sign In</a>
+                <a href="contact.php" class="bg-brand-dark text-white px-5 py-2.5 rounded-full font-bold text-[11px] tracking-widest uppercase transition-all duration-300 hover:bg-brand-red hover:shadow-glow">
+                    Get Quote
+                </a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-dark hover:text-brand-red transition-colors z-50 shadow-sm border border-brand-light/30">
+                <i class="ph ph-list text-xl" id="menu-icon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-gradient-to-br from-white/80 via-white/95 to-white/70 backdrop-blur-xl shadow-[inset_0_0_100px_rgba(255,255,255,0.5)] z-[55] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto py-10">
+        <div class="flex flex-col items-center space-y-6 text-center my-auto w-full px-6 relative z-10">
+            <a href="index.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-red">Home</a>
+            <a href="about.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">About Us</a>
+            <a href="products.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">Products</a>
+            <a href="solutions.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">Solutions</a>
+            <a href="case-studies.php" class="mobile-link text-2xl font-black transition-colors w-full border-b border-brand-light/20 pb-3 text-brand-dark hover:text-brand-red">Case Studies</a>
+            <a href="downloads.php" class="mobile-link text-2xl font-black text-brand-dark hover:text-brand-red transition-colors w-full border-b border-brand-light/20 pb-3">Downloads</a>
+            <div class="flex flex-col gap-3 pt-4 w-full max-w-sm mx-auto">
+                <a href="join.php" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Join Us</a>
+                <a href="signin.php" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Sign In</a>
+            </div>
+            <a href="contact.php" class="mobile-link mt-4 bg-brand-red text-white px-10 py-4 rounded-full font-black text-sm tracking-widest uppercase shadow-glow w-full max-w-sm">Get Quote</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="overflow-hidden bg-brand-bg opacity-0" id="main-wrapper">
+        
+        <!-- ================= 1. HERO SECTION ================= -->
+        <section id="hero" class="relative min-h-[90svh] lg:min-h-screen flex items-center justify-center pt-24 pb-10 overflow-hidden bg-white bg-dots">
+            
+            <canvas id="particle-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-60"></canvas>
+
+            <div id="hero-content-grid" class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                
+                <!-- Left Content -->
+                <div class="text-center lg:text-left flex flex-col items-center lg:items-start z-30" id="hero-left">
+                    
+                    <!-- 3 Color Parallax Gradient Title -->
+                    <div class="w-full text-center lg:text-left reveal-up" id="parallax-title-wrapper">
+                        <h1 class="text-[3.2rem] md:text-6xl lg:text-[7.5rem] font-black leading-[1.05] tracking-tighter mb-4 md:mb-8 font-heading hero-gradient-text inline-block will-change-transform pb-2">
+                            Visual Excellence.<br>Redefined.
+                        </h1>
+                    </div>
+                    
+                    <p class="text-base md:text-xl lg:text-2xl text-brand-slate font-medium max-w-3xl leading-relaxed mb-8 md:mb-10 reveal-up text-center lg:text-left">
+                        Pioneering the future of digital display with ultra-premium LED Video Walls, Naked-eye 3D screens, and immersive commercial signage.
+                    </p>
+                    
+                    <!-- Visible Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 reveal-up w-full sm:w-auto relative z-[60]">
+                        <a href="products.php" class="h-fit w-full sm:w-auto bg-brand-dark text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black text-sm tracking-widest uppercase hover:bg-brand-red transition-all duration-300 shadow-xl hover:shadow-glow flex items-center justify-center gap-3">
+                            Explore Portfolio <i class="ph-bold ph-arrow-down-right text-lg"></i>
+                        </a>
+                        
+                        <div class="flex flex-col items-center sm:items-start gap-3 w-full sm:w-auto">
+                            <!-- Clickable Trusted Installs -->
+                            <a href="solutions.php" class="flex items-center justify-center sm:justify-start gap-4 text-brand-dark font-bold text-[10px] md:text-xs tracking-widest uppercase group">
+                                <div class="flex -space-x-3 transition-transform group-hover:scale-105">
+                                    <div class="w-10 h-10 rounded-full border-2 border-white bg-brand-slate overflow-hidden"><img src="https://i.pravatar.cc/100?img=11" alt="Client" class="w-full h-full object-cover"></div>
+                                    <div class="w-10 h-10 rounded-full border-2 border-white bg-brand-dark overflow-hidden"><img src="https://i.pravatar.cc/100?img=33" alt="Client" class="w-full h-full object-cover"></div>
+                                    <div class="w-10 h-10 rounded-full border-2 border-brand-red bg-brand-red text-white flex items-center justify-center text-[10px] shadow-glow">+500</div>
+                                </div>
+                                <span class="group-hover:text-brand-red transition-colors">Trusted Installs</span>
+                            </a>
+                            <!-- View All Solutions Redirect -->
+                            <a href="solutions.php" class="flex items-center gap-2 text-brand-red font-bold text-[10px] md:text-xs tracking-widest uppercase hover:text-brand-dark transition-colors sm:pl-2 group">
+                                View All Solutions <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Dots to Logo Reveal -->
+                <div id="hero-right-container" class="w-full mt-10 lg:mt-0">
+                    <div class="relative w-full h-[350px] lg:h-[500px] flex items-center justify-center z-20 overflow-hidden rounded-[2rem]" id="hero-right">
+
+                        <!-- Dynamic Square Dots Grid (Minute Dots - Vector Based for Crystal Clear Zoom) -->
+                        <div id="dots-grid" class="w-[240px] md:w-[320px] h-[240px] md:h-[320px] absolute z-10 flex items-center justify-center">
+                            <!-- SVG Grid will be injected via Javascript here -->
+                        </div>
+
+                        <!-- Logo Formation Container -->
+                        <div id="hero-logo-reveal" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-[0.5] pointer-events-none z-20">
+                            <img src="assets/images/Logos/FineDots Logo.png" alt="FineDots Logo" class="w-32 md:w-40 lg:w-48 object-contain mb-4 drop-shadow-md" onerror="this.style.display='none'">
+                            <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-brand-dark font-heading leading-none">FineDots</h2>
+                            <p class="text-brand-red font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mt-3 text-center">Way Of Excellence</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= 2. METRICS ================= -->
+        <section class="relative z-30 bg-brand-dark py-10 md:py-12 mx-4 md:mx-10 rounded-[2rem] overflow-hidden shadow-2xl transform -translate-y-6" id="metrics">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-red/20 to-transparent"></div>
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 divide-x divide-white/10">
+                    <div class="metric-box pl-0 lg:px-6 text-center lg:text-left">
+                        <h3 class="text-3xl md:text-5xl font-black text-white mb-1 md:mb-2 font-heading"><span class="counter" data-target="15">0</span><span class="text-brand-red">+</span></h3>
+                        <p class="text-brand-light font-bold text-[9px] md:text-[10px] tracking-widest uppercase">Years of Experience</p>
+                    </div>
+                    <div class="metric-box pl-6 lg:px-6 text-center lg:text-left">
+                        <h3 class="text-3xl md:text-5xl font-black text-white mb-1 md:mb-2 font-heading"><span class="counter" data-target="100">0</span><span class="text-white">M</span><span class="text-brand-red">+</span></h3>
+                        <p class="text-brand-light font-bold text-[9px] md:text-[10px] tracking-widest uppercase">Revenue Yearly</p>
+                    </div>
+                    <div class="metric-box pl-0 md:pl-6 pt-6 md:pt-0 border-t md:border-t-0 border-white/10 lg:px-6 text-center lg:text-left">
+                        <h3 class="text-3xl md:text-5xl font-black text-white mb-1 md:mb-2 font-heading"><span class="counter" data-target="200">0</span><span class="text-brand-red">+</span></h3>
+                        <p class="text-brand-light font-bold text-[9px] md:text-[10px] tracking-widest uppercase">Clients Worldwide</p>
+                    </div>
+                    <div class="metric-box pl-6 pt-6 md:pt-0 border-t md:border-t-0 border-white/10 lg:px-6 text-center lg:text-left">
+                        <h3 class="text-3xl md:text-5xl font-black text-white mb-1 md:mb-2 font-heading"><span class="counter-float" data-target="2.5">0.0</span><span class="text-brand-red">X</span></h3>
+                        <p class="text-brand-light font-bold text-[9px] md:text-[10px] tracking-widest uppercase">Growth Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. WHO WE ARE ================= -->
+        <section id="about" class="bg-brand-surface relative overflow-hidden pt-10">
+            <div id="stack-pin-container" class="pin-container-unified max-w-7xl mx-auto px-6 lg:px-8">
+                
+                <div class="pinned-title-wrapper">
+                    <h2 class="text-brand-red font-bold tracking-[0.2em] uppercase text-[11px] md:text-xs mb-4 flex items-center justify-center gap-3 reveal-up">
+                        <span class="w-6 md:w-8 h-[2px] bg-brand-red"></span> Who We Are <span class="w-6 md:w-8 h-[2px] bg-brand-red"></span>
+                    </h2>
+                    <div class="reveal-heading overflow-hidden mb-6">
+                        <h3 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark tracking-tighter leading-[1.05] font-heading transform translate-y-0">
+                            Powering Visual <br>Experiences That <br><span class="text-brand-red italic underline decoration-brand-red/20 underline-offset-8 font-action block sm:inline-block mt-2 sm:mt-0">Drive Attention.</span>
+                        </h3>
+                    </div>
+                    <p class="text-sm md:text-base lg:text-lg text-brand-slate font-medium leading-relaxed max-w-2xl mx-auto reveal-up">
+                        Finedots is built on delivering high-performance LED display solutions tailored to modern environments. From concept to execution, we provide end-to-end digital display systems that transform how brands communicate.
+                    </p>
+                </div>
+
+                <div class="w-full h-[300px] md:h-[400px] lg:h-[450px] relative flex items-center justify-center" id="stack-cards-wrapper">
+                    
+                    <div id="stack-card-1" class="absolute w-full max-w-[600px] bg-brand-dark text-white p-6 md:p-10 rounded-[2rem] shadow-stack flex flex-col justify-between h-full overflow-hidden border border-white/10 will-change-transform">
+                        <div class="absolute -right-4 -bottom-8 text-[6rem] md:text-[8rem] font-black outline-text-dark opacity-30 pointer-events-none">01</div>
+                        <div>
+                            <i class="ph-bold ph-target text-3xl md:text-4xl text-brand-red mb-4"></i>
+                            <h4 class="text-xl md:text-3xl font-black font-heading mb-2 md:mb-4">Our Expertise</h4>
+                            <p class="text-brand-light text-xs md:text-base font-medium leading-relaxed max-w-[90%]">With deep industry experience, we bring precision engineering and technical excellence to every LED installation.</p>
+                        </div>
+                    </div>
+
+                    <div id="stack-card-2" class="absolute w-full max-w-[600px] bg-brand-red text-white p-6 md:p-10 rounded-[2rem] shadow-stack flex flex-col justify-between h-full overflow-hidden border border-brand-red will-change-transform translate-y-[120%]">
+                        <div class="absolute -right-4 -bottom-8 text-[6rem] md:text-[8rem] font-black outline-text-dark opacity-30 pointer-events-none">02</div>
+                        <div>
+                            <i class="ph-bold ph-globe text-3xl md:text-4xl text-white mb-4"></i>
+                            <h4 class="text-xl md:text-3xl font-black font-heading mb-2 md:mb-4">Our Reach</h4>
+                            <p class="text-white/90 text-xs md:text-base font-medium leading-relaxed max-w-[90%]">Serving clients across India, we deliver scalable solutions for enterprises, infrastructure, and public spaces.</p>
+                        </div>
+                    </div>
+
+                    <div id="stack-card-3" class="absolute w-full max-w-[600px] bg-white text-brand-dark p-6 md:p-10 rounded-[2rem] shadow-stack flex flex-col justify-between h-full overflow-hidden border border-brand-light/30 will-change-transform translate-y-[120%]">
+                        <div class="absolute -right-4 -bottom-8 text-[6rem] md:text-[8rem] font-black outline-text opacity-30 pointer-events-none">03</div>
+                        <div>
+                            <i class="ph-bold ph-shield-check text-3xl md:text-4xl text-brand-red mb-4"></i>
+                            <h4 class="text-xl md:text-3xl font-black font-heading mb-2 md:mb-4">Our Reliability</h4>
+                            <p class="text-brand-slate text-xs md:text-base font-medium leading-relaxed max-w-[90%]">Built on trust and performance, we ensure consistent delivery, quality assurance, and long-term support.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. PRODUCT SYSTEMS (5-Sided Pentagon) ================= -->
+        <section id="products" class="bg-brand-dark bg-dots-dark relative overflow-hidden shadow-inner">
+            <div id="cube-pin-container" class="pin-container-unified max-w-7xl mx-auto px-6 lg:px-8">
+                
+                <div class="pinned-title-wrapper">
+                    <h2 class="text-brand-red font-bold tracking-[0.2em] uppercase text-[11px] md:text-xs mb-2">What We Do</h2>
+                    <div class="reveal-heading overflow-hidden">
+                        <h3 class="text-4xl md:text-5xl lg:text-7xl font-black text-white tracking-tighter font-heading transform translate-y-0">Product Systems.</h3>
+                    </div>
+                </div>
+
+                <div class="w-full flex flex-col-reverse lg:flex-row items-center justify-between gap-6 lg:gap-10 h-full">
+                    
+                    <!-- Left: Dynamic Text Data with Action Buttons -->
+                    <div class="w-full lg:w-5/12 relative h-[250px] md:h-[280px] lg:h-[350px] flex items-center justify-center lg:justify-start">
+                        
+                        <!-- Text 1 -->
+                        <div id="cube-text-1" class="absolute w-full text-center lg:text-left will-change-transform opacity-100 transform translate-y-0">
+                            <div class="text-4xl md:text-5xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">01</div>
+                            <h4 class="text-2xl md:text-3xl lg:text-5xl font-black text-white mb-2 font-heading">Outdoor Video Walls</h4>
+                            <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">P3, P4, P5, P6 Series engineered to captivate audiences in harsh environments.</p>
+                            <a href="products/outdoor-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-6 py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                                View Outdoor Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
+                            </a>
+                        </div>
+
+                        <!-- Text 2 -->
+                        <div id="cube-text-2" class="absolute w-full text-center lg:text-left will-change-transform opacity-0 transform translate-y-10">
+                            <div class="text-4xl md:text-5xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">02</div>
+                            <h4 class="text-2xl md:text-3xl lg:text-5xl font-black text-white mb-2 font-heading">Indoor Video Walls</h4>
+                            <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">High-refresh-rate screens perfectly calibrated for premium interior aesthetics.</p>
+                            <a href="products/indoor-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-6 py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                                View Indoor Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
+                            </a>
+                        </div>
+
+                        <!-- Text 3 -->
+                        <div id="cube-text-3" class="absolute w-full text-center lg:text-left will-change-transform opacity-0 transform translate-y-10">
+                            <div class="text-4xl md:text-5xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">03</div>
+                            <h4 class="text-2xl md:text-3xl lg:text-5xl font-black text-white mb-2 font-heading">Vehicle Advertising</h4>
+                            <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Heavy-duty, vibration-resistant digital panels explicitly for mobile showrooms.</p>
+                            <a href="products/vehicle-advertising.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-6 py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                                View Vehicle Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
+                            </a>
+                        </div>
+
+                        <!-- Text 4 -->
+                        <div id="cube-text-4" class="absolute w-full text-center lg:text-left will-change-transform opacity-0 transform translate-y-10">
+                            <div class="text-4xl md:text-5xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">04</div>
+                            <h4 class="text-2xl md:text-3xl lg:text-5xl font-black text-white mb-2 font-heading">3D Video Walls</h4>
+                            <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Next-gen Naked-Eye 3D technology that brings forced-perspective content to life.</p>
+                            <a href="products/3d-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-6 py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                                View 3D Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
+                            </a>
+                        </div>
+
+                        <!-- Text 5 -->
+                        <div id="cube-text-5" class="absolute w-full text-center lg:text-left will-change-transform opacity-0 transform translate-y-10">
+                            <div class="text-4xl md:text-5xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">05</div>
+                            <h4 class="text-2xl md:text-3xl lg:text-5xl font-black text-white mb-2 font-heading">Industrial Displays</h4>
+                            <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Ruggedized visual solutions designed specifically for factories and heavy industries.</p>
+                            <a href="products/industrial-displays.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-6 py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                                View Industrial Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Larger 3D Pentagon Prism -->
+                    <div class="w-full lg:w-1/2 flex items-center justify-center">
+                        <div class="scene">
+                            <div class="cube" id="interactive-cube">
+                                <div class="cube-face cube-face--1 p-4 lg:p-8 bg-white border-brand-light/30">
+                                    <i class="ph-bold ph-sun-horizon text-5xl lg:text-[6rem] text-brand-red mb-2"></i>
+                                    <span class="text-lg lg:text-3xl font-black text-brand-dark font-heading">Outdoor</span>
+                                    <span class="text-brand-slate text-[9px] lg:text-xs font-bold uppercase tracking-widest mt-1">IP65 Rated</span>
+                                </div>
+                                <div class="cube-face cube-face--2 p-4 lg:p-8 bg-brand-surface border-brand-light/30">
+                                    <i class="ph-bold ph-monitor-play text-5xl lg:text-[6rem] text-brand-dark mb-2"></i>
+                                    <span class="text-lg lg:text-3xl font-black text-brand-dark font-heading">Indoor</span>
+                                    <span class="text-brand-red text-[9px] lg:text-xs font-bold uppercase tracking-widest mt-1">Ultra HD</span>
+                                </div>
+                                <div class="cube-face cube-face--3 p-4 lg:p-8 bg-brand-dark text-white border-white/10">
+                                    <i class="ph-bold ph-car text-5xl lg:text-[6rem] text-white mb-2"></i>
+                                    <span class="text-lg lg:text-3xl font-black text-white font-heading">Mobile</span>
+                                    <span class="text-brand-light text-[9px] lg:text-xs font-bold uppercase tracking-widest mt-1">Vibration Proof</span>
+                                </div>
+                                <div class="cube-face cube-face--4 p-4 lg:p-8 bg-brand-red text-white border-brand-red">
+                                    <i class="ph-bold ph-cube text-5xl lg:text-[6rem] text-white mb-2"></i>
+                                    <span class="text-lg lg:text-3xl font-black text-white font-heading">Immersive</span>
+                                    <span class="text-white/80 text-[9px] lg:text-xs font-bold uppercase tracking-widest mt-1">Naked-Eye 3D</span>
+                                </div>
+                                <div class="cube-face cube-face--5 p-4 lg:p-8 bg-brand-slate text-white border-transparent">
+                                    <i class="ph-bold ph-factory text-5xl lg:text-[6rem] text-white mb-2"></i>
+                                    <span class="text-lg lg:text-3xl font-black text-white font-heading">Industrial</span>
+                                    <span class="text-brand-dark text-[9px] lg:text-xs font-bold uppercase tracking-widest mt-1">Ruggedized</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. LIVE SHOWCASE ================= -->
+        <section id="showcase" class="bg-brand-surface relative border-b border-brand-light/30 overflow-hidden">
+            <div id="video-pin-container" class="pin-container-unified">
+                
+                <div class="pinned-title-wrapper z-[60]">
+                    <h2 class="font-bold tracking-[0.2em] uppercase text-[11px] md:text-xs mb-1 lg:mb-2 opacity-80 text-brand-red" style="text-shadow: 0 2px 10px rgba(255,255,255,0.8);">Live Showcase</h2>
+                    <h3 class="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter font-heading text-brand-dark" style="text-shadow: 0 2px 20px rgba(255,255,255,0.8);">See It In <span class="text-brand-red italic underline decoration-brand-red/20 underline-offset-8 font-action">Action.</span></h3>
+                </div>
+
+                <div id="expanding-video" class="w-[90vw] lg:w-[60vw] aspect-video rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden shadow-2xl relative z-10 bg-black group mx-auto cursor-pointer" onclick="playShowcaseVideo()">
+                    <img src="../assets/images/solutions-images/schools/indoor/9.webp" id="video-cover" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 z-20" alt="Video Cover">
+                    <div id="play-overlay" class="absolute inset-0 bg-brand-dark/40 flex flex-col items-center justify-center z-30 transition-opacity duration-700">
+                        <div class="w-14 h-14 md:w-20 md:h-20 lg:w-24 lg:h-24 bg-brand-red rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-glow mb-4">
+                            <i class="ph-fill ph-play text-white text-xl md:text-3xl lg:text-4xl ml-2"></i>
+                        </div>
+                        <h4 id="main-video-title" class="text-white font-black text-xs md:text-lg lg:text-xl font-heading tracking-wide drop-shadow-md text-center px-4">Indoor For Schools Auditorium</h4>
+                    </div>
+                    <iframe id="main-player" class="absolute inset-0 w-full h-full z-10" src="https://www.youtube.com/embed/u0yikDHVadI?enablejsapi=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <!-- Playlist Slide up -->
+                <div id="video-playlist" class="absolute bottom-0 left-0 w-full bg-white rounded-t-[2rem] lg:rounded-t-[3rem] p-6 lg:p-8 transform translate-y-full z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.15)]">
+                    <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest px-2 mb-4 text-center lg:text-left">Video Library</p>
+                    <div class="max-w-7xl mx-auto flex flex-nowrap overflow-x-auto lg:grid lg:grid-cols-3 gap-4 lg:gap-6 no-scrollbar pb-2">
+                        
+                        <div onclick="selectVideo('6Q4OKfFQC1k', 'Outdoor P3 Billboard', this)" class="video-thumb video-active w-[75vw] lg:w-auto shrink-0 flex gap-4 items-center p-3 rounded-2xl bg-brand-surface border border-brand-light/30 transition-all group cursor-pointer">
+                            <div class="w-20 lg:w-24 aspect-video bg-black rounded-lg overflow-hidden relative shrink-0">
+                                <img src="../assets/images/products-images/3d-walls/8.webp" class="w-full h-full object-cover opacity-80 group-hover:opacity-100" alt="Thumb">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-xs lg:text-sm leading-snug line-clamp-2">Outdoor Billboard</h4>
+                                <p class="text-brand-slate text-[8px] lg:text-[9px] font-bold uppercase mt-1">1:45 MIN</p>
+                            </div>
+                        </div>
+
+                        <div onclick="selectVideo('7IjIS8oyUOU', 'Indoor Auditorium Display', this)" class="video-thumb w-[75vw] lg:w-auto shrink-0 flex gap-4 items-center p-3 rounded-2xl bg-white border border-brand-light/30 transition-all group cursor-pointer">
+                            <div class="w-20 lg:w-24 aspect-video bg-black rounded-lg overflow-hidden relative shrink-0">
+                                <img src="../assets/images/solutions-images/bus-route/hero.webp" class="w-full h-full object-cover opacity-80 group-hover:opacity-100" alt="Thumb">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-xs lg:text-sm leading-snug line-clamp-2">Indoor Auditorium</h4>
+                                <p class="text-brand-slate text-[8px] lg:text-[9px] font-bold uppercase mt-1">2:10 MIN</p>
+                            </div>
+                        </div>
+
+                        <div onclick="selectVideo('tE7yokTKIfw', 'Mobile Vehicle Screen', this)" class="video-thumb w-[75vw] lg:w-auto shrink-0 flex gap-4 items-center p-3 rounded-2xl bg-white border border-brand-light/30 transition-all group cursor-pointer">
+                            <div class="w-20 lg:w-24 aspect-video bg-black rounded-lg overflow-hidden relative shrink-0">
+                                <img src="../assets/images/solutions-images/textile/hero.webp" class="w-full h-full object-cover opacity-80 group-hover:opacity-100" alt="Thumb">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-xs lg:text-sm leading-snug line-clamp-2">Vehicle Integration</h4>
+                                <p class="text-brand-slate text-[8px] lg:text-[9px] font-bold uppercase mt-1">3:30 MIN</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= 6. THE STANDARD ================= -->
+        <section id="features" class="bg-brand-surface relative border-b border-brand-light/30 py-20 lg:py-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Left Title Side -->
+                    <div class="lg:col-span-5 relative z-[50]">
+                        <div class="relative w-max mb-4 md:mb-6 reveal-up">
+                            <h2 class="text-brand-red font-bold tracking-[0.15em] uppercase text-[10px] md:text-xs">The Standard</h2>
+                            <div class="absolute -top-3 -right-16 md:-right-24 w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-brand-red"></div>
+                            <div class="absolute -top-6 -right-24 md:-right-36 w-7 h-7 md:w-9 md:h-9 rounded-full border border-brand-red/30"></div>
+                        </div>
+
+                        <h3 class="text-[3rem] lg:text-[4.5rem] xl:text-[5rem] font-black tracking-tight font-heading leading-[1.1] mb-6 lg:mb-8 text-brand-dark reveal-up">
+                            Engineered<br>Without<br><span class="text-brand-red italic underline decoration-brand-red/20 underline-offset-8 font-action block sm:inline-block mt-2 sm:mt-0">Compromise.</span>
+                        </h3>
+                        
+                        <p class="text-brand-slate font-medium text-sm md:text-base lg:text-lg leading-[1.6] mb-8 lg:mb-10 reveal-up max-w-[400px]">
+                            Every FineDots display system is crafted with absolute precision, utilizing commercial-grade components designed to outlast the competition.
+                        </p>
+                    </div>
+
+                    <!-- Right Side: Grid layout -->
+                    <div class="lg:col-span-7 overflow-hidden lg:overflow-visible w-full">
+                        <div id="mobile-cards-track" class="flex lg:grid lg:grid-cols-2 gap-6 lg:gap-8 w-max lg:w-full">
+                            
+                            <!-- Card 1 -->
+                            <div class="w-[85vw] md:w-[350px] lg:w-auto shrink-0 bg-white p-8 lg:p-10 rounded-[2rem] border border-brand-light/30 shadow-glass hover-card-depth flex flex-col items-start relative overflow-hidden group reveal-up">
+                                <div class="absolute -right-6 -bottom-6 text-[8rem] text-brand-dark/5 transition-transform group-hover:scale-110 group-hover:-rotate-12 duration-500 z-0"><i class="ph-fill ph-sparkle"></i></div>
+                                <div class="w-14 h-14 bg-brand-dark rounded-2xl flex items-center justify-center mb-6 text-white text-2xl shadow-lg relative z-10"><i class="ph-bold ph-sparkle"></i></div>
+                                <h4 class="text-xl lg:text-2xl font-black text-brand-dark mb-3 font-heading relative z-10">Unmatched Clarity</h4>
+                                <p class="text-sm font-medium text-brand-slate leading-relaxed relative z-10">Industry-leading pixel pitch and extreme refresh rates for completely seamless viewing.</p>
+                            </div>
+                            
+                            <!-- Card 2 (Staggered on Desktop) -->
+                            <div class="w-[85vw] md:w-[350px] lg:w-auto shrink-0 bg-brand-surface p-8 lg:p-10 rounded-[2rem] border border-brand-light/30 shadow-glass hover-card-depth flex flex-col items-start relative overflow-hidden group reveal-up lg:translate-y-8">
+                                <div class="absolute -right-6 -bottom-6 text-[8rem] text-brand-dark/5 transition-transform group-hover:scale-110 group-hover:-rotate-12 duration-500 z-0"><i class="ph-fill ph-cloud-rain"></i></div>
+                                <div class="w-14 h-14 bg-brand-dark rounded-2xl flex items-center justify-center mb-6 text-white text-2xl shadow-lg relative z-10"><i class="ph-bold ph-cloud-rain"></i></div>
+                                <h4 class="text-xl lg:text-2xl font-black text-brand-dark mb-3 font-heading relative z-10">Weatherproof</h4>
+                                <p class="text-sm font-medium text-brand-slate leading-relaxed relative z-10">IP65+ rated outdoor solutions built to withstand extreme temperatures, dust, and heavy rain.</p>
+                            </div>
+                            
+                            <!-- Card 3 -->
+                            <div class="w-[85vw] md:w-[350px] lg:w-auto shrink-0 bg-white p-8 lg:p-10 rounded-[2rem] border border-brand-light/30 shadow-glass hover-card-depth flex flex-col items-start relative overflow-hidden group reveal-up">
+                                <div class="absolute -right-6 -bottom-6 text-[8rem] text-brand-dark/5 transition-transform group-hover:scale-110 group-hover:-rotate-12 duration-500 z-0"><i class="ph-fill ph-wrench"></i></div>
+                                <div class="w-14 h-14 bg-brand-dark rounded-2xl flex items-center justify-center mb-6 text-white text-2xl shadow-lg relative z-10"><i class="ph-bold ph-wrench"></i></div>
+                                <h4 class="text-xl lg:text-2xl font-black text-brand-dark mb-3 font-heading relative z-10">Turnkey Delivery</h4>
+                                <p class="text-sm font-medium text-brand-slate leading-relaxed relative z-10">Comprehensive service starting from structural engineering to final installation.</p>
+                            </div>
+                            
+                            <!-- Card 4 (Staggered on Desktop) -->
+                            <div class="w-[85vw] md:w-[350px] lg:w-auto shrink-0 bg-brand-dark text-white p-8 lg:p-10 rounded-[2rem] border border-brand-dark shadow-[0_20px_50px_-10px_rgba(0,0,0,0.3)] hover-card-depth flex flex-col items-start relative overflow-hidden group reveal-up lg:translate-y-8">
+                                <div class="absolute -right-6 -bottom-6 text-[8rem] text-white/5 transition-transform group-hover:scale-110 group-hover:-rotate-12 duration-500 z-0"><i class="ph-fill ph-clock-counter-clockwise"></i></div>
+                                <div class="w-14 h-14 bg-brand-red rounded-2xl flex items-center justify-center mb-6 text-white text-2xl shadow-[0_0_20px_rgba(190,5,9,0.4)] relative z-10"><i class="ph-bold ph-clock-counter-clockwise"></i></div>
+                                <h4 class="text-xl lg:text-2xl font-black text-white mb-3 font-heading relative z-10">24/7 Reliability</h4>
+                                <p class="text-sm font-medium text-brand-light leading-relaxed relative z-10">Commercial-grade components rated for 100,000+ hours of continuous operation.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. INTEGRATIONS ================= -->
+        <section id="integrations" class="py-16 lg:py-20 bg-white overflow-hidden relative border-b border-brand-light/30">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-8 lg:mb-12 text-center">
+                <h2 class="text-brand-red font-bold tracking-[0.2em] uppercase text-[11px] md:text-xs mb-2 reveal-up">Integrations</h2>
+                <div class="reveal-heading overflow-hidden">
+                    <h3 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark tracking-tighter font-heading transform translate-y-0">Limitless Applications.</h3>
+                </div>
+            </div>
+
+            <!-- Exactly 3 rows for Integrations -->
+            <div class="relative flex flex-col gap-4 md:gap-6 my-6 py-2">
+                <!-- Row 1: Left -->
+                <div class="marquee-desktop-left swipe-wrapper" data-direction="left" data-speed="0.08">
+                    <div class="marquee-content flex gap-4 lg:gap-6 w-max pr-4 lg:pr-6">
+                        <div class="flex gap-4 lg:gap-6 items-center w-max">
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">School Corridors</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Luxury Retail</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Jewellery Showrooms</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Highways & Traffic Displays</span>
+                        </div>
+                        <div class="flex gap-4 lg:gap-6 items-center w-max">
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">School Corridors</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Luxury Retail</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Jewellery Showrooms</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Highways & Traffic Displays</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Right -->
+                <div class="marquee-desktop-right swipe-wrapper" data-direction="right" data-speed="0.08" style="justify-content: flex-end;">
+                    <div class="marquee-content flex gap-4 lg:gap-6 w-max pr-4 lg:pr-6">
+                        <div class="flex gap-4 lg:gap-6 items-center w-max">
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Theatre Lobbies</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Mobile Showrooms</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Temple & Church</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Hospital Wayfinding</span>
+                        </div>
+                        <div class="flex gap-4 lg:gap-6 items-center w-max">
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Theatre Lobbies</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Mobile Showrooms</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Temple & Church</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Hospital Wayfinding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Left -->
+                <div class="marquee-desktop-left swipe-wrapper" data-direction="left" data-speed="0.08">
+                    <div class="marquee-content flex gap-4 lg:gap-6 w-max pr-4 lg:pr-6">
+                        <div class="flex gap-4 lg:gap-6 items-center w-max">
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Command Centers</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Corporate Auditoriums</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Digital Billboards</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Stadium Screens</span>
+                        </div>
+                        <div class="flex gap-4 lg:gap-6 items-center w-max">
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Command Centers</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Corporate Auditoriums</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Digital Billboards</span>
+                            <span class="px-6 py-3 lg:px-8 lg:py-4 rounded-full border border-brand-light/30 bg-brand-surface text-brand-dark font-black text-sm md:text-lg lg:text-2xl whitespace-nowrap shadow-sm">Stadium Screens</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 mt-10 text-center relative z-10 flex justify-center pb-4">
+                <a href="solutions.php" class="inline-flex items-center gap-3 border-2 border-brand-red text-brand-red px-8 py-4 rounded-full font-black text-xs md:text-sm tracking-widest uppercase hover:bg-brand-red hover:text-white transition-all duration-300 shadow-sm group">
+                    Explore All Solutions <i class="ph-bold ph-arrow-right text-lg transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================= 8. TRUST ================= -->
+        <section id="trust" class="bg-brand-surface py-16 lg:py-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-10 text-center">
+                <h2 class="text-brand-red font-bold tracking-[0.2em] uppercase text-[11px] md:text-xs mb-2 reveal-up">Proven Excellence</h2>
+                <h3 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark tracking-tighter font-heading reveal-up mb-4">CLIENT TRUST.</h3>
+                
+                <div class="inline-flex items-center gap-2 text-brand-dark font-bold text-[10px] lg:text-xs tracking-widest uppercase bg-white px-4 py-2 lg:px-5 lg:py-2.5 rounded-full border border-brand-light/30 shadow-sm reveal-up">
+                    Rated 5.0 <i class="ph-fill ph-star text-brand-red text-base lg:text-lg"></i>
+                </div>
+            </div>
+
+            <div class="marquee-desktop-left swipe-wrapper pb-6" data-direction="left" data-speed="0.08">
+                <!-- Wrapper for Infinite Loop, contains 2 identical blocks of 7 reviews -->
+                <div class="marquee-content flex w-max pr-6 lg:pr-8 gap-6 lg:gap-8">
+                    
+                    <!-- BLOCK 1 (7 Reviews) -->
+                    <div class="flex gap-6 lg:gap-8 w-max">
+                        
+                        <!-- Review 1 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"I have a great experience to Grand LED. I purchased size 6.2×3.2, P 2.5 Qiangli product. Good quality and safe transportation delivery. Very good approach. Thanks to Prabhakaran."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">TD</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Thangaraja D</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">3 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"Grand LED is definitely my favourite place to buy LED scrolling boards. I've ordered 2 boards from them, excellent quality products, shipped carefully. They offer best products at a reasonable price. Owner Mr. Prabhakaran is very helpful and I'm happy to be their customer. Keep up the great work."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-red text-white rounded-full flex items-center justify-center font-black text-base">RK</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Ram Kumar</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">Local Guide · 9 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"I have bought an video wall for my amusement park at Theni from Grand LED.I am very much satisfied by their service from the beginning of my enquiry till the installation.Their guidance in choosing the product is commendable.I absolutely recommend Grand LED."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">SR</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Serman Ravindran</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">Local Guide · 3 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 4 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"They provide immediate assistance to customers whenever required. At the same time, they identify the problem and promptly send the appropriate engineer to resolve it quickly."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-red text-white rounded-full flex items-center justify-center font-black text-base">MK</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Mohan Kumar</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">4 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 5 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"Grand Led have done awesome job on installing LED on our place at Madurai. Very much satisfied with their service and approach. Most recommended. Do not have a second thought while you are looking for placing LED boards."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">AK</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Abi Karthi</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">Local Guide · 16 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 6 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"Excellent service and on time delivery of product"</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-red text-white rounded-full flex items-center justify-center font-black text-base">JM</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Jai Medicals பள்ளிகொண்டா</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">3 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 7 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"What I loved most is how visible it is from a distance. You don’t need to go near it to read anything — it just pops!"</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">SD</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Sowmiya Devi</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">2 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- BLOCK 2 (Exact Clone of Block 1 for infinite seamless scrolling) -->
+                    <div class="flex gap-6 lg:gap-8 w-max" aria-hidden="true">
+                        <!-- Review 1 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"I have a great experience to Grand LED. I purchased size 6.2×3.2, P 2.5 Qiangli product. Good quality and safe transportation delivery. Very good approach. Thanks to Prabhakaran."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">TD</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Thangaraja D</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">3 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"Grand LED is definitely my favourite place to buy LED scrolling boards. I've ordered 2 boards from them, excellent quality products, shipped carefully. They offer best products at a reasonable price. Owner Mr. Prabhakaran is very helpful and I'm happy to be their customer. Keep up the great work."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-red text-white rounded-full flex items-center justify-center font-black text-base">RK</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Ram Kumar</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">Local Guide · 9 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 3 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"I have bought an video wall for my amusement park at Theni from Grand LED.I am very much satisfied by their service from the beginning of my enquiry till the installation.Their guidance in choosing the product is commendable.I absolutely recommend Grand LED."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">SR</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Serman Ravindran</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">Local Guide · 3 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 4 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"They provide immediate assistance to customers whenever required. At the same time, they identify the problem and promptly send the appropriate engineer to resolve it quickly."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-red text-white rounded-full flex items-center justify-center font-black text-base">MK</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Mohan Kumar</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">4 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 5 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"Grand Led have done awesome job on installing LED on our place at Madurai. Very much satisfied with their service and approach. Most recommended. Do not have a second thought while you are looking for placing LED boards."</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">AK</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Abi Karthi</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">Local Guide · 16 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 6 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"Excellent service and on time delivery of product"</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-red text-white rounded-full flex items-center justify-center font-black text-base">JM</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Jai Medicals பள்ளிகொண்டா</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">3 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 7 -->
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i><i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"What I loved most is how visible it is from a distance. You don’t need to go near it to read anything — it just pops!"</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base">SD</div>
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base">Sowmiya Devi</h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1">2 reviews</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 9. CTA SECTION ================= -->
+        <section id="contact" class="py-16 lg:py-20 relative bg-brand-dark overflow-hidden text-center z-20 rounded-t-[2rem] lg:rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.2)]">
+            
+            <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[120%] bg-brand-red/20 blur-[100px] lg:blur-[140px] animate-pulse mix-blend-screen"></div>
+                <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[120%] bg-brand-red/10 blur-[100px] lg:blur-[140px] animate-pulse mix-blend-screen" style="animation-delay: 2s;"></div>
+                
+                <!-- Abstract Grid Pattern -->
+                <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:32px_32px] opacity-50"></div>
+                
+                <!-- Infinite Text Marquee Background -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full overflow-hidden opacity-[0.03] pointer-events-none select-none">
+                    <div class="marquee-container flex gap-10 text-[8rem] md:text-[12rem] font-black text-white whitespace-nowrap leading-none tracking-tighter font-heading">
+                        <span>COMMAND ATTENTION</span>
+                        <span>VISUAL EXCELLENCE</span>
+                        <span>COMMAND ATTENTION</span>
+                        <span>VISUAL EXCELLENCE</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto px-6 relative z-20 flex flex-col items-center">
+                <i class="ph-bold ph-paper-plane-tilt text-3xl lg:text-5xl text-brand-red mb-4 lg:mb-6 animate-bounce"></i>
+                <div class="reveal-heading overflow-hidden mb-4">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter leading-[1] font-heading transform translate-y-0">
+                        Command <br><span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block sm:inline-block mt-2 sm:mt-0">Attention.</span>
+                    </h2>
+                    
+                </div>
+                <p class="text-sm md:text-base lg:text-xl text-white/80 mb-6 lg:mb-8 font-medium max-w-xl leading-relaxed reveal-up drop-shadow-md">
+                    Partner with India's leading visual technology experts. Let's build something extraordinary together.
+                </p>
+                
+                <a href="mailto:grandledofficial@gmail.com" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 reveal-up relative z-20">
+                    Initiate Project <i class="ph-bold ph-arrow-right text-lg lg:text-xl"></i>
+                </a>
+            </div>
+        </section>
+        
+        <!-- ================= 10. FOOTER ================= -->
+        <footer class="bg-brand-dark pt-10 lg:pt-16 pb-8 px-6 lg:px-8 relative overflow-hidden z-30 border-t border-white/5">
+            <div class="absolute bottom-0 left-0 w-full text-center pointer-events-none select-none overflow-hidden translate-y-1/4">
+                <span class="text-[16vw] font-black text-white/[0.03] leading-none tracking-tighter font-heading">FINEDOTS</span>
+            </div>
+
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-8 gap-8 lg:gap-8 mb-10 lg:mb-16">
+                    <!-- Column 1: Logo & Info -->
+                    <div class="lg:col-span-2">
+                        <a href="index.php" class="flex items-center gap-2 mb-4 lg:mb-6 group">
+                            <img src="assets/images/Logos/FineDots-white-logo.png" alt="FineDots Logo" class="h-8 w-auto object-contain" onerror="this.style.display='none'">
+                            <span class="text-2xl lg:text-3xl font-black tracking-tight text-white font-heading">FineDots</span>
+                        </a>
+                        <p class="text-brand-slate text-xs lg:text-base font-medium leading-relaxed mb-6 lg:mb-8 max-w-sm">
+                            The architect of premium commercial LED displays. Delivering uncompromising visual excellence across India.
+                        </p>
+                        <!-- Social Links Update (Facebook, Instagram, WhatsApp) -->
+                        <div class="flex gap-4">
+                            <a href="https://www.facebook.com/grandledofficial?rdid=EgcR7mTdyovjeVkk&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17i6GZQHvB%2F#" target="_blank" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-facebook-logo text-lg lg:text-xl"></i></a>
+                            <a href="https://www.instagram.com/grandledofficial?igsh=MWE5ZjB0aXBxcXczeA%3D%3D" target="_blank" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-instagram-logo text-lg lg:text-xl"></i></a>
+                            <a href="https://wa.me/918825521101" target="_blank" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-whatsapp-logo text-lg lg:text-xl"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 2: Quick Links -->
+                    <div>
+                        <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="index.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Home</a></li>
+                            <li><a href="about.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">About Us</a></li>
+                            <li><a href="case-studies.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Case Studies</a></li>
+                            <li><a href="downloads.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Downloads</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Portals -->
+                    <div>
+                        <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Portals</h4>
+                        <ul class="space-y-3">
+                            <li><a href="join.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Join Us</a></li>
+                            <li><a href="signin.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Sign In</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Products -->
+                    <div>
+                        <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Products</h4>
+                        <ul class="space-y-3">
+                            <li><a href="products/outdoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Outdoor Video Walls</a></li>
+                            <li><a href="products/indoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Indoor Video Walls</a></li>
+                            <li><a href="products/vehicle-advertising.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Vehicle Advertising</a></li>
+                            <li><a href="products/3d-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">3D Video Walls</a></li>
+                            <li><a href="products/industrial-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Industrial Displays</a></li>
+                            <li><a href="products.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Products</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 5: Solutions -->
+                    <div>
+                        <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Solutions</h4>
+                        <ul class="space-y-3">
+                            <li><a href="solutions/advertising-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Advertising</a></li>
+                            <li><a href="solutions/educational-institutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Education</a></li>
+                            <li><a href="solutions/retail-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Retail</a></li>
+                            <li><a href="solutions/worship-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Worship</a></li>
+                            <li><a href="solutions/theatre-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Entertainment</a></li>
+                            <li><a href="solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Solutions</a></li>
+                        </ul>
+                </div>
+                    
+                    <!-- Column 6: Contact -->
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Contact</h4>
+                        <!-- Sampark mahiti (Address, Phone, Email) update kele aahe -->
+                        <ul class="space-y-3 text-brand-slate font-medium text-xs lg:text-sm">
+                            <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-map-pin text-brand-red text-base lg:text-lg mt-0.5 shrink-0"></i>
+                                <span class="leading-relaxed">Chinnasamy Nagar, M, 3/343, Bypass,<br>behind Dharan Hospital, K R Nagar,<br>Seelanaickenpatti, Salem,<br>Tamil Nadu 636201</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="ph-fill ph-phone text-brand-red text-base lg:text-lg shrink-0"></i>
+                                <a href="tel:+918825521101" class="hover:text-white transition-colors whitespace-nowrap">+91 8825521101</a>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="ph-fill ph-envelope-simple text-brand-red text-base lg:text-lg shrink-0"></i>
+                                <a href="mailto:grandledofficial@gmail.com" class="hover:text-white transition-colors whitespace-nowrap">grandledofficial@gmail.com</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Bottom Footer Strip -->
+                <div class="border-t border-white/10 pt-6 flex flex-col gap-6">
+                    <!-- Row 1: Copyright (Left) and Way of Excellence (Right) -->
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                        <p class="text-brand-slate text-[9px] lg:text-[11px] font-bold tracking-wider uppercase">&copy; 2026 FineDots Visual Technology. All rights reserved.</p>
+                        
+                        <div class="flex items-center gap-2 text-brand-red text-[9px] lg:text-[11px] font-bold tracking-wider uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span> Way of Excellence
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Centered Strixova Credit -->
+                    <div class="flex justify-center items-center">
+                        <a href="https://www.strixova.com" target="_blank" class="text-brand-slate hover:text-brand-light text-[9px] lg:text-[11px] font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-1 group">
+                            Designed and Developed By <span class="text-white group-hover:text-brand-red transition-colors ml-1">STRIXOVA</span>
+                            <i class="ph-bold ph-arrow-up-right text-brand-red group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform text-xs lg:text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- =========================================================================
+         SCRIPT SECTION: GSAP Engine, Custom Logic
+         ========================================================================= -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // -----------------------------------------------------------------
+        // 1. Safe Custom Text Splitter & Grid Populator
+        // -----------------------------------------------------------------
+        function initTextReveal() {
+            gsap.utils.toArray('.reveal-up').forEach(elem => {
+                gsap.fromTo(elem, { opacity: 0, y: 30 }, { scrollTrigger: { trigger: elem, start: "top 95%" }, opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
+            });
+            // Safe heading reveal
+        gsap.utils.toArray('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2').forEach(elem => {
+            gsap.fromTo(elem, { transform: "translateY(100%)" }, { scrollTrigger: { trigger: elem.parentElement, start: "top 90%" }, transform: "translateY(0%)", duration: 0.8, ease: "power3.out" });
+        });
+    }
+
+    // Dynamically inject a crisp SVG vector grid for Hero right side
+    function initHeroDotsGrid() {
+        const grid = document.getElementById('dots-grid');
+        if(grid) {
+            grid.innerHTML = '';
+            
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("id", "dots-svg");
+            // Set internal coordinate system to a 300x300 grid
+            svg.setAttribute("viewBox", "0 0 300 300");
+            svg.setAttribute("class", "w-full h-full");
+            
+            // 30x30 grid = 900 perfectly crisp vector dots
+            for(let row = 0; row < 30; row++) {
+                for(let col = 0; col < 30; col++) {
+                    const rect = document.createElementNS(svgNS, "rect");
+                    rect.setAttribute("x", col * 10);
+                    rect.setAttribute("y", row * 10);
+                    rect.setAttribute("width", "8"); // 8x8 dot, leaving a 2px gap
+                    rect.setAttribute("height", "8");
+                    rect.setAttribute("rx", "4"); // rx=4 and ry=4 makes it a perfect circle
+                    rect.setAttribute("ry", "4");
+                    rect.setAttribute("fill", "#be0509");
+                    rect.setAttribute("opacity", "0.9");
+                    rect.setAttribute("class", "dot-rect");
+                    svg.appendChild(rect);
+                }
+            }
+            grid.appendChild(svg);
+        }
+    }
+
+    // -----------------------------------------------------------------
+        // 2. Preloader Animation
+        // -----------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            initHeroDotsGrid(); // Create the DOM elements for the square dots
+
+            const tl = gsap.timeline();
+            tl.to("#loader-logo", { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" })
+              .to("#loader-progress", { opacity: 1, duration: 0.5 }, "-=0.5")
+              .to("#loader-line-top", { width: "100%", duration: 1, ease: "power2.inOut" }, 0.5)
+              .to("#loader-line-bottom", { width: "100%", duration: 1, ease: "power2.inOut" }, 0.5)
+              .to("#loader-text", { opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.7)" }, 1.2)
+              .to("#loader-progress", { opacity: 0, duration: 0.3 }, 2.0)
+              .to("#loader-line-top", { opacity: 0, y: -20, duration: 0.5 }, 2.2)
+              .to("#loader-line-bottom", { opacity: 0, y: 20, duration: 0.5 }, 2.2)
+              .to("#loader-logo", { scale: 1.5, opacity: 0, duration: 0.6, ease: "power3.in" }, 2.4)
+              .to("#loader-text", { scale: 1.5, opacity: 0, duration: 0.6, ease: "power3.in" }, 2.4)
+              .to("#preloader", { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, 2.8)
+              .to("#main-wrapper", { opacity: 1, duration: 0.1 }, 2.8)
+              .to("#header", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.2)
+              .call(() => { 
+                  initTextReveal(); 
+                  initScrollAnimations(); 
+              });
+              
+            initParticles();
+        });
+
+        // -----------------------------------------------------------------
+        // 3. HTML5 Canvas Particle System (Background)
+        // -----------------------------------------------------------------
+        function initParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particlesArray;
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let mouse = { x: null, y: null, radius: 100 };
+            window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+            class Particle {
+                constructor(x, y, directionX, directionY, size, color) {
+                    this.x = x; this.y = y; this.directionX = directionX; this.directionY = directionY; this.size = size; this.color = color;
+                }
+                draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false); ctx.fillStyle = this.color; ctx.fill(); }
+                update() {
+                    if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                    if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                    let dx = mouse.x - this.x, dy = mouse.y - this.y, distance = Math.sqrt(dx*dx + dy*dy);
+                    if (distance < mouse.radius + this.size) {
+                        if (mouse.x < this.x && this.x < canvas.width - this.size * 10) this.x += 1;
+                        if (mouse.x > this.x && this.x > this.size * 10) this.x -= 1;
+                        if (mouse.y < this.y && this.y < canvas.height - this.size * 10) this.y += 1;
+                        if (mouse.y > this.y && this.y > this.size * 10) this.y -= 1;
+                    }
+                    this.x += this.directionX; this.y += this.directionY; this.draw();
+                }
+            }
+            function init() {
+                particlesArray = []; let numberOfParticles = (canvas.height * canvas.width) / 9000;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    let size = (Math.random() * 2) + 1;
+                    let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2), y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                    let directionX = (Math.random() * 0.4) - 0.2, directionY = (Math.random() * 0.4) - 0.2;
+                    particlesArray.push(new Particle(x, y, directionX, directionY, size, 'rgba(190, 5, 9, 0.3)'));
+                }
+            }
+            function connect() {
+                let opacityValue = 1;
+                for (let a = 0; a < particlesArray.length; a++) {
+                    for (let b = a; b < particlesArray.length; b++) {
+                        let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                        if (distance < (canvas.width / 10) * (canvas.height / 10)) {
+                            opacityValue = 1 - (distance / 10000); ctx.strokeStyle = 'rgba(190, 5, 9,' + opacityValue * 0.2 + ')'; ctx.lineWidth = 1;
+                            ctx.beginPath(); ctx.moveTo(particlesArray[a].x, particlesArray[a].y); ctx.lineTo(particlesArray[b].x, particlesArray[b].y); ctx.stroke();
+                        }
+                    }
+                }
+            }
+            function animate() { requestAnimationFrame(animate); ctx.clearRect(0, 0, innerWidth, innerHeight); for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].update(); } connect(); }
+            window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; init(); });
+            init(); animate();
+        }
+
+        // -----------------------------------------------------------------
+        // 4. GSAP Main ScrollTrigger Engine
+        // -----------------------------------------------------------------
+        function initScrollAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Navbar Scroll Logic
+            const header = document.getElementById('header'), navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) { header.classList.add('pt-2'); header.classList.remove('pt-4'); navbar.classList.add('py-2', 'bg-white/95'); navbar.classList.remove('py-3', 'bg-white/85'); } 
+                else { header.classList.add('pt-4'); header.classList.remove('pt-2'); navbar.classList.add('py-3', 'bg-white/85'); navbar.classList.remove('py-2', 'bg-white/95'); }
+            });
+            const mobileBtn = document.getElementById('mobile-menu-btn'), mobileMenu = document.getElementById('mobile-menu'), menuIcon = document.getElementById('menu-icon');
+            let isMenuOpen = false;
+            function toggleMenu() { isMenuOpen = !isMenuOpen; if(isMenuOpen) { mobileMenu.classList.remove('opacity-0', 'pointer-events-none'); menuIcon.classList.replace('ph-list', 'ph-x'); document.body.style.overflow = 'hidden'; } else { mobileMenu.classList.add('opacity-0', 'pointer-events-none'); menuIcon.classList.replace('ph-x', 'ph-list'); document.body.style.overflow = 'auto'; } }
+            mobileBtn.addEventListener('click', toggleMenu); document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', toggleMenu));
+
+        // ---------------------------------------------------
+        // NEW: Hero Section Zoom Sequence (Circles to Blocks to Logo)
+        // ---------------------------------------------------
+        let heroMm = gsap.matchMedia();
+
+        heroMm.add({
+            isDesktop: "(min-width: 1024px)",
+            isMobile: "(max-width: 1023px)"
+        }, (context) => {
+            let { isMobile } = context.conditions;
+
+            let heroRightTl = gsap.timeline({
+                scrollTrigger: {
+                    // Mobile UX: Wait for dots to reach the center of screen naturally, then pin ONLY the dots.
+                    // Desktop UX: Pin the entire section as soon as it touches the top.
+                    trigger: isMobile ? "#hero-right" : "#hero", 
+                    start: isMobile ? "center center" : "top top",
+                    end: "+=300%", 
+                    pin: true, 
+                    scrub: 1,
+                    invalidateOnRefresh: true 
+                }
+            });
+
+            heroRightTl
+                // Phase 1 Scroll: Zoom in circular dots by manipulating SVG viewBox (Guarantees zero blur)
+                .to("#dots-svg", { attr: { viewBox: "120 120 60 60" }, duration: 1.5, ease: "power1.inOut" })
+                // Phase 2 Scroll: Huge zoom (blocks become huge) AND morph rx/ry to 0 to make them squares
+                .to("#dots-svg", { attr: { viewBox: "144 144 12 12" }, duration: 1.5, ease: "power1.inOut" })
+                .to(".dot-rect", { attr: { rx: 0, ry: 0 }, duration: 1.5, ease: "power1.inOut" }, "<")
+                // Phase 3 Scroll: Fade out blocks and snap logo in
+                .to("#dots-grid", { opacity: 0, duration: 0.5 })
+                .to("#hero-logo-reveal", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" }, "<");
+        });
+
+
+        // Counters
+            document.querySelectorAll('.counter').forEach(counter => {
+                gsap.to(counter, { innerHTML: counter.getAttribute('data-target'), duration: 2, snap: { innerHTML: 1 }, ease: "power1.out", scrollTrigger: { trigger: "#metrics", start: "top 90%" } });
+            });
+            const counterFloat = document.querySelector('.counter-float');
+            gsap.to(counterFloat, { innerHTML: counterFloat.getAttribute('data-target'), duration: 2, ease: "power1.out", onUpdate: function() { counterFloat.innerHTML = Number(this.targets()[0].innerHTML).toFixed(1); }, scrollTrigger: { trigger: "#metrics", start: "top 90%" } });
+
+            // 1. Stack Section
+            let stackTl = gsap.timeline({ scrollTrigger: { trigger: "#stack-pin-container", start: "top top", end: "+=100%", pin: true, scrub: 1 } });
+            stackTl.to("#stack-card-1", { scale: 0.9, opacity: 0.5, y: "-5%", duration: 1 }, 0)
+                   .to("#stack-card-2", { y: "0%", duration: 1, ease: "power2.out" }, 0)
+                   .to("#stack-card-2", { scale: 0.95, opacity: 0.5, y: "-2%", duration: 1 }, 1)
+                   .to("#stack-card-3", { y: "0%", duration: 1, ease: "power2.out" }, 1);
+
+            // 2. Pentagon Product Section (5 faces: 72 degrees each)
+            let tlCube = gsap.timeline({ scrollTrigger: { trigger: "#cube-pin-container", start: "top top", end: "+=200%", pin: true, scrub: 1 } });
+            const cubeTexts = [
+                document.getElementById('cube-text-1'), document.getElementById('cube-text-2'), 
+                document.getElementById('cube-text-3'), document.getElementById('cube-text-4'),
+                document.getElementById('cube-text-5')
+            ];
+            
+            // Face 1 -> 2
+            tlCube.to("#interactive-cube", { rotationY: -72, duration: 1 }, 0)
+                  .to(cubeTexts[0], { opacity: 0, y: -20, duration: 0.5 }, 0)
+                  .to(cubeTexts[1], { opacity: 1, y: 0, duration: 0.5 }, 0.5)
+            // Face 2 -> 3
+                  .to("#interactive-cube", { rotationY: -144, duration: 1 }, 1.5)
+                  .to(cubeTexts[1], { opacity: 0, y: -20, duration: 0.5 }, 1.5)
+                  .to(cubeTexts[2], { opacity: 1, y: 0, duration: 0.5 }, 2)
+            // Face 3 -> 4
+                  .to("#interactive-cube", { rotationY: -216, duration: 1 }, 3)
+                  .to(cubeTexts[2], { opacity: 0, y: -20, duration: 0.5 }, 3)
+                  .to(cubeTexts[3], { opacity: 1, y: 0, duration: 0.5 }, 3.5)
+            // Face 4 -> 5
+                  .to("#interactive-cube", { rotationY: -288, duration: 1 }, 4.5)
+                  .to(cubeTexts[3], { opacity: 0, y: -20, duration: 0.5 }, 4.5)
+                  .to(cubeTexts[4], { opacity: 1, y: 0, duration: 0.5 }, 5.0);
+
+            // 3. Video Portal
+            let tlVideo = gsap.timeline({ scrollTrigger: { trigger: "#video-pin-container", start: "top top", end: "+=100%", pin: true, scrub: true } });
+            tlVideo.to("#expanding-video", { width: "100vw", height: "100vh", borderRadius: "0", maxWidth: "100%", duration: 1, y: 0, mt: 0 }, 0)
+                   .to("#video-playlist", { y: "0%", duration: 0.5 }, 0.5);
+
+            // 4. Mobile Horizontal Pinning for The Standard
+            let mm = gsap.matchMedia();
+            mm.add("(max-width: 1023px)", () => {
+                let track = document.getElementById("mobile-cards-track");
+                if (track) {
+                    gsap.to(track, {
+                        x: () => -(track.scrollWidth - window.innerWidth + 48),
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: "#features",
+                            start: "top 10%",
+                            pin: true,
+                             scrub: 1,
+                            end: "+=150%",
+                            invalidateOnRefresh: true
+                        }
+                    });
+                }
+            });
+        }
+
+        // -----------------------------------------------------------------
+        // 5. Video Gallery logic
+        // -----------------------------------------------------------------
+        function playShowcaseVideo() {
+            document.getElementById('video-cover').classList.add('fade-out');
+            document.getElementById('play-overlay').classList.add('fade-out');
+            const iframe = document.getElementById('main-player');
+            if(!iframe.src.includes('autoplay=1')) { iframe.src += "&autoplay=1"; }
+        }
+        function selectVideo(videoId, title, el) {
+            document.querySelectorAll('.video-thumb').forEach(t => { t.classList.remove('video-active', 'bg-brand-surface'); t.classList.add('bg-white'); });
+            el.classList.add('video-active', 'bg-brand-surface'); el.classList.remove('bg-white');
+            
+            document.getElementById('video-cover').classList.remove('fade-out');
+            document.getElementById('play-overlay').classList.remove('fade-out');
+            document.getElementById('video-cover').src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+            document.getElementById('main-player').src = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
+            document.getElementById('main-video-title').innerText = title;
+            
+            gsap.fromTo(el, {scale: 0.95}, {scale: 1, duration: 0.3, ease: "back.out(1.7)"});
+            if(window.innerWidth < 1024) document.getElementById('main-player').parentElement.scrollIntoView({behavior: "smooth", block: "center"});
+        }
+    </script>
+<?php include 'includes/floating-contact.php'; ?>
+</body>
+
+</html>

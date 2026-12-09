@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FineDots Portal — move existing data into the database</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{--red:#BE0509;--ink:#17161A;--muted:#86858F;--line:#E8E7EB;--paper:#F5F5F7;--good:#0E7C57;--warn:#B8730B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;letter-spacing:-.006em;padding:28px 16px 70px;}
+  .wrap{max-width:720px;margin:0 auto;}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:0 0 8px;}
+  .sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 22px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:14px;
+        box-shadow:0 1px 2px rgba(23,22,26,.04),0 8px 24px -18px rgba(23,22,26,.18);}
+  .card h2{font-size:15px;font-weight:700;margin:0 0 6px;}
+  .card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px;}
+  .step{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;
+        font-size:11px;font-weight:800;text-align:center;line-height:22px;margin-right:8px;vertical-align:2px;}
+  input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;}
+  input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(23,22,26,.06);}
+  label{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .btn{border:none;border-radius:10px;padding:11px 18px;font-size:13.5px;font-weight:650;cursor:pointer;
+       background:var(--ink);color:#fff;font-family:inherit;margin-top:14px;}
+  .btn:hover{background:#000;}
+  .btn.red{background:var(--red);} .btn.red:hover{background:#960407;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .out{font-size:13px;line-height:1.6;margin-top:14px;padding:13px 15px;border-radius:10px;
+       background:var(--paper);border:1px solid var(--line);white-space:pre-wrap;display:none;}
+  .out.good{background:#E8F5EF;border-color:#BFE3D3;color:var(--good);}
+  .out.bad{background:#FDEDED;border-color:#F6CFD0;color:var(--red);}
+  .out.warn{background:#FDF3E4;border-color:#F0DCB6;color:#7A4C05;}
+  .found{font-size:13px;line-height:1.8;margin:0;padding-left:18px;}
+  .found b{font-variant-numeric:tabular-nums;}
+  .done{text-align:center;padding:20px;}
+  .done a{color:var(--red);font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Move your existing data into the database</h1>
+  <p class="sub">Run this <b>once</b>, in the same browser where you have been using the portal — the one holding the
+  records you want to keep. It reads what is stored in this browser and writes it to the central database.
+  Afterwards every device sees the same data and this page can be deleted.</p>
+  <div class="out warn" style="display:block;margin-bottom:14px;">
+    <b>Sign-in has moved to email.</b> Only employee and manager records that already have a valid email address can be
+    imported — anything without one is skipped and listed below so you can add it by hand afterwards. Imported managers
+    keep their name, email and team, but not their old PIN: use <b>Forgot password</b> on the manager sign-in page once
+    to set a password for each one.
+  </div>
+
+  <div class="card">
+    <h2><span class="step">1</span>What this browser is holding</h2>
+    <p>Nothing has been sent anywhere yet.</p>
+    <div id="scan" class="out" style="display:block;"></div>
+    <button class="btn" onclick="scan()">Scan this browser again</button>
+    <button class="btn" style="background:#fff;color:var(--ink);border:1px solid var(--line);" onclick="saveLocal()">Save a copy to my computer</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>Sign in as HR</h2>
+    <p>The import needs an admin session. Use the portal's admin PIN.</p>
+    <label>Admin PIN</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+    <button class="btn" onclick="login()">Sign in</button>
+    <div id="loginOut" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>Send it to the database</h2>
+    <p>Existing records with the same employee ID are overwritten by the copy in this browser.
+    If the database already has data, tick the box to merge anyway.</p>
+    <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--ink);">
+      <input type="checkbox" id="force" style="width:auto;"> The database already has records — merge anyway
+    </label>
+    <button class="btn red" id="goBtn" onclick="run()" disabled>Import into the database</button>
+    <div id="out" class="out"></div>
+  </div>
+
+  <div class="card done" id="doneCard" style="display:none;">
+    <h2>Finished</h2>
+    <p style="margin-bottom:14px;">Open the portal on this and any other device to check the records are all there.</p>
+    <a href="./">Open the portal →</a>
+    <p style="margin-top:16px;font-size:12px;">Once you are happy, delete <b>migrate.html</b> from the server.</p>
+  </div>
+</div>
+
+<script>
+const API = './api/';
+let csrf = '', payload = null;
+
+function readBrowser(){
+  const keys = ['employees','rolesConfig','leavePolicy','portalAuth','payExtras','companyData','eodPolicy'];
+  const found = {};
+  keys.forEach(k=>{
+    let raw = null;
+    try{ raw = localStorage.getItem('fdv:' + k); }catch(e){}
+    if(raw == null){ try{ raw = localStorage.getItem(k); }catch(e){} }
+    if(raw != null){
+      try{ found[k] = JSON.parse(raw); }catch(e){ found[k] = null; }
+    }
+  });
+  return found;
+}
+
+function scan(){
+  const f = readBrowser();
+  const el = document.getElementById('scan');
+  const emps = f.employees || {};
+  const n = Object.keys(emps).length;
+  const auth = f.portalAuth || {};
+  const mgrs = Object.keys(auth.managers || {}).length;
+  if(!n && !mgrs && !f.rolesConfig){
+    el.className = 'out warn';
+    el.textContent = 'This browser holds no portal data. Either you are on a different browser or device from the one you used, or the data was already cleared. Try the browser and computer where you last entered records.';
+    payload = null;
+    document.getElementById('goBtn').disabled = true;
+    return;
+  }
+  let counts = { weekly:0, monthly:0, attendance:0, eods:0, tasks:0, payslips:0, leave:0, tickets:0, incentives:0, claims:0 };
+  Object.values(emps).forEach(e=>{
+    counts.weekly     += (e.weeklyScores||[]).length;
+    counts.monthly    += (e.scores||[]).length;
+    counts.attendance += (e.attendance||[]).length;
+    counts.eods       += (e.eods||[]).length;
+    counts.tasks      += (e.tasks||[]).length;
+    counts.payslips   += (e.payslips||[]).length;
+    counts.leave      += (e.leaveRequests||[]).length;
+    counts.tickets    += (e.supportTickets||[]).length;
+    counts.incentives += (e.incentives||[]).length;
+    counts.claims     += (e.reimbursements||[]).length;
+  });
+  el.className = 'out good';
+  el.innerHTML = '<b>Ready to import.</b><ul class="found">'
+    + '<li><b>' + n + '</b> employee record(s)</li>'
+    + '<li><b>' + mgrs + '</b> manager account(s)</li>'
+    + '<li><b>' + counts.weekly + '</b> weekly review(s), <b>' + counts.monthly + '</b> consolidated month(s)</li>'
+    + '<li><b>' + counts.attendance + '</b> attendance entr(ies), <b>' + counts.eods + '</b> EOD report(s), <b>' + counts.tasks + '</b> task(s)</li>'
+    + '<li><b>' + counts.payslips + '</b> payslip(s), <b>' + counts.incentives + '</b> incentive(s), <b>' + counts.claims + '</b> claim(s)</li>'
+    + '<li><b>' + counts.leave + '</b> leave request(s), <b>' + counts.tickets + '</b> support ticket(s)</li>'
+    + '<li>Roles, leave policy, incentive types, EOD policy and the company calendar</li>'
+    + '</ul>';
+  payload = {
+    employees: emps,
+    managers: auth.managers || {},
+    settings: {
+      rolesConfig: f.rolesConfig, leavePolicy: f.leavePolicy, payExtras: f.payExtras,
+      companyData: f.companyData, eodPolicy: f.eodPolicy
+    }
+  };
+  Object.keys(payload.settings).forEach(k=>{ if(!payload.settings[k]) delete payload.settings[k]; });
+  if(csrf) document.getElementById('goBtn').disabled = false;
+}
+
+function saveLocal(){
+  const f = readBrowser();
+  const blob = new Blob([JSON.stringify(f, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'finedots-browser-copy-' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function login(){
+  const out = document.getElementById('loginOut');
+  out.style.display = 'block'; out.className = 'out'; out.textContent = 'Signing in…';
+  try{
+    const res = await fetch(API + 'auth/admin', {
+      method:'POST', credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ pin: document.getElementById('pin').value.trim() })
+    });
+    const d = await res.json();
+    if(!d.ok) throw d;
+    csrf = d.csrf;
+    out.className = 'out good'; out.textContent = 'Signed in as HR.';
+    if(payload) document.getElementById('goBtn').disabled = false;
+  }catch(err){
+    out.className = 'out bad'; out.textContent = err.message || 'Could not sign in.';
+  }
+}
+
+async function run(){
+  if(!payload) return;
+  const out = document.getElementById('out');
+  out.style.display = 'block'; out.className = 'out'; out.textContent = 'Importing…';
+  document.getElementById('goBtn').disabled = true;
+  try{
+    const res = await fetch(API + 'import', {
+      method:'POST', credentials:'same-origin',
+      headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},
+      body: JSON.stringify(Object.assign({ force: document.getElementById('force').checked }, payload))
+    });
+    const d = await res.json();
+    if(!d.ok) throw d;
+    out.className = 'out good';
+    out.innerHTML = '<b>Done.</b> ' + d.employees + ' employee record(s) and ' + d.managers
+      + ' manager account(s) are now in the database, along with your settings.'
+      + (d.skipped && d.skipped.length ? '<br><br><b>Skipped ' + d.skipped.length + ' employee record(s)</b> — no valid email on file:<br>' + d.skipped.map(s=>'&bull; '+s).join('<br>') : '')
+      + (d.managersSkipped && d.managersSkipped.length ? '<br><br><b>Skipped ' + d.managersSkipped.length + ' manager record(s)</b>:<br>' + d.managersSkipped.map(s=>'&bull; '+s).join('<br>') : '')
+      + '<br><br>Imported managers need to use <b>Forgot password</b> once to set a password — their old PIN could not be carried over.';
+    document.getElementById('doneCard').style.display = 'block';
+  }catch(err){
+    out.className = 'out bad';
+    out.textContent = (err.message || 'The import failed.')
+      + (err.error === 'not_empty' ? ' Tick the merge box above if you meant to do this.' : '');
+    document.getElementById('goBtn').disabled = false;
+  }
+}
+scan();
+</script>
+</body>
+</html>

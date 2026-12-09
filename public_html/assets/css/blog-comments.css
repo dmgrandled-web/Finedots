@@ -1,0 +1,45 @@
+.fd-comments-section{background:#fff;padding:clamp(3.5rem,8vw,7rem) 1.5rem;color:#17161a}
+.fd-comments-wrap{width:min(100%,900px);margin:0 auto}
+.fd-comments-heading{margin-bottom:2rem}
+.fd-comments-eyebrow{margin:0 0 .55rem;color:#be0509;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.fd-comments-heading h2{margin:0;color:#17161a;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;letter-spacing:-.045em;line-height:1.1}
+.fd-comments-count{margin:.65rem 0 0;color:#7b7a84;font-size:.9rem}
+.fd-comment-form{padding:clamp(1.25rem,4vw,2rem);border:1px solid #e8e7eb;border-radius:1.4rem;background:#fbfbfc;box-shadow:0 12px 35px -28px rgba(17,17,17,.28)}
+.fd-comment-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.fd-comment-field{display:block;min-width:0}
+.fd-comment-field>span{display:block;margin:0 0 .45rem;color:#323138;font-size:.78rem;font-weight:750}
+.fd-comment-field b{color:#be0509}
+.fd-comment-field small{color:#898891;font-size:.75rem;font-weight:500}
+.fd-comment-field input,.fd-comment-field textarea,.fd-admin-reply-editor textarea{display:block;width:100%;border:1px solid #dedde2;border-radius:13px;background:#fff;padding:.85rem 1rem;color:#17161a;font:inherit;font-size:.92rem;line-height:1.55;transition:border-color .18s,box-shadow .18s}
+.fd-comment-field input{min-height:48px}
+.fd-comment-field textarea,.fd-admin-reply-editor textarea{min-height:125px;resize:vertical}
+.fd-comment-field input:focus,.fd-comment-field textarea:focus,.fd-admin-reply-editor textarea:focus{outline:none;border-color:#be0509;box-shadow:0 0 0 3px rgba(190,5,9,.1)}
+.fd-comment-full{grid-column:1/-1}
+.fd-comment-privacy{margin:.8rem 0 0;color:#85848d;font-size:.77rem}
+.fd-comment-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
+.fd-comment-message{margin:0;color:#be0509;font-size:.84rem;line-height:1.45}
+.fd-comment-message.is-success{color:#14734d}
+.fd-comment-submit,.fd-admin-reply-button{border:0;border-radius:999px;background:#be0509;color:#fff;padding:.82rem 1.45rem;font:inherit;font-size:.8rem;font-weight:800;letter-spacing:.035em;cursor:pointer;transition:background .18s,transform .18s}
+.fd-comment-submit:hover,.fd-admin-reply-button:hover{background:#960407;transform:translateY(-1px)}
+.fd-comment-submit:disabled,.fd-admin-reply-button:disabled{opacity:.6;cursor:wait;transform:none}
+.fd-comments-list{margin-top:2rem}
+.fd-comments-empty{padding:1.5rem;border:1px dashed #dedde2;border-radius:1rem;color:#777680;text-align:center}
+.fd-comment{padding:1.4rem 0;border-bottom:1px solid #edecf0}
+.fd-comment-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .75rem;margin-bottom:.65rem}
+.fd-comment-name{color:#17161a;font-size:.95rem;font-weight:800}
+.fd-comment-date{color:#8a8991;font-size:.76rem}
+.fd-comment-text{margin:0;color:#484750;font-size:.94rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.fd-comment-replies{margin:.9rem 0 0 1rem;padding-left:1rem;border-left:2px solid #f1c8c9}
+.fd-comment-reply{padding:.75rem 0}
+.fd-comment-reply .fd-comment-text{font-size:.88rem}
+.fd-admin-badge{display:inline-flex;align-items:center;border-radius:999px;background:#fceced;color:#a10408;padding:.22rem .55rem;font-size:.64rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.fd-admin-comment-actions{margin-top:.75rem}
+.fd-admin-reply-button{padding:.5rem 1rem;font-size:.72rem}
+.fd-admin-reply-editor{margin-top:.75rem;padding:1rem;border-radius:1rem;background:#fbf5f5}
+.fd-admin-reply-editor textarea{min-height:90px}
+.fd-admin-reply-actions{display:flex;gap:.55rem;margin-top:.65rem}
+.fd-admin-reply-actions button{border:1px solid #dedde2;border-radius:999px;background:#fff;padding:.55rem .95rem;color:#333;font:inherit;font-size:.75rem;font-weight:750;cursor:pointer}
+.fd-admin-reply-actions button:first-child{border-color:#be0509;background:#be0509;color:#fff}
+.fd-comment-error{color:#be0509}
+.fd-comment-honeypot{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.fd-comments-section{padding-inline:1rem}.fd-comment-fields{grid-template-columns:1fr}.fd-comment-full{grid-column:auto}.fd-comment-form-bottom{align-items:stretch;flex-direction:column-reverse}.fd-comment-submit{width:100%}.fd-comment-replies{margin-left:.5rem;padding-left:.75rem}}
