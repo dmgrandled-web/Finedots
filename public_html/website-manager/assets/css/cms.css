@@ -517,6 +517,7 @@ body[data-view="list"] .media-meta strong { flex: 1; }
 .auth-side::after { content: ""; position: absolute; inset: auto -20% -30% auto; width: 520px; height: 520px; background-image: radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.3px); background-size: 14px 14px; mask-image: radial-gradient(circle, #000 30%, transparent 70%); -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); pointer-events: none; }
 .auth-side img { height: 34px; width: auto; }
 .auth-side .sb-word { font-size: 20px; }
+.auth-side .sb-word small { color: #fff; }
 .auth-side h2 { font-size: 30px; font-weight: 750; max-width: 15ch; letter-spacing: -.02em; }
 .auth-side p { color: #A9AAB2; max-width: 42ch; margin-top: 12px; }
 .auth-side ul { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 10px; color: #D6D7DC; }
