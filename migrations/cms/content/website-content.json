@@ -1,0 +1,3361 @@
+{
+    "format": "finedots-cms-import",
+    "version": 1,
+    "generated_at": "2026-12-09T10:38:06+00:00",
+    "source_commit": "9c4d145",
+    "categories": {
+        "solution": [
+            {
+                "slug": "advertising",
+                "name": "Advertising"
+            },
+            {
+                "slug": "education",
+                "name": "Education"
+            },
+            {
+                "slug": "entertainment",
+                "name": "Entertainment"
+            },
+            {
+                "slug": "healthcare",
+                "name": "Healthcare"
+            },
+            {
+                "slug": "hospitality",
+                "name": "Hospitality"
+            },
+            {
+                "slug": "retail",
+                "name": "Retail"
+            },
+            {
+                "slug": "specialty",
+                "name": "Specialty"
+            },
+            {
+                "slug": "transit",
+                "name": "Transit"
+            },
+            {
+                "slug": "worship",
+                "name": "Worship"
+            }
+        ]
+    },
+    "items": {
+        "product": [
+            {
+                "import_key": "site:products/indoor-video-walls",
+                "source": "public_html/products/indoor-video-walls.php",
+                "order": 1,
+                "status": "published",
+                "category_slug": "indoor-video-walls",
+                "data": {
+                    "title": "Indoor Video Walls",
+                    "slug": "indoor-video-walls",
+                    "heading": "Indoor LED Video Walls.",
+                    "subheading": "Pioneers in the Industry",
+                    "short_description": "Designed for precision viewing. Featuring ultra-fine pixel pitch and high refresh rates, these seamless displays produce crystal-clear, flicker-free visuals for corporate, retail, and control room environments.",
+                    "detailed_description": "<h3>Precision &amp; Elegance.</h3><p>Indoor LED video wall displays are large-scale electronic screens composed of light-emitting diodes designed specifically for indoor use, providing immersive and visually stunning experiences.</p><ul><li><strong>Seamless Integration</strong></li><li><strong>High Refresh Rate</strong> — Flicker-Free Viewing</li><li><strong>Close Viewing Distance</strong> — Fine Pixel Pitch</li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Lifelike Clarity.</strong> — Provides sharp and vibrant images tailored for indoor spaces, ensuring your media stands out with exceptional fidelity.</li><li><strong>True Color Accuracy</strong> — Perfect Reproduction</li><li><strong>Seamless Splicing</strong> — Zero Gap Displays</li></ul>",
+                    "brochure": "blogs/p2-5-indoor-video-wall.pdf",
+                    "hero_image": "assets/images/products-images/indoor/hero1.webp",
+                    "hero_alt": "Indoor LED Video Walls",
+                    "gallery": [
+                        "assets/images/products-images/indoor/19.webp",
+                        "assets/images/products-images/indoor/2.iweph.webp",
+                        "assets/images/products-images/indoor/15.webp",
+                        "assets/images/products-images/indoor/Indoor features and cap.webp",
+                        "assets/images/products-images/indoor/16.webp",
+                        "assets/images/products-images/indoor/17.webp",
+                        "assets/images/products-images/indoor/6.webp",
+                        "assets/images/products-images/indoor/20.webp",
+                        "assets/images/products-images/indoor/21.webp",
+                        "assets/images/products-images/indoor/29.webp",
+                        "assets/images/products-images/indoor/26.webp",
+                        "assets/images/products-images/indoor/24.webp",
+                        "assets/images/products-images/indoor/25.webp",
+                        "assets/images/products-images/indoor/28.webp",
+                        "assets/images/products-images/indoor/Grandled_109 (2)219.webp",
+                        "assets/images/products-images/indoor/Grandled_046135.webp",
+                        "assets/images/products-images/indoor/Grandled_070144.webp",
+                        "assets/images/products-images/indoor/Grand_LED_indoor_12159.webp"
+                    ],
+                    "videos": [],
+                    "specs": [
+                        {
+                            "label": "Usage Environment",
+                            "value": "Indoor"
+                        },
+                        {
+                            "label": "Installation Type",
+                            "value": "Wall Mounted / Custom"
+                        },
+                        {
+                            "label": "Brand",
+                            "value": "GRAND LED"
+                        },
+                        {
+                            "label": "Country of Origin",
+                            "value": "Made in India"
+                        }
+                    ],
+                    "features": [
+                        {
+                            "title": "Fine Pixel Pitch Technology",
+                            "text": ""
+                        },
+                        {
+                            "title": "3840Hz High Refresh Rate",
+                            "text": ""
+                        },
+                        {
+                            "title": "Seamless Panel Integration",
+                            "text": ""
+                        },
+                        {
+                            "title": "Accurate Color Reproduction",
+                            "text": ""
+                        },
+                        {
+                            "title": "Seamless Integration",
+                            "text": ""
+                        },
+                        {
+                            "title": "High Refresh Rate",
+                            "text": "Flicker-Free Viewing"
+                        },
+                        {
+                            "title": "Close Viewing Distance",
+                            "text": "Fine Pixel Pitch"
+                        },
+                        {
+                            "title": "Lifelike Clarity",
+                            "text": "Provides sharp and vibrant images tailored for indoor spaces, ensuring your media stands out with exceptional fidelity."
+                        },
+                        {
+                            "title": "True Color Accuracy",
+                            "text": "Perfect Reproduction"
+                        },
+                        {
+                            "title": "Seamless Splicing",
+                            "text": "Zero Gap Displays"
+                        }
+                    ],
+                    "benefits": [],
+                    "applications": [
+                        "Educational Institutions",
+                        "Worship Centers",
+                        "Retail & Shopping Malls",
+                        "Hospitals ",
+                        "Corporate Offices"
+                    ],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Indoor Video Walls | FineDots Visual Technology",
+                    "meta_description": "FineDots Indoor LED Video Walls. Pioneers in P2.5, P3, and P4 series. Perfect for Theaters, Auditoriums, Command Centers, and Luxury Retail spaces.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": "",
+                    "pixel_pitch": "P2.5,P2,P1.86,P1.56",
+                    "brightness": "800-1000 Nits",
+                    "refresh_rate": "3840 Hz",
+                    "viewing_distance": "",
+                    "dimensions": "",
+                    "resolution": "",
+                    "ip_rating": "",
+                    "series": "P2.5, P2, P1.8 Series",
+                    "tagline": "GRAND LED • Indoor Series"
+                }
+            },
+            {
+                "import_key": "site:products/outdoor-video-walls",
+                "source": "public_html/products/outdoor-video-walls.php",
+                "order": 2,
+                "status": "published",
+                "category_slug": "outdoor-video-walls",
+                "data": {
+                    "title": "Outdoor Video Walls",
+                    "slug": "outdoor-video-walls",
+                    "heading": "Outdoor LED Video Walls.",
+                    "subheading": "Leading Manufacturer from Salem",
+                    "short_description": "Engineered for extreme environments. Our outdoor LED systems deliver exceptional brightness, high contrast, and IP65+ protection—ensuring consistent visibility even under direct sunlight and harsh weather conditions.",
+                    "detailed_description": "<h3>Rugged &amp; Durable.</h3><p>An outdoor video wall is a large display system designed to withstand environmental factors like sunlight, rain, dust, and temperature fluctuations for advertising and entertainment.</p><ul><li><strong>Weather Resistance</strong></li><li><strong>Reliable</strong> — Highlt Relaible On Years</li><li><strong>Robust</strong> — Build Quality</li></ul><h3>Visual Supremacy.</h3><ul><li><strong>High Contrast.</strong> — Provides clear and vibrant images in various outdoor lighting conditions to ensure your content always stands out.</li><li><strong>High Refresh Rate</strong> — Enhanced Readability</li><li><strong>Scalable</strong> — Custom Dimensions</li></ul>",
+                    "brochure": "blogs/outdoor-video-wall.pdf",
+                    "hero_image": "assets/images/products-images/vehicles/outdoor/33.webp",
+                    "hero_alt": "Outdoor LED",
+                    "gallery": [
+                        "assets/images/products-images/vehicles/outdoor/36.webp",
+                        "assets/images/products-images/vehicles/outdoor/35.webp",
+                        "assets/images/products-images/vehicles/outdoor/34.webp",
+                        "assets/images/products-images/vehicles/outdoor/31.webp",
+                        "assets/images/products-images/vehicles/outdoor/30.webp",
+                        "assets/images/products-images/vehicles/outdoor/29.webp",
+                        "assets/images/products-images/vehicles/outdoor/32.webp",
+                        "assets/images/products-images/vehicles/outdoor/14.webp",
+                        "assets/images/products-images/vehicles/outdoor/oweph.webp",
+                        "assets/images/products-images/vehicles/outdoor/21.webp",
+                        "assets/images/products-images/vehicles/outdoor/22.webp",
+                        "assets/images/products-images/vehicles/outdoor/27.webp",
+                        "assets/images/products-images/vehicles/outdoor/24.webp",
+                        "assets/images/products-images/vehicles/outdoor/23.webp",
+                        "assets/images/products-images/vehicles/outdoor/Grand_LED_9130.webp",
+                        "assets/images/products-images/vehicles/outdoor/Grandled_059138.webp",
+                        "assets/images/products-images/vehicles/outdoor/Grandled_142236.webp",
+                        "assets/images/products-images/vehicles/outdoor/Grandled_190259.webp"
+                    ],
+                    "videos": [],
+                    "specs": [
+                        {
+                            "label": "Usage Environment",
+                            "value": "Outdoor"
+                        },
+                        {
+                            "label": "Installation Type",
+                            "value": "Wall Mounted / Custom"
+                        },
+                        {
+                            "label": "Brand",
+                            "value": "GRAND LED"
+                        },
+                        {
+                            "label": "Country of Origin",
+                            "value": "Made in India"
+                        }
+                    ],
+                    "features": [
+                        {
+                            "title": "Ultra-High Brightness",
+                            "text": ""
+                        },
+                        {
+                            "title": "IP65+ Weatherproof Design",
+                            "text": ""
+                        },
+                        {
+                            "title": "Wide Viewing Angles",
+                            "text": ""
+                        },
+                        {
+                            "title": "Optimized Power Efficiency",
+                            "text": ""
+                        },
+                        {
+                            "title": "Weather Resistance",
+                            "text": ""
+                        },
+                        {
+                            "title": "Reliable",
+                            "text": "Highlt Relaible On Years"
+                        },
+                        {
+                            "title": "Robust",
+                            "text": "Build Quality"
+                        },
+                        {
+                            "title": "High Contrast",
+                            "text": "Provides clear and vibrant images in various outdoor lighting conditions to ensure your content always stands out."
+                        },
+                        {
+                            "title": "High Refresh Rate",
+                            "text": "Enhanced Readability"
+                        },
+                        {
+                            "title": "Scalable",
+                            "text": "Custom Dimensions"
+                        }
+                    ],
+                    "benefits": [],
+                    "applications": [
+                        "Educational Institutions",
+                        "DOOH Advertising",
+                        "Commercial Buildings",
+                        "Shopping Malls",
+                        "Traffic Junctions"
+                    ],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Outdoor Video Walls | FineDots Visual Technology",
+                    "meta_description": "FineDots Outdoor LED Video Walls. Built for extreme weather, high brightness, and maximum impact. Leading Manufacturer of P4, P5, and P6 Outdoor LED Video Walls from Salem.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": "",
+                    "pixel_pitch": "P3,P4,P5,P6",
+                    "brightness": "",
+                    "refresh_rate": "3840 HZ",
+                    "viewing_distance": "",
+                    "dimensions": "",
+                    "resolution": "",
+                    "ip_rating": "IP65 Outdoor",
+                    "series": "P3, P4, P5, P6 Series",
+                    "tagline": "GRAND LED • Outdoor series"
+                }
+            },
+            {
+                "import_key": "site:products/industrial-displays",
+                "source": "public_html/products/industrial-displays.php",
+                "order": 3,
+                "status": "published",
+                "category_slug": "industrial-displays",
+                "data": {
+                    "title": "Industrial Displays",
+                    "slug": "industrial-displays",
+                    "heading": "Industrial LED Displays.",
+                    "subheading": "Real-Time Data Visibility",
+                    "short_description": "Built for mission-critical environments. These industrial-grade LED panels ensure clear data visibility and reliable operation in factories, warehouses, and demanding conditions.",
+                    "detailed_description": "<h3>Data-Driven Precision.</h3><p>Industrial production display boards are electronic visualization systems used in manufacturing and industrial settings to monitor and present real-time production data, environmental statuses, and key performance indicators (KPIs).</p><ul><li><strong>Real-Time Dashboards</strong></li><li><strong>Temperature Resistant</strong> — Stable Under Harsh Conditions</li><li><strong>Pollution &amp; Temp</strong> — Environmental Sensors</li></ul>",
+                    "brochure": "",
+                    "hero_image": "assets/images/products-images/industrial-displays/ChatGPT Image Jun 20, 2026, 02_37_54 PM.webp",
+                    "hero_alt": "Industrial LED Displays",
+                    "gallery": [
+                        "assets/images/products-images/industrial-displays/16.webp",
+                        "assets/images/products-images/industrial-displays/24.webp",
+                        "assets/images/products-images/industrial-displays/15.webp",
+                        "assets/images/products-images/industrial-displays/26.webp",
+                        "assets/images/products-images/industrial-displays/27.webp",
+                        "assets/images/products-images/industrial-displays/29.webp",
+                        "assets/images/products-images/industrial-displays/31.webp",
+                        "assets/images/products-images/industrial-displays/Grand_LED_40123.webp",
+                        "assets/images/products-images/industrial-displays/Grandled_229277.webp",
+                        "assets/images/products-images/industrial-displays/Grandled_144192.webp"
+                    ],
+                    "videos": [],
+                    "specs": [],
+                    "features": [
+                        {
+                            "title": "Rugged Enclosure Design",
+                            "text": ""
+                        },
+                        {
+                            "title": "Dust & Heat Resistance",
+                            "text": ""
+                        },
+                        {
+                            "title": "24/7 Continuous Operation",
+                            "text": ""
+                        },
+                        {
+                            "title": "High Visibility Output",
+                            "text": ""
+                        },
+                        {
+                            "title": "Real-Time Dashboards",
+                            "text": ""
+                        },
+                        {
+                            "title": "Temperature Resistant",
+                            "text": "Stable Under Harsh Conditions"
+                        },
+                        {
+                            "title": "Pollution & Temp",
+                            "text": "Environmental Sensors"
+                        }
+                    ],
+                    "benefits": [],
+                    "applications": [
+                        "Build Quality",
+                        "Accurate Colour",
+                        "continuous Uptime"
+                    ],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Industrial Displays | FineDots Visual Technology",
+                    "meta_description": "FineDots Industrial LED Displays. Real-time production monitoring, pollution tracking, and temperature displays with seamless MES and SCADA integration.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": "",
+                    "pixel_pitch": "",
+                    "brightness": "",
+                    "refresh_rate": "",
+                    "viewing_distance": "",
+                    "dimensions": "",
+                    "resolution": "",
+                    "ip_rating": "",
+                    "series": "Heavy-Duty Performance Systems",
+                    "tagline": "GRAND LED INDUSTRIAL SERIES"
+                }
+            },
+            {
+                "import_key": "site:products/3d-video-walls",
+                "source": "public_html/products/3d-video-walls.php",
+                "order": 4,
+                "status": "published",
+                "category_slug": "3d-video-walls",
+                "data": {
+                    "title": "3D Video Walls",
+                    "slug": "3d-video-walls",
+                    "heading": "Naked-Eye 3D Video Walls.",
+                    "subheading": "Immersive Visual Experiences",
+                    "short_description": "Transform spaces into immersive visual experiences. Our naked-eye 3D LED solutions create depth, realism, and high-impact engagement without the need for wearable devices.",
+                    "detailed_description": "<h3>Unprecedented Depth.</h3><p>Designed for maximum impact, these eye-catching displays deliver immersive viewing experiences from every angle.</p><ul><li><strong>Naked-Eye 3D</strong></li><li><strong>Seamless Corners</strong> — 90-Degree Curved Splice</li><li><strong>Outdoor Visibility</strong> — 5000 Nits Brightness</li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Unprecedented Depth.</strong> — Designed for maximum impact, these eye-catching displays deliver immersive viewing experiences from every angle.</li><li><strong>Curved Geometry</strong> — Zero-Gap Splicing</li><li><strong>Daylight Defiance</strong> — 5000 Nits Capability</li></ul>",
+                    "brochure": "",
+                    "hero_image": "assets/images/products-images/3d-walls/hero1.webp",
+                    "hero_alt": "3D LED Video Walls",
+                    "gallery": [
+                        "assets/images/products-images/3d-walls/15.webp",
+                        "assets/images/products-images/3d-walls/30.webp",
+                        "assets/images/products-images/3d-walls/29.webp",
+                        "assets/images/products-images/3d-walls/26.webp",
+                        "assets/images/products-images/3d-walls/28.webp",
+                        "assets/images/products-images/3d-walls/20.webp",
+                        "assets/images/products-images/3d-walls/21.webp",
+                        "assets/images/products-images/3d-walls/g4.webp",
+                        "assets/images/products-images/3d-walls/Grandled_275633.webp",
+                        "assets/images/products-images/3d-walls/Grandled_277324.webp"
+                    ],
+                    "videos": [],
+                    "specs": [],
+                    "features": [
+                        {
+                            "title": "Curved & Custom Structures",
+                            "text": ""
+                        },
+                        {
+                            "title": "High Contrast Rendering",
+                            "text": ""
+                        },
+                        {
+                            "title": "Advanced Content Mapping",
+                            "text": ""
+                        },
+                        {
+                            "title": "Enhanced Depth Perception",
+                            "text": ""
+                        },
+                        {
+                            "title": "Naked-Eye 3D",
+                            "text": ""
+                        },
+                        {
+                            "title": "Seamless Corners",
+                            "text": "90-Degree Curved Splice"
+                        },
+                        {
+                            "title": "Outdoor Visibility",
+                            "text": "5000 Nits Brightness"
+                        },
+                        {
+                            "title": "Unprecedented Depth",
+                            "text": "Designed for maximum impact, these eye-catching displays deliver immersive viewing experiences from every angle."
+                        },
+                        {
+                            "title": "Curved Geometry",
+                            "text": "Zero-Gap Splicing"
+                        },
+                        {
+                            "title": "Daylight Defiance",
+                            "text": "5000 Nits Capability"
+                        }
+                    ],
+                    "benefits": [],
+                    "applications": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "3D Video Walls | FineDots Visual Technology",
+                    "meta_description": "FineDots Naked-Eye 3D Video Walls. Grab instant attention with dynamic displays that create realistic depth effects. Perfect for boosting brand visibility.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": "",
+                    "pixel_pitch": "",
+                    "brightness": "",
+                    "refresh_rate": "",
+                    "viewing_distance": "",
+                    "dimensions": "",
+                    "resolution": "",
+                    "ip_rating": "",
+                    "series": "Advanced Naked-Eye 3D",
+                    "tagline": "GRAND LED 3D Video Walls"
+                }
+            },
+            {
+                "import_key": "site:products/vehicle-advertising-displays",
+                "source": "public_html/products/vehicle-advertising-displays.php",
+                "order": 5,
+                "status": "published",
+                "category_slug": "vehicle-advertising-displays",
+                "data": {
+                    "title": "Vehicle Advertising Displays",
+                    "slug": "vehicle-advertising-displays",
+                    "heading": "Vehicle LED Advertising.",
+                    "subheading": "Dynamic Marketing Solutions",
+                    "short_description": "Extend your reach beyond fixed spaces. Our vehicle-mounted LED systems are engineered for durability, stability, and performance—turning fleets into powerful mobile advertising platforms.",
+                    "detailed_description": "<h3>Mobile Dominance.</h3><p>Vehicle advertising LED displays, also known as mobile LED billboards or LED advertising trucks, are innovative marketing solutions that utilize advanced display technology mounted on vehicles to showcase content while on the move.</p><ul><li><strong>High Visibility</strong></li><li><strong>Dynamic Content</strong></li><li><strong>Power Saving</strong></li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Built to Perform on the Road.</strong> — Stable Performance Even During Vehicle Movement &amp; Vibrations.</li><li><strong>Centralized Smart Control</strong> — Easily manage and update multiple vehicle displays through centralized control without the need for on-site technicians.</li><li><strong>Build with customized</strong> — Supports auto brightness, GPS tracking, CCTV, and live content updates for smarter advertising.</li></ul>",
+                    "brochure": "blogs/advertising-vehicle-led-screen.pdf",
+                    "hero_image": "assets/images/products-images/vehicles/hero1.webp",
+                    "hero_alt": "Vehicle Advertising Displays",
+                    "gallery": [
+                        "assets/images/products-images/vehicles/30.webp",
+                        "assets/images/products-images/vehicles/32.webp",
+                        "assets/images/products-images/vehicles/31.webp",
+                        "assets/images/products-images/vehicles/18.webp",
+                        "assets/images/products-images/vehicles/26.webp",
+                        "assets/images/products-images/vehicles/27.webp",
+                        "assets/images/products-images/vehicles/15.webp",
+                        "assets/images/products-images/vehicles/16.webp",
+                        "assets/images/products-images/vehicles/17.webp",
+                        "assets/images/products-images/vehicles/34.webp",
+                        "assets/images/products-images/vehicles/35.webp",
+                        "assets/images/products-images/vehicles/33.webp",
+                        "assets/images/products-images/vehicles/Grandled_043193.webp",
+                        "assets/images/products-images/vehicles/Grand_LED_42125.webp",
+                        "assets/images/products-images/vehicles/Grandled_122227.webp",
+                        "assets/images/products-images/vehicles/Grandled_242153.webp"
+                    ],
+                    "videos": [],
+                    "specs": [
+                        {
+                            "label": "Available Display Sizes",
+                            "value": "Customizes Sizes"
+                        },
+                        {
+                            "label": "Maintenance Access",
+                            "value": "Rear Access"
+                        },
+                        {
+                            "label": "Brand Origin",
+                            "value": "GRAND LED (Made in India)"
+                        }
+                    ],
+                    "features": [
+                        {
+                            "title": "Anti-Vibration Engineering",
+                            "text": ""
+                        },
+                        {
+                            "title": "Low Power Consumption",
+                            "text": ""
+                        },
+                        {
+                            "title": "Remote Content Management",
+                            "text": ""
+                        },
+                        {
+                            "title": "Reinforced Structural Build",
+                            "text": ""
+                        },
+                        {
+                            "title": "High Visibility",
+                            "text": ""
+                        },
+                        {
+                            "title": "Dynamic Content",
+                            "text": ""
+                        },
+                        {
+                            "title": "Power Saving",
+                            "text": ""
+                        },
+                        {
+                            "title": "Built to Perform on the Road",
+                            "text": "Stable Performance Even During Vehicle Movement & Vibrations."
+                        },
+                        {
+                            "title": "Centralized Smart Control",
+                            "text": "Easily manage and update multiple vehicle displays through centralized control without the need for on-site technicians."
+                        },
+                        {
+                            "title": "Build with customized",
+                            "text": "Supports auto brightness, GPS tracking, CCTV, and live content updates for smarter advertising."
+                        }
+                    ],
+                    "benefits": [],
+                    "applications": [
+                        "Highways ",
+                        "Advertising Display",
+                        "Custom Display"
+                    ],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Vehicle Advertising Displays | FineDots Visual Technology",
+                    "meta_description": "FineDots Vehicle Advertising LED Displays. Mobile LED billboards and advertising trucks engineered for high visibility, dynamic content, and targeted marketing on the move.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": "",
+                    "pixel_pitch": "P3,P4,P5,P6",
+                    "brightness": "5000 Nits",
+                    "refresh_rate": "1920 Hz - 3840 Hz",
+                    "viewing_distance": "",
+                    "dimensions": "",
+                    "resolution": "",
+                    "ip_rating": "IP65 Weatherproof",
+                    "series": "Mobile LED Solutions",
+                    "tagline": "GRAND LED • High Impact on the Move"
+                }
+            },
+            {
+                "import_key": "site:products/creative-displays",
+                "source": "public_html/products/creative-displays.php",
+                "order": 6,
+                "status": "published",
+                "category_slug": "creative-displays",
+                "data": {
+                    "title": "Creative Displays",
+                    "slug": "creative-displays",
+                    "heading": "Creative Innovation.",
+                    "subheading": "Specialty Displays",
+                    "short_description": "Turn ordinary glass facades and retail windows into dynamic, high-definition advertising canvases.",
+                    "detailed_description": "<h3>See Through the Magic.</h3><p>Turn ordinary glass facades and retail windows into dynamic, high-definition advertising canvases. Our Transparent LED Displays offer up to 85% transparency, ensuring natural light flows in while stunning visuals radiate out.</p><ul><li><strong>Crystal Clear Visiblity</strong></li><li><strong>Daylight Visible</strong> — Up to 5000 Nits</li><li><strong>High Transparancy</strong> — Visibility Redefined</li></ul><h3>Transparent Impact.</h3><ul><li><strong>Retail Windows.</strong> — Transform your high-street storefront into a digital canvas. Attract outside foot traffic without hiding the beautiful interior of your showroom.</li><li><strong>Corporate Facades.</strong> — Turn vast architectural glass walls into landmark digital displays, generating massive brand awareness and out-of-home advertising revenue.</li></ul><h3>Bend The Rules.</h3><p>Engineered with soft PCB and advanced rubber materials, our Flexible LED modules can bend, curve, and wrap around columns, corners, and custom structural elements to create truly immersive environments.</p><ul><li><strong>Infinite Creativity</strong></li><li><strong>Magnetic Modules</strong> — Easy Front Maintenance</li><li><strong>Ultra Thin Design</strong> — Space Saving</li></ul><h3>Seamless Integration.</h3><ul><li><strong>Architectural Pillars.</strong> — Wrap structural columns in retail stores or airport terminals to convert dead space into captivating 360-degree digital canvases.</li><li><strong>Flowing Centerpieces.</strong> — Design breathtaking wave-like structures or curved reception backdrops that serve as modern, high-tech focal points for any interior space.</li></ul><h3>Defy Rectangles.</h3><p>Break free from the confines of standard display formats. From immersive LED spheres and interactive floor tiles to geometric cubes and bespoke kinetic installations, we engineer displays to match your wildest imaginations.</p><p>Partner with India&#039;s leading visual technology experts. Let&#039;s build something extraordinary together.</p><ul><li><strong>Sphere Shaped Display.</strong></li><li><strong>Cube Shaped Display.</strong></li><li><strong>Floor Display.</strong></li><li><strong>Hexagon Shaped Display.</strong></li></ul><h3>Unforgettable Experiences.</h3><p>Partner with India&#039;s leading visual technology experts. Let&#039;s build something extraordinary together.</p><ul><li><strong>Sphere Shaped Display.</strong></li><li><strong>Cube Shaped Display.</strong></li><li><strong>Floor Display.</strong></li><li><strong>Hexagon Shaped Display.</strong></li></ul>",
+                    "brochure": "",
+                    "hero_image": "assets/images/products-images/creative-displays/hero1.webp",
+                    "hero_alt": "Creative LED Displays",
+                    "gallery": [
+                        "assets/images/products-images/creative-displays/8.webp",
+                        "assets/images/products-images/creative-displays/6.webp",
+                        "assets/images/products-images/creative-displays/9.webp",
+                        "assets/images/products-images/creative-displays/26.webp",
+                        "assets/images/products-images/creative-displays/25.webp",
+                        "assets/images/products-images/creative-displays/14.webp",
+                        "assets/images/products-images/creative-displays/15.webp",
+                        "assets/images/products-images/creative-displays/13.webp",
+                        "assets/images/products-images/creative-displays/23.webp",
+                        "assets/images/products-images/creative-displays/11.webp",
+                        "assets/images/products-images/creative-displays/16.webp",
+                        "assets/images/products-images/creative-displays/17.webp",
+                        "assets/images/products-images/creative-displays/18.webp",
+                        "assets/images/products-images/creative-displays/19.webp"
+                    ],
+                    "videos": [],
+                    "specs": [],
+                    "features": [
+                        {
+                            "title": "Crystal Clear Visiblity",
+                            "text": ""
+                        },
+                        {
+                            "title": "Daylight Visible",
+                            "text": ""
+                        },
+                        {
+                            "title": "High Transparancy",
+                            "text": ""
+                        },
+                        {
+                            "title": "Infinite Creativity",
+                            "text": ""
+                        }
+                    ],
+                    "benefits": [],
+                    "applications": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Creative Displays | FineDots Visual Technology",
+                    "meta_description": "FineDots Creative LED Displays. Push the boundaries of visual technology with our Transparent, Flexible, and Custom LED display solutions.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": "",
+                    "pixel_pitch": "",
+                    "brightness": "",
+                    "refresh_rate": "",
+                    "viewing_distance": "",
+                    "dimensions": "",
+                    "resolution": "",
+                    "ip_rating": "",
+                    "series": "Transparent LED Solutions",
+                    "tagline": "GRAND LED • Transparent • Flexible • Custom"
+                }
+            }
+        ],
+        "solution": [
+            {
+                "import_key": "site:solutions/educational-institution",
+                "source": "public_html/solutions/educational-institution.php",
+                "order": 1,
+                "status": "published",
+                "category_slug": "education",
+                "data": {
+                    "title": "College Solutions",
+                    "slug": "educational-institution",
+                    "heading": "Empowering Institutions.",
+                    "subheading": "",
+                    "short_description": "Engage students and faculty with high-brightness outdoor communication displays.",
+                    "detailed_description": "<h3>Campus Exteriors.</h3><p>Upgrade your college campus communication with our high-performance Outdoor Video Wall. Designed for durability and clear visibility under direct sunlight.</p><ul><li><strong>Weatherproof Build</strong></li><li><strong>Pathway solutions</strong> — Engage Students &amp; Staff</li><li><strong>Announcements</strong> — Easy Content Management</li></ul><h3>Outdoor Visual Supremacy.</h3><ul><li><strong>Time Schedule</strong> — Scheduling Your On &amp; Off Content</li><li><strong>Control Your Screen Easily</strong> — Easy Management</li></ul><h3>Interior Spaces.</h3><p>Transform your college auditorium into a dynamic presentation space. Deliver crystal-clear visuals and seamless display quality for seminars and Auditorium Spaces.</p><ul><li><strong>Auditoriums</strong></li><li><strong>High-Def Detail</strong> — P2.5 Fine Pitch</li><li><strong>Smart Campus</strong> — App/PC Control</li></ul><h3>Indoor Visual Supremacy.</h3><ul><li><strong>Seamless Display</strong> — Crystal-Clear Visuals</li><li><strong>Easy Maintenance</strong> — Magnetic Maintenance</li></ul>",
+                    "hero_image": "assets/images/solutions-images/indoor-colleges/hero1.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/solutions-images/indoor-colleges/Grandled_060139.webp",
+                        "assets/images/solutions-images/indoor-colleges/Grand_LED_14106.webp",
+                        "assets/images/solutions-images/indoor-colleges/Grandled_109 (2)219.webp",
+                        "assets/images/solutions-images/indoor-colleges/Grandled_132231.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/outdoor-colleges/14.webp",
+                        "assets/images/solutions-images/outdoor-colleges/11.webp",
+                        "assets/images/solutions-images/outdoor-colleges/17.webp",
+                        "assets/images/solutions-images/outdoor-colleges/12.webp",
+                        "assets/images/solutions-images/outdoor-colleges/16.webp",
+                        "assets/images/solutions-images/indoor-colleges/15.webp",
+                        "assets/images/solutions-images/indoor-colleges/14.webp",
+                        "assets/images/solutions-images/indoor-colleges/13.webp",
+                        "assets/images/solutions-images/indoor-colleges/12.webp",
+                        "assets/images/solutions-images/indoor-colleges/11.webp"
+                    ],
+                    "applications": [
+                        "Outdoor Video Wall For School",
+                        "Indoor Video Wall For School",
+                        "Indoor Video Wall For College",
+                        "Outdoor Video Wall For College"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "Pathway solutions",
+                            "text": "Engage Students & Staff"
+                        },
+                        {
+                            "title": "Announcements",
+                            "text": "Easy Content Management"
+                        },
+                        {
+                            "title": "Time Schedule",
+                            "text": "Scheduling Your On & Off Content"
+                        },
+                        {
+                            "title": "Control Your Screen Easily",
+                            "text": "Easy Management"
+                        },
+                        {
+                            "title": "Indoor Sports Halls",
+                            "text": "High-refresh-rate indoor displays perfect for gymnasiums, ensuring moving action is captured perfectly without visual tearing."
+                        },
+                        {
+                            "title": "High-Def Detail",
+                            "text": "P2.5 Fine Pitch"
+                        },
+                        {
+                            "title": "Smart Campus",
+                            "text": "App/PC Control"
+                        },
+                        {
+                            "title": "Seamless Display",
+                            "text": "Crystal-Clear Visuals"
+                        },
+                        {
+                            "title": "Easy Maintenance",
+                            "text": "Magnetic Maintenance"
+                        },
+                        {
+                            "title": "Assemblies & Rallies",
+                            "text": "Deliver dynamic video content to massive crowds during morning assemblies and outdoor campus rallies with zero glare."
+                        }
+                    ],
+                    "features": [
+                        "Weatherproof Build",
+                        "Auditoriums"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "College Solutions | FineDots Visual Technology",
+                    "meta_description": "FineDots Education LED Displays. Upgrade your college campus communication with our high-performance Outdoor and Indoor Video Walls.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 1,
+                        "category": "education",
+                        "title": "Outdoor Video Wall For School",
+                        "text": "Engage students and faculty with high-brightness outdoor communication displays.",
+                        "anchor": "outdoor"
+                    },
+                    {
+                        "order": 2,
+                        "category": "education",
+                        "title": "Indoor Video Wall For School",
+                        "text": "Engage students and faculty with high-brightness indoor communication displays.",
+                        "anchor": "indoor"
+                    },
+                    {
+                        "order": 3,
+                        "category": "education",
+                        "title": "Indoor Video Wall For College",
+                        "text": "Modernize campus auditoriums and halls with crystal-clear indoor panels.",
+                        "anchor": "indoor"
+                    },
+                    {
+                        "order": 4,
+                        "category": "education",
+                        "title": "Outdoor Video Wall For College",
+                        "text": "Modernize campus auditoriums and halls with crystal-clear outdoor panels.",
+                        "anchor": "outdoor"
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/retail-solutions",
+                "source": "public_html/solutions/retail-solutions.php",
+                "order": 5,
+                "status": "published",
+                "category_slug": "retail",
+                "data": {
+                    "title": "Retail Solutions",
+                    "slug": "retail-solutions",
+                    "heading": "Retail Innovation.",
+                    "subheading": "",
+                    "short_description": "Captivate shoppers with ultra-high resolution retail advertising displays.",
+                    "detailed_description": "<h3>Capture Shopper Attention.</h3><p>Enhance mall interiors with Grand LED’s high-quality LED video walls that deliver stunning visuals and dynamic content. Showcase brand ads, promotions, and announcements instantly. Ideal for increasing engagement, boosting brand visibility, and driving more foot traffic.</p><ul><li><strong>Atrium Displays</strong></li><li><strong>Architectural</strong></li><li><strong>Brand Visiblity</strong></li></ul><h3>Mall Visual Supremacy.</h3><ul><li><strong>Drive Sales</strong></li><li><strong>Outdoor</strong></li><li><strong>Mall Facades</strong></li><li><strong>Easy Manage</strong></li></ul><h3>Elegance Meets Technology.</h3><p>Looking to modernize your jewellery showroom? Showcase your collections with stunning clarity, attract walk-in customers, and boost overall in-store engagement with video walls and real-time Gold Rate Display Boards.</p><ul><li><strong>Stunning Clarity</strong></li><li><strong>Gold Rate Boards</strong></li><li><strong>Centeralized Control</strong></li></ul><h3>Luxury Appeal.</h3><ul><li><strong>Even Glitters In Outdoor</strong></li><li><strong>New Arrivals</strong></li><li><strong>Attention From Afar</strong></li><li><strong>Engage While They Wait</strong></li></ul><h3>Showcase Your Work.</h3><p>Highlight your best hairstyles, beauty services, makeup looks, and product collections with eye-catching digital displays that attract and engage customers.</p><ul><li><strong>Present Yours</strong></li><li><strong>Easy Manage</strong></li><li><strong>Colour Accuracy</strong></li></ul><h3>Vibrant Presentation.</h3><ul><li><strong>Improve Cross Sale</strong></li><li><strong>Engage Clients</strong></li><li><strong>Make Trust</strong></li><li><strong>Keep Updated</strong></li></ul><h3>Elevate the Showroom Experience.</h3><p>&quot;Create a luxurious and engaging showroom environment with LED Video Walls that captivate customers, showcase collections beautifully, and elevate the overall shopping experience&quot;.</p><ul><li><strong>Promos</strong></li><li><strong>Shelf Display</strong></li><li><strong>Easy Manage</strong> — Update via Mobile/PC</li></ul><h3>Tech Clarity.</h3><ul><li><strong>Cross Sale</strong></li><li><strong>Quick Updates</strong> — Cloud &amp; Wi-Fi Control</li><li><strong>Exclusives</strong></li><li><strong>Reach Offers</strong></li></ul><h3>Showcase Collections in Style.</h3><p>Enhance your textile showroom with Grand LED indoor and outdoor video walls. Display new arrivals, offers, and brand promotions with high brightness and clarity to increase footfall and drive sales.</p><ul><li><strong>Attract Peoples To Your Stores</strong></li><li><strong>Outdoor Promos</strong></li><li><strong>Increase Footfall</strong> — Grab Attention Instantly</li></ul><h3>Fashion Brilliance.</h3><ul><li><strong>True Colour</strong></li><li><strong>Place in your Creativity</strong></li><li><strong>Promote Offers</strong></li><li><strong>Ensure Repeated Sale</strong></li></ul>",
+                    "hero_image": "assets/images/solutions-images/indoor-malls/12.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grand_LED_1 wp100101.webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grand_LED_indoor_2161.webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grandled_265313.webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/led-video-wall-for-jewellery-showroom-1000x1000 (1).webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grandled_110158.webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grandled_145193.webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grandled_053101.webp",
+                        "assets/images/products-images/indoor/Grandled_070144.webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grandled_313670.webp",
+                        "assets/images/products-images/vehicles/solutions-images/textile/Grandled_315362.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/indoor-malls/18.webp",
+                        "assets/images/solutions-images/indoor-malls/11.webp",
+                        "assets/images/solutions-images/indoor-malls/14.webp",
+                        "assets/images/solutions-images/indoor-malls/13.webp",
+                        "assets/images/solutions-images/indoor-malls/17.webp",
+                        "assets/images/solutions-images/indoor-malls/15.webp",
+                        "assets/images/solutions-images/indoor-malls/16.webp",
+                        "assets/images/solutions-images/jewellery-showroom/18.webp",
+                        "assets/images/solutions-images/jewellery-showroom/14.webp",
+                        "assets/images/solutions-images/jewellery-showroom/11.webp",
+                        "assets/images/solutions-images/jewellery-showroom/16.webp",
+                        "assets/images/solutions-images/jewellery-showroom/19.webp",
+                        "assets/images/solutions-images/jewellery-showroom/13.webp",
+                        "assets/images/solutions-images/jewellery-showroom/17.webp",
+                        "assets/images/solutions-images/led-salon-walls/22.webp",
+                        "assets/images/solutions-images/led-salon-walls/24.webp",
+                        "assets/images/solutions-images/led-salon-walls/11.webp",
+                        "assets/images/solutions-images/led-salon-walls/23.webp",
+                        "assets/images/solutions-images/led-salon-walls/17.webp",
+                        "assets/images/solutions-images/led-salon-walls/16.webp",
+                        "assets/images/solutions-images/mobile-showroom/13.webp",
+                        "assets/images/solutions-images/mobile-showroom/10.webp",
+                        "assets/images/solutions-images/mobile-showroom/14.webp",
+                        "assets/images/solutions-images/mobile-showroom/11.webp",
+                        "assets/images/solutions-images/mobile-showroom/12.webp",
+                        "assets/images/solutions-images/mobile-showroom/15.webp",
+                        "assets/images/solutions-images/mobile-showroom/16.webp",
+                        "assets/images/solutions-images/textile/10.webp",
+                        "assets/images/solutions-images/textile/12.webp",
+                        "assets/images/solutions-images/textile/11.webp",
+                        "assets/images/solutions-images/textile/14.webp",
+                        "assets/images/solutions-images/textile/17.webp",
+                        "assets/images/solutions-images/textile/13.webp",
+                        "assets/images/solutions-images/textile/16.webp"
+                    ],
+                    "applications": [
+                        "Indoor Video Wall For Malls",
+                        "Jewellery Showroom Display",
+                        "LED Video Wall for Saloon",
+                        "Mobile Showroom Video Wall",
+                        "Displays for Textile Shop"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "Easy Manage",
+                            "text": "Update via Mobile/PC"
+                        },
+                        {
+                            "title": "Quick Updates",
+                            "text": "Cloud & Wi-Fi Control"
+                        },
+                        {
+                            "title": "Increase Footfall",
+                            "text": "Grab Attention Instantly"
+                        }
+                    ],
+                    "features": [
+                        "Atrium Displays",
+                        "Architectural",
+                        "Brand Visiblity",
+                        "Drive Sales",
+                        "Outdoor",
+                        "Mall Facades",
+                        "Easy Manage",
+                        "Stunning Clarity",
+                        "Gold Rate Boards",
+                        "Centeralized Control",
+                        "Even Glitters In Outdoor",
+                        "New Arrivals",
+                        "Attention From Afar",
+                        "Engage While They Wait",
+                        "Present Yours",
+                        "Colour Accuracy",
+                        "Improve Cross Sale",
+                        "Engage Clients",
+                        "Make Trust",
+                        "Keep Updated",
+                        "Promos",
+                        "Shelf Display",
+                        "Cross Sale",
+                        "Exclusives",
+                        "Reach Offers",
+                        "Attract Peoples To Your Stores",
+                        "Outdoor Promos",
+                        "True Colour",
+                        "Place in your Creativity",
+                        "Promote Offers",
+                        "Ensure Repeated Sale"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Retail Solutions | FineDots Visual Technology",
+                    "meta_description": "FineDots Retail LED Displays. Transform your retail space, mall, jewellery showroom, or salon with high-performance Indoor and Outdoor Video Walls.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 5,
+                        "category": "retail",
+                        "title": "Indoor Video Wall For Malls",
+                        "text": "Captivate shoppers with ultra-high resolution retail advertising displays.",
+                        "anchor": "indoormalls"
+                    },
+                    {
+                        "order": 6,
+                        "category": "retail",
+                        "title": "Jewellery Showroom Display",
+                        "text": "Highlight intricate details with high-contrast, premium indoor screens.",
+                        "anchor": "jewellery"
+                    },
+                    {
+                        "order": 10,
+                        "category": "retail",
+                        "title": "LED Video Wall for Saloon",
+                        "text": "Create an immersive, high-end ambiance for luxury grooming spaces.",
+                        "anchor": "salon"
+                    },
+                    {
+                        "order": 16,
+                        "category": "retail",
+                        "title": "Mobile Showroom Video Wall",
+                        "text": "Dynamic product showcases that match the fast pace of tech retail.",
+                        "anchor": "mobile-showroom"
+                    },
+                    {
+                        "order": 18,
+                        "category": "retail",
+                        "title": "Displays for Textile Shop",
+                        "text": "Showcase fabrics and fashion with vibrant, true-to-life color reproduction.",
+                        "anchor": "textile"
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/highways-traffic",
+                "source": "public_html/solutions/highways-traffic.php",
+                "order": 7,
+                "status": "published",
+                "category_slug": "transit",
+                "data": {
+                    "title": "Highways & Traffic",
+                    "slug": "highways-traffic",
+                    "heading": "Smart Highways Traffic Solutions.",
+                    "subheading": "",
+                    "short_description": "Highways & Traffic .",
+                    "detailed_description": "<h3>Modern Road.</h3><p>Video walls enable real-time communication with motorists by displaying traffic updates, safety alerts, speed limits, weather warnings, route guidance, and emergency messages.</p><ul><li><strong>Road Safety And Traffic Efficiency</strong></li><li><strong>Centralised Control and monitor</strong></li><li><strong>Made For The Purpose</strong></li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Less DownTime</strong></li><li><strong>Mobile Displays</strong></li><li><strong>A Revenue Model</strong></li><li><strong>Smart City</strong></li></ul><h3>Global Impact.</h3><p>Partner with India&#039;s leading visual technology experts. Let&#039;s create an immersive experience today.</p>",
+                    "hero_image": "assets/images/solutions-images/highways/10.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/solutions-images/highways/og4.webp",
+                        "assets/images/solutions-images/highways/og1.webp",
+                        "assets/images/solutions-images/highways/Grandled_331688.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/highways/2ht.webp",
+                        "assets/images/solutions-images/highways/3ht.webp",
+                        "assets/images/solutions-images/highways/8ht.webp",
+                        "assets/images/solutions-images/highways/5ht.webp",
+                        "assets/images/solutions-images/highways/6ht.webp",
+                        "assets/images/solutions-images/highways/4ht.webp",
+                        "assets/images/solutions-images/highways/1ht.webp"
+                    ],
+                    "applications": [
+                        "Highways & Traffic"
+                    ],
+                    "benefits": [],
+                    "features": [
+                        "Road Safety And Traffic Efficiency",
+                        "Centralised Control and monitor",
+                        "Made For The Purpose",
+                        "Less DownTime",
+                        "Mobile Displays",
+                        "A Revenue Model",
+                        "Smart City"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Highways & Traffic | FineDots Visual Technology",
+                    "meta_description": "FineDots Highways & Traffic. Upgrade your space with seamless, high-brightness corner video walls perfect for 3D anamorphic advertising and creative installations.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 7,
+                        "category": "highways",
+                        "title": "Highways & Traffic",
+                        "text": "Highways & Traffic .",
+                        "anchor": ""
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/advertising-solutions",
+                "source": "public_html/solutions/advertising-solutions.php",
+                "order": 8,
+                "status": "published",
+                "category_slug": "advertising",
+                "data": {
+                    "title": "Advertising Solutions",
+                    "slug": "advertising-solutions",
+                    "heading": "Dynamic Advertising.",
+                    "subheading": "",
+                    "short_description": "High-impact, weatherproof advertising at critical entry points.",
+                    "detailed_description": "<h3>Dynamic Mobile Billboards.</h3><p>Enhance outdoor visibility with high-performance DOOH advertising screens and vehicle LED displays. Designed for all weather conditions, ensuring reliable performance day and night.</p><ul><li><strong>Generation On Digital Advertisement</strong></li><li><strong>Any Spaces</strong> — Wide Reach</li><li><strong>Keep Updated</strong> — Reach Audiences Anywhere</li></ul><h3>Outdoor Visual Supremacy.</h3><ul><li><strong>Day &amp; Night Visiblity</strong> — Anti-Glare Technology</li><li><strong>Seamless Displays</strong> — Captivating Dynamic Content</li></ul><h3>Global Impact.</h3><ul><li><strong>Magnetic Maintenance.</strong></li><li><strong>Rear Maintenance.</strong></li><li><strong>Dynamic Content.</strong> — Showcase static images, videos, and live feeds with vibrant colors. Easily update campaigns remotely to target specific audiences effectively.</li></ul><h3>Real-Time Content Control.</h3><p>Streamline your advertising with cloud-based LED display solutions. Remotely control, update, schedule, and monitor ads from anywhere without on-site intervention.</p><ul><li><strong>Get Full Control On Cloud</strong></li><li><strong>Cloud Control</strong> — Cloud Connectivity</li><li><strong>Cloud Monitoring</strong> — Automated Campaigns</li></ul><h3>Global Impact.</h3><p>Partner with India&#039;s leading visual technology experts. Let&#039;s maximize your advertising ROI.</p>",
+                    "hero_image": "assets/images/solutions-images/cloud-advertising/28.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/solutions-images/cloud-advertising/17.webp",
+                        "assets/images/solutions-images/cloud-advertising/18.webp",
+                        "assets/images/solutions-images/cloud-advertising/Grandled_210275.webp",
+                        "assets/images/solutions-images/cloud-advertising/Grandled_067202.webp",
+                        "assets/images/solutions-images/cloud-advertising/Grandled_327684.webp",
+                        "assets/images/solutions-images/cloud-advertising/Grandled_142236.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/cloud-advertising/20.webp",
+                        "assets/images/solutions-images/cloud-advertising/26.webp",
+                        "assets/images/solutions-images/cloud-advertising/25.webp",
+                        "assets/images/solutions-images/cloud-advertising/10.webp",
+                        "assets/images/solutions-images/cloud-advertising/27.webp",
+                        "assets/images/solutions-images/cloud-advertising/14.webp",
+                        "assets/images/solutions-images/cloud-advertising/22.webp",
+                        "assets/images/solutions-images/cloud-advertising/24.webp"
+                    ],
+                    "applications": [
+                        "Outdoor DOOR Advertising",
+                        "Cloud based Advertising"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "Any Spaces",
+                            "text": "Wide Reach"
+                        },
+                        {
+                            "title": "Keep Updated",
+                            "text": "Reach Audiences Anywhere"
+                        },
+                        {
+                            "title": "Day & Night Visiblity",
+                            "text": "Anti-Glare Technology"
+                        },
+                        {
+                            "title": "Seamless Displays",
+                            "text": "Captivating Dynamic Content"
+                        },
+                        {
+                            "title": "Dynamic Content",
+                            "text": "Showcase static images, videos, and live feeds with vibrant colors. Easily update campaigns remotely to target specific audiences effectively."
+                        },
+                        {
+                            "title": "Cloud Control",
+                            "text": "Cloud Connectivity"
+                        },
+                        {
+                            "title": "Cloud Monitoring",
+                            "text": "Automated Campaigns"
+                        }
+                    ],
+                    "features": [
+                        "Generation On Digital Advertisement",
+                        "Magnetic Maintenance",
+                        "Rear Maintenance",
+                        "Get Full Control On Cloud"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Advertising Solutions | FineDots Visual Technology",
+                    "meta_description": "FineDots Advertising LED Displays. Maximize your brand reach with high-performance Outdoor and Cloud-based Video Walls.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 8,
+                        "category": "advertising",
+                        "title": "Outdoor DOOR Advertising",
+                        "text": "High-impact, weatherproof advertising at critical entry points.",
+                        "anchor": "outdoor"
+                    },
+                    {
+                        "order": 11,
+                        "category": "advertising",
+                        "title": "Cloud based Advertising",
+                        "text": "Smart, remotely managed networks for synchronized advertising campaigns.",
+                        "anchor": "cloud"
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/restaurants-pubs",
+                "source": "public_html/solutions/restaurants-pubs.php",
+                "order": 9,
+                "status": "published",
+                "category_slug": "advertising",
+                "data": {
+                    "title": "Restaurants & Pubs",
+                    "slug": "restaurants-pubs",
+                    "heading": "Not Just Food And Space",
+                    "subheading": "",
+                    "short_description": "High-impact, weatherproof advertising at critical entry points.",
+                    "detailed_description": "<h3>Exteriors.</h3><p>Enhance ambience, engage guests, and deliver memorable experiences with stunning visual displays..</p><ul><li><strong>Weatherproof Build</strong></li><li><strong>Regular Updates</strong></li><li><strong>Easy Control</strong></li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Get Attract People First</strong></li><li><strong>Engage Cross Sale</strong></li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Engage People</strong></li><li><strong>Make It Unique Everyday</strong></li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Make It Memorable</strong></li><li><strong>Just Open To The Sky</strong></li></ul><h3>Global Impact.</h3><ul><li><strong>Assemblies &amp; Rallies.</strong> — Deliver dynamic video content to massive crowds during morning assemblies and outdoor campus rallies with zero glare.</li></ul>",
+                    "hero_image": "assets/images/solutions-images/schools/indoor/24.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/solutions-images/schools/indoor/Grandled_100 (2)211.webp",
+                        "assets/images/solutions-images/schools/indoor/Grandled_219267.webp",
+                        "assets/images/solutions-images/schools/indoor/Grandled_259307.webp",
+                        "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_13160.webp",
+                        "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_12159.webp",
+                        "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_11158.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/schools/indoor/10.webp",
+                        "assets/images/solutions-images/schools/indoor/22.webp",
+                        "assets/images/solutions-images/schools/indoor/17.webp",
+                        "assets/images/solutions-images/schools/indoor/14.webp",
+                        "assets/images/solutions-images/schools/indoor/13.webp",
+                        "assets/images/solutions-images/schools/indoor/21.webp",
+                        "assets/images/solutions-images/schools/indoor/16.webp",
+                        "assets/images/solutions-images/schools/indoor/23.webp",
+                        "assets/images/solutions-images/schools/indoor/12.webp"
+                    ],
+                    "applications": [
+                        "Restaurants & Pubs"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "Assemblies & Rallies",
+                            "text": "Deliver dynamic video content to massive crowds during morning assemblies and outdoor campus rallies with zero glare."
+                        }
+                    ],
+                    "features": [
+                        "Weatherproof Build",
+                        "Regular Updates",
+                        "Easy Control",
+                        "Get Attract People First",
+                        "Engage Cross Sale",
+                        "Engage People",
+                        "Make It Unique Everyday",
+                        "Make It Memorable",
+                        "Just Open To The Sky"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Restaurants & Pubs | FineDots Visual Technology",
+                    "meta_description": "FineDots Education LED Displays. Upgrade your school campus communication with our high-performance Outdoor and Indoor Video Walls.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 9,
+                        "category": "advertising",
+                        "title": "Restaurants & Pubs",
+                        "text": "High-impact, weatherproof advertising at critical entry points.",
+                        "anchor": ""
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/bus-solutions",
+                "source": "public_html/solutions/bus-solutions.php",
+                "order": 12,
+                "status": "published",
+                "category_slug": "transit",
+                "data": {
+                    "title": "Bus Route Solutions",
+                    "slug": "bus-solutions",
+                    "heading": "Transit Communication.",
+                    "subheading": "",
+                    "short_description": "Clear, dynamic, and reliable wayfinding for modern public transportation.",
+                    "detailed_description": "<h3>Improve the Transit Experience.</h3><p>Equip your fleet and transit stations with clear, real-time LED displays. From Full Color Video Walls To keep passengers informed, reduce wait times, and improve overall fleet identity And Your Bus Visiblity.</p><ul><li><strong>New Gen Video Walls For Buses</strong></li><li><strong>Mobile Control</strong> — Full Color RGB &amp; Dual Color</li><li><strong>Easy Switch</strong> — Update via Wi-Fi, LAN, or USB</li></ul><h3>More Than The Bus.</h3><ul><li><strong>Real Time Displays</strong> — Reduce wait-time uncertainty</li><li><strong>Customized Displays</strong> — IP65 Rated for Outdoor Reliability</li></ul><h3>Fleet &amp; Station Impact.</h3><p>Partner with India&#039;s leading visual technology experts to revolutionize your transit communication.</p><ul><li><strong>Be Informed</strong> — Electronic display boards installed at bus stops providing passengers with critical wait times, route schedules, and public announcements.</li><li><strong>Customized Solution For Fleet Control</strong> — Monitor vehicle status, location, schedules, and operational updates in real time from a single control platform.</li><li><strong>Fleet Management Connectivity.</strong> — Easily push route changes, emergency alerts, or general transit information to your entire fleet instantly via Wi-Fi or LAN networks.</li></ul><h3>Fleet &amp; Station Impact.</h3><ul><li><strong>Fleet Management Connectivity.</strong> — Easily push route changes, emergency alerts, or general transit information to your entire fleet instantly via Wi-Fi or LAN networks.</li></ul>",
+                    "hero_image": "assets/images/solutions-images/bus-route/16.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/solutions-images/bus-route/19.webp",
+                        "assets/images/solutions-images/bus-route/15.webp",
+                        "assets/images/solutions-images/bus-route/Grandled_116 (2)222.webp",
+                        "assets/images/solutions-images/bus-route/Grandled_115 (2)220.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/bus-route/17.webp",
+                        "assets/images/solutions-images/bus-route/13.webp",
+                        "assets/images/solutions-images/bus-route/12.webp",
+                        "assets/images/solutions-images/bus-route/11.webp",
+                        "assets/images/solutions-images/bus-route/18.webp"
+                    ],
+                    "applications": [
+                        "Digital Bus Route Board"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "Mobile Control",
+                            "text": "Full Color RGB & Dual Color"
+                        },
+                        {
+                            "title": "Easy Switch",
+                            "text": "Update via Wi-Fi, LAN, or USB"
+                        },
+                        {
+                            "title": "Real Time Displays",
+                            "text": "Reduce wait-time uncertainty"
+                        },
+                        {
+                            "title": "Customized Displays",
+                            "text": "IP65 Rated for Outdoor Reliability"
+                        },
+                        {
+                            "title": "Be Informed",
+                            "text": "Electronic display boards installed at bus stops providing passengers with critical wait times, route schedules, and public announcements."
+                        },
+                        {
+                            "title": "Customized Solution For Fleet Control",
+                            "text": "Monitor vehicle status, location, schedules, and operational updates in real time from a single control platform."
+                        },
+                        {
+                            "title": "Fleet Management Connectivity",
+                            "text": "Easily push route changes, emergency alerts, or general transit information to your entire fleet instantly via Wi-Fi or LAN networks."
+                        }
+                    ],
+                    "features": [
+                        "New Gen Video Walls For Buses"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Bus Route Solutions | FineDots Visual Technology",
+                    "meta_description": "FineDots Digital Bus Route Boards. Enhance transit experiences with high-visibility, real-time LED route displays for buses and transit stations.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 12,
+                        "category": "transit",
+                        "title": "Digital Bus Route Board",
+                        "text": "Clear, dynamic, and reliable wayfinding for modern public transportation.",
+                        "anchor": ""
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/media-entertainment",
+                "source": "public_html/solutions/media-entertainment.php",
+                "order": 13,
+                "status": "published",
+                "category_slug": "entertainment",
+                "data": {
+                    "title": "Theatre Solutions",
+                    "slug": "media-entertainment",
+                    "heading": "Immersive Cinema.",
+                    "subheading": "",
+                    "short_description": "Build excitement with cinematic digital posters and trailer showcases.",
+                    "detailed_description": "<h3>Captivate Audiences from Lobby to Seat.</h3><p>Transform your cinema with advanced Grand LED indoor video walls. From captivating lobby displays for trailers and box offices to immersive, high-definition screens inside the auditorium delivering true-to-life clarity.</p><ul><li><strong>Movie Trailers &amp; Promos</strong></li><li><strong>High-Def Auditoriums</strong> — True Precision Clarity</li><li><strong>Now Showing</strong> — Engaging Times</li></ul><h3>Cinematic Supremacy.</h3><ul><li><strong>Easy content</strong></li><li><strong>Centralized Control</strong></li><li><strong>True Colours Like cinemas</strong></li><li><strong>Outdoor Promos</strong></li></ul><h3>Elevate Your Own Space.</h3><p>Transform your cinema with advanced Grand LED indoor video walls. From captivating lobby displays &amp; Conference halls with high-definition screens inside the delivering true-to-life clarity.</p><ul><li><strong>Dont Miss The Both</strong></li><li><strong>Multi Mode</strong></li><li><strong>Easy Update</strong></li></ul><h3>Home Cinemas.</h3><ul><li><strong>True Colour</strong></li><li><strong>Easy Casting</strong></li><li><strong>Best For Conferencing</strong></li><li><strong>Perform On Spot Light</strong></li></ul><h3>Complete Integration.</h3><ul><li><strong>Concession &amp; Pre-Show.</strong> — Update snack combos instantly at the concession stand, and engage attendees before the main event inside the hall with dynamic pre-show content via an intuitive CMS.</li></ul><h3>Elevate Your Own Space.</h3><p>Transform your cinema with advanced Grand LED indoor video walls. From captivating lobby displays &amp; Conference halls with high-definition screens inside the delivering true-to-life clarity.</p><ul><li><strong>Seamless Screen</strong></li><li><strong>High Refresh Rate</strong></li><li><strong>No Doubt Time</strong></li></ul><h3>Home Cinemas.</h3><ul><li><strong>Customize To Any Shape</strong></li><li><strong>Easy Maintenance</strong></li><li><strong>Real Time Visuals</strong></li><li><strong>Integration</strong></li></ul>",
+                    "hero_image": "assets/images/solutions-images/theatre/ChatGPT Image Jun 20, 2026, 02_37_20 PM.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/solutions-images/theatre/Grandled_082205.webp",
+                        "assets/images/products-images/indoor/Grandled_046135.webp",
+                        "assets/images/solutions-images/theatre/Grand_LED_indoor_12159.webp",
+                        "assets/images/solutions-images/theatre/Grand_LED_indoor_4163.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/theatre/36.webp",
+                        "assets/images/solutions-images/theatre/11.webp",
+                        "assets/images/solutions-images/theatre/12.webp",
+                        "assets/images/solutions-images/theatre/13.webp",
+                        "assets/images/solutions-images/theatre/16.webp",
+                        "assets/images/solutions-images/theatre/17.webp",
+                        "assets/images/solutions-images/theatre/15.webp",
+                        "assets/images/solutions-images/theatre/35.webp",
+                        "assets/images/solutions-images/theatre/22.webp",
+                        "assets/images/solutions-images/theatre/19.webp",
+                        "assets/images/solutions-images/theatre/21.webp",
+                        "assets/images/solutions-images/theatre/25.webp",
+                        "assets/images/solutions-images/theatre/23.webp",
+                        "assets/images/solutions-images/theatre/26.webp",
+                        "assets/images/solutions-images/theatre/29.webp",
+                        "assets/images/solutions-images/theatre/28.webp",
+                        "assets/images/solutions-images/theatre/33.webp",
+                        "assets/images/solutions-images/theatre/30.webp",
+                        "assets/images/solutions-images/theatre/31.webp",
+                        "assets/images/solutions-images/theatre/32.webp",
+                        "assets/images/solutions-images/theatre/34.webp"
+                    ],
+                    "applications": [
+                        "Media & Entertainment"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "High-Def Auditoriums",
+                            "text": "True Precision Clarity"
+                        },
+                        {
+                            "title": "Now Showing",
+                            "text": "Engaging Times"
+                        },
+                        {
+                            "title": "Concession & Pre-Show",
+                            "text": "Update snack combos instantly at the concession stand, and engage attendees before the main event inside the hall with dynamic pre-show content via an intuitive CMS."
+                        }
+                    ],
+                    "features": [
+                        "Movie Trailers & Promos",
+                        "Easy content",
+                        "Centralized Control",
+                        "True Colours Like cinemas",
+                        "Outdoor Promos",
+                        "Dont Miss The Both",
+                        "Multi Mode",
+                        "Easy Update",
+                        "True Colour",
+                        "Easy Casting",
+                        "Best For Conferencing",
+                        "Perform On Spot Light",
+                        "Seamless Screen",
+                        "High Refresh Rate",
+                        "No Doubt Time",
+                        "Customize To Any Shape",
+                        "Easy Maintenance",
+                        "Real Time Visuals",
+                        "Integration"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Theatre Solutions | FineDots Visual Technology",
+                    "meta_description": "FineDots Theatre LED Displays. Enhance the theatre lobby experience and auditoriums with advanced, immersive indoor video walls.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 13,
+                        "category": "entertainment",
+                        "title": "Media & Entertainment",
+                        "text": "Build excitement with cinematic digital posters and trailer showcases.",
+                        "anchor": ""
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/hospitals-video-walls",
+                "source": "public_html/solutions/hospitals-video-walls.php",
+                "order": 14,
+                "status": "published",
+                "category_slug": "healthcare",
+                "data": {
+                    "title": "Hospital Solutions",
+                    "slug": "hospitals-video-walls",
+                    "heading": "Elevating Visitor Experience.",
+                    "subheading": "",
+                    "short_description": "Create calm reassurance with informative digital posters and wellness showcases.",
+                    "detailed_description": "<h3>Hospital Exteriors.</h3><p>Enhance hospital communication with high-quality outdoor LED video walls for clear and reliable information display under direct sunlight.</p><ul><li><strong>Hospital Facilities</strong></li><li><strong>Centralized Management</strong> — High Visibility Directions</li><li><strong>Easy Maintenance</strong></li></ul><h3>Outdoor Visual Supremacy.</h3><ul><li><strong>Outdoor</strong> — IP65. Weather Proof.Rear Maintenance.High Brightness</li><li><strong>Indoor</strong> — Seamless.Architectural.Front Maintenance</li></ul><h3>Directing Care.</h3><ul><li><strong>Health Campaigns.</strong> — Deliver dynamic public service announcements and health tips to the community securely and reliably with zero sun glare issues.</li></ul><h3>Welcome Guest With Stunning Visuals.</h3><p>Enhance every guest arrival with vibrant visuals, resort highlights, and engaging content that creates a memorable and welcoming experience..</p><ul><li><strong>Elevating Guest Experiences</strong></li><li><strong>Seasonal Offers</strong></li><li><strong>Time Scheduling</strong></li></ul><h3>Visual Supremacy.</h3><ul><li><strong>For Entrance</strong></li><li><strong>Open Screens</strong></li><li><strong>Reception</strong></li><li><strong>Canteen</strong></li></ul><h3>Waiting Lounges.</h3><p>Partner with India&#039;s leading visual technology experts. Let&#039;s modernize your medical facility together.</p><ul><li><strong>Corporate Lounges.</strong> — Deliver crystal-clear visuals for queue management and informational videos, giving your medical facility a highly professional, reassuring atmosphere.</li><li><strong>Car Showroom Lounges.</strong> — Make navigation easier for stressed patients and families. Showcase dynamic directional content with vibrant clarity along hospital corridors.</li></ul>",
+                    "hero_image": "assets/images/solutions-images/outdoor-hospital/ChatGPT Image Jun 20, 2026, 02_37_28 PM.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/11.webp",
+                        "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/12.webp",
+                        "assets/images/solutions-images/outdoor-hospital/31.webp",
+                        "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/10.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/outdoor-hospital/11.webp",
+                        "assets/images/solutions-images/outdoor-hospital/30.webp",
+                        "assets/images/solutions-images/outdoor-hospital/15.webp",
+                        "assets/images/solutions-images/outdoor-hospital/14.webp",
+                        "assets/images/solutions-images/outdoor-hospital/12.webp",
+                        "assets/images/solutions-images/outdoor-hospital/16.webp",
+                        "assets/images/solutions-images/outdoor-hospital/22.webp",
+                        "assets/images/solutions-images/outdoor-hospital/19.webp",
+                        "assets/images/solutions-images/outdoor-hospital/17.webp",
+                        "assets/images/solutions-images/outdoor-hospital/18.webp",
+                        "assets/images/solutions-images/outdoor-hospital/20.webp",
+                        "assets/images/solutions-images/outdoor-hospital/21.webp",
+                        "assets/images/solutions-images/outdoor-hospital/29.webp",
+                        "assets/images/solutions-images/outdoor-hospital/28.webp"
+                    ],
+                    "applications": [
+                        "Resort Video Walls",
+                        "Hospital Outdoor Walls"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "Centralized Management",
+                            "text": "High Visibility Directions"
+                        },
+                        {
+                            "title": "Outdoor",
+                            "text": "IP65. Weather Proof.Rear Maintenance.High Brightness"
+                        },
+                        {
+                            "title": "Indoor",
+                            "text": "Seamless.Architectural.Front Maintenance"
+                        },
+                        {
+                            "title": "Health Campaigns",
+                            "text": "Deliver dynamic public service announcements and health tips to the community securely and reliably with zero sun glare issues."
+                        },
+                        {
+                            "title": "Corporate Lounges",
+                            "text": "Deliver crystal-clear visuals for queue management and informational videos, giving your medical facility a highly professional, reassuring atmosphere."
+                        },
+                        {
+                            "title": "Car Showroom Lounges",
+                            "text": "Make navigation easier for stressed patients and families. Showcase dynamic directional content with vibrant clarity along hospital corridors."
+                        }
+                    ],
+                    "features": [
+                        "Hospital Facilities",
+                        "Easy Maintenance",
+                        "Elevating Guest Experiences",
+                        "Seasonal Offers",
+                        "Time Scheduling",
+                        "For Entrance",
+                        "Open Screens",
+                        "Reception",
+                        "Canteen"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Hospital Solutions | FineDots Visual Technology",
+                    "meta_description": "FineDots Hospital LED Displays. Enhance hospital communication with high-quality indoor and outdoor LED video walls for clear and reliable information display.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 14,
+                        "category": "advertising",
+                        "title": "Resort Video Walls",
+                        "text": "Create calm reassurance with informative digital posters and wellness showcases.",
+                        "anchor": "resort"
+                    },
+                    {
+                        "order": 15,
+                        "category": "healthcare",
+                        "title": "Hospital Outdoor Walls",
+                        "text": "Capture attention with clear, reassuring healthcare messages and service highlights.",
+                        "anchor": "outdoor"
+                    }
+                ]
+            },
+            {
+                "import_key": "site:solutions/worship-solutions",
+                "source": "public_html/solutions/worship-solutions.php",
+                "order": 17,
+                "status": "published",
+                "category_slug": "worship",
+                "data": {
+                    "title": "Worship Solutions",
+                    "slug": "worship-solutions",
+                    "heading": "Spiritual Engagement.",
+                    "subheading": "",
+                    "short_description": "Enhance spiritual experiences with clear, respectful visual communication.",
+                    "detailed_description": "<h3>Immersive Worship Environments.</h3><p>Enhance your worship experience with our Grand LED Indoor Video Wall designed for churches. Perfect for displaying song lyrics, sermons, announcements, and live visuals, it offers clear, vibrant display quality visible from every corner.</p><ul><li><strong>Sermons &amp; Lyrics</strong></li><li><strong>Easy Content Management</strong></li><li><strong>Multi Screens</strong></li></ul><h3>Visual Supremacy.</h3><ul><li><strong>Church outdoor</strong></li><li><strong>Immersive Atmosphere</strong></li><li><strong>Easy Integration</strong></li><li><strong>Best Solution</strong></li></ul><h3>Elevate the Spiritual Atmosphere.</h3><p>Enhance the spiritual atmosphere of your temple with our LED Video Wall, designed to deliver clear and vibrant visuals for devotees. Ideal for displaying devotional content, live pooja streaming, announcements, and festival highlights.</p><ul><li><strong>Live Pooja Streaming</strong></li><li><strong>Devotional Content</strong></li><li><strong>Festival Highlights</strong></li></ul><h3>Spiritual Visibility.</h3><ul><li><strong>Daylight Clarity</strong></li><li><strong>Engage Devotees</strong></li><li><strong>Easy Control</strong></li><li><strong>Multi Screen Manage</strong></li></ul><h3>Sacred Installations.</h3><ul><li><strong>Live Streaming.</strong> — Seamlessly broadcast live poojas and temple events with zero lag using our advanced asynchronous control systems.</li></ul><h3>Enhance Worship with Clear Visual Communication.</h3><p>Enhance the spiritual atmosphere of your Mosque with our LED Video Wall, designed to deliver clear and vibrant visuals.</p><ul><li><strong>Keep Worshippers Informed Instantly</strong></li><li><strong>Live Sermons</strong></li><li><strong>Centralized Content Management</strong></li></ul>",
+                    "hero_image": "assets/images/solutions-images/church/33.webp",
+                    "background_image": "",
+                    "installation_images": [
+                        "assets/images/products-images/vehicles/solutions-images/church/Grandled_158246.webp",
+                        "assets/images/solutions-images/church/32.webp",
+                        "assets/images/solutions-images/church/Grandled_109 (2)219.webp",
+                        "assets/images/solutions-images/church/Grandled_132231.webp",
+                        "assets/images/solutions-images/temple/og1.webp",
+                        "assets/images/solutions-images/temple/Grandled_201249.webp"
+                    ],
+                    "gallery": [
+                        "assets/images/solutions-images/church/11.webp",
+                        "assets/images/solutions-images/church/13.webp",
+                        "assets/images/solutions-images/church/12.webp",
+                        "assets/images/solutions-images/church/30.webp",
+                        "assets/images/solutions-images/church/16.webp",
+                        "assets/images/solutions-images/church/15.webp",
+                        "assets/images/solutions-images/church/31.webp",
+                        "assets/images/solutions-images/church/29.webp",
+                        "assets/images/solutions-images/church/19.webp",
+                        "assets/images/solutions-images/church/20.webp",
+                        "assets/images/solutions-images/church/21.webp",
+                        "assets/images/solutions-images/church/22.webp",
+                        "assets/images/solutions-images/church/23.webp",
+                        "assets/images/solutions-images/church/24.webp",
+                        "assets/images/solutions-images/church/25.webp",
+                        "assets/images/solutions-images/church/26.webp",
+                        "assets/images/solutions-images/church/27.webp"
+                    ],
+                    "applications": [
+                        "LED Video Wall for Temple",
+                        "Indoor Video Wall for Church"
+                    ],
+                    "benefits": [
+                        {
+                            "title": "Live Streaming",
+                            "text": "Seamlessly broadcast live poojas and temple events with zero lag using our advanced asynchronous control systems."
+                        }
+                    ],
+                    "features": [
+                        "Sermons & Lyrics",
+                        "Easy Content Management",
+                        "Multi Screens",
+                        "Church outdoor",
+                        "Immersive Atmosphere",
+                        "Easy Integration",
+                        "Best Solution",
+                        "Live Pooja Streaming",
+                        "Devotional Content",
+                        "Festival Highlights",
+                        "Daylight Clarity",
+                        "Engage Devotees",
+                        "Easy Control",
+                        "Multi Screen Manage",
+                        "Keep Worshippers Informed Instantly",
+                        "Live Sermons",
+                        "Centralized Content Management"
+                    ],
+                    "case_studies": [],
+                    "related_products": [],
+                    "cta_text": "Contact Us",
+                    "cta_url": "/contact",
+                    "seo_title": "Worship Solutions | FineDots Visual Technology",
+                    "meta_description": "FineDots Worship LED Displays. Enhance the spiritual atmosphere of your temple or church with high-performance Indoor and Outdoor Video Walls.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                },
+                "cards": [
+                    {
+                        "order": 17,
+                        "category": "worship",
+                        "title": "LED Video Wall for Temple",
+                        "text": "Enhance spiritual experiences with clear, respectful visual communication.",
+                        "anchor": "temple"
+                    },
+                    {
+                        "order": 19,
+                        "category": "worship",
+                        "title": "Indoor Video Wall for Church",
+                        "text": "Engage congregations with easily readable lyrics and live sermon feeds.",
+                        "anchor": "church"
+                    }
+                ]
+            }
+        ],
+        "blog": [
+            {
+                "import_key": "site:blogs/how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces",
+                "source": "public_html/blogs/how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces.php",
+                "order": 1,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "How LED Video Walls Are Revolutionizing Retail, Worship & Advertising Spaces",
+                    "slug": "how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces",
+                    "excerpt": "Visual communication has become one of the most important aspects of modern business and public engagement. In a world where attention is everything, LED video walls have emerged as a game-changing solution for…",
+                    "content": " <div> <p> Visual communication has become one of the most important aspects of modern business and public engagement. In a world where attention is everything, LED video walls have emerged as a game-changing solution for businesses, institutions, and public spaces. </p> <p>From retail stores and branded showrooms to temples, churches, events, and outdoor advertising, LED video walls are transforming the way people experience information and visuals.</p> <p>At Finedots Visual Technology, we help businesses and institutions unlock the full potential of LED display technology with customized solutions built for impact.</p> </div> <div> <h2>The Rise of LED Video Walls</h2> <p>LED video walls have become the preferred choice for high-impact digital display because they offer:</p> <ul> <li>Brighter visuals than traditional LCD displays</li> <li>Seamless and borderless large-screen viewing</li> <li>Flexible design possibilities</li> <li>Better durability for long-term use</li> <li>Stunning visibility in both indoor and outdoor conditions</li> </ul> <p>These advantages make LED video walls ideal for spaces where visibility, engagement, and professionalism matter.</p> </div> <div> <h2>Retail &amp; Showroom Transformation</h2> <p>In modern retail, customer attention is everything. Static banners and posters are no longer enough. LED video walls help businesses attract customers with:</p> <ul> <li>Real-time promotional content</li> <li>Animated product showcases</li> <li>Brand storytelling visuals</li> <li>Interactive shopping experiences</li> </ul> <p>Showrooms benefit even more by using LED displays to highlight product quality, demonstrate features, and create premium digital experiences that influence buying decisions.</p> </div> <div> <h2>Enhancing Worship Spaces with LED Displays</h2> <p>Temples and churches are increasingly using LED screens to improve the worship experience. Large LED displays make it easier for attendees to view live ceremonies, devotional content, announcements, and event broadcasts with clarity.</p> <p>These displays improve accessibility, audience engagement, and communication in both indoor prayer halls and outdoor gathering spaces.</p> </div> <!-- Inline Image Break --> <div> <img src=\"/blogs/images/inside-image/blog-2-inside.webp\" alt=\"Large Event Display Setup\"> </div> <div> <h2>Powerful Outdoor Advertising</h2> <p>Outdoor LED screens have transformed public advertising. Whether placed on highways, commercial buildings, event venues, or busy streets, these displays deliver unmatched visibility and audience reach.</p> <p>Outdoor LED walls are ideal for:</p> <ul> <li>Brand advertisements</li> <li>Live event streaming</li> <li>Public awareness campaigns</li> <li>Promotions and announcements</li> </ul> <p>Their brightness, weather resistance, and large-scale visibility make them one of the most effective outdoor marketing tools available today.</p> </div> <div> <h2>Custom LED Solutions for Every Need</h2> <p>Every business and institution has unique display requirements. That’s why Finedots Visual Technology offers customized LED video wall solutions for:</p> <div> <ul> <li>Retail stores</li> <li>Commercial showrooms</li> <li>Corporate offices</li> <li>Temples &amp; Churches</li> <li>Event stages</li> </ul> <ul> <li>Indoor halls</li> <li>Outdoor branding spaces</li> <li>highways -traffic installations</li> <li>Custom architectural setups</li> </ul> </div> <p>From concept to installation, each LED wall is built to match the client’s environment, audience, and communication goals.</p> </div> <div> <h2>Why Businesses Trust Finedots Visual Technology</h2> <p>At Finedots Visual Technology, we focus on delivering more than just LED screens. We deliver visual experiences that help businesses communicate better, attract more attention, and create stronger impressions.</p> <p>Our expertise in LED display design, installation, and support ensures every project is executed with precision and long-term reliability.</p> </div> <div> <h2>Final Thoughts</h2> <p>LED video walls are changing how businesses, institutions, and public spaces connect with people. They are not just displays — they are powerful digital communication tools that enhance visibility, engagement, and brand presence.</p> </div> <!-- Share Component --> ",
+                    "featured_image": "blogs/images/banner/blog-2-banner.webp",
+                    "author_name": "Finedots Visual Technology",
+                    "author_image": "",
+                    "tags": "",
+                    "publish_date": "2026-05-05",
+                    "seo_title": "Revolutionizing Spaces with LED Video Walls | FineDots Blog",
+                    "meta_description": "How LED Video Walls Are Revolutionizing Retail, Worship & Advertising Spaces by Finedots Visual Technology.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                }
+            },
+            {
+                "import_key": "site:blogs/transforming-spaces-with-led-video-walls-the-future-of-visual-communication",
+                "source": "public_html/blogs/transforming-spaces-with-led-video-walls-the-future-of-visual-communication.php",
+                "order": 2,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Transforming Spaces with LED Video Walls: The Future of Visual Communication",
+                    "slug": "transforming-spaces-with-led-video-walls-the-future-of-visual-communication",
+                    "excerpt": "In today’s fast-moving digital world, businesses and institutions are constantly searching for better ways to capture attention, engage audiences, and create memorable experiences. One of the most powerful tools leading…",
+                    "content": " <div> <p> In today’s fast-moving digital world, businesses and institutions are constantly searching for better ways to capture attention, engage audiences, and create memorable experiences. One of the most powerful tools leading this transformation is the LED video wall. From retail stores and luxury showrooms to temples, churches, corporate offices, and outdoor advertising spaces, LED video walls are redefining how brands and organizations communicate visually. </p> <p>At Finedots Visual Technology, we specialize in delivering advanced LED video wall solutions tailored for every environment. Whether it’s an indoor display for a premium showroom, an outdoor screen for advertising, or a custom installation for architectural impact, our solutions are designed to blend technology with creativity.</p> </div> <div> <h2>Why LED Video Walls Are the Future</h2> <p>Traditional displays can no longer match the flexibility, brightness, and visual power of modern LED video walls. These displays offer:</p> <ul> <li>High brightness and crystal-clear visuals</li> <li>Seamless large-format display experience</li> <li>Custom shapes and sizes including curved and Highways &amp; Traffic walls</li> <li>Long-lasting performance with low maintenance</li> <li>Energy-efficient technology for cost-effective operation</li> </ul> <p>This makes them ideal for businesses and institutions that need impactful, reliable, and modern visual communication systems.</p> </div> <!-- Inline Image Break --> <div> <img src=\"/blogs/images/inside-image/blog-1-inside.webp\" alt=\"Corporate LED Video Wall Installation\"> </div> <div> <h2>LED Video Walls for Every Industry</h2> <p>At Finedots Visual Technology, we provide LED display solutions across a wide range of industries and environments.</p> <h3>Retail Stores &amp; Shopping Spaces</h3> <p>Retail businesses use LED video walls to create immersive customer experiences. Dynamic promotions, product launches, and interactive brand visuals help increase footfall and improve customer engagement.</p> <h3>Showrooms &amp; Experience Centers</h3> <p>In premium showrooms, visual presentation matters. LED walls help businesses showcase products with high-definition motion graphics, brand storytelling, and digital catalogs that leave a lasting impression.</p> <h3>Temples &amp; Churches</h3> <p>Religious spaces are increasingly adopting LED display technology to improve visibility for devotees and worshippers. From live event broadcasting to devotional visuals, LED video walls enhance spiritual engagement in temples and churches alike.</p> <h3>Outdoor Advertising</h3> <p>Outdoor LED displays are one of the most effective tools for large-scale advertising. Designed for weather resistance and high visibility, they are perfect for public promotions, events, and brand campaigns.</p> <h3>Indoor Corporate &amp; Event Spaces</h3> <p>From conference halls to reception areas, indoor LED walls add a premium and modern touch while delivering impactful presentations, event visuals, and live communication.</p> </div> <div> <h2>Custom Installations That Fit Every Space</h2> <p>No two spaces are the same. That’s why custom LED solutions matter. At Finedots Visual Technology, we design and install tailored LED display systems including:</p> <div> <ul> <li>Indoor LED video walls</li> <li>Outdoor LED screens</li> <li>Highways &amp; Traffic LED displays</li> <li>Curved LED walls</li> </ul> <ul> <li>Stage backdrop LED panels</li> <li>Transparent LED displays</li> <li>Customized digital signage</li> </ul> </div> <p>Every project is planned with precision to ensure the display integrates perfectly with the space, purpose, and audience.</p> </div> <div> <h2>Why Choose Finedots Visual Technology?</h2> <p>Choosing the right LED video wall partner is just as important as choosing the technology itself. At Finedots Visual Technology, we combine technical expertise, creative design, and reliable support to deliver end-to-end LED display solutions.</p> <p>From consultation and design to installation and maintenance, we ensure every project meets the highest standards in performance, quality, and visual impact.</p> </div> <div> <h2>Conclusion</h2> <p>LED video walls are no longer just display screens — they are experience creators. They help businesses stand out, engage audiences, and transform ordinary spaces into extraordinary visual environments.</p> <p>Whether you need a retail LED display, a showroom video wall, a temple LED screen, or a custom outdoor advertising solution, Finedots Visual Technology is ready to bring your vision to life. Visit <a href=\"https://www.finedots.in/\" target=\"_blank\">www.finedots.in</a> to explore more.</p> </div> <!-- Share Component --> ",
+                    "featured_image": "blogs/images/banner/blog-1-banner.webp",
+                    "author_name": "Finedots Visual Technology",
+                    "author_image": "",
+                    "tags": "",
+                    "publish_date": "2026-05-05",
+                    "seo_title": "Transforming Spaces with LED Video Walls | FineDots Blog",
+                    "meta_description": "Transforming Spaces with LED Video Walls: The Future of Visual Communication by Finedots Visual Technology.",
+                    "canonical": "",
+                    "og_title": "",
+                    "og_description": "",
+                    "og_image": ""
+                }
+            }
+        ],
+        "download": [
+            {
+                "import_key": "site:downloads/indoor-video-walls",
+                "source": "public_html/downloads.php (tab-brochures)",
+                "order": 1,
+                "status": "published",
+                "category_slug": "brochures-specs",
+                "data": {
+                    "title": "Indoor Video Walls",
+                    "slug": "indoor-video-walls",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "PDF",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "blogs/p2-5-indoor-video-wall.pdf",
+                    "external_url": "",
+                    "thumbnail": "",
+                    "file_size": "14.4 MB",
+                    "download_name": ""
+                }
+            },
+            {
+                "import_key": "site:downloads/outdoor-led-series-catalog",
+                "source": "public_html/downloads.php (tab-brochures)",
+                "order": 2,
+                "status": "published",
+                "category_slug": "brochures-specs",
+                "data": {
+                    "title": "Outdoor LED Series Catalog",
+                    "slug": "outdoor-led-series-catalog",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "PDF",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "blogs/outdoor-video-wall.pdf",
+                    "external_url": "",
+                    "thumbnail": "",
+                    "file_size": "8.8 MB",
+                    "download_name": ""
+                }
+            },
+            {
+                "import_key": "site:downloads/vehicle-advertising-leds",
+                "source": "public_html/downloads.php (tab-brochures)",
+                "order": 3,
+                "status": "published",
+                "category_slug": "brochures-specs",
+                "data": {
+                    "title": "Vehicle Advertising LEDs",
+                    "slug": "vehicle-advertising-leds",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "PDF",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "blogs/advertising-vehicle-led-screen.pdf",
+                    "external_url": "",
+                    "thumbnail": "",
+                    "file_size": "1.8 MB",
+                    "download_name": ""
+                }
+            },
+            {
+                "import_key": "site:downloads/p2-5-indoor-cabinet-detail",
+                "source": "public_html/downloads.php (tab-media)",
+                "order": 4,
+                "status": "published",
+                "category_slug": "media-assets",
+                "data": {
+                    "title": "P2 5 Indoor Cabinet Detail",
+                    "slug": "p2-5-indoor-cabinet-detail",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "WEBP",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "assets/images/Logos/LED Video Walls (4).webp",
+                    "external_url": "",
+                    "thumbnail": "assets/images/Logos/LED Video Walls (4).webp",
+                    "file_size": "10 KB",
+                    "download_name": "P2-5-Indoor-Cabinet-Detail.webp"
+                }
+            },
+            {
+                "import_key": "site:downloads/outdoor-billboard-installation",
+                "source": "public_html/downloads.php (tab-media)",
+                "order": 5,
+                "status": "published",
+                "category_slug": "media-assets",
+                "data": {
+                    "title": "Outdoor Billboard Installation",
+                    "slug": "outdoor-billboard-installation",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "WEBP",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "assets/images/Logos/LED Video Walls (2).webp",
+                    "external_url": "",
+                    "thumbnail": "assets/images/Logos/LED Video Walls (2).webp",
+                    "file_size": "12 KB",
+                    "download_name": "Outdoor-Billboard-Installation.webp"
+                }
+            },
+            {
+                "import_key": "site:downloads/control-room-command-center",
+                "source": "public_html/downloads.php (tab-media)",
+                "order": 6,
+                "status": "published",
+                "category_slug": "media-assets",
+                "data": {
+                    "title": "Control Room Command Center",
+                    "slug": "control-room-command-center",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "WEBP",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "assets/images/Logos/LED Video Walls (3).webp",
+                    "external_url": "",
+                    "thumbnail": "assets/images/Logos/LED Video Walls (3).webp",
+                    "file_size": "8 KB",
+                    "download_name": "Control-Room-Command-Center.webp"
+                }
+            },
+            {
+                "import_key": "site:downloads/huidu-software-downloads",
+                "source": "public_html/downloads.php (tab-manuals)",
+                "order": 7,
+                "status": "published",
+                "category_slug": "manuals-software",
+                "data": {
+                    "title": "Huidu Software downloads",
+                    "slug": "huidu-software-downloads",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "Link",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "",
+                    "external_url": "https://www.hdwell.com/Download/index_100000010795715.html#download",
+                    "thumbnail": "",
+                    "file_size": "",
+                    "download_name": ""
+                }
+            },
+            {
+                "import_key": "site:downloads/led-cloud",
+                "source": "public_html/downloads.php (tab-manuals)",
+                "order": 8,
+                "status": "published",
+                "category_slug": "manuals-software",
+                "data": {
+                    "title": "LED Cloud",
+                    "slug": "led-cloud",
+                    "category_id": null,
+                    "description": "",
+                    "file_type": "Link",
+                    "version": "",
+                    "icon": "auto",
+                    "file_path": "",
+                    "external_url": "https://led-cloud.com/#/Account/Login",
+                    "thumbnail": "",
+                    "file_size": "",
+                    "download_name": ""
+                }
+            }
+        ],
+        "review": [
+            {
+                "import_key": "site:testimonials/thangaraja-d",
+                "source": "public_html/index.php (CLIENT TRUST)",
+                "order": 1,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Thangaraja D",
+                    "slug": "thangaraja-d",
+                    "subtitle": "3 reviews",
+                    "company": "",
+                    "designation": "",
+                    "profile_image": "",
+                    "rating": 5,
+                    "review_date": "",
+                    "text": "I have a great experience to Grand LED. I purchased size 6.2×3.2, P 2.5 Qiangli product. Good quality and safe transportation delivery. Very good approach. Thanks to Prabhakaran.",
+                    "genuine": true
+                }
+            },
+            {
+                "import_key": "site:testimonials/ram-kumar",
+                "source": "public_html/index.php (CLIENT TRUST)",
+                "order": 2,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Ram Kumar",
+                    "slug": "ram-kumar",
+                    "subtitle": "Local Guide · 9 reviews",
+                    "company": "",
+                    "designation": "",
+                    "profile_image": "",
+                    "rating": 5,
+                    "review_date": "",
+                    "text": "Grand LED is definitely my favourite place to buy LED scrolling boards. I've ordered 2 boards from them, excellent quality products, shipped carefully. They offer best products at a reasonable price. Owner Mr. Prabhakaran is very helpful and I'm happy to be their customer. Keep up the great work.",
+                    "genuine": true
+                }
+            },
+            {
+                "import_key": "site:testimonials/serman-ravindran",
+                "source": "public_html/index.php (CLIENT TRUST)",
+                "order": 3,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Serman Ravindran",
+                    "slug": "serman-ravindran",
+                    "subtitle": "Local Guide · 3 reviews",
+                    "company": "",
+                    "designation": "",
+                    "profile_image": "",
+                    "rating": 5,
+                    "review_date": "",
+                    "text": "I have bought an video wall for my amusement park at Theni from Grand LED.I am very much satisfied by their service from the beginning of my enquiry till the installation.Their guidance in choosing the product is commendable.I absolutely recommend Grand LED.",
+                    "genuine": true
+                }
+            },
+            {
+                "import_key": "site:testimonials/mohan-kumar",
+                "source": "public_html/index.php (CLIENT TRUST)",
+                "order": 4,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Mohan Kumar",
+                    "slug": "mohan-kumar",
+                    "subtitle": "4 reviews",
+                    "company": "",
+                    "designation": "",
+                    "profile_image": "",
+                    "rating": 5,
+                    "review_date": "",
+                    "text": "They provide immediate assistance to customers whenever required. At the same time, they identify the problem and promptly send the appropriate engineer to resolve it quickly.",
+                    "genuine": true
+                }
+            },
+            {
+                "import_key": "site:testimonials/abi-karthi",
+                "source": "public_html/index.php (CLIENT TRUST)",
+                "order": 5,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Abi Karthi",
+                    "slug": "abi-karthi",
+                    "subtitle": "Local Guide · 16 reviews",
+                    "company": "",
+                    "designation": "",
+                    "profile_image": "",
+                    "rating": 5,
+                    "review_date": "",
+                    "text": "Grand Led have done awesome job on installing LED on our place at Madurai. Very much satisfied with their service and approach. Most recommended. Do not have a second thought while you are looking for placing LED boards.",
+                    "genuine": true
+                }
+            },
+            {
+                "import_key": "site:testimonials/jai-medicals",
+                "source": "public_html/index.php (CLIENT TRUST)",
+                "order": 6,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Jai Medicals பள்ளிகொண்டா",
+                    "slug": "jai-medicals",
+                    "subtitle": "3 reviews",
+                    "company": "",
+                    "designation": "",
+                    "profile_image": "",
+                    "rating": 5,
+                    "review_date": "",
+                    "text": "Excellent service and on time delivery of product",
+                    "genuine": true
+                }
+            },
+            {
+                "import_key": "site:testimonials/sowmiya-devi",
+                "source": "public_html/index.php (CLIENT TRUST)",
+                "order": 7,
+                "status": "published",
+                "category_slug": "",
+                "data": {
+                    "title": "Sowmiya Devi",
+                    "slug": "sowmiya-devi",
+                    "subtitle": "2 reviews",
+                    "company": "",
+                    "designation": "",
+                    "profile_image": "",
+                    "rating": 5,
+                    "review_date": "",
+                    "text": "What I loved most is how visible it is from a distance. You don’t need to go near it to read anything — it just pops!",
+                    "genuine": true
+                }
+            }
+        ]
+    },
+    "media": [
+        {
+            "path": "assets/images/products-images/3d-walls/hero1.webp",
+            "category": "Products",
+            "alt": "3D LED Video Walls"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/15.webp",
+            "category": "Products",
+            "alt": "Forced Perspective"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/30.webp",
+            "category": "Products",
+            "alt": "Seamless Splicing"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/29.webp",
+            "category": "Products",
+            "alt": "Brightness"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/26.webp",
+            "category": "Products",
+            "alt": "Hardware Setup"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/28.webp",
+            "category": "Products",
+            "alt": "Unprecedented Depth"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/20.webp",
+            "category": "Products",
+            "alt": "Zero-Gap Splicing"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/21.webp",
+            "category": "Products",
+            "alt": "High Brightness Impact"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/g4.webp",
+            "category": "Products",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/Grandled_275633.webp",
+            "category": "Products",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/3d-walls/Grandled_277324.webp",
+            "category": "Products",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/hero1.webp",
+            "category": "Products",
+            "alt": "Creative LED Displays"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/8.webp",
+            "category": "Products",
+            "alt": "Glass Facade Integration"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/6.webp",
+            "category": "Products",
+            "alt": "High Brightness"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/9.webp",
+            "category": "Products",
+            "alt": "Lightweight Design"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/26.webp",
+            "category": "Products",
+            "alt": "Retail Windows"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/25.webp",
+            "category": "Products",
+            "alt": "Corporate Glass"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/14.webp",
+            "category": "Products",
+            "alt": "Curved Integration"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/15.webp",
+            "category": "Products",
+            "alt": "Magnetic Front Access"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/13.webp",
+            "category": "Products",
+            "alt": "Ultra Thin"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/23.webp",
+            "category": "Products",
+            "alt": "Architectural Pillars"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/11.webp",
+            "category": "Products",
+            "alt": "Curved Reception Walls"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/16.webp",
+            "category": "Products",
+            "alt": "Museum Installations"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/17.webp",
+            "category": "Products",
+            "alt": "Interactive Floors"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/18.webp",
+            "category": "Products",
+            "alt": "Interactive Floors"
+        },
+        {
+            "path": "assets/images/products-images/creative-displays/19.webp",
+            "category": "Products",
+            "alt": "Interactive Floors"
+        },
+        {
+            "path": "assets/images/products-images/indoor/hero1.webp",
+            "category": "Products",
+            "alt": "Indoor LED Video Walls"
+        },
+        {
+            "path": "assets/images/products-images/indoor/19.webp",
+            "category": "Products",
+            "alt": "Seamless Integration"
+        },
+        {
+            "path": "assets/images/products-images/indoor/2.iweph.webp",
+            "category": "Products",
+            "alt": "Brightness"
+        },
+        {
+            "path": "assets/images/products-images/indoor/15.webp",
+            "category": "Products",
+            "alt": "Hardware"
+        },
+        {
+            "path": "assets/images/products-images/indoor/Indoor features and cap.webp",
+            "category": "Products",
+            "alt": "Installation"
+        },
+        {
+            "path": "assets/images/products-images/indoor/16.webp",
+            "category": "Products",
+            "alt": "Structure"
+        },
+        {
+            "path": "assets/images/products-images/indoor/17.webp",
+            "category": "Products",
+            "alt": "Assembly"
+        },
+        {
+            "path": "assets/images/products-images/indoor/6.webp",
+            "category": "Products",
+            "alt": "Lifelike Clarity"
+        },
+        {
+            "path": "assets/images/products-images/indoor/20.webp",
+            "category": "Products",
+            "alt": "True Color"
+        },
+        {
+            "path": "assets/images/products-images/indoor/21.webp",
+            "category": "Products",
+            "alt": "Seamless Splicing"
+        },
+        {
+            "path": "assets/images/products-images/indoor/29.webp",
+            "category": "Products",
+            "alt": "Command Centers"
+        },
+        {
+            "path": "assets/images/products-images/indoor/26.webp",
+            "category": "Products",
+            "alt": "Corporate Auditoriums"
+        },
+        {
+            "path": "assets/images/products-images/indoor/24.webp",
+            "category": "Products",
+            "alt": "Luxury Retail"
+        },
+        {
+            "path": "assets/images/products-images/indoor/25.webp",
+            "category": "Products",
+            "alt": "Luxury Retail"
+        },
+        {
+            "path": "assets/images/products-images/indoor/28.webp",
+            "category": "Products",
+            "alt": "Luxury Retail"
+        },
+        {
+            "path": "assets/images/products-images/indoor/Grandled_109 (2)219.webp",
+            "category": "Products",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/products-images/indoor/Grandled_046135.webp",
+            "category": "Products",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/indoor/Grandled_070144.webp",
+            "category": "Products",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/products-images/indoor/Grand_LED_indoor_12159.webp",
+            "category": "Products",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "blogs/p2-5-indoor-video-wall.pdf",
+            "category": "Brochures",
+            "alt": ""
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/ChatGPT Image Jun 20, 2026, 02_37_54 PM.webp",
+            "category": "Products",
+            "alt": "Industrial LED Displays"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/16.webp",
+            "category": "Products",
+            "alt": "Data Visualization"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/24.webp",
+            "category": "Products",
+            "alt": "MES Integration"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/15.webp",
+            "category": "Products",
+            "alt": "Environmental Monitoring"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/26.webp",
+            "category": "Products",
+            "alt": "Production Monitoring"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/27.webp",
+            "category": "Products",
+            "alt": "Manufacturing Floors"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/29.webp",
+            "category": "Products",
+            "alt": "Command Centers"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/31.webp",
+            "category": "Products",
+            "alt": "Environmental Monitoring"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/Grand_LED_40123.webp",
+            "category": "Products",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/Grandled_229277.webp",
+            "category": "Products",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/industrial-displays/Grandled_144192.webp",
+            "category": "Products",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/33.webp",
+            "category": "Products",
+            "alt": "Outdoor LED"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/36.webp",
+            "category": "Products",
+            "alt": "Waterproof"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/35.webp",
+            "category": "Products",
+            "alt": "Brightness"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/34.webp",
+            "category": "Products",
+            "alt": "Hardware"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/31.webp",
+            "category": "Products",
+            "alt": "Installation"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/30.webp",
+            "category": "Products",
+            "alt": "Structure"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/29.webp",
+            "category": "Products",
+            "alt": "Assembly"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/32.webp",
+            "category": "Products",
+            "alt": "Color Depth"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/14.webp",
+            "category": "Products",
+            "alt": "Contrast"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/oweph.webp",
+            "category": "Products",
+            "alt": "Viewing Angle"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/21.webp",
+            "category": "Products",
+            "alt": "Stadium"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/22.webp",
+            "category": "Products",
+            "alt": "DOOH Networks"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/27.webp",
+            "category": "Products",
+            "alt": "Retail Facades"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/24.webp",
+            "category": "Products",
+            "alt": "Retail Facades"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/23.webp",
+            "category": "Products",
+            "alt": "Retail Facades"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/Grand_LED_9130.webp",
+            "category": "Products",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/Grandled_059138.webp",
+            "category": "Products",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/Grandled_142236.webp",
+            "category": "Products",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/outdoor/Grandled_190259.webp",
+            "category": "Products",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "blogs/outdoor-video-wall.pdf",
+            "category": "Brochures",
+            "alt": ""
+        },
+        {
+            "path": "assets/images/products-images/vehicles/hero1.webp",
+            "category": "Products",
+            "alt": "Vehicle Advertising Displays"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/30.webp",
+            "category": "Products",
+            "alt": "High Visibility"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/32.webp",
+            "category": "Products",
+            "alt": "Dynamic Content"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/31.webp",
+            "category": "Products",
+            "alt": "Targeted Marketing"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/18.webp",
+            "category": "Products",
+            "alt": "Mobile Billboards"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/26.webp",
+            "category": "Products",
+            "alt": "Hardware structure"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/27.webp",
+            "category": "Products",
+            "alt": "Assembly and installation"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/15.webp",
+            "category": "Products",
+            "alt": "Sunlight Defiance"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/16.webp",
+            "category": "Products",
+            "alt": "Vibration Stability"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/17.webp",
+            "category": "Products",
+            "alt": "Wide Angle Reach"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/34.webp",
+            "category": "Products",
+            "alt": "Mobile Showrooms"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/35.webp",
+            "category": "Products",
+            "alt": "Campaign Trucks"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/33.webp",
+            "category": "Products",
+            "alt": ""
+        },
+        {
+            "path": "assets/images/products-images/vehicles/Grandled_043193.webp",
+            "category": "Products",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/Grand_LED_42125.webp",
+            "category": "Products",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/Grandled_122227.webp",
+            "category": "Products",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/Grandled_242153.webp",
+            "category": "Products",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "blogs/advertising-vehicle-led-screen.pdf",
+            "category": "Brochures",
+            "alt": ""
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/28.webp",
+            "category": "Solutions",
+            "alt": "Dynamic Advertising LED"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/20.webp",
+            "category": "Solutions",
+            "alt": "Outdoor Mobile Billboard"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/26.webp",
+            "category": "Solutions",
+            "alt": "High Visibility Displays"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/25.webp",
+            "category": "Solutions",
+            "alt": "Targeted Marketing"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/10.webp",
+            "category": "Solutions",
+            "alt": "Direct Sunlight Visibility"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/27.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/17.webp",
+            "category": "Solutions",
+            "alt": "Vehicle LED Billboards"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/18.webp",
+            "category": "Solutions",
+            "alt": "Outdoor LED Signs"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/14.webp",
+            "category": "Solutions",
+            "alt": "Cloud Management"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/22.webp",
+            "category": "Solutions",
+            "alt": "Real Time Sync"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/24.webp",
+            "category": "Solutions",
+            "alt": "Easy Scheduling"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/Grandled_210275.webp",
+            "category": "Solutions",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/Grandled_067202.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/Grandled_327684.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/cloud-advertising/Grandled_142236.webp",
+            "category": "Solutions",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/16.webp",
+            "category": "Solutions",
+            "alt": "Bus Route LED Display"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/17.webp",
+            "category": "Solutions",
+            "alt": "Bus Tracking Display"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/13.webp",
+            "category": "Solutions",
+            "alt": "Clear Bus Identity"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/12.webp",
+            "category": "Solutions",
+            "alt": "Connectivity"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/11.webp",
+            "category": "Solutions",
+            "alt": "Passenger Experience"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/18.webp",
+            "category": "Solutions",
+            "alt": "Continuous Operation"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/19.webp",
+            "category": "Solutions",
+            "alt": "Transit Stations"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/15.webp",
+            "category": "Solutions",
+            "alt": "Onboard Bus Displays"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/Grandled_116 (2)222.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/bus-route/Grandled_115 (2)220.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/hero1.webp",
+            "category": "Solutions",
+            "alt": "Education Campus LED"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-colleges/14.webp",
+            "category": "Solutions",
+            "alt": "Outdoor College Video Wall"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-colleges/11.webp",
+            "category": "Solutions",
+            "alt": "Student Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-colleges/17.webp",
+            "category": "Solutions",
+            "alt": "Announcements"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-colleges/12.webp",
+            "category": "Solutions",
+            "alt": "Direct Sunlight"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-colleges/16.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/15.webp",
+            "category": "Solutions",
+            "alt": "Indoor College Video Wall"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/14.webp",
+            "category": "Solutions",
+            "alt": "Close Viewing"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/13.webp",
+            "category": "Solutions",
+            "alt": "Smart Campus"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/12.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/11.webp",
+            "category": "Solutions",
+            "alt": "Professional Look"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/Grandled_060139.webp",
+            "category": "Solutions",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/Grand_LED_14106.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/Grandled_109 (2)219.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-colleges/Grandled_132231.webp",
+            "category": "Solutions",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/10.webp",
+            "category": "Solutions",
+            "alt": "Highways & Traffic"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/2ht.webp",
+            "category": "Solutions",
+            "alt": "Building Corner Wrap"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/3ht.webp",
+            "category": "Solutions",
+            "alt": "3D Anamorphic Illusions"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/8ht.webp",
+            "category": "Solutions",
+            "alt": "Seamless Edge Design"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/5ht.webp",
+            "category": "Solutions",
+            "alt": "3D Depth Perception"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/6ht.webp",
+            "category": "Solutions",
+            "alt": "High Brightness Visibility"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/4ht.webp",
+            "category": "Solutions",
+            "alt": "High Brightness Visibility"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/1ht.webp",
+            "category": "Solutions",
+            "alt": "High Brightness Visibility"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/og4.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/og1.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/highways/Grandled_331688.webp",
+            "category": "Solutions",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/ChatGPT Image Jun 20, 2026, 02_37_28 PM.webp",
+            "category": "Solutions",
+            "alt": "Hospital & Medical Care LED"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/11.webp",
+            "category": "Solutions",
+            "alt": "Outdoor Hospital Video Wall"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/30.webp",
+            "category": "Solutions",
+            "alt": "Emergency Alerts"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/15.webp",
+            "category": "Solutions",
+            "alt": "Health Awareness"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/14.webp",
+            "category": "Solutions",
+            "alt": "Direct Sunlight"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/12.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/11.webp",
+            "category": "Solutions",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/12.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/31.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/10.webp",
+            "category": "Solutions",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/16.webp",
+            "category": "Solutions",
+            "alt": "Hospital Reception Video Wall"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/22.webp",
+            "category": "Solutions",
+            "alt": "High-Def Indoor Screen"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/19.webp",
+            "category": "Solutions",
+            "alt": "Corridor Signage"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/17.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/18.webp",
+            "category": "Solutions",
+            "alt": "Professional Look"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/20.webp",
+            "category": "Solutions",
+            "alt": "Professional Look"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/21.webp",
+            "category": "Solutions",
+            "alt": "Professional Look"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/29.webp",
+            "category": "Solutions",
+            "alt": "Reception Areas"
+        },
+        {
+            "path": "assets/images/solutions-images/outdoor-hospital/28.webp",
+            "category": "Solutions",
+            "alt": ""
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/ChatGPT Image Jun 20, 2026, 02_37_20 PM.webp",
+            "category": "Solutions",
+            "alt": "Cinematic Theatre Experience"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/36.webp",
+            "category": "Solutions",
+            "alt": "Cinematic Display Setup"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/11.webp",
+            "category": "Solutions",
+            "alt": "High-Def Auditorium"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/12.webp",
+            "category": "Solutions",
+            "alt": "Box Office Displays"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/13.webp",
+            "category": "Solutions",
+            "alt": "Immersive Experience"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/16.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/17.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/15.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/Grandled_082205.webp",
+            "category": "Solutions",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/Grand_LED_indoor_12159.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/Grand_LED_indoor_4163.webp",
+            "category": "Solutions",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/35.webp",
+            "category": "Solutions",
+            "alt": "Cinematic Display Setup"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/22.webp",
+            "category": "Solutions",
+            "alt": "High-Def Auditorium"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/19.webp",
+            "category": "Solutions",
+            "alt": "Box Office Displays"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/21.webp",
+            "category": "Solutions",
+            "alt": "Immersive Experience"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/25.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/23.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/26.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/29.webp",
+            "category": "Solutions",
+            "alt": "Cinematic Display Setup"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/28.webp",
+            "category": "Solutions",
+            "alt": "High-Def Auditorium"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/33.webp",
+            "category": "Solutions",
+            "alt": "Box Office Displays"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/30.webp",
+            "category": "Solutions",
+            "alt": "Immersive Experience"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/31.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/32.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/theatre/34.webp",
+            "category": "Solutions",
+            "alt": "Drive Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/24.webp",
+            "category": "Solutions",
+            "alt": "Education Campus LED"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/10.webp",
+            "category": "Solutions",
+            "alt": "Outdoor School Video Wall"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/22.webp",
+            "category": "Solutions",
+            "alt": "Student Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/17.webp",
+            "category": "Solutions",
+            "alt": "Announcements"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/14.webp",
+            "category": "Solutions",
+            "alt": "Direct Sunlight"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/13.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/21.webp",
+            "category": "Solutions",
+            "alt": "Direct Sunlight"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/16.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/Grandled_100 (2)211.webp",
+            "category": "Solutions",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/Grandled_219267.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/Grandled_259307.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/23.webp",
+            "category": "Solutions",
+            "alt": "Direct Sunlight"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/12.webp",
+            "category": "Solutions",
+            "alt": "Seamless Quality"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_13160.webp",
+            "category": "Solutions",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_12159.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_11158.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/12.webp",
+            "category": "Solutions",
+            "alt": "Retail and Mall LED"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/18.webp",
+            "category": "Solutions",
+            "alt": "Mall Atrium LED"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/11.webp",
+            "category": "Solutions",
+            "alt": "Corridor Ads"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/14.webp",
+            "category": "Solutions",
+            "alt": "Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/13.webp",
+            "category": "Solutions",
+            "alt": "Drive Sales"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/17.webp",
+            "category": "Solutions",
+            "alt": "Modern Image"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/15.webp",
+            "category": "Solutions",
+            "alt": "Modern Image"
+        },
+        {
+            "path": "assets/images/solutions-images/indoor-malls/16.webp",
+            "category": "Solutions",
+            "alt": "Modern Image"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grand_LED_1 wp100101.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grand_LED_indoor_2161.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/jewellery-showroom/18.webp",
+            "category": "Solutions",
+            "alt": "Jewellery Display"
+        },
+        {
+            "path": "assets/images/solutions-images/jewellery-showroom/14.webp",
+            "category": "Solutions",
+            "alt": "Gold Rate Display"
+        },
+        {
+            "path": "assets/images/solutions-images/jewellery-showroom/11.webp",
+            "category": "Solutions",
+            "alt": "Luxury Showroom"
+        },
+        {
+            "path": "assets/images/solutions-images/jewellery-showroom/16.webp",
+            "category": "Solutions",
+            "alt": "Stunning Clarity"
+        },
+        {
+            "path": "assets/images/solutions-images/jewellery-showroom/19.webp",
+            "category": "Solutions",
+            "alt": "Drive Footfall"
+        },
+        {
+            "path": "assets/images/solutions-images/jewellery-showroom/13.webp",
+            "category": "Solutions",
+            "alt": "Drive Footfall"
+        },
+        {
+            "path": "assets/images/solutions-images/jewellery-showroom/17.webp",
+            "category": "Solutions",
+            "alt": "Drive Footfall"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grandled_265313.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/led-video-wall-for-jewellery-showroom-1000x1000 (1).webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/led-salon-walls/22.webp",
+            "category": "Solutions",
+            "alt": "Salon Display"
+        },
+        {
+            "path": "assets/images/solutions-images/led-salon-walls/24.webp",
+            "category": "Solutions",
+            "alt": "Salon Promotions"
+        },
+        {
+            "path": "assets/images/solutions-images/led-salon-walls/11.webp",
+            "category": "Solutions",
+            "alt": "Salon Attention"
+        },
+        {
+            "path": "assets/images/solutions-images/led-salon-walls/23.webp",
+            "category": "Solutions",
+            "alt": "Color Accuracy"
+        },
+        {
+            "path": "assets/images/solutions-images/led-salon-walls/17.webp",
+            "category": "Solutions",
+            "alt": "Engage Clients"
+        },
+        {
+            "path": "assets/images/solutions-images/led-salon-walls/16.webp",
+            "category": "Solutions",
+            "alt": "Engage Clients"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grandled_110158.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grandled_145193.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/mobile-showroom/13.webp",
+            "category": "Solutions",
+            "alt": "Mobile Showroom Video Wall"
+        },
+        {
+            "path": "assets/images/solutions-images/mobile-showroom/10.webp",
+            "category": "Solutions",
+            "alt": "Scrolling LED Board"
+        },
+        {
+            "path": "assets/images/solutions-images/mobile-showroom/14.webp",
+            "category": "Solutions",
+            "alt": "Showroom Engagement"
+        },
+        {
+            "path": "assets/images/solutions-images/mobile-showroom/11.webp",
+            "category": "Solutions",
+            "alt": "Product Clarity"
+        },
+        {
+            "path": "assets/images/solutions-images/mobile-showroom/12.webp",
+            "category": "Solutions",
+            "alt": "Quick Updates"
+        },
+        {
+            "path": "assets/images/solutions-images/mobile-showroom/15.webp",
+            "category": "Solutions",
+            "alt": "Quick Updates"
+        },
+        {
+            "path": "assets/images/solutions-images/mobile-showroom/16.webp",
+            "category": "Solutions",
+            "alt": "Quick Updates"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grandled_053101.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/textile/10.webp",
+            "category": "Solutions",
+            "alt": "Textile Showroom"
+        },
+        {
+            "path": "assets/images/solutions-images/textile/12.webp",
+            "category": "Solutions",
+            "alt": "Textile Outdoor Promo"
+        },
+        {
+            "path": "assets/images/solutions-images/textile/11.webp",
+            "category": "Solutions",
+            "alt": "Store Front"
+        },
+        {
+            "path": "assets/images/solutions-images/textile/14.webp",
+            "category": "Solutions",
+            "alt": "True Color"
+        },
+        {
+            "path": "assets/images/solutions-images/textile/17.webp",
+            "category": "Solutions",
+            "alt": "Attract Customers"
+        },
+        {
+            "path": "assets/images/solutions-images/textile/13.webp",
+            "category": "Solutions",
+            "alt": "True Color"
+        },
+        {
+            "path": "assets/images/solutions-images/textile/16.webp",
+            "category": "Solutions",
+            "alt": "True Color"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grandled_313670.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/textile/Grandled_315362.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/church/33.webp",
+            "category": "Solutions",
+            "alt": "Worship LED Displays"
+        },
+        {
+            "path": "assets/images/solutions-images/church/11.webp",
+            "category": "Solutions",
+            "alt": "Church Interior Worship"
+        },
+        {
+            "path": "assets/images/solutions-images/church/13.webp",
+            "category": "Solutions",
+            "alt": "Worship Connectivity"
+        },
+        {
+            "path": "assets/images/solutions-images/church/12.webp",
+            "category": "Solutions",
+            "alt": "Church Stage Design"
+        },
+        {
+            "path": "assets/images/solutions-images/church/30.webp",
+            "category": "Solutions",
+            "alt": "Perfect Legibility"
+        },
+        {
+            "path": "assets/images/solutions-images/church/16.webp",
+            "category": "Solutions",
+            "alt": "Immersive Atmosphere"
+        },
+        {
+            "path": "assets/images/solutions-images/church/15.webp",
+            "category": "Solutions",
+            "alt": "Immersive Atmosphere"
+        },
+        {
+            "path": "assets/images/solutions-images/church/31.webp",
+            "category": "Solutions",
+            "alt": "Immersive Atmosphere"
+        },
+        {
+            "path": "assets/images/products-images/vehicles/solutions-images/church/Grandled_158246.webp",
+            "category": "Solutions",
+            "alt": "Workspace 1"
+        },
+        {
+            "path": "assets/images/solutions-images/church/32.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/church/Grandled_109 (2)219.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/church/Grandled_132231.webp",
+            "category": "Solutions",
+            "alt": "Workspace 4"
+        },
+        {
+            "path": "assets/images/solutions-images/church/29.webp",
+            "category": "Solutions",
+            "alt": "Temple Exterior Display"
+        },
+        {
+            "path": "assets/images/solutions-images/church/19.webp",
+            "category": "Solutions",
+            "alt": "Devotional Content"
+        },
+        {
+            "path": "assets/images/solutions-images/church/20.webp",
+            "category": "Solutions",
+            "alt": "Festival Highlights"
+        },
+        {
+            "path": "assets/images/solutions-images/church/21.webp",
+            "category": "Solutions",
+            "alt": "Sunlight Performance"
+        },
+        {
+            "path": "assets/images/solutions-images/church/22.webp",
+            "category": "Solutions",
+            "alt": "Engage Devotees"
+        },
+        {
+            "path": "assets/images/solutions-images/church/23.webp",
+            "category": "Solutions",
+            "alt": "Engage Devotees"
+        },
+        {
+            "path": "assets/images/solutions-images/church/24.webp",
+            "category": "Solutions",
+            "alt": "Engage Devotees"
+        },
+        {
+            "path": "assets/images/solutions-images/temple/og1.webp",
+            "category": "Solutions",
+            "alt": "Workspace 2"
+        },
+        {
+            "path": "assets/images/solutions-images/temple/Grandled_201249.webp",
+            "category": "Solutions",
+            "alt": "Workspace 3"
+        },
+        {
+            "path": "assets/images/solutions-images/church/25.webp",
+            "category": "Solutions",
+            "alt": "Temple Exterior Display"
+        },
+        {
+            "path": "assets/images/solutions-images/church/26.webp",
+            "category": "Solutions",
+            "alt": "Devotional Content"
+        },
+        {
+            "path": "assets/images/solutions-images/church/27.webp",
+            "category": "Solutions",
+            "alt": "Festival Highlights"
+        },
+        {
+            "path": "blogs/images/banner/blog-2-banner.webp",
+            "category": "Blogs",
+            "alt": "Digital LED Billboard display abstract"
+        },
+        {
+            "path": "blogs/images/inside-image/blog-2-inside.webp",
+            "category": "Blogs",
+            "alt": "Large Event Display Setup"
+        },
+        {
+            "path": "blogs/images/banner/blog-1-banner.webp",
+            "category": "Blogs",
+            "alt": "LED Video Walls transforming spaces"
+        },
+        {
+            "path": "blogs/images/inside-image/blog-1-inside.webp",
+            "category": "Blogs",
+            "alt": "Corporate LED Video Wall Installation"
+        },
+        {
+            "path": "assets/images/Logos/LED Video Walls (4).webp",
+            "category": "Downloads",
+            "alt": ""
+        },
+        {
+            "path": "assets/images/Logos/LED Video Walls (2).webp",
+            "category": "Downloads",
+            "alt": ""
+        },
+        {
+            "path": "assets/images/Logos/LED Video Walls (3).webp",
+            "category": "Downloads",
+            "alt": ""
+        }
+    ],
+    "settings": {
+        "public_phone": "+918825521101",
+        "public_email": "info@finedots.in"
+    },
+    "warnings": [
+        "solutions/highways-traffic.php card description on solutions.php looks like a placeholder: \"Highways & Traffic .\"."
+    ]
+}

@@ -51,6 +51,17 @@ RewriteCond %{REQUEST_FILENAME}\.php -f
 RewriteRule ^(.*)$ $1.php [L]
 RewriteCond %{REQUEST_FILENAME}\.html -f
 RewriteRule ^(.*)$ $1.html [L]
+
+# ----------------------------------------------------------------------
+# 5b. FineDots CMS. The sitemap is built from published content, and
+#     /products|solutions|blogs/<slug> URLs that have no written page
+#     (pages created or renamed in the CMS, 301/410 entries) go to
+#     cms-page.php. Written pages are matched by the rules above first.
+# ----------------------------------------------------------------------
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php !-f
+RewriteRule ^(products|solutions|blogs)/([A-Za-z0-9-]+)$ cms-page.php?fdc_dir=$1&fdc_slug=$2 [L,QSA]
  
 # ----------------------------------------------------------------------
 # 6. Block direct public access to sensitive directories & files

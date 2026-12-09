@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/cms.php";
 // Compute path prefix based on file existence to ensure proper linking regardless of page location or hosting directory
 $path_prefix = '';
 if (file_exists('index.php')) {
@@ -131,12 +132,9 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                         <?php echo getNavIndicator('products.php', 'products'); ?>
                     </a>
                     <div class="nav-dropdown-menu">
-                        <a href="<?php echo $path_prefix; ?>products/3d-video-walls.php" class="<?php echo getDropdownItemClasses('3d-video-walls.php'); ?>">3D Video Walls</a>
-                        <a href="<?php echo $path_prefix; ?>products/indoor-video-walls.php" class="<?php echo getDropdownItemClasses('indoor-video-walls.php'); ?>">Indoor Video Walls</a>
-                        <a href="<?php echo $path_prefix; ?>products/industrial-displays.php" class="<?php echo getDropdownItemClasses('industrial-displays.php'); ?>">Industrial Displays</a>
-                        <a href="<?php echo $path_prefix; ?>products/outdoor-video-walls.php" class="<?php echo getDropdownItemClasses('outdoor-video-walls.php'); ?>">Outdoor Video Walls</a>
-                        <a href="<?php echo $path_prefix; ?>products/creative-displays.php" class="<?php echo getDropdownItemClasses('creative-displays.php'); ?>">Creative Displays</a>
-                        <a href="<?php echo $path_prefix; ?>products/vehicle-advertising-displays.php" class="<?php echo getDropdownItemClasses('vehicle-advertising-displays.php'); ?>">Vehicle Advertising Displays</a>
+<?php foreach (fdc_nav('product', [['3d-video-walls', '3D Video Walls'], ['indoor-video-walls', 'Indoor Video Walls'], ['industrial-displays', 'Industrial Displays'], ['outdoor-video-walls', 'Outdoor Video Walls'], ['creative-displays', 'Creative Displays'], ['vehicle-advertising-displays', 'Vehicle Advertising Displays']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                        <a href="<?php echo $fdcHref; ?>" class="<?php echo getDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
+<?php endforeach; ?>
                         <div class="border-t border-brand-light/20 my-1"></div>
                         <a href="<?php echo $path_prefix; ?>products.php" class="nav-dropdown-item text-brand-red flex items-center gap-1">View All Products <i class="ph-bold ph-arrow-right"></i></a>
                     </div>
@@ -149,15 +147,9 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                         <?php echo getNavIndicator('solutions.php', 'solutions'); ?>
                     </a>
                     <div class="nav-dropdown-menu">
-                        <a href="<?php echo $path_prefix; ?>solutions/advertising-solutions.php" class="<?php echo getDropdownItemClasses('advertising-solutions.php'); ?>">Advertising</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/bus-solutions.php" class="<?php echo getDropdownItemClasses('bus-solutions.php'); ?>">Bus Solutions</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/educational-institution.php" class="<?php echo getDropdownItemClasses('educational-institution.php'); ?>">Educational Institutions</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/hospitals-video-walls.php" class="<?php echo getDropdownItemClasses('hospitals-video-walls.php'); ?>">Hospitals Video Walls</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/highways-traffic.php" class="<?php echo getDropdownItemClasses('highways-traffic.php'); ?>">Highways & Traffic Solutions</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/retail-solutions.php" class="<?php echo getDropdownItemClasses('retail-solutions.php'); ?>">Retail</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/restaurants-pubs.php" class="<?php echo getDropdownItemClasses('restaurants-pubs.php'); ?>">Restaurants & Pubs</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/media-entertainment.php" class="<?php echo getDropdownItemClasses('media-entertainment.php'); ?>">Media & Entertainment</a>
-                        <a href="<?php echo $path_prefix; ?>solutions/worship-solutions.php" class="<?php echo getDropdownItemClasses('worship-solutions.php'); ?>">Worship</a>
+<?php foreach (fdc_nav('solution', [['advertising-solutions', 'Advertising'], ['bus-solutions', 'Bus Solutions'], ['educational-institution', 'Educational Institutions'], ['hospitals-video-walls', 'Hospitals Video Walls'], ['highways-traffic', 'Highways & Traffic Solutions'], ['retail-solutions', 'Retail'], ['restaurants-pubs', 'Restaurants & Pubs'], ['media-entertainment', 'Media & Entertainment'], ['worship-solutions', 'Worship']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                        <a href="<?php echo $fdcHref; ?>" class="<?php echo getDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
+<?php endforeach; ?>
                         <div class="border-t border-brand-light/20 my-1"></div>
                         <a href="<?php echo $path_prefix; ?>solutions.php" class="nav-dropdown-item text-brand-red flex items-center gap-1">View All Solutions <i class="ph-bold ph-arrow-right"></i></a>
                     </div>
@@ -201,12 +193,9 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                     Products <i class="ph-bold ph-caret-down text-lg transition-transform duration-300 <?php echo ($current_dir === 'products') ? 'rotate-180' : ''; ?>"></i>
                 </button>
                 <div id="mobile-products-menu" class="<?php echo ($current_dir === 'products') ? 'flex' : 'hidden'; ?> flex-col gap-3 pt-4 px-2 items-center">
-                    <a href="<?php echo $path_prefix; ?>products/indoor-video-walls.php" class="<?php echo getMobileDropdownItemClasses('indoor-video-walls.php'); ?>">Indoor Video Walls</a>
-                    <a href="<?php echo $path_prefix; ?>products/outdoor-video-walls.php" class="<?php echo getMobileDropdownItemClasses('outdoor-video-walls.php'); ?>">Outdoor Video Walls</a>
-                    <a href="<?php echo $path_prefix; ?>products/creative-displays.php" class="<?php echo getMobileDropdownItemClasses('creative-displays.php'); ?>">Creative Displays</a>
-                    <a href="<?php echo $path_prefix; ?>products/vehicle-advertising-displays.php" class="<?php echo getMobileDropdownItemClasses('vehicle-advertising-displays.php'); ?>">Vehicle Advertising Displays</a>
-                    <a href="<?php echo $path_prefix; ?>products/3d-video-walls.php" class="<?php echo getMobileDropdownItemClasses('3d-video-walls.php'); ?>">3D Video Walls</a>
-                    <a href="<?php echo $path_prefix; ?>products/industrial-displays.php" class="<?php echo getMobileDropdownItemClasses('industrial-displays.php'); ?>">Industrial Displays</a>
+<?php foreach (fdc_nav('product', [['indoor-video-walls', 'Indoor Video Walls'], ['outdoor-video-walls', 'Outdoor Video Walls'], ['creative-displays', 'Creative Displays'], ['vehicle-advertising-displays', 'Vehicle Advertising Displays'], ['3d-video-walls', '3D Video Walls'], ['industrial-displays', 'Industrial Displays']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                    <a href="<?php echo $fdcHref; ?>" class="<?php echo getMobileDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
+<?php endforeach; ?>
                     <div class="border-t border-brand-light/20 w-1/2 my-1"></div>
                     <a href="<?php echo $path_prefix; ?>products.php" class="mobile-link text-base font-bold text-brand-red flex items-center justify-center gap-1">View All Products <i class="ph-bold ph-arrow-right"></i></a>
                 </div>
@@ -218,15 +207,9 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                     Solutions <i class="ph-bold ph-caret-down text-lg transition-transform duration-300 <?php echo ($current_dir === 'solutions') ? 'rotate-180' : ''; ?>"></i>
                 </button>
                 <div id="mobile-solutions-menu" class="<?php echo ($current_dir === 'solutions') ? 'flex' : 'hidden'; ?> flex-col gap-3 pt-4 px-2 items-center">
-                    <a href="<?php echo $path_prefix; ?>solutions/advertising-solutions.php" class="<?php echo getMobileDropdownItemClasses('advertising-solutions.php'); ?>">Advertising</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/bus-solutions.php" class="<?php echo getMobileDropdownItemClasses('bus-solutions.php'); ?>">Bus Solutions</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/educational-institution.php" class="<?php echo getMobileDropdownItemClasses('educational-institution.php'); ?>">Educational Institutions</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/hospitals-video-walls.php" class="<?php echo getMobileDropdownItemClasses('hospitals-video-walls.php'); ?>">Hospitals Video Walls</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/highways-traffic.php" class="<?php echo getMobileDropdownItemClasses('highways-traffic.php'); ?>">Highways & Traffic Solutions</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/retail-solutions.php" class="<?php echo getMobileDropdownItemClasses('retail-solutions.php'); ?>">Retail</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/restaurants-pubs.php" class="<?php echo getMobileDropdownItemClasses('restaurants-pubs.php'); ?>">Restaurants & Pubs</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/media-entertainment.php" class="<?php echo getMobileDropdownItemClasses('media-entertainment.php'); ?>">Media & Entertainment</a>
-                    <a href="<?php echo $path_prefix; ?>solutions/worship-solutions.php" class="<?php echo getMobileDropdownItemClasses('worship-solutions.php'); ?>">Worship</a>
+<?php foreach (fdc_nav('solution', [['advertising-solutions', 'Advertising'], ['bus-solutions', 'Bus Solutions'], ['educational-institution', 'Educational Institutions'], ['hospitals-video-walls', 'Hospitals Video Walls'], ['highways-traffic', 'Highways & Traffic Solutions'], ['retail-solutions', 'Retail'], ['restaurants-pubs', 'Restaurants & Pubs'], ['media-entertainment', 'Media & Entertainment'], ['worship-solutions', 'Worship']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                    <a href="<?php echo $fdcHref; ?>" class="<?php echo getMobileDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
+<?php endforeach; ?>
                     <div class="border-t border-brand-light/20 w-1/2 my-1"></div>
                     <a href="<?php echo $path_prefix; ?>solutions.php" class="mobile-link text-base font-bold text-brand-red flex items-center justify-center gap-1">View All Solutions <i class="ph-bold ph-arrow-right"></i></a>
                 </div>

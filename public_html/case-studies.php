@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/cms.php'; ?>
 <?php
 ?>
 <!DOCTYPE html>
@@ -265,7 +266,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </span>
                 </div>
 
-                <a href="blogs/transforming-spaces-with-led-video-walls-the-future-of-visual-communication.php" class="bg-white rounded-[2rem] border border-brand-light/30 shadow-glass hover-card-depth overflow-hidden flex flex-col lg:flex-row group reveal-up cursor-pointer">
+                <?php if (fdc_visible('blog', 'transforming-spaces-with-led-video-walls-the-future-of-visual-communication')): ?><a href="<?= fdc_href('blog', 'transforming-spaces-with-led-video-walls-the-future-of-visual-communication', 'blogs/transforming-spaces-with-led-video-walls-the-future-of-visual-communication.php') ?>" class="bg-white rounded-[2rem] border border-brand-light/30 shadow-glass hover-card-depth overflow-hidden flex flex-col lg:flex-row group reveal-up cursor-pointer">
                     <!-- Featured Image Area -->
                     <div class="w-full lg:w-[55%] relative h-[300px] sm:h-[400px] lg:h-auto overflow-hidden bg-brand-dark">
                         <img loading="lazy" decoding="async" 
@@ -303,7 +304,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             Read Full Case Study <i class="ph-bold ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
                         </span>
                     </div>
-                </a>
+                </a><?php endif; ?>
+
 
             </div>
         </section>
@@ -317,7 +319,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
                     
                     <!-- Standard Card 1 -->
-                    <a href="blogs/how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces.php" class="bg-brand-surface rounded-[2rem] border border-brand-light/30 overflow-hidden hover-card-depth group reveal-up cursor-pointer flex flex-col">
+                    <?php if (fdc_visible('blog', 'how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces')): ?><a href="<?= fdc_href('blog', 'how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces', 'blogs/how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces.php') ?>" class="bg-brand-surface rounded-[2rem] border border-brand-light/30 overflow-hidden hover-card-depth group reveal-up cursor-pointer flex flex-col">
                         <div class="relative h-[240px] overflow-hidden bg-brand-dark shrink-0">
                             <img loading="lazy" decoding="async" src="blogs/images/banner/blog-2-banner.webp" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90" alt="Study 1" onerror="this.src='https://placehold.co/600x400/222/555?text=Study'">
                             <div class="absolute top-4 left-4">
@@ -337,7 +339,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                 Read Story <i class="ph-bold ph-arrow-right group-hover/link:translate-x-1 transition-transform"></i>
                             </span>
                         </div>
-                    </a>
+                    </a><?php endif; ?>
+
                 </div>
             </div>
         </section>
@@ -583,12 +586,12 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <div class="col-span-1 md:col-span-1 lg:col-span-1">
                     <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Products</h4>
                     <ul class="space-y-3">
-                        <li><a href="products/outdoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Outdoor Video Walls</a></li>
-                        <li><a href="products/indoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Indoor Video Walls</a></li>
-                        <li><a href="products/vehicle-advertising-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Vehicle Advertising</a></li>
-                        <li><a href="products/3d-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">3D Video Walls</a></li>
-                        <li><a href="products/creative-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Creative Displays</a></li>
-                        <li><a href="products/industrial-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Industrial Displays</a></li>
+                        <li><a href="<?= fdc_href('product', 'outdoor-video-walls', 'products/outdoor-video-walls.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Outdoor Video Walls</a></li>
+                        <li><a href="<?= fdc_href('product', 'indoor-video-walls', 'products/indoor-video-walls.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Indoor Video Walls</a></li>
+                        <li><a href="<?= fdc_href('product', 'vehicle-advertising-displays', 'products/vehicle-advertising-displays.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Vehicle Advertising</a></li>
+                        <li><a href="<?= fdc_href('product', '3d-video-walls', 'products/3d-video-walls.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">3D Video Walls</a></li>
+                        <li><a href="<?= fdc_href('product', 'creative-displays', 'products/creative-displays.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Creative Displays</a></li>
+                        <li><a href="<?= fdc_href('product', 'industrial-displays', 'products/industrial-displays.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Industrial Displays</a></li>
                         <li><a href="products.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Products</a></li>
                     </ul>
                 </div>
@@ -597,11 +600,11 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <div class="col-span-1 md:col-span-1 lg:col-span-1">
                     <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Solutions</h4>
                     <ul class="space-y-3">
-                        <li><a href="solutions/advertising-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Advertising</a></li>
-                        <li><a href="solutions/schools-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Education</a></li>
-                        <li><a href="solutions/retail-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Retail</a></li>
-                        <li><a href="solutions/worship-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Worship</a></li>
-                        <li><a href="solutions/theatre-lobby-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Entertainment</a></li>
+                        <li><a href="<?= fdc_href('solution', 'advertising-solutions', 'solutions/advertising-solutions.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Advertising</a></li>
+                        <li><a href="<?= fdc_href('solution', 'schools-solutions', 'solutions/schools-solutions.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Education</a></li>
+                        <li><a href="<?= fdc_href('solution', 'retail-solutions', 'solutions/retail-solutions.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Retail</a></li>
+                        <li><a href="<?= fdc_href('solution', 'worship-solutions', 'solutions/worship-solutions.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Worship</a></li>
+                        <li><a href="<?= fdc_href('solution', 'theatre-lobby-displays', 'solutions/theatre-lobby-displays.php', '') ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Entertainment</a></li>
                         <li><a href="solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Solutions</a></li>
                     </ul>
                 </div>
