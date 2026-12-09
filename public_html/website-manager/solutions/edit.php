@@ -1,77 +1,47 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
-cms_require_login();
+[$t, $row, $d, $ro] = editor_load('solution');
+editor_open('solution', $row, $d, $ro, ['sec-basic' => 'Basic details', 'sec-media' => 'Images', 'sec-content' => 'Page content', 'sec-lists' => 'Applications & benefits', 'sec-cases' => 'Case studies', 'sec-related' => 'Related products', 'sec-cta' => 'CTA', 'sec-seo' => 'SEO']);
 
-$isNew = q('new') === '1';
-$id = (int) q('id', '1');
-$sol = null;
-foreach (demo_solutions() as $s) {
-    if ($s['id'] === $id) {
-        $sol = $s;
-    }
+echo section_card('Basic details',
+    field('Solution name', 'title', dv($d, 'title'), ['required' => true, 'max' => 200, 'attrs' => ' data-slug-source'])
+    . field('Category', 'category_id', dv($d, 'category_id'), ['type' => 'select', 'options' => category_options('solution'), 'keyed' => true])
+    . field('Page heading', 'heading', dv($d, 'heading'), ['required' => true, 'max' => 200])
+    . field('Subheading', 'subheading', dv($d, 'subheading'), ['max' => 200])
+    . field('Short description', 'short_description', dv($d, 'short_description'), ['type' => 'textarea', 'rows' => 2, 'wide' => true, 'counter' => 200, 'help' => 'Used on the Solutions page card.'])
+, '', 'sec-basic');
+
+echo section_card('Images',
+    media_field('Hero image', 'hero_image', dv($d, 'hero_image'), 'Recommended 1920 × 1080 px WebP.', 'image/*', 'Solutions')
+    . media_field('Background image', 'background_image', dv($d, 'background_image'), 'Optional section background.', 'image/*', 'Solutions')
+    . gallery_field('Installation images', 'installation_images', (array) ($d['installation_images'] ?? []))
+    . gallery_field('Gallery', 'gallery', (array) ($d['gallery'] ?? []))
+, 'Use WebP where possible. Original aspect ratios are preserved.', 'sec-media');
+
+echo '<section class="card form-section" id="sec-content"><header class="card-h"><div><h2>Page content</h2><p>Detailed description.</p></div></header><div class="card-b">'
+    . rich_editor('detailed_description', dv($d, 'detailed_description')) . '</div></section>';
+
+echo section_card('Applications, benefits & features',
+    repeater('applications', 'Industry applications', [['text', 'Application', 'e.g. Shopping mall atriums']], (array) ($d['applications'] ?? []), 'Add application')
+    . repeater('benefits', 'Benefits', [['title', 'Title', 'e.g. Higher footfall'], ['text', 'Description', 'Short explanation']], (array) ($d['benefits'] ?? []), 'Add benefit')
+    . repeater('features', 'Features', [['text', 'Feature', 'e.g. Remote content scheduling']], (array) ($d['features'] ?? []), 'Add feature')
+, '', 'sec-lists');
+
+echo section_card('Case studies',
+    repeater('case_studies', 'Case studies', [['title', 'Title', 'e.g. Temple LED wall, Madurai'], ['location', 'Location', 'City'], ['url', 'Link', '/case-studies#…']], (array) ($d['case_studies'] ?? []), 'Add case study')
+, 'Optional links to case studies.', 'sec-cases');
+
+$related = array_map('intval', (array) ($d['related_products'] ?? []));
+$opts = '';
+foreach (content_list('product') as $p) {
+    $opts .= '<label class="switch"><input type="checkbox" name="related_products[]" value="' . (int) $p['id'] . '"' . (in_array((int) $p['id'], $related, true) ? ' checked' : '') . '><span class="track"></span>' . e($p['title']) . ($p['status'] !== 'published' ? ' <span class="muted small">(' . e($p['status']) . ')</span>' : '') . '</label>';
 }
-if ($isNew || !$sol) {
-    $sol = ['id' => 0, 'name' => '', 'category' => 'Advertising', 'url' => '', 'thumb' => '', 'status' => 'draft', 'order' => count(demo_solutions()) + 1, 'updated' => '', 'by' => '—'];
-    $isNew = true;
-}
-$cats = array_values(array_unique(array_column(demo_solutions(), 'category')));
-$slug = $sol['url'] !== '' ? basename($sol['url']) : '';
-$folder = $sol['thumb'] !== '' ? dirname($sol['thumb']) : '';
+echo section_card('Related products', '<div class="field field-wide"><div class="stack" style="gap:10px">' . ($opts ?: '<p class="muted small">No products yet.</p>') . '</div><small class="help">Only published products appear on the live page.</small></div>', 'Shown in the “related products” section of this solution.', 'sec-related');
 
-cms_header(['title' => $isNew ? 'Add solution' : 'Edit solution', 'section' => 'solutions', 'crumbs' => [['Solutions', url('solutions/index')], [$isNew ? 'New solution' : $sol['name'], null]]]);
-echo page_head($isNew ? 'Add solution' : $sol['name'], $isNew ? 'New solutions are saved as drafts until you publish them.' : 'Editing ' . $sol['url'],
-    $isNew ? '' : btn('View published page', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $sol['url'], 'external' => true]) . btn('Duplicate', ['icon' => 'copy', 'attrs' => demo_attr('Duplicate')]));
-echo demo_note('Demo form. Text content is imported from the live page in Phase 3. Nothing is saved in Phase 1.');
-echo section_nav(['sec-basic' => 'Basic details', 'sec-media' => 'Images', 'sec-content' => 'Page content', 'sec-lists' => 'Applications & benefits', 'sec-cases' => 'Case studies', 'sec-related' => 'Related products', 'sec-cta' => 'CTA', 'sec-seo' => 'SEO']);
+echo section_card('Call to action',
+    field('CTA text', 'cta_text', dv($d, 'cta_text', 'Get a Quote'), ['required' => true, 'max' => 60])
+    . field('CTA link', 'cta_url', dv($d, 'cta_url', '/contact'), ['required' => true])
+, '', 'sec-cta');
 
-$productOptions = '';
-foreach (demo_products() as $p) {
-    $productOptions .= '<label class="switch"><input type="checkbox" name="related[]" value="' . (int) $p['id'] . '"' . ($p['id'] <= 2 ? ' checked' : '') . '><span class="track"></span>' . e($p['name']) . '</label>';
-}
-?>
-<form class="editor editor-form" method="post" action="#" novalidate>
-  <?= csrf_field() ?>
-  <div class="editor-main">
-    <?= section_card('Basic details',
-        field('Solution name', 'name', $sol['name'], ['required' => true, 'attrs' => ' data-slug-source'])
-        . field('Category', 'category', $sol['category'], ['type' => 'select', 'options' => $cats, 'required' => true])
-        . field('Page heading', 'heading', $sol['name'], ['required' => true])
-        . field('Subheading', 'subheading', '')
-        . field('Short description', 'short_description', '', ['type' => 'textarea', 'rows' => 2, 'wide' => true, 'counter' => 200, 'help' => 'Used on the Solutions page card.'])
-        . field('Display order', 'display_order', (string) $sol['order'], ['type' => 'number', 'attrs' => ' min="1"'])
-    , '', 'sec-basic') ?>
-
-    <?= section_card('Images',
-        media_field('Hero image', $sol['thumb'])
-        . media_field('Background image', '')
-        . gallery_field('Installation images', $folder !== '' ? [$folder . '/1.webp', $folder . '/10.webp', $folder . '/11.webp'] : [])
-        . gallery_field('Gallery', [])
-    , 'Use WebP where possible. Original aspect ratios are preserved.', 'sec-media') ?>
-
-    <section class="card form-section" id="sec-content">
-      <header class="card-h"><div><h2>Page content</h2><p>Detailed description.</p></div></header>
-      <div class="card-b"><?= rich_editor('detailed_description', '<p></p>') ?></div>
-    </section>
-
-    <?= section_card('Applications, benefits & features',
-        repeater('rep-apps', 'Industry applications', [['application', 'Application', 'e.g. Shopping mall atriums']], [['']], 'Add application')
-        . repeater('rep-benefits', 'Benefits', [['benefit_title', 'Title', 'e.g. Higher footfall'], ['benefit_text', 'Description', 'Short explanation']], [['', '']], 'Add benefit')
-        . repeater('rep-features', 'Features', [['feature', 'Feature', 'e.g. Remote content scheduling']], [['']], 'Add feature')
-    , '', 'sec-lists') ?>
-
-    <?= section_card('Case studies',
-        repeater('rep-cases', 'Case studies', [['case_title', 'Title', 'e.g. Temple LED wall, Madurai'], ['case_location', 'Location', 'City'], ['case_url', 'Link', '/case-studies#…']], [['', '', '']], 'Add case study')
-    , 'Optional links to case studies.', 'sec-cases') ?>
-
-    <?= section_card('Related products', '<div class="field field-wide"><div class="stack" style="gap:10px">' . $productOptions . '</div><small class="help">Only published products appear on the live page.</small></div>', 'Shown in the “related products” section of this solution.', 'sec-related') ?>
-
-    <?= section_card('Call to action',
-        field('CTA text', 'cta_text', 'Get a Quote', ['required' => true])
-        . field('CTA link', 'cta_url', '/contact', ['required' => true])
-    , '', 'sec-cta') ?>
-
-    <?= seo_section($sol['name'] !== '' ? $sol['name'] . ' | FineDots Visual Technology' : '', '', $slug, '/solutions/') ?>
-  </div>
-  <?= editor_sidebar($sol['status'], $isNew ? '' : $sol['url'], $sol['updated'], $sol['by'], ['Solutions page', 'Solution detail page', 'Navbar Solutions dropdown', 'Footer Solutions links', 'Homepage solution sections', 'XML sitemap']) ?>
-</form>
-<?php cms_footer();
+echo seo_section($d, '/solutions/');
+editor_close('solution', $row);

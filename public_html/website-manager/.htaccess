@@ -30,9 +30,10 @@ DirectoryIndex index.php
     RewriteRule ^(.+)$ $1.php [L]
 </IfModule>
 
-# Uploaded files (Phase 2: storage/uploads) must never execute as code.
+# Defence in depth: nothing under assets/ may run as code. (CMS uploads live in
+# /uploads/cms/, which has its own .htaccess.)
 <FilesMatch "\.(phar|phtml|php[0-9]?|pl|py|cgi|sh)$">
-    <If "%{REQUEST_URI} =~ m#/website-manager/(assets|uploads)/#">
+    <If "%{REQUEST_URI} =~ m#/website-manager/assets/#">
         Require all denied
     </If>
 </FilesMatch>

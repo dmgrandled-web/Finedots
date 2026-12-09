@@ -3,17 +3,34 @@
 Management portal for finedots.in, served from `public_html/website-manager/`
 and reached at `https://finedots.in/website-manager`.
 
-## Status: Phase 1 — UI preview
+## Status: Phase 2 — sign-in, database and editing
 
-Phase 1 delivers the complete management interface with **clearly labelled demonstration data**.
+The portal now reads and writes its own `cms_*` tables. The public website does **not** read
+them yet (that is Phase 4), so nothing on finedots.in changes when content is edited here.
 
-* No database connection and no writes. Every "save", "publish", "delete" or "upload" shows a
-  "Demo mode … not saved" message.
-* No public website file was changed. The portal only reads existing images/PDFs for thumbnails.
-* Sign-in is a UI only: any email + password opens a demo session (CSRF-protected, separate
-  session cookie). Real authentication arrives in Phase 2.
-* The portal refuses to run (HTTP 503) on the live server unless `ui_preview` is enabled in the
-  private config, so uploading this folder cannot expose an open admin panel.
+* Real sign-in with `password_hash()`, rate limiting (5 failed attempts per account, 20 per IP,
+  per 15 minutes), idle timeout, "sign out everywhere", invitations and reset links.
+  No public registration and no default password: the first Super Admin is created once with
+  `setup.php` (token from the private config) or `tools/cms-create-admin.php` over SSH.
+* Roles: Super Admin, Marketing Admin, Content Editor, Viewer. Permissions are checked on the
+  server for every page and action; the permission matrix is editable by Super Admins.
+* Content lifecycle for products, solutions, blogs, downloads and testimonials: draft → publish →
+  hide → Recycle Bin → restore (stays unpublished) → permanent delete (Super Admin, typed
+  confirmation, dependency check, old URL recorded as 410). Edits to published items are saved as
+  drafts and never touch the live version until **Publish**. Every save is a revision that can be
+  restored as a draft. A changed slug records a 301 redirect for Phase 4.
+* Rich text is sanitised on the server with an allowlist (no scripts, event handlers,
+  `javascript:` links or iframes other than YouTube/Vimeo embeds).
+* Media Library: server-side type and content checks, double-extension block, random file names,
+  optional WebP conversion, usage check before delete, replace-in-place. Files go to
+  `public_html/uploads/cms/YYYY/MM/`, whose `.htaccess` stops anything there running as code.
+* Blog comments are moderated in the existing `blog_comments` table (rows only; its structure is
+  not changed). Visitor emails are shown to moderators only.
+* Activity log with filters and CSV export; settings saved to `cms_settings`; JSON export of all
+  CMS content. Integrations (GA4, Google Business Profile, Zoho) honestly show "Not connected".
+* The portal still answers HTTP 503 on the server until the private config sets `'enabled' => true`.
+
+Deployment steps: [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ### Screens
 
@@ -36,33 +53,37 @@ Phase 1 delivers the complete management interface with **clearly labelled demon
 | Global search, change password | `search.php`, `account/password.php` |
 
 Shared code lives in `includes/` (blocked from the web by `.htaccess`):
-`bootstrap.php` (security headers, session, CSRF, URL helpers), `layout.php` (sidebar, top bar,
-dialogs), `ui.php` (components), `icons.php` (inline SVG icons), `demo-data.php` (Phase 1 data).
+`bootstrap.php` (security headers, session, CSRF, URL helpers), `db.php` (PDO, credentials
+lookup), `auth.php` (sign-in, sessions, permissions), `content.php` (content types and
+lifecycle), `media.php` (uploads), `sanitize.php` (input cleaning, HTML allowlist),
+`activity.php`, `layout.php`, `ui.php`, `listing.php`, `editor.php`, `icons.php`.
+
+All state changes go through POST with a CSRF token: `action.php` (content), `media/action.php`,
+`users/action.php`, `settings/action.php`, `blogs/comments.php`, and the JSON endpoints
+`api/media-list.php` and `api/media-upload.php`. First-run and account pages: `setup.php`,
+`set-password.php`.
 
 Styles: edit `assets/css/cms.css`, then run `php tools/build-cms-assets.php` from the repository
 root to regenerate `cms.min.css`. JavaScript is one dependency-free file, `assets/js/cms.js`.
 Nothing from the portal is loaded by the public website.
 
-## Preview locally (VS Code)
+## Run locally with a development database
+
+Needs PHP 8.1+ with `pdo_mysql` and GD, and a local MySQL/MariaDB. Never point this at production.
 
 ```bash
-git pull
-git checkout claude/project-thread-71emnx
-cd public_html
-php -S 127.0.0.1:8000
+mysql -u root -e "CREATE DATABASE fd_cms_dev CHARACTER SET utf8mb4"
+mysql -u root fd_cms_dev < migrations/cms/20261209_01_cms_schema.mysql.sql
+
+export FD_DB_HOST=127.0.0.1 FD_DB_NAME=fd_cms_dev FD_DB_USER=root FD_DB_PASS=''
+# Optional sample content + one user per role (super, marketing, editor, viewer):
+FD_CMS_ENV=development FD_SEED_PASSWORD='choose-a-local-password' php tools/cms-dev-seed.php
+
+cd public_html && php -S 127.0.0.1:8000
 ```
 
-Open http://127.0.0.1:8000/website-manager/login.php and sign in with any email and password.
-
-## Preview on Hostinger (optional)
-
-1. Upload `public_html/website-manager/` to `public_html/website-manager/` on the server.
-2. Copy `docs/cms/finedots-cms.example.php` to the private folder **outside** `public_html`
-   as `private/finedots-cms.php` and set `'ui_preview' => true`.
-3. Review, then set it back to `false` (the portal returns 503 again).
-
-The folder's own `.htaccess` forces HTTPS, sends `noindex`, blocks `includes/`, and serves clean
-URLs. The root `.htaccess` does not need to change.
+Open http://127.0.0.1:8000/website-manager/login.php. Without the seed, create an admin with
+`php tools/cms-create-admin.php "Your Name" you@example.com`.
 
 ## Findings from the repository inspection
 
@@ -84,8 +105,6 @@ URLs. The root `.htaccess` does not need to change.
 
 ## Next phases
 
-2. Authentication and database: `cms_*` migrations, password hashing, rate limiting, roles,
-   CRUD APIs, revisions, activity log; tested against a development database.
 3. Content migration: import every product, solution, download, testimonial and local blog into
    the CMS tables, plus a content mapping document.
 4. Live integration: public templates read published content (with safe fallback), navigation

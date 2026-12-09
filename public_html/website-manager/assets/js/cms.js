@@ -19,7 +19,6 @@
     setTimeout(() => { t.classList.add('is-leaving'); setTimeout(() => t.remove(), 250); }, 4200);
   };
   window.cmsToast = toast;
-  const demoMsg = (action) => `Demo mode: “${action}” is not saved. Database actions arrive in Phase 2.`;
 
   /* ---------- Sidebar ---------- */
   if (localStorage.getItem('cms-sb') === 'collapsed') body.classList.add('sb-collapsed');
@@ -92,65 +91,118 @@
     }
   });
 
+  /* ---------- Server actions (shared POST form) ---------- */
+  const actionForm = $('#action-form');
+  const csrf = () => ($('#csrf-meta') || {}).content || '';
+  const postAction = (fields) => {
+    if (!actionForm) return;
+    $$('input[data-dyn]', actionForm).forEach(i => i.remove());
+    Object.entries(fields).forEach(([k, v]) => {
+      (Array.isArray(v) ? v : [v]).forEach(val => {
+        const i = document.createElement('input');
+        i.type = 'hidden'; i.dataset.dyn = '1';
+        i.name = Array.isArray(v) ? k + '[]' : k;
+        i.value = String(val);
+        actionForm.appendChild(i);
+      });
+    });
+    const ed = $('form.editor-form'); if (ed) ed.dataset.submitting = '1';
+    actionForm.submit();
+  };
+  const selectedIds = (type) => {
+    const bar = $(`[data-bulk-type="${type}"]`);
+    const table = bar ? document.getElementById(bar.closest('[data-bulk-for]').dataset.bulkFor) : null;
+    return table ? $$('tbody .check:checked', table).map(c => c.closest('tr').dataset.id).filter(Boolean) : [];
+  };
+  const runTrigger = (t) => {
+    if (t.dataset.post) { postAction(JSON.parse(t.dataset.post)); return; }
+    if (t.dataset.userDo) { const f = $('#user-form'); f.elements.do.value = t.dataset.userDo; f.elements.id.value = t.dataset.id; f.submit(); return; }
+    if (t.dataset.comment) { const f = $('#comment-form'); f.elements.do.value = t.dataset.comment; f.elements.id.value = t.dataset.id; f.submit(); return; }
+    if (t.dataset.mediaDelete) { const f = $('#media-delete-form'); f.elements.id.value = t.dataset.mediaDelete; f.submit(); return; }
+    if (t.dataset.bulk) { postAction({ do: 'bulk', bulk: t.dataset.bulk, type: t.dataset.bulkType, ids: selectedIds(t.dataset.bulkType) }); return; }
+    if (t.form) {
+      if (t.name) { const h = document.createElement('input'); h.type = 'hidden'; h.name = t.name; h.value = t.value; t.form.appendChild(h); }
+      syncRte(t.form);
+      t.form.dataset.submitting = '1';
+      t.form.submit();
+    }
+  };
+
   /* ---------- Confirm dialogs ---------- */
   const confirmModal = $('#modal-confirm');
-  let confirmAction = '';
+  let pending = null;
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-confirm]');
     if (!t || !confirmModal) return;
     e.preventDefault();
-    const kind = t.dataset.confirm;
-    const permanent = kind === 'permanent';
+    e.stopPropagation();
+    const permanent = t.dataset.confirm === 'permanent';
     $('#confirm-title').textContent = t.dataset.confirmTitle || (permanent ? 'Permanently delete this item?' : 'Move to Recycle Bin?');
     $('#confirm-body').textContent = t.dataset.confirmBody || (permanent
-      ? 'This cannot be undone. Related records and shared media are checked first; files still used elsewhere are kept. An audit entry is preserved.'
-      : 'The item will be removed from the public website, navigation and sitemap. You can restore it from the Recycle Bin.');
-    const typeBox = $('.confirm-type', confirmModal);
+      ? 'This cannot be undone. The item and its version history are removed, the old URL returns “410 Gone”, and its media files stay in the Media Library. An audit entry is kept.'
+      : 'The item will be removed from the public website. You can restore it from the Recycle Bin; restored items stay unpublished until you publish them again.');
     const input = $('#confirm-input');
     const ok = $('#confirm-ok');
-    typeBox.hidden = !permanent;
+    $('.confirm-type', confirmModal).hidden = !permanent;
     input.value = '';
     ok.textContent = t.dataset.confirmOk || (permanent ? 'Delete permanently' : 'Move to Recycle Bin');
     ok.disabled = permanent;
-    confirmAction = ok.textContent;
+    pending = t;
     openModal('modal-confirm');
     if (permanent) input.focus();
-  });
+  }, true);
   if (confirmModal) {
     $('#confirm-input').addEventListener('input', (e) => { $('#confirm-ok').disabled = e.target.value.trim() !== 'DELETE'; });
-    $('#confirm-ok').addEventListener('click', () => { closeModal(confirmModal); toast(demoMsg(confirmAction)); });
-  }
-
-  /* ---------- Demo actions ---------- */
-  document.addEventListener('click', (e) => {
-    const d = e.target.closest('[data-demo]');
-    if (!d) return;
-    e.preventDefault();
-    toast(demoMsg(d.dataset.demo));
-  });
-
-  /* ---------- Publish validation (real client-side check; server validates in Phase 2) ---------- */
-  document.addEventListener('click', (e) => {
-    const p = e.target.closest('[data-validate-publish]');
-    if (!p) return;
-    e.preventDefault();
-    const form = p.closest('form') || $('form.editor-form');
-    if (!form) return;
-    let firstBad = null;
-    $$('[required]', form).forEach(el => {
-      const bad = !String(el.value || '').trim();
-      el.classList.toggle('is-invalid', bad);
-      if (bad && !firstBad) firstBad = el;
+    $('#confirm-ok').addEventListener('click', () => {
+      const t = pending; pending = null;
+      closeModal(confirmModal);
+      if (!t) return;
+      if (t.dataset.bulk && !selectedIds(t.dataset.bulkType).length) { toast('Select at least one item.', 'error'); return; }
+      if (t.dataset.confirm === 'permanent') {
+        if (t.dataset.post) postAction(Object.assign(JSON.parse(t.dataset.post), { confirm: 'DELETE' }));
+        else if (t.dataset.bulk) postAction({ do: 'bulk', bulk: t.dataset.bulk, type: t.dataset.bulkType, ids: selectedIds(t.dataset.bulkType), confirm: 'DELETE' });
+        return;
+      }
+      runTrigger(t);
     });
-    if (firstBad) {
-      firstBad.focus();
-      firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      toast('Fill in the required fields before publishing.', 'error');
-      return;
-    }
-    toast(demoMsg('Publish changes'));
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-post], [data-bulk], [data-comment], [data-user-do]');
+    if (!t || t.dataset.confirm) return;
+    e.preventDefault();
+    if (t.dataset.bulk && !selectedIds(t.dataset.bulkType).length) { toast('Select at least one item.', 'error'); return; }
+    runTrigger(t);
   });
-  document.addEventListener('input', (e) => { if (e.target.classList.contains('is-invalid') && e.target.value.trim()) e.target.classList.remove('is-invalid'); });
+
+  /* ---------- Editor forms: copy rich text, validate before publish ---------- */
+  function syncRte(form) {
+    $$('.rte', form).forEach(rte => {
+      const store = rte.nextElementSibling;
+      if (store && store.matches('[data-rte-store]')) store.value = $('.rte-body', rte).innerHTML;
+    });
+  }
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    syncRte(form);
+    const sub = e.submitter;
+    if (sub && sub.hasAttribute('data-validate-publish')) {
+      let firstBad = null;
+      $$('[required]', form).forEach(el => {
+        const bad = !String(el.value || '').trim();
+        el.classList.toggle('is-invalid', bad);
+        if (bad && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        e.preventDefault();
+        firstBad.focus();
+        firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        toast('Fill in the required fields before publishing.', 'error');
+        return;
+      }
+    }
+    form.dataset.submitting = '1';
+  });
+  document.addEventListener('input', (e) => { if (e.target.classList && e.target.classList.contains('is-invalid') && String(e.target.value || '').trim()) e.target.classList.remove('is-invalid'); });
 
   /* ---------- Tabs ---------- */
   $$('[data-tabs]').forEach(tabs => {
@@ -243,8 +295,14 @@
   $$('table[data-reorder] tbody').forEach(tb => {
     $$('tr', tb).forEach(tr => { tr.draggable = true; });
     sortable(tb, 'tr', () => {
+      const table = tb.closest('table');
       $$('tr', tb).forEach((tr, i) => { const c = tr.querySelector('[data-col="order"]'); if (c) c.textContent = i + 1; });
-      toast(demoMsg('Reorder'));
+      const fd = new FormData();
+      fd.append('_csrf', csrf()); fd.append('do', 'reorder'); fd.append('type', table.dataset.reorder);
+      $$('tr[data-id]', tb).forEach(tr => fd.append('ids[]', tr.dataset.id));
+      fetch(table.dataset.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then(r => r.json()).then(j => toast(j.ok ? 'Order saved.' : (j.error || 'Could not save the order.'), j.ok ? 'ok' : 'error'))
+        .catch(() => toast('Could not save the order. Reload and try again.', 'error'));
     });
   });
   $$('.rep-rows').forEach(r => sortable(r, '.rep-row'));
@@ -282,7 +340,7 @@
   }
   const serp = $('.serp');
   if (serp) {
-    const t = $('#f-seo_title'), d = $('#f-meta_description');
+    const t = $('#f-seo-title'), d = $('#f-meta-description');
     const pre = serp.querySelector('.serp-url').textContent.replace(/[^/]*$/, '');
     const upd = () => {
       if (t) serp.querySelector('.serp-title').textContent = t.value || 'Page title';
@@ -315,11 +373,23 @@
           arg = prompt('Link URL (https://…)');
           if (!arg || !/^(https?:\/\/|\/|mailto:)/i.test(arg)) { if (arg) toast('Use a full https:// link or a site path starting with /.', 'error'); return; }
         } else if (cmd === 'insertImage') {
-          openModal('modal-media-picker'); return;
+          const sel = window.getSelection();
+          const range = sel.rangeCount ? sel.getRangeAt(0) : null;
+          openPicker(false, (items) => {
+            const it = items[0];
+            if (!it || !it.image) { if (it) toast('Choose an image file.', 'error'); return; }
+            ed.focus();
+            if (range) { sel.removeAllRanges(); sel.addRange(range); }
+            const img = document.createElement('img'); img.src = it.url; img.alt = it.alt || '';
+            document.execCommand('insertHTML', false, img.outerHTML);
+          });
+          return;
         } else if (cmd === 'insertVideo') {
           const u = prompt('YouTube or Vimeo URL');
-          if (u) toast('Video embed placeholder inserted (demo).');
-          if (u) document.execCommand('insertHTML', false, '<p>[Video: ' + u.replace(/[<>"]/g, '') + ']</p>');
+          if (!u) return;
+          const emb = videoEmbed(u);
+          if (!emb) { toast('Only YouTube and Vimeo links can be embedded.', 'error'); return; }
+          document.execCommand('insertHTML', false, '<iframe src="' + emb + '" width="560" height="315" allowfullscreen></iframe><p></p>');
           return;
         } else if (cmd === 'insertTable') {
           document.execCommand('insertHTML', false, '<table><tbody><tr><th>Heading</th><th>Heading</th></tr><tr><td>Cell</td><td>Cell</td></tr></tbody></table><p></p>');
@@ -362,9 +432,107 @@
   };
   $$('[data-filter-grid]').forEach(i => i.addEventListener('input', () => filterGrid(i.dataset.filterGrid)));
   $$('[data-grid-filter]').forEach(s => s.addEventListener('change', () => filterGrid(s.dataset.gridFilter)));
+
+  /* ---------- Uploads ---------- */
+  const uploadFile = (file, category) => {
+    const fd = new FormData();
+    fd.append('_csrf', csrf()); fd.append('file', file); fd.append('category', category || 'General');
+    return fetch(body.dataset.uploadUrl, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      .then(r => r.json().catch(() => ({ ok: false, error: 'Upload failed (' + r.status + ').' })))
+      .catch(() => ({ ok: false, error: 'Upload failed. Check your connection.' }));
+  };
+  $$('.dropzone[data-upload-zone]').forEach(z => {
+    const input = $('input[type=file]', z);
+    const cat = () => (($('[data-upload-category]') || {}).value || 'General');
+    const send = (files) => {
+      if (!files || !files.length) return;
+      z.classList.add('uploading');
+      let ok = 0; const errs = [];
+      Array.from(files).reduce((p, f) => p.then(() => uploadFile(f, cat()).then(j => { if (j.ok) ok++; else errs.push(f.name + ': ' + (j.error || 'failed')); })), Promise.resolve())
+        .then(() => {
+          z.classList.remove('uploading');
+          errs.forEach(m => toast(m, 'error'));
+          if (ok) { toast(ok + ' file' + (ok === 1 ? '' : 's') + ' uploaded.', 'ok'); setTimeout(() => location.reload(), 700); }
+        });
+    };
+    ['dragenter', 'dragover'].forEach(ev => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.add('is-over'); }));
+    ['dragleave', 'drop'].forEach(ev => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.remove('is-over'); }));
+    z.addEventListener('drop', (e) => send(e.dataTransfer ? e.dataTransfer.files : null));
+    if (input) input.addEventListener('change', () => { send(input.files); input.value = ''; });
+  });
+
+  /* ---------- Media picker ---------- */
+  const picker = $('#modal-media-picker');
+  let pickerDone = null, pickerMulti = false, pickerLoaded = false;
+  const loadPicker = () => {
+    const grid = $('#picker-grid');
+    if (pickerLoaded || !grid) return;
+    fetch(grid.dataset.src, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      .then(r => r.json()).then(j => {
+        pickerLoaded = true;
+        grid.textContent = '';
+        if (!j.items || !j.items.length) { grid.innerHTML = '<p class="muted small">The Media Library is empty. Upload a file first.</p>'; return; }
+        j.items.forEach(it => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'media-tile'; b.dataset.pick = '';
+          b.dataset.name = ((it.title || '') + ' ' + it.path).toLowerCase();
+          b.dataset.item = JSON.stringify(it);
+          if (it.image) { const img = document.createElement('img'); img.src = it.url; img.alt = ''; img.loading = 'lazy'; b.appendChild(img); }
+          else { const s = document.createElement('span'); s.className = 'media-tile-icon'; s.textContent = (it.path.split('.').pop() || '').toUpperCase(); b.appendChild(s); }
+          const cap = document.createElement('span'); cap.className = 'media-tile-name'; cap.textContent = it.title || it.path.split('/').pop();
+          b.appendChild(cap);
+          grid.appendChild(b);
+        });
+      }).catch(() => { grid.innerHTML = '<p class="muted small">Could not load the Media Library.</p>'; });
+  };
+  const openPicker = (multi, done) => {
+    if (!picker) return;
+    pickerMulti = multi; pickerDone = done;
+    $$('#picker-grid .is-selected').forEach(x => x.classList.remove('is-selected'));
+    loadPicker();
+    openModal('modal-media-picker');
+  };
+  const markDirty = () => { const f = $('form.editor-form'); if (f) f.dispatchEvent(new Event('input', { bubbles: true })); };
+  const setMediaField = (wrap, it) => {
+    $('[data-media-input]', wrap).value = it ? it.path : '';
+    const pv = $('[data-media-preview]', wrap);
+    pv.textContent = '';
+    if (it && it.image) { const img = document.createElement('img'); img.src = it.url; img.alt = ''; pv.appendChild(img); }
+    else pv.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-' + (it ? 'file-text' : 'image') + '"/></svg>';
+    $('[data-media-path]', wrap).textContent = it ? (/^https?:/.test(it.path) ? it.path : '/' + it.path.replace(/^\//, '')) : 'No file selected';
+    markDirty();
+  };
+  const addGalleryItem = (gal, it) => {
+    const fig = document.createElement('figure'); fig.draggable = true;
+    const img = document.createElement('img'); img.src = it.url; img.alt = ''; img.loading = 'lazy';
+    const h = document.createElement('input'); h.type = 'hidden'; h.name = gal.dataset.gallery + '[]'; h.value = it.path;
+    const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'gallery-remove'; rm.dataset.repRemove = ''; rm.setAttribute('aria-label', 'Remove image');
+    rm.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-x"/></svg>';
+    fig.append(img, h, rm);
+    gal.insertBefore(fig, $('[data-gallery-add]', gal));
+    markDirty();
+  };
+  const videoEmbed = (u) => {
+    let m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+    if (m) return 'https://www.youtube.com/embed/' + m[1];
+    m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    return m ? 'https://player.vimeo.com/video/' + m[1] : '';
+  };
   document.addEventListener('click', (e) => {
     const p = e.target.closest('[data-pick]');
-    if (p) p.classList.toggle('is-selected');
+    if (p) {
+      if (!pickerMulti) $$('[data-pick].is-selected', p.parentNode).forEach(x => { if (x !== p) x.classList.remove('is-selected'); });
+      p.classList.toggle('is-selected');
+      return;
+    }
+    const ins = e.target.closest('[data-picker-insert]');
+    if (ins && picker) {
+      const items = $$('#picker-grid .is-selected').map(x => JSON.parse(x.dataset.item));
+      if (!items.length) { toast('Select a file first.', 'error'); return; }
+      closeModal(picker);
+      if (pickerDone) pickerDone(items);
+      return;
+    }
     const c = e.target.closest('[data-copy]');
     if (c) {
       const text = new URL(c.dataset.copy, location.origin).href;
@@ -372,17 +540,29 @@
         () => toast('File URL copied to clipboard.', 'ok'),
         () => toast(text)
       );
+      return;
+    }
+    const pick = e.target.closest('[data-media-pick]');
+    if (pick) { const w = pick.closest('[data-media-field]'); openPicker(false, (items) => setMediaField(w, items[0])); return; }
+    const clr = e.target.closest('[data-media-clear]');
+    if (clr) { setMediaField(clr.closest('[data-media-field]'), null); return; }
+    const ga = e.target.closest('[data-gallery-add]');
+    if (ga) {
+      const gal = ga.closest('[data-gallery]');
+      openPicker(true, (items) => items.forEach(it => { if (it.image) addGalleryItem(gal, it); else toast((it.title || it.path) + ' is not an image.', 'error'); }));
     }
   });
-  $$('.dropzone').forEach(z => {
-    ['dragenter', 'dragover'].forEach(ev => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.add('is-over'); }));
-    ['dragleave', 'drop'].forEach(ev => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.remove('is-over'); }));
-    z.addEventListener('drop', (e) => {
-      const n = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files.length : 0;
-      toast(demoMsg(`Upload ${n} file${n === 1 ? '' : 's'}`));
+  document.addEventListener('change', (e) => {
+    const inp = e.target.closest('[data-media-upload]');
+    if (!inp || !inp.files.length) return;
+    const w = inp.closest('[data-media-field]');
+    w.classList.add('uploading');
+    uploadFile(inp.files[0], inp.dataset.category).then(j => {
+      w.classList.remove('uploading');
+      inp.value = '';
+      if (j.ok) { setMediaField(w, j); pickerLoaded = false; toast('Uploaded to the Media Library.', 'ok'); }
+      else toast(j.error || 'Upload failed.', 'error');
     });
-    const input = $('input[type=file]', z);
-    if (input) input.addEventListener('change', () => { toast(demoMsg(`Upload ${input.files.length} file(s)`)); input.value = ''; });
   });
 
   /* ---------- Preview device switch ---------- */
@@ -395,18 +575,30 @@
     });
   });
 
-  /* ---------- Settings / generic forms: block real submission in Phase 1 ---------- */
-  $$('form[data-demo-form]').forEach(f => f.addEventListener('submit', (e) => { e.preventDefault(); toast(demoMsg(f.dataset.demoForm)); }));
-
   /* ---------- Unsaved changes guard on editors ---------- */
   const editorForm = $('form.editor-form');
   if (editorForm) {
     let dirty = false;
     editorForm.addEventListener('input', () => { dirty = true; });
+    editorForm.addEventListener('change', () => { dirty = true; });
     $$('.rte-body', editorForm).forEach(r => r.addEventListener('input', () => { dirty = true; }));
-    window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
-    editorForm.addEventListener('submit', (e) => { e.preventDefault(); });
+    window.addEventListener('beforeunload', (e) => {
+      if (dirty && !editorForm.dataset.submitting) { e.preventDefault(); e.returnValue = ''; }
+    });
   }
+
+  /* ---------- Auto-submit controls and file name labels (no inline handlers: CSP) ---------- */
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.matches && t.matches('[data-autosubmit]') && t.form) { t.form.submit(); return; }
+    if (t.matches && t.matches('[data-file-label]')) {
+      const s = t.closest('label') && t.closest('label').querySelector('strong');
+      if (s) s.textContent = t.files.length ? 'Selected: ' + t.files[0].name + ' (uploaded when you save)' : 'Choose a file to upload';
+    }
+  });
+
+  /* ---------- Auto-hide success messages ---------- */
+  $$('.flash.alert-ok').forEach(f => setTimeout(() => { f.style.transition = 'opacity .4s'; f.style.opacity = '0'; setTimeout(() => f.remove(), 450); }, 6000));
 })();
 
 /* Permissions role switcher */

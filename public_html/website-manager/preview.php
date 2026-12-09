@@ -11,7 +11,7 @@ $src = PHP_SAPI === 'cli-server' ? site_url(ltrim($page, '/') . ($page === '/' ?
 cms_header(['title' => 'Preview', 'section' => '', 'crumbs' => [['Preview', null], [$title, null]]]);
 ?>
 <div class="preview-bar">
-  <span class="draft-flag"><?= icon('eye') ?>Draft preview · not visible to the public</span>
+  <span class="draft-flag"><?= icon('eye') ?>Page preview · not visible to the public</span>
   <code><?= e($page) ?></code>
   <span class="grow"></span>
   <div class="seg" role="group" aria-label="Device">
@@ -20,9 +20,8 @@ cms_header(['title' => 'Preview', 'section' => '', 'crumbs' => [['Preview', null
     <button type="button" data-device="mobile"><?= icon('phone') ?>Mobile</button>
   </div>
   <?= btn('View published page', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $page, 'external' => true]) ?>
-  <?= btn('Publish changes', ['variant' => 'primary', 'icon' => 'send', 'attrs' => demo_attr('Publish changes')]) ?>
 </div>
-<?= demo_note('Phase 1 shows the current page from this server. From Phase 4 the same templates render your unsaved draft content here, behind your login and marked noindex.') ?>
+<?= note_box('This shows the current page from this server. From Phase 4 the website templates render unpublished draft content here, behind your login and marked noindex.') ?>
 <div class="preview-stage" data-device="desktop">
   <iframe class="preview-frame" src="<?= e($src) ?>" title="Page preview" loading="lazy"></iframe>
 </div>

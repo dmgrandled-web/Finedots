@@ -2,30 +2,52 @@
 require __DIR__ . '/includes/bootstrap.php';
 $user = cms_require_login();
 
-$counts = demo_status_counts();
-$stats = [
-    ['Products', count(demo_products()), 'box', 'products/index'],
-    ['Solutions', count(demo_solutions()), 'layers', 'solutions/index'],
-    ['Blogs', count(demo_blogs()), 'file-text', 'blogs/index'],
-    ['Downloads', count(demo_downloads()), 'download', 'downloads/index'],
-    ['Website reviews', count(demo_testimonials()), 'star', 'reviews/index'],
-    ['Published', $counts['published'], 'send', null],
-    ['Drafts', $counts['draft'], 'edit', null],
-    ['Hidden', $counts['hidden'], 'eye-off', null],
-];
-
+$totals = ['published' => 0, 'draft' => 0, 'hidden' => 0, 'changes' => 0];
+$stats = [];
 $recent = [];
-foreach (demo_products() as $p) { $recent[] = ['Product', $p['name'], $p['updated'], $p['by'], $p['status'], url('products/edit', ['id' => $p['id']])]; }
-foreach (demo_solutions() as $s) { $recent[] = ['Solution', $s['name'], $s['updated'], $s['by'], $s['status'], url('solutions/edit', ['id' => $s['id']])]; }
-foreach (demo_blogs() as $b) { if ($b['source'] === 'local') { $recent[] = ['Blog', $b['title'], $b['updated'], $b['author'], $b['status'], url('blogs/edit', ['id' => $b['id']])]; } }
-usort($recent, static fn($a, $b) => strcmp($b[2], $a[2]));
-$drafts = array_values(array_filter($recent, static fn($r) => $r[4] === 'draft'));
-$activityIcons = ['published' => 'send', 'edited' => 'edit', 'created' => 'plus', 'deleted' => 'trash', 'uploaded' => 'upload', 'login' => 'lock', 'hidden' => 'eye-off', 'restored' => 'restore', 'permissions' => 'shield'];
+$drafts = [];
+foreach (['product' => 'box', 'solution' => 'layers', 'blog' => 'file-text', 'download' => 'download', 'review' => 'star'] as $type => $ico) {
+    $t = content_type($type);
+    if (!can($t['module'], 'view')) {
+        continue;
+    }
+    $c = content_counts($type);
+    foreach ($totals as $k => $_) {
+        $totals[$k] += $c[$k];
+    }
+    $stats[] = [$type === 'review' ? 'Website testimonials' : $t['plural'], $c['all'], $ico, $t['module'] . '/index'];
+    foreach (db_all("SELECT c.id, c.title, c.status, c.updated_at, c.draft_data IS NOT NULL AS has_changes, u.name AS by_name FROM {$t['table']} c LEFT JOIN cms_users u ON u.id = c.updated_by WHERE c.status <> 'deleted' ORDER BY c.updated_at DESC LIMIT 6") as $r) {
+        $row = [$t['label'], $r['title'], $r['updated_at'], $r['by_name'] ?? '—', $r['status'], url($t['module'] . '/edit', ['id' => $r['id']]), (bool) $r['has_changes']];
+        $recent[] = $row;
+        if ($r['status'] === 'draft' || $r['has_changes']) {
+            $drafts[] = $row;
+        }
+    }
+}
+$stats[] = ['Published', $totals['published'], 'send', null];
+$stats[] = ['Drafts', $totals['draft'], 'edit', null];
+$stats[] = ['Hidden', $totals['hidden'], 'eye-off', null];
+usort($recent, static fn($a, $b) => strcmp((string) $b[2], (string) $a[2]));
+usort($drafts, static fn($a, $b) => strcmp((string) $b[2], (string) $a[2]));
+$activity = can('activity', 'view')
+    ? db_all('SELECT created_at, user_name, action, summary FROM cms_activity_log ORDER BY id DESC LIMIT 6')
+    : db_all('SELECT created_at, user_name, action, summary FROM cms_activity_log WHERE user_id = ? ORDER BY id DESC LIMIT 6', [$user['id']]);
+$pendingComments = cms_table_exists('blog_comments') && can('blogs', 'view') ? (int) db_val("SELECT COUNT(*) FROM blog_comments WHERE status = 'pending' AND parent_id IS NULL") : 0;
+$quick = array_filter([
+    can('products', 'create') ? [url('products/edit'), 'box', 'Add product'] : null,
+    can('solutions', 'create') ? [url('solutions/edit'), 'layers', 'Add solution'] : null,
+    can('blogs', 'create') ? [url('blogs/edit'), 'file-text', 'Create blog'] : null,
+    can('downloads', 'create') ? [url('downloads/edit'), 'upload', 'Add download'] : null,
+    can('reviews', 'create') ? [url('reviews/edit'), 'star', 'Add testimonial'] : null,
+    can('media', 'create') ? [url('media/index'), 'image', 'Upload media'] : null,
+]);
 
 cms_header(['title' => 'Dashboard', 'section' => 'dashboard', 'crumbs' => [['Dashboard', null]]]);
 $first = explode(' ', $user['name'])[0];
-echo page_head('Welcome back, ' . $first, 'Here is what is happening across finedots.in.', btn('View live website', ['icon' => 'external', 'href' => CMS_LIVE_SITE, 'external' => true]) . btn('Add product', ['variant' => 'primary', 'icon' => 'plus', 'href' => url('products/edit', ['new' => 1])]));
-echo demo_note('All counts, activity and statuses below are demonstration data. Live counts are read from the CMS database from Phase 2.');
+echo page_head('Welcome back, ' . $first, 'Here is what is happening across finedots.in.', btn('View live website', ['icon' => 'external', 'href' => CMS_LIVE_SITE, 'external' => true]) . (can('products', 'create') ? btn('Add product', ['variant' => 'primary', 'icon' => 'plus', 'href' => url('products/edit')]) : ''));
+if ($pendingComments) {
+    echo note_box($pendingComments . ' blog comment' . ($pendingComments === 1 ? ' is' : 's are') . ' waiting for moderation.', 'Comments:');
+}
 ?>
 <div class="stats">
   <?php foreach ($stats as [$label, $n, $ico, $href]): ?>
@@ -46,27 +68,24 @@ echo demo_note('All counts, activity and statuses below are demonstration data. 
     <section class="card">
       <header class="card-h"><h2>Quick actions</h2></header>
       <div class="card-b quick">
-        <a href="<?= e(url('products/edit', ['new' => 1])) ?>"><?= icon('box') ?>Add product</a>
-        <a href="<?= e(url('solutions/edit', ['new' => 1])) ?>"><?= icon('layers') ?>Add solution</a>
-        <a href="<?= e(url('blogs/edit', ['new' => 1])) ?>"><?= icon('file-text') ?>Create blog</a>
-        <a href="<?= e(url('downloads/edit', ['new' => 1])) ?>"><?= icon('upload') ?>Upload download</a>
-        <a href="<?= e(url('reviews/edit', ['new' => 1])) ?>"><?= icon('star') ?>Add testimonial</a>
+        <?php foreach ($quick as [$href, $ico, $label]): ?><a href="<?= e($href) ?>"><?= icon($ico) ?><?= e($label) ?></a><?php endforeach; ?>
         <a href="https://analytics.google.com/" target="_blank" rel="noopener"><?= icon('chart') ?>Open Google Analytics</a>
         <a href="<?= e(CMS_LIVE_SITE) ?>" target="_blank" rel="noopener"><?= icon('globe') ?>View live website</a>
       </div>
     </section>
 
     <section class="card">
-      <header class="card-h"><div><h2>Recently modified content</h2><p>Latest edits across all modules</p></div><?= btn('Activity log', ['size' => 'sm', 'variant' => 'ghost', 'href' => url('activity/index')]) ?></header>
+      <header class="card-h"><div><h2>Recently modified content</h2><p>Latest edits across all modules</p></div><?= can('activity', 'view') ? btn('Activity log', ['size' => 'sm', 'variant' => 'ghost', 'href' => url('activity/index')]) : '' ?></header>
       <div class="table-wrap">
         <table class="table table-cards">
           <thead><tr><th>Content</th><th>Type</th><th>Status</th><th>Updated</th><th>By</th></tr></thead>
           <tbody>
-          <?php foreach (array_slice($recent, 0, 6) as [$type, $name, $date, $by, $status, $href]): ?>
+          <?php if (!$recent): ?><tr class="empty-row"><td colspan="5">No content yet. Existing website content is imported in the content migration phase.</td></tr><?php endif; ?>
+          <?php foreach (array_slice($recent, 0, 6) as [$type, $name, $date, $by, $status, $href, $changes]): ?>
             <tr>
               <td><a class="cell-main" href="<?= e($href) ?>"><strong><?= e($name) ?></strong></a></td>
               <td data-label="Type"><span class="chip"><?= e($type) ?></span></td>
-              <td data-label="Status"><?= status_badge($status) ?></td>
+              <td data-label="Status"><?= status_badge($status, $changes && $status !== 'draft') ?></td>
               <td data-label="Updated" class="nowrap"><?= e(fmt_date($date)) ?></td>
               <td data-label="By"><?= e($by) ?></td>
             </tr>
@@ -90,28 +109,30 @@ echo demo_note('All counts, activity and statuses below are demonstration data. 
     <section class="card">
       <header class="card-h"><h2>Connection status</h2></header>
       <div class="status-list">
-        <div><span class="row"><?= icon('globe') ?>Website (finedots.in)</span><span class="conn conn-off">Not checked</span></div>
-        <div><span class="row"><?= icon('database') ?>CMS database</span><span class="conn conn-off">Not connected · Phase 2</span></div>
+        <div><span class="row"><?= icon('database') ?>CMS database</span><span class="conn conn-ok">Connected</span></div>
+        <div><span class="row"><?= icon('globe') ?>Website reads CMS content</span><span class="conn conn-off">Not yet · Phase 4</span></div>
         <div><span class="row"><?= icon('chart') ?>Google Analytics 4</span><span class="conn conn-off">Not connected</span></div>
-        <div><span class="row"><?= icon('file-text') ?>Zoho Sites blog feed</span><span class="conn conn-off">Not checked</span></div>
+        <div><span class="row"><?= icon('file-text') ?>Zoho Sites blog feed</span><span class="conn conn-off">Not connected · Phase 5</span></div>
       </div>
-      <div class="card-f small muted">Statuses are real checks from Phase 2 onwards. Nothing here is simulated as “connected”.</div>
+      <div class="card-f small muted">Only real, checked connections are shown as connected.</div>
     </section>
 
     <section class="card">
       <header class="card-h"><h2>Drafts awaiting publication</h2><span class="chip"><?= count($drafts) ?></span></header>
       <ul class="list">
-        <?php foreach ($drafts as [$type, $name, $date, $by, , $href]): ?>
+        <?php if (!$drafts): ?><li class="muted small">Nothing is waiting to be published.</li><?php endif; ?>
+        <?php foreach (array_slice($drafts, 0, 8) as [$type, $name, $date, $by, , $href]): ?>
           <li><span class="act-ico act-edited"><?= icon('edit') ?></span><div class="grow"><strong><?= e($name) ?></strong><small><?= e($type) ?> · <?= e($by) ?> · <?= e(fmt_date($date)) ?></small></div><?= btn('Review', ['size' => 'sm', 'href' => $href]) ?></li>
         <?php endforeach; ?>
       </ul>
     </section>
 
     <section class="card">
-      <header class="card-h"><h2>Recent activity</h2><?= btn('View all', ['size' => 'sm', 'variant' => 'ghost', 'href' => url('activity/index')]) ?></header>
+      <header class="card-h"><h2><?= can('activity', 'view') ? 'Recent activity' : 'Your recent activity' ?></h2><?= btn('View all', ['size' => 'sm', 'variant' => 'ghost', 'href' => url('activity/index', can('activity', 'view') ? [] : ['user' => $user['id']])]) ?></header>
       <ul class="list">
-        <?php foreach (array_slice(demo_activity(), 0, 6) as [$date, $who, $type, $what, $target]): ?>
-          <li><span class="act-ico act-<?= e($type) ?>"><?= icon($activityIcons[$type] ?? 'activity') ?></span><div class="grow"><strong><?= e($what) ?><?= $target !== '' ? ' · ' . e($target) : '' ?></strong><small><?= e($who) ?> · <?= e(fmt_date($date)) ?></small></div></li>
+        <?php if (!$activity): ?><li class="muted small">No activity yet.</li><?php endif; ?>
+        <?php foreach ($activity as $a): ?>
+          <li><span class="act-ico act-<?= e($a['action']) ?>"><?= icon(CMS_ACTIVITY_ICONS[$a['action']] ?? 'activity') ?></span><div class="grow"><strong><?= e($a['summary']) ?></strong><small><?= e($a['user_name']) ?> · <?= e(fmt_date($a['created_at'])) ?></small></div></li>
         <?php endforeach; ?>
       </ul>
     </section>

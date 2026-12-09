@@ -1,16 +1,13 @@
 <?php
 /**
- * FineDots CMS bootstrap.
+ * FineDots CMS bootstrap: configuration, security headers, session, helpers.
  *
- * PHASE 1 (UI preview): no database connection, no writes. Every screen renders
- * clearly labelled demonstration data from includes/demo-data.php.
- *
- * Access to the Phase 1 preview is limited to:
- *   - PHP's built-in development server (php -S) or requests from localhost, or
- *   - a server where the private CMS config (outside public_html) sets
- *     'ui_preview' => true, or the environment variable FD_CMS_UI_PREVIEW=1.
- * Any other request receives HTTP 503, so uploading this folder to Hostinger
- * cannot accidentally expose an unauthenticated demo portal.
+ * The portal only runs when it is explicitly enabled:
+ *   - PHP's built-in development server (php -S), or
+ *   - the private CMS config (outside public_html) sets 'enabled' => true,
+ *     or the environment variable FD_CMS_ENABLED=1.
+ * Any other request receives HTTP 503, so uploading this folder cannot expose
+ * the portal before it is configured.
  */
 
 declare(strict_types=1);
@@ -20,8 +17,7 @@ if (defined('CMS_BOOTSTRAPPED')) {
 }
 define('CMS_BOOTSTRAPPED', true);
 define('CMS_ROOT', dirname(__DIR__));
-define('CMS_PHASE', 1);
-define('CMS_DEMO_MODE', true);
+define('CMS_PHASE', 2);
 define('CMS_NAME', 'FineDots CMS');
 define('CMS_COMPANY', 'FineDots Visual Technology Private Limited');
 define('CMS_LIVE_SITE', 'https://finedots.in');
@@ -29,6 +25,19 @@ define('CMS_GA4_MEASUREMENT_ID', 'G-T6S8KZQ256'); // existing public tag in inde
 
 date_default_timezone_set('Asia/Kolkata');
 ini_set('display_errors', '0');
+
+// Unexpected errors are logged server-side; the browser gets a plain message without details.
+set_exception_handler(static function (Throwable $e): void {
+    error_log('FineDots CMS: ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    if (PHP_SAPI === 'cli') {
+        fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
+        exit(1);
+    }
+    if (!headers_sent()) {
+        http_response_code(500);
+    }
+    echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Something went wrong</title><p style="font-family:sans-serif;padding:2rem">Something went wrong. Please reload the page and check whether your change was saved. If it keeps happening, tell your administrator the time it happened.</p>';
+});
 
 /* ---------------------------------------------------------------------------
  * Private configuration (outside the document root). Never committed.
@@ -42,8 +51,7 @@ function cms_private_config(): array
     $config = [];
     $path = getenv('FD_CMS_PRIVATE_CONFIG');
     if ($path === false || trim($path) === '') {
-        $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? dirname(CMS_ROOT)) ?: dirname(CMS_ROOT);
-        $path = dirname(rtrim($docRoot, DIRECTORY_SEPARATOR)) . DIRECTORY_SEPARATOR . 'private' . DIRECTORY_SEPARATOR . 'finedots-cms.php';
+        $path = cms_private_dir() . DIRECTORY_SEPARATOR . 'finedots-cms.php';
     }
     if (is_readable($path)) {
         try {
@@ -58,19 +66,27 @@ function cms_private_config(): array
     return $config;
 }
 
-function cms_preview_allowed(): bool
+/** The private folder next to public_html (same convention as the employee portal). */
+function cms_private_dir(): string
+{
+    $dir = getenv('FD_PRIVATE_DIR');
+    if ($dir !== false && trim($dir) !== '') {
+        return rtrim($dir, DIRECTORY_SEPARATOR);
+    }
+    $docRoot = dirname(CMS_ROOT); // public_html
+    return dirname($docRoot) . DIRECTORY_SEPARATOR . 'private';
+}
+
+function cms_enabled(): bool
 {
     if (PHP_SAPI === 'cli-server') {
         return true;
     }
-    $remote = $_SERVER['REMOTE_ADDR'] ?? '';
-    if (in_array($remote, ['127.0.0.1', '::1'], true)) {
+    if (getenv('FD_CMS_ENABLED') === '1') {
         return true;
     }
-    if (getenv('FD_CMS_UI_PREVIEW') === '1') {
-        return true;
-    }
-    return (cms_private_config()['ui_preview'] ?? false) === true;
+    $c = cms_private_config();
+    return ($c['enabled'] ?? false) === true || ($c['ui_preview'] ?? false) === true;
 }
 
 /* ---------------------------------------------------------------------------
@@ -81,10 +97,10 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: same-origin');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://finedots.in https://www.finedots.in; form-action 'self'; base-uri 'self'; frame-ancestors 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://finedots.in https://www.finedots.in https://www.youtube.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'");
 header('Cache-Control: no-store, private');
 
-if (!cms_preview_allowed()) {
+if (PHP_SAPI !== 'cli' && !cms_enabled()) {
     http_response_code(503);
     header('Retry-After: 86400');
     echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Unavailable</title><p style="font-family:sans-serif;padding:2rem">The FineDots management portal is not available yet.</p>';
@@ -150,15 +166,10 @@ session_set_cookie_params([
 ]);
 ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
-session_start();
-
-const CMS_IDLE_TIMEOUT = 1800; // 30 minutes (configurable in Settings from Phase 2)
-if (isset($_SESSION['cms_last_seen']) && time() - (int) $_SESSION['cms_last_seen'] > CMS_IDLE_TIMEOUT) {
-    $_SESSION = [];
-    session_regenerate_id(true);
-    $_SESSION['flash_login'] = 'Your session expired. Please sign in again.';
+if (PHP_SAPI !== 'cli') {
+    session_start();
 }
-$_SESSION['cms_last_seen'] = time();
+
 
 function csrf_token(): string
 {
@@ -179,21 +190,6 @@ function csrf_valid(): bool
     return is_string($sent) && hash_equals(csrf_token(), $sent);
 }
 
-function cms_user(): ?array
-{
-    return $_SESSION['cms_user'] ?? null;
-}
-
-function cms_require_login(): array
-{
-    $user = cms_user();
-    if (!$user) {
-        header('Location: ' . url('login', ['next' => $_SERVER['REQUEST_URI'] ?? '']));
-        exit;
-    }
-    return $user;
-}
-
 /** Only allow redirects back into the portal. */
 function cms_safe_next(string $next): string
 {
@@ -203,7 +199,45 @@ function cms_safe_next(string $next): string
     return url('dashboard');
 }
 
+function cms_fatal(string $title, string $message, int $code = 503): void
+{
+    http_response_code($code);
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>' . e($title) . '</title>'
+        . '<link rel="stylesheet" href="' . e(asset('css/cms.min.css')) . '"></head><body><main class="auth-main" style="min-height:100vh"><div class="auth-card"><h1>' . e($title) . '</h1><p class="muted">' . e($message) . '</p></div></main></body></html>';
+    exit;
+}
+
+function flash(string $message, string $type = 'ok'): void
+{
+    $_SESSION['cms_flash'][] = [$type, $message];
+}
+
+function take_flashes(): array
+{
+    $f = $_SESSION['cms_flash'] ?? [];
+    unset($_SESSION['cms_flash']);
+    return $f;
+}
+
+function client_ip(): string
+{
+    return substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
+}
+
+function redirect(string $to): void
+{
+    header('Location: ' . $to, true, 303);
+    exit;
+}
+
+require __DIR__ . '/db.php';
 require __DIR__ . '/icons.php';
-require __DIR__ . '/demo-data.php';
+require __DIR__ . '/auth.php';
+require __DIR__ . '/activity.php';
+require __DIR__ . '/sanitize.php';
+require __DIR__ . '/content.php';
+require __DIR__ . '/media.php';
 require __DIR__ . '/ui.php';
 require __DIR__ . '/layout.php';
+require __DIR__ . '/listing.php';
+require __DIR__ . '/editor.php';

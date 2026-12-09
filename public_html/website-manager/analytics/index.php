@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
 cms_require_login();
+require_can('analytics', 'view');
 $range = q('range', '30d');
 $ranges = ['today' => 'Today', 'yesterday' => 'Yesterday', '7d' => 'Last 7 days', '30d' => 'Last 30 days', 'month' => 'This month', 'last-month' => 'Last month', 'custom' => 'Custom'];
 $metrics = [['Total users', 'users'], ['Active users', 'user'], ['New users', 'plus'], ['Sessions', 'activity'], ['Page views', 'eye'], ['Avg. engagement time', 'clock'], ['Engagement rate', 'zap'], ['Key events', 'star']];

@@ -8,15 +8,21 @@ const CMS_STATUSES = [
     'deleted' => 'Deleted',
     'pending' => 'Pending',
     'approved' => 'Approved',
+    'rejected' => 'Hidden',
     'archived' => 'Archived',
     'active' => 'Active',
     'disabled' => 'Disabled',
+    'invited' => 'Invited',
 ];
 
-function status_badge(string $status): string
+function status_badge(string $status, bool $hasChanges = false): string
 {
     $label = CMS_STATUSES[$status] ?? ucfirst($status);
-    return '<span class="badge badge-' . e($status) . '"><span class="dot"></span>' . e($label) . '</span>';
+    $out = '<span class="badge badge-' . e($status) . '"><span class="dot"></span>' . e($label) . '</span>';
+    if ($hasChanges) {
+        $out .= ' <span class="badge badge-draft" title="Saved edits that are not live yet"><span class="dot"></span>Unpublished changes</span>';
+    }
+    return $out;
 }
 
 function source_badge(string $source): string
@@ -26,9 +32,20 @@ function source_badge(string $source): string
         : '<span class="chip">FineDots CMS</span>';
 }
 
-function demo_note(string $text = 'Demonstration data. Nothing on this screen is read from or saved to the website yet.'): string
+function note_box(string $text, string $strong = ''): string
 {
-    return '<div class="demo-note" role="note">' . icon('info') . '<span><strong>Phase 1 preview.</strong> ' . e($text) . '</span></div>';
+    return '<div class="note-box" role="note">' . icon('info') . '<span>' . ($strong !== '' ? '<strong>' . e($strong) . '</strong> ' : '') . e($text) . '</span></div>';
+}
+
+function flash_messages(): string
+{
+    $out = '';
+    foreach (take_flashes() as [$type, $msg]) {
+        $cls = $type === 'error' ? 'alert-error' : ($type === 'info' ? 'alert-info' : 'alert-ok');
+        $ico = $type === 'error' ? 'alert' : ($type === 'info' ? 'info' : 'check');
+        $out .= '<div class="alert ' . $cls . ' flash" role="' . ($type === 'error' ? 'alert' : 'status') . '">' . icon($ico) . '<span>' . nl2br(e($msg)) . '</span></div>';
+    }
+    return $out;
 }
 
 function page_head(string $title, string $subtitle = '', string $actions = ''): string
@@ -41,10 +58,10 @@ function page_head(string $title, string $subtitle = '', string $actions = ''): 
     if ($actions !== '') {
         $out .= '<div class="page-actions">' . $actions . '</div>';
     }
-    return $out . '</div>';
+    return $out . '</div>' . flash_messages();
 }
 
-/** Button/link. $opts: variant, icon, href, attrs, size */
+/** Button/link. $opts: variant, icon, href, attrs, size, type, class, title, external */
 function btn(string $label, array $opts = []): string
 {
     $variant = $opts['variant'] ?? 'secondary';
@@ -62,23 +79,47 @@ function btn(string $label, array $opts = []): string
     return '<button type="' . ($opts['type'] ?? 'button') . '" class="' . $cls . '" ' . $attrs . '>' . $inner . '</button>';
 }
 
-/** Buttons that would change data show an honest demo message instead. */
-function demo_attr(string $action): string
+/** Attributes for a button that POSTs an action through the shared action form. */
+function post_attr(array $fields, string $confirm = '', string $title = '', string $body = '', string $ok = ''): string
 {
-    return 'data-demo="' . e($action) . '"';
+    $a = 'data-post="' . e(json_encode($fields)) . '"';
+    if ($confirm !== '') {
+        $a .= ' data-confirm="' . e($confirm) . '"';
+        if ($title !== '') {
+            $a .= ' data-confirm-title="' . e($title) . '"';
+        }
+        if ($body !== '') {
+            $a .= ' data-confirm-body="' . e($body) . '"';
+        }
+        if ($ok !== '') {
+            $a .= ' data-confirm-ok="' . e($ok) . '"';
+        }
+    }
+    return $a;
+}
+
+/** Absolute (http) URLs stay as they are; site paths are resolved against the site root. */
+function media_src(string $path): string
+{
+    return preg_match('#^https?://#i', $path) ? $path : site_url(ltrim($path, '/'));
+}
+
+function is_image_path(string $path): bool
+{
+    return (bool) preg_match('/\.(webp|jpe?g|png|gif|avif)$/i', $path);
 }
 
 function thumb(string $path, string $alt = ''): string
 {
-    if ($path === '') {
-        return '<span class="thumb thumb-empty">' . icon('image') . '</span>';
+    if ($path === '' || !is_image_path($path)) {
+        return '<span class="thumb thumb-empty">' . icon($path === '' ? 'image' : 'file-text') . '</span>';
     }
-    return '<img class="thumb" src="' . e(site_url($path)) . '" alt="' . e($alt) . '" loading="lazy" width="48" height="36">';
+    return '<img class="thumb" src="' . e(media_src($path)) . '" alt="' . e($alt) . '" loading="lazy" width="48" height="36">';
 }
 
-function fmt_date(string $dt): string
+function fmt_date(?string $dt): string
 {
-    if ($dt === '') {
+    if ($dt === null || $dt === '') {
         return '—';
     }
     $ts = strtotime($dt);
@@ -91,30 +132,45 @@ function table_toolbar(string $tableId, array $filters = [], string $placeholder
     foreach ($filters as $col => [$label, $options]) {
         $out .= '<select class="select select-sm" data-filter-col="' . e($col) . '" data-filter-target="' . e($tableId) . '" aria-label="' . e($label) . '"><option value="">' . e($label) . '</option>';
         foreach ($options as $o) {
-            $out .= '<option value="' . e(strtolower($o)) . '">' . e($o) . '</option>';
+            $out .= '<option value="' . e(mb_strtolower($o)) . '">' . e($o) . '</option>';
         }
         $out .= '</select>';
     }
     return $out . '</div>';
 }
 
-function bulk_bar(string $tableId, array $actions = ['Publish', 'Hide', 'Move to Recycle Bin']): string
+/** Bulk bar: $actions = [label => do] for the given content type. */
+function bulk_bar(string $tableId, string $type, array $actions): string
 {
+    if (!$actions) {
+        return '';
+    }
     $out = '<div class="bulk-bar" data-bulk-for="' . e($tableId) . '" hidden><span><strong data-bulk-count>0</strong> selected</span>';
-    foreach ($actions as $a) {
-        $danger = str_contains($a, 'Recycle') || str_contains($a, 'Delete');
-        $out .= btn($a, ['size' => 'sm', 'variant' => $danger ? 'danger-ghost' : 'secondary', 'attrs' => $danger ? 'data-confirm="delete" data-confirm-title="Move selected items to the Recycle Bin?"' : demo_attr('Bulk ' . strtolower($a))]);
+    foreach ($actions as $label => $do) {
+        $danger = in_array($do, ['delete', 'purge'], true);
+        $confirm = $do === 'purge' ? 'permanent' : ($do === 'delete' ? 'delete' : '');
+        $out .= btn($label, ['size' => 'sm', 'variant' => $danger ? 'danger-ghost' : 'secondary', 'attrs' => 'data-bulk="' . e($do) . '" data-bulk-type="' . e($type) . '"' . ($confirm ? ' data-confirm="' . $confirm . '" data-confirm-title="' . e($label) . ' for the selected items?"' : '')]);
     }
     return $out . '</div>';
 }
 
-function pagination(int $shown, int $total): string
+/** Slice $rows for the current ?page= and return [rows, pagerHtml]. */
+function paginate(array $rows, int $perPage = 25): array
 {
-    return '<div class="pager"><span>Showing ' . $shown . ' of ' . $total . '</span><div class="pager-btns">'
-        . btn('', ['size' => 'sm', 'icon' => 'chevron-left', 'title' => 'Previous page', 'attrs' => 'disabled'])
-        . '<span class="pager-num is-current">1</span>'
-        . btn('', ['size' => 'sm', 'icon' => 'chevron-right', 'title' => 'Next page', 'attrs' => 'disabled'])
-        . '</div></div>';
+    $total = count($rows);
+    $pages = max(1, (int) ceil($total / $perPage));
+    $page = max(1, min($pages, (int) q('page', '1')));
+    $slice = array_slice($rows, ($page - 1) * $perPage, $perPage);
+    $link = static function (int $p): string {
+        $qs = $_GET;
+        $qs['page'] = $p;
+        return '?' . http_build_query($qs);
+    };
+    $html = '<div class="pager"><span>Showing ' . ($total ? (($page - 1) * $perPage + 1) . '–' . (($page - 1) * $perPage + count($slice)) : 0) . ' of ' . $total . '</span><div class="pager-btns">';
+    $html .= $page > 1 ? btn('', ['size' => 'sm', 'icon' => 'chevron-left', 'title' => 'Previous page', 'href' => $link($page - 1)]) : btn('', ['size' => 'sm', 'icon' => 'chevron-left', 'title' => 'Previous page', 'attrs' => 'disabled']);
+    $html .= '<span class="pager-num is-current">' . $page . '</span><span class="muted small">of ' . $pages . '</span>';
+    $html .= $page < $pages ? btn('', ['size' => 'sm', 'icon' => 'chevron-right', 'title' => 'Next page', 'href' => $link($page + 1)]) : btn('', ['size' => 'sm', 'icon' => 'chevron-right', 'title' => 'Next page', 'attrs' => 'disabled']);
+    return [$slice, $html . '</div></div>'];
 }
 
 function row_menu(array $items): string
@@ -126,7 +182,7 @@ function row_menu(array $items): string
             continue;
         }
         [$label, $ico, $attr] = $item + [2 => ''];
-        $danger = str_contains($attr, 'data-confirm') ? ' is-danger' : '';
+        $danger = str_contains($attr, 'data-confirm="delete"') || str_contains($attr, 'data-confirm="permanent"') ? ' is-danger' : '';
         if (str_starts_with($attr, 'href=')) {
             $out .= '<a role="menuitem" class="dropdown-item' . $danger . '" ' . $attr . '>' . icon($ico) . e($label) . '</a>';
         } else {
@@ -136,41 +192,72 @@ function row_menu(array $items): string
     return $out . '</div></div>';
 }
 
-/** Standard row actions for content with the full status lifecycle. */
-function content_row_menu(string $editUrl, string $publicUrl, string $status, string $name): string
+/** Row actions for a content item, filtered by the user's permissions. */
+function content_row_menu(string $type, array $row): string
 {
-    $items = [['Edit', 'edit', 'href="' . e($editUrl) . '"']];
-    if ($publicUrl !== '') {
-        $items[] = ['Preview', 'eye', 'href="' . e(url('preview', ['page' => $publicUrl, 'title' => $name])) . '"'];
+    $t = content_type($type);
+    $m = $t['module'];
+    $id = (int) $row['id'];
+    $items = [];
+    $edit = url($m . '/edit', ['id' => $id]);
+    $items[] = [can($m, 'edit') ? 'Edit' : 'View', can($m, 'edit') ? 'edit' : 'eye', 'href="' . e($edit) . '"'];
+    $public = content_public_url($type, (string) $row['slug']);
+    if ($public !== '' && $row['status'] === 'published') {
+        $items[] = ['View on website', 'external', 'href="' . e(CMS_LIVE_SITE . $public) . '" target="_blank" rel="noopener"'];
     }
-    $items[] = ['Duplicate', 'copy', demo_attr('Duplicate')];
-    $items[] = $status === 'published' ? ['Hide', 'eye-off', demo_attr('Hide')] : ['Publish', 'send', demo_attr('Publish')];
-    $items[] = ['Version history', 'history', 'data-modal-open="modal-history"'];
-    $items[] = '-';
-    $items[] = ['Move to Recycle Bin', 'trash', 'data-confirm="delete" data-confirm-title="Move “' . e($name) . '” to the Recycle Bin?"'];
+    if (can($m, 'create')) {
+        $items[] = ['Duplicate', 'copy', post_attr(['do' => 'duplicate', 'type' => $type, 'id' => $id])];
+    }
+    if (can($m, 'publish')) {
+        if ($row['status'] !== 'published' || !empty($row['has_changes'])) {
+            $items[] = [!empty($row['has_changes']) && $row['status'] === 'published' ? 'Publish changes' : 'Publish', 'send', post_attr(['do' => 'publish_one', 'type' => $type, 'id' => $id])];
+        }
+        if ($row['status'] === 'published') {
+            $items[] = ['Hide from website', 'eye-off', post_attr(['do' => 'hide', 'type' => $type, 'id' => $id])];
+        }
+    }
+    if (can($m, 'delete')) {
+        $items[] = '-';
+        $items[] = ['Move to Recycle Bin', 'trash', post_attr(['do' => 'delete', 'type' => $type, 'id' => $id], 'delete', 'Move “' . $row['title'] . '” to the Recycle Bin?')];
+    }
     return row_menu($items);
 }
 
 /* ---------------------------------------------------------------- Forms -- */
+
+function form_errors(): array
+{
+    static $errors = null;
+    if ($errors === null) {
+        $errors = $_SESSION['cms_form_errors'] ?? [];
+        unset($_SESSION['cms_form_errors']);
+    }
+    return $errors;
+}
 
 function field(string $label, string $name, string $value = '', array $o = []): string
 {
     $id = 'f-' . preg_replace('/[^a-z0-9]+/i', '-', $name);
     $req = !empty($o['required']) ? ' <span class="req" aria-hidden="true">*</span>' : '';
     $help = isset($o['help']) ? '<small class="help">' . e($o['help']) . '</small>' : '';
+    $err = form_errors()[$o['error_key'] ?? $name] ?? '';
     $type = $o['type'] ?? 'text';
-    $attrs = ($o['attrs'] ?? '') . (!empty($o['required']) ? ' required' : '') . (isset($o['placeholder']) ? ' placeholder="' . e($o['placeholder']) . '"' : '');
+    $attrs = ($o['attrs'] ?? '') . (!empty($o['required']) ? ' required' : '') . (isset($o['placeholder']) ? ' placeholder="' . e($o['placeholder']) . '"' : '') . (isset($o['max']) ? ' maxlength="' . (int) $o['max'] . '"' : '');
+    $invalid = $err !== '' ? ' is-invalid' : '';
     $wide = !empty($o['wide']) ? ' field-wide' : '';
     if ($type === 'textarea') {
-        $input = '<textarea class="input" id="' . $id . '" name="' . e($name) . '" rows="' . ($o['rows'] ?? 3) . '"' . $attrs . '>' . e($value) . '</textarea>';
+        $input = '<textarea class="input' . $invalid . '" id="' . $id . '" name="' . e($name) . '" rows="' . ($o['rows'] ?? 3) . '"' . $attrs . '>' . e($value) . '</textarea>';
     } elseif ($type === 'select') {
-        $input = '<select class="select" id="' . $id . '" name="' . e($name) . '"' . $attrs . '>';
-        foreach ($o['options'] ?? [] as $opt) {
-            $input .= '<option' . ($opt === $value ? ' selected' : '') . '>' . e($opt) . '</option>';
+        $input = '<select class="select' . $invalid . '" id="' . $id . '" name="' . e($name) . '"' . $attrs . '>';
+        foreach ($o['options'] ?? [] as $optValue => $optLabel) {
+            if (is_int($optValue) && empty($o['keyed'])) {
+                $optValue = $optLabel;
+            }
+            $input .= '<option value="' . e((string) $optValue) . '"' . ((string) $optValue === $value ? ' selected' : '') . '>' . e((string) $optLabel) . '</option>';
         }
         $input .= '</select>';
     } else {
-        $input = '<input class="input" type="' . e($type) . '" id="' . $id . '" name="' . e($name) . '" value="' . e($value) . '"' . $attrs . '>';
+        $input = '<input class="input' . $invalid . '" type="' . e($type) . '" id="' . $id . '" name="' . e($name) . '" value="' . e($value) . '"' . $attrs . '>';
     }
     if (isset($o['prefix'])) {
         $input = '<div class="input-group"><span class="input-prefix">' . e($o['prefix']) . '</span>' . $input . '</div>';
@@ -178,31 +265,43 @@ function field(string $label, string $name, string $value = '', array $o = []): 
     if (isset($o['counter'])) {
         $help .= '<small class="counter" data-counter-for="' . $id . '" data-max="' . (int) $o['counter'] . '"></small>';
     }
+    if ($err !== '') {
+        $help = '<small class="field-error">' . e($err) . '</small>' . $help;
+    }
     return '<div class="field' . $wide . '"><label for="' . $id . '">' . e($label) . $req . '</label>' . $input . $help . '</div>';
 }
 
-function media_field(string $label, string $path = '', string $help = 'Choose from the Media Library or upload a new file.'): string
+function media_field(string $label, string $name, string $path = '', string $help = 'Choose from the Media Library or upload a new file.', string $accept = 'image/*', string $category = 'General'): string
 {
-    $preview = $path !== '' ? '<img src="' . e(site_url($path)) . '" alt="" loading="lazy">' : icon('image');
-    return '<div class="field field-wide"><label>' . e($label) . '</label><div class="media-field"><div class="media-field-preview">' . $preview . '</div><div class="media-field-body"><code>' . e($path !== '' ? '/' . $path : 'No file selected') . '</code><div class="media-field-actions">'
-        . btn('Choose from library', ['size' => 'sm', 'icon' => 'image', 'attrs' => 'data-modal-open="modal-media-picker"'])
-        . btn('Upload', ['size' => 'sm', 'icon' => 'upload', 'attrs' => demo_attr('Upload')])
-        . ($path !== '' ? btn('', ['size' => 'sm', 'variant' => 'ghost', 'icon' => 'x', 'title' => 'Remove image', 'attrs' => demo_attr('Remove image')]) : '')
-        . '</div><small class="help">' . e($help) . '</small></div></div></div>';
+    $preview = $path !== '' && is_image_path($path) ? '<img src="' . e(media_src($path)) . '" alt="" loading="lazy">' : ($path !== '' ? icon('file-text') : icon('image'));
+    $err = form_errors()[$name] ?? '';
+    return '<div class="field field-wide" data-media-field><label>' . e($label) . '</label><div class="media-field">'
+        . '<input type="hidden" name="' . e($name) . '" value="' . e($path) . '" data-media-input>'
+        . '<div class="media-field-preview" data-media-preview>' . $preview . '</div><div class="media-field-body"><code data-media-path>' . e($path !== '' ? (preg_match('#^https?://#', $path) ? $path : '/' . ltrim($path, '/')) : 'No file selected') . '</code><div class="media-field-actions">'
+        . btn('Choose from library', ['size' => 'sm', 'icon' => 'image', 'attrs' => 'data-media-pick'])
+        . (can('media', 'create') ? '<label class="btn btn-secondary btn-sm">' . icon('upload') . '<span>Upload</span><input type="file" class="sr-only" accept="' . e($accept) . '" data-media-upload data-category="' . e($category) . '"></label>' : '')
+        . btn('', ['size' => 'sm', 'variant' => 'ghost', 'icon' => 'x', 'title' => 'Remove', 'attrs' => 'data-media-clear'])
+        . '</div>' . ($err !== '' ? '<small class="field-error">' . e($err) . '</small>' : '') . '<small class="help">' . e($help) . '</small></div></div></div>';
 }
 
 /**
- * Repeatable rows. $columns: [[name, label, placeholder], ...]; $rows: list of value arrays.
+ * Repeatable rows. Inputs are named key[col][] so the server can rebuild the rows.
+ * $columns: [[col, label, placeholder], ...]; $rows: list of [col => value] or strings for one column.
  */
-function repeater(string $id, string $label, array $columns, array $rows, string $addLabel = 'Add field'): string
+function repeater(string $key, string $label, array $columns, array $rows, string $addLabel = 'Add field'): string
 {
-    $rowHtml = static function (array $values) use ($columns): string {
+    $id = 'rep-' . $key;
+    $rowHtml = static function ($values) use ($columns, $key): string {
         $h = '<div class="rep-row" draggable="true"><span class="rep-grip" title="Drag to reorder">' . icon('grip') . '</span>';
-        foreach ($columns as $i => [$name, $colLabel, $ph]) {
-            $h .= '<input class="input" name="' . e($name) . '[]" value="' . e($values[$i] ?? '') . '" placeholder="' . e($ph) . '" aria-label="' . e($colLabel) . '">';
+        foreach ($columns as [$col, $colLabel, $ph]) {
+            $v = is_array($values) ? ($values[$col] ?? '') : (string) $values;
+            $h .= '<input class="input" name="' . e($key) . '[' . e($col) . '][]" value="' . e((string) $v) . '" placeholder="' . e($ph) . '" aria-label="' . e($colLabel) . '">';
         }
-        return $h . '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-rep-remove aria-label="Remove field" title="Remove field">' . icon('x') . '</button></div>';
+        return $h . '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-rep-remove aria-label="Remove row" title="Remove row">' . icon('x') . '</button></div>';
     };
+    if (!$rows) {
+        $rows = [count($columns) === 1 ? '' : []];
+    }
     $out = '<div class="field field-wide"><label>' . e($label) . '</label><div class="repeater" id="' . e($id) . '" style="--rep-cols:' . count($columns) . '">';
     $out .= '<div class="rep-head"><span></span>';
     foreach ($columns as [, $colLabel]) {
@@ -210,20 +309,20 @@ function repeater(string $id, string $label, array $columns, array $rows, string
     }
     $out .= '<span></span></div><div class="rep-rows">';
     foreach ($rows as $r) {
-        $out .= $rowHtml((array) $r);
+        $out .= $rowHtml($r);
     }
-    $out .= '</div><template>' . $rowHtml([]) . '</template>';
+    $out .= '</div><template>' . $rowHtml(count($columns) === 1 ? '' : []) . '</template>';
     $out .= btn($addLabel, ['size' => 'sm', 'variant' => 'ghost', 'icon' => 'plus', 'attrs' => 'data-rep-add="' . e($id) . '"']);
     return $out . '</div></div>';
 }
 
-function gallery_field(string $label, array $paths): string
+function gallery_field(string $label, string $key, array $paths): string
 {
-    $out = '<div class="field field-wide"><label>' . e($label) . '</label><div class="gallery-field">';
+    $out = '<div class="field field-wide"><label>' . e($label) . '</label><div class="gallery-field" data-gallery="' . e($key) . '">';
     foreach ($paths as $p) {
-        $out .= '<figure draggable="true"><img src="' . e(site_url($p)) . '" alt="" loading="lazy"><button type="button" class="gallery-remove" data-rep-remove aria-label="Remove image">' . icon('x') . '</button></figure>';
+        $out .= '<figure draggable="true"><img src="' . e(media_src($p)) . '" alt="" loading="lazy"><input type="hidden" name="' . e($key) . '[]" value="' . e($p) . '"><button type="button" class="gallery-remove" data-rep-remove aria-label="Remove image">' . icon('x') . '</button></figure>';
     }
-    $out .= '<button type="button" class="gallery-add" data-modal-open="modal-media-picker">' . icon('plus') . '<span>Add images</span></button></div><small class="help">Drag images to change their order.</small></div>';
+    $out .= '<button type="button" class="gallery-add" data-gallery-add="' . e($key) . '">' . icon('plus') . '<span>Add images</span></button></div><small class="help">Drag images to change their order.</small></div>';
     return $out;
 }
 
@@ -232,49 +331,99 @@ function section_card(string $title, string $body, string $desc = '', string $id
     return '<section class="card form-section"' . ($id !== '' ? ' id="' . e($id) . '"' : '') . '><header class="card-h"><div><h2>' . e($title) . '</h2>' . ($desc !== '' ? '<p>' . e($desc) . '</p>' : '') . '</div></header><div class="card-b form-grid">' . $body . '</div></section>';
 }
 
-function seo_section(string $title, string $desc, string $slug, string $prefix): string
+function seo_section(array $d, string $prefix): string
 {
-    $body = field('SEO title', 'seo_title', $title, ['counter' => 60, 'wide' => true])
+    $title = (string) ($d['seo_title'] ?? '');
+    $desc = (string) ($d['meta_description'] ?? '');
+    $slug = (string) ($d['slug'] ?? '');
+    $body = field('SEO title', 'seo_title', $title, ['counter' => 60, 'wide' => true, 'max' => 70, 'placeholder' => 'Defaults to the page title'])
         . field('Meta description', 'meta_description', $desc, ['type' => 'textarea', 'rows' => 2, 'counter' => 160, 'wide' => true])
-        . field('URL slug', 'slug', $slug, ['prefix' => $prefix, 'help' => 'Changing a published slug creates a 301 redirect from the old URL.', 'attrs' => ' data-slug'])
-        . field('Canonical URL', 'canonical', '', ['placeholder' => 'Leave blank to use the page URL'])
-        . field('Open Graph title', 'og_title', '', ['placeholder' => 'Defaults to the SEO title'])
-        . field('Open Graph description', 'og_description', '', ['placeholder' => 'Defaults to the meta description'])
-        . media_field('Social sharing image', '', 'Recommended 1200 × 630 px.')
-        . '<div class="serp field-wide" aria-label="Search result preview"><span class="serp-url">finedots.in' . e($prefix) . e($slug) . '</span><span class="serp-title">' . e($title) . '</span><span class="serp-desc">' . e($desc) . '</span></div>';
+        . field('URL slug', 'slug', $slug, ['prefix' => $prefix, 'help' => 'Lowercase letters, numbers and hyphens. Changing a published slug adds a 301 redirect from the old URL.', 'attrs' => ' data-slug pattern="[a-z0-9-]+"'])
+        . field('Canonical URL', 'canonical', (string) ($d['canonical'] ?? ''), ['placeholder' => 'Leave blank to use the page URL'])
+        . field('Open Graph title', 'og_title', (string) ($d['og_title'] ?? ''), ['placeholder' => 'Defaults to the SEO title'])
+        . field('Open Graph description', 'og_description', (string) ($d['og_description'] ?? ''), ['placeholder' => 'Defaults to the meta description'])
+        . media_field('Social sharing image', 'og_image', (string) ($d['og_image'] ?? ''), 'Recommended 1200 × 630 px.')
+        . '<div class="serp field-wide" aria-label="Search result preview"><span class="serp-url">finedots.in' . e($prefix) . e($slug) . '</span><span class="serp-title">' . e($title !== '' ? $title : (string) ($d['title'] ?? '')) . '</span><span class="serp-desc">' . e($desc) . '</span></div>';
     return section_card('SEO & sharing', $body, 'Controls how this page appears in search engines and social shares.', 'sec-seo');
 }
 
-function editor_sidebar(string $status, string $publicPath, string $updated, string $by, array $appearsOn = []): string
+/** Publish panel, version history, where it appears, and danger zone. */
+function editor_sidebar(string $type, ?array $row): string
 {
+    $t = content_type($type);
+    $m = $t['module'];
+    $isNew = $row === null;
+    $status = $row['status'] ?? 'draft';
+    $hasChanges = !$isNew && $row['draft_data'] !== null && $row['live_data'] !== null;
+    $public = $isNew ? '' : content_public_url($type, (string) $row['slug']);
     $out = '<aside class="editor-aside"><div class="card"><div class="card-h"><h2>Publish</h2></div><div class="card-b stack">';
-    $out .= '<div class="kv"><span>Status</span>' . status_badge($status) . '</div>';
-    $out .= '<div class="kv"><span>Last updated</span><strong>' . e(fmt_date($updated)) . '</strong></div>';
-    $out .= '<div class="kv"><span>Updated by</span><strong>' . e($by) . '</strong></div>';
-    if ($status === 'published') {
-        $out .= '<p class="muted small">Saving creates a draft revision. The live page keeps the current version until you click <strong>Publish changes</strong>.</p>';
+    $out .= '<div class="kv"><span>Status</span><span>' . status_badge($status) . '</span></div>';
+    if ($hasChanges) {
+        $out .= '<div class="kv"><span>Pending</span>' . status_badge('draft') . '</div><p class="muted small">You have saved changes that are not on the website yet.</p>';
     }
-    $out .= field('Visibility', 'status', CMS_STATUSES[$status] ?? 'Draft', ['type' => 'select', 'options' => ['Published', 'Draft', 'Hidden']]);
-    $out .= '<div class="stack-btns">'
-        . btn('Save draft', ['icon' => 'save', 'attrs' => demo_attr('Save draft')])
-        . ($publicPath !== '' ? btn('Preview', ['icon' => 'eye', 'href' => url('preview', ['page' => $publicPath])]) : btn('Preview', ['icon' => 'eye', 'attrs' => demo_attr('Preview')]))
-        . btn('Publish changes', ['variant' => 'primary', 'icon' => 'send', 'attrs' => 'data-validate-publish'])
-        . '</div>';
-    $out .= '</div></div>';
-    $out .= '<div class="card"><div class="card-h"><h2>Version history</h2>' . btn('View all', ['size' => 'sm', 'variant' => 'ghost', 'attrs' => 'data-modal-open="modal-history"']) . '</div><ul class="timeline">';
-    foreach (array_slice(demo_revisions(), 0, 3) as $r) {
-        $out .= '<li><span class="tl-dot tl-' . e($r['status']) . '"></span><div><strong>v' . (int) $r['v'] . '</strong> · ' . e($r['note']) . '<small>' . e($r['by']) . ' · ' . e(fmt_date($r['date'])) . '</small></div></li>';
-    }
-    $out .= '</ul></div>';
-    if ($appearsOn) {
-        $out .= '<div class="card"><div class="card-h"><h2>Appears on</h2></div><ul class="list">';
-        foreach ($appearsOn as $place) {
-            $out .= '<li>' . icon('link') . '<span class="grow">' . e($place) . '</span></li>';
+    if (!$isNew) {
+        $out .= '<div class="kv"><span>Version</span><strong>v' . (int) $row['version'] . '</strong></div>';
+        $out .= '<div class="kv"><span>Last updated</span><strong>' . e(fmt_date($row['updated_at'])) . '</strong></div>';
+        $out .= '<div class="kv"><span>Updated by</span><strong>' . e($row['updated_by_name'] ?? '—') . '</strong></div>';
+        if ($row['published_at']) {
+            $out .= '<div class="kv"><span>Last published</span><strong>' . e(fmt_date($row['published_at'])) . '</strong></div>';
         }
-        $out .= '</ul><div class="card-f small muted">Publishing, hiding or deleting updates all of these together.</div></div>';
     }
-    $out .= '<div class="card card-danger"><div class="card-b">' . btn('Move to Recycle Bin', ['variant' => 'danger-ghost', 'icon' => 'trash', 'class' => 'btn-block', 'attrs' => 'data-confirm="delete" data-confirm-title="Move this item to the Recycle Bin?"']) . '</div></div>';
+    if ($status === 'published') {
+        $out .= '<p class="muted small">Saving creates a draft. The website keeps the current version until you click <strong>Publish changes</strong>.</p>';
+    }
+    $canEdit = can($m, $isNew ? 'create' : 'edit');
+    $out .= '<div class="stack-btns">';
+    if ($canEdit) {
+        $out .= btn('Save draft', ['icon' => 'save', 'type' => 'submit', 'attrs' => 'name="do" value="save"']);
+    }
+    $out .= $public !== '' && $status === 'published' ? btn('View live', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $public, 'external' => true]) : btn('Preview', ['icon' => 'eye', 'attrs' => 'disabled title="Draft preview arrives in Phase 4"']);
+    if ($canEdit && can($m, 'publish')) {
+        $out .= btn($status === 'published' ? 'Publish changes' : 'Publish', ['variant' => 'primary', 'icon' => 'send', 'type' => 'submit', 'attrs' => 'name="do" value="publish" data-validate-publish']);
+    } elseif ($canEdit) {
+        $out .= btn('Submit for approval', ['variant' => 'primary', 'icon' => 'send', 'type' => 'submit', 'attrs' => 'name="do" value="submit"']);
+    }
+    $out .= '</div>';
+    if (!$isNew && $status === 'published' && can($m, 'publish')) {
+        $out .= btn('Hide from website', ['variant' => 'ghost', 'icon' => 'eye-off', 'size' => 'sm', 'attrs' => post_attr(['do' => 'hide', 'type' => $type, 'id' => (int) $row['id']], 'delete', 'Hide this from the website?', 'It is removed from all listings, menus and the sitemap but stays in the CMS. You can publish it again at any time.', 'Hide')]);
+    }
+    $out .= '</div></div>';
+    if (!$isNew) {
+        $revs = content_revisions($type, (int) $row['id'], 4);
+        $out .= '<div class="card"><div class="card-h"><h2>Version history</h2>' . btn('View all', ['size' => 'sm', 'variant' => 'ghost', 'attrs' => 'data-modal-open="modal-history"']) . '</div><ul class="timeline">';
+        foreach ($revs as $r) {
+            $out .= '<li><span class="tl-dot tl-' . e($r['status']) . '"></span><div><strong>v' . (int) $r['version'] . '</strong> · ' . e($r['note']) . '<small>' . e($r['by_name'] ?? '—') . ' · ' . e(fmt_date($r['created_at'])) . '</small></div></li>';
+        }
+        if (!$revs) {
+            $out .= '<li class="muted small">No versions yet.</li>';
+        }
+        $out .= '</ul></div>';
+    }
+    $out .= '<div class="card"><div class="card-h"><h2>Appears on</h2></div><ul class="list">';
+    foreach ($t['appears'] as $place) {
+        $out .= '<li>' . icon('link') . '<span class="grow">' . e($place) . '</span></li>';
+    }
+    $out .= '</ul><div class="card-f small muted">Connected to the live website in Phase 4. Publishing, hiding or deleting will then update all of these together.</div></div>';
+    if (!$isNew && can($m, 'delete')) {
+        $out .= '<div class="card card-danger"><div class="card-b">' . btn('Move to Recycle Bin', ['variant' => 'danger-ghost', 'icon' => 'trash', 'class' => 'btn-block', 'attrs' => post_attr(['do' => 'delete', 'type' => $type, 'id' => (int) $row['id']], 'delete', 'Move this item to the Recycle Bin?')]) . '</div></div>';
+    }
     return $out . '</aside>';
+}
+
+function history_modal(string $type, ?array $row): string
+{
+    if ($row === null) {
+        return '';
+    }
+    $m = content_type($type)['module'];
+    $out = '<div class="modal" id="modal-history" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden><div class="modal-box"><div class="modal-head"><h2 id="history-title">Version history</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close">' . icon('x') . '</button></div>';
+    $out .= '<div class="table-wrap"><table class="table"><thead><tr><th>Version</th><th>Type</th><th>Edited by</th><th>Date</th><th>Note</th><th></th></tr></thead><tbody>';
+    foreach (content_revisions($type, (int) $row['id']) as $r) {
+        $out .= '<tr><td><strong>v' . (int) $r['version'] . '</strong></td><td>' . status_badge($r['status']) . '</td><td>' . e($r['by_name'] ?? '—') . '</td><td class="nowrap">' . e(fmt_date($r['created_at'])) . '</td><td>' . e($r['note']) . '</td><td class="t-right">'
+            . (can($m, 'edit') && (int) $r['version'] !== (int) $row['version'] ? btn('Restore', ['size' => 'sm', 'icon' => 'restore', 'attrs' => post_attr(['do' => 'restore_revision', 'type' => $type, 'id' => (int) $row['id'], 'revision' => (int) $r['id']], 'delete', 'Restore version ' . (int) $r['version'] . ' as a draft?', 'The selected version becomes a new draft. The website is not changed until you publish.', 'Restore as draft')]) : '')
+            . '</td></tr>';
+    }
+    return $out . '</tbody></table></div><p class="muted small">Restoring a version creates a new draft; it never changes the website until it is published.</p></div></div>';
 }
 
 function section_nav(array $sections): string
@@ -286,6 +435,7 @@ function section_nav(array $sections): string
     return $out . '</nav>';
 }
 
+/** $html must already be sanitised (it comes from clean_rich_html on save). */
 function rich_editor(string $name, string $html): string
 {
     $b = static fn(string $cmd, string $label, string $inner, string $arg = '') => '<button type="button" data-cmd="' . $cmd . '"' . ($arg !== '' ? ' data-arg="' . e($arg) . '"' : '') . ' title="' . e($label) . '" aria-label="' . e($label) . '">' . $inner . '</button>';
@@ -296,5 +446,16 @@ function rich_editor(string $name, string $html): string
         . $b('justifyLeft', 'Align left', icon('align-left')) . $b('justifyCenter', 'Align centre', icon('align-center')) . $b('justifyRight', 'Align right', icon('align-right')) . '<span class="sep"></span>'
         . $b('createLink', 'Insert link', icon('link')) . $b('insertImage', 'Insert image', icon('image')) . $b('insertVideo', 'Embed video', icon('video')) . $b('insertTable', 'Insert table', icon('table'))
         . '</div>';
-    return '<div class="rte">' . $tb . '<div class="rte-body" contenteditable="true" data-rte-name="' . e($name) . '">' . $html . '</div></div><small class="help">Content is sanitised on the server before it is saved (Phase 2).</small>';
+    $err = form_errors()[$name] ?? '';
+    return '<div class="rte' . ($err !== '' ? ' is-invalid' : '') . '">' . $tb . '<div class="rte-body" contenteditable="true" data-rte-name="' . e($name) . '">' . $html . '</div></div><textarea name="' . e($name) . '" hidden data-rte-store>' . e($html) . '</textarea>'
+        . ($err !== '' ? '<small class="field-error">' . e($err) . '</small>' : '') . '<small class="help">Content is sanitised on the server: scripts, styles and unsafe links are removed.</small>';
+}
+
+function category_options(string $type, bool $withEmpty = true): array
+{
+    $opts = $withEmpty ? ['' => '— Select —'] : [];
+    foreach (content_categories($type) as $c) {
+        $opts[(string) $c['id']] = $c['name'];
+    }
+    return $opts;
 }

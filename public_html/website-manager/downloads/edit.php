@@ -1,51 +1,35 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
-cms_require_login();
-$isNew = q('new') === '1';
-$id = (int) q('id', '1');
-$d = null;
-foreach (demo_downloads() as $row) {
-    if ($row['id'] === $id) {
-        $d = $row;
-    }
-}
-if ($isNew || !$d) {
-    $d = ['id' => 0, 'title' => '', 'category' => 'Brochures & Specs', 'type' => 'PDF', 'file' => '', 'external' => '', 'size' => '', 'version' => '', 'order' => 1, 'status' => 'draft'];
-    $isNew = true;
-}
-cms_header(['title' => $isNew ? 'Upload download' : 'Edit download', 'section' => 'downloads', 'crumbs' => [['Downloads', url('downloads/index')], [$isNew ? 'New' : $d['title'], null]]]);
-echo page_head($isNew ? 'Upload download' : $d['title'], 'Replacing a file updates the download button on the website automatically.');
-echo demo_note('Demo form. Uploads are validated on the server in Phase 2 (allowed types, size limit, safe file names; executables and scripts are rejected).');
+[$t, $row, $d, $ro] = editor_load('download');
+editor_open('download', $row, $d, $ro, []);
+$file = dv($d, 'file_path');
+$exts = array_values(array_intersect(media_allowed_extensions(), ['pdf', 'webp', 'jpg', 'jpeg', 'png', 'zip', 'mp4']));
+
+echo section_card('Download details',
+    field('Download title', 'title', dv($d, 'title'), ['required' => true, 'max' => 200])
+    . field('Category', 'category_id', dv($d, 'category_id'), ['type' => 'select', 'options' => category_options('download'), 'keyed' => true, 'required' => true, 'help' => 'The tab it appears under on the Downloads page.'])
+    . field('Description', 'description', dv($d, 'description'), ['type' => 'textarea', 'rows' => 2, 'wide' => true])
+    . field('File type', 'file_type', dv($d, 'file_type', 'PDF'), ['type' => 'select', 'options' => ['PDF', 'WEBP', 'JPG', 'PNG', 'ZIP', 'MP4', 'Link'], 'help' => 'Set automatically when you upload a file.'])
+    . field('Version', 'version', dv($d, 'version'), ['placeholder' => 'e.g. 2026.1', 'max' => 40])
+    . field('Document icon', 'icon', dv($d, 'icon', 'auto'), ['type' => 'select', 'options' => ['auto' => 'Auto (from file type)', 'document' => 'Document', 'image' => 'Image', 'software' => 'Software', 'link' => 'Link'], 'keyed' => true])
+, '', 'sec-basic');
 ?>
-<form class="editor editor-form" method="post" action="#" enctype="multipart/form-data" novalidate>
-  <?= csrf_field() ?>
-  <div class="editor-main">
-    <?= section_card('Details',
-        field('Download title', 'title', $d['title'], ['required' => true])
-        . field('Category', 'category', $d['category'], ['type' => 'select', 'options' => ['Brochures & Specs', 'Media Assets', 'Manuals & Software'], 'required' => true])
-        . field('Description', 'description', '', ['type' => 'textarea', 'rows' => 2, 'wide' => true])
-        . field('File type', 'file_type', $d['type'], ['type' => 'select', 'options' => ['PDF', 'WEBP', 'JPG', 'PNG', 'ZIP', 'Link']])
-        . field('Version', 'version', $d['version'], ['placeholder' => 'e.g. 2026.1'])
-        . field('Display order', 'display_order', (string) $d['order'], ['type' => 'number'])
-        . field('Document icon', 'icon', 'Auto (from file type)', ['type' => 'select', 'options' => ['Auto (from file type)', 'Document', 'Image', 'Software', 'Link']])
-    ) ?>
-    <section class="card" id="replace">
-      <header class="card-h"><div><h2>File</h2><p>Upload a file or link to an external download.</p></div></header>
-      <div class="card-b stack">
-        <?php if ($d['file'] !== ''): ?>
-          <div class="media-field"><div class="media-field-preview"><?= $d['type'] === 'WEBP' ? '<img src="' . e(site_url($d['file'])) . '" alt="">' : icon('file-text') ?></div><div class="media-field-body"><strong>Current file</strong><code>/<?= e($d['file']) ?></code><div class="media-field-actions"><?= btn('Preview', ['size' => 'sm', 'icon' => 'eye', 'href' => site_url($d['file']), 'external' => true]) ?><?= btn('Download', ['size' => 'sm', 'icon' => 'download', 'href' => site_url($d['file']), 'attrs' => 'download']) ?></div></div></div>
-        <?php endif; ?>
-        <label class="dropzone">
-          <?= icon('upload') ?>
-          <strong><?= $d['file'] !== '' ? 'Drop a new file to replace it' : 'Drop a file here or click to browse' ?></strong>
-          <span class="small">PDF, WebP, JPG, PNG or ZIP · up to 25 MB</span>
-          <input type="file" name="file" accept=".pdf,.webp,.jpg,.jpeg,.png,.zip" class="sr-only">
-        </label>
-        <?= field('External download URL', 'external_url', $d['external'], ['type' => 'url', 'placeholder' => 'https://…', 'help' => 'Use for software hosted by the manufacturer. Leave blank when a file is uploaded.']) ?>
-        <?= media_field('Thumbnail', $d['type'] === 'WEBP' ? $d['file'] : '', 'Optional. Shown on media asset cards.') ?>
-      </div>
-    </section>
+<section class="card form-section" id="sec-file">
+  <header class="card-h"><div><h2>File</h2><p>Upload a file, choose one from the Media Library, or link to an external download.</p></div></header>
+  <div class="card-b stack">
+    <?= media_field('Current file', 'file_path', $file, 'Choose from the Media Library, or upload a new file below.', '.' . implode(',.', $exts), 'Downloads') ?>
+    <?php if (can('media', 'create')): ?>
+    <label class="dropzone">
+      <?= icon('upload') ?>
+      <strong><?= $file !== '' ? 'Choose a new file to replace it' : 'Choose a file to upload' ?></strong>
+      <span class="small"><?= e(strtoupper(implode(', ', $exts))) ?> · up to <?= (int) (media_max_bytes() / 1048576) ?> MB · uploaded when you save</span>
+      <input type="file" name="upload" accept="<?= e('.' . implode(',.', $exts)) ?>" class="sr-only" data-file-label>
+    </label>
+    <?php endif; ?>
+    <?= field('External download URL', 'external_url', dv($d, 'external_url'), ['type' => 'url', 'placeholder' => 'https://…', 'help' => 'Use for software hosted by the manufacturer. Leave blank when a file is uploaded.']) ?>
+    <?= field('File size label', 'file_size', dv($d, 'file_size'), ['placeholder' => 'Filled in automatically on upload', 'max' => 30]) ?>
+    <?= media_field('Thumbnail', 'thumbnail', dv($d, 'thumbnail'), 'Optional. Shown on media asset cards.', 'image/*', 'Downloads') ?>
   </div>
-  <?= editor_sidebar($d['status'], $isNew ? '' : '/downloads', '', 'Demo Marketing Admin', ['Downloads page · ' . $d['category'] . ' tab']) ?>
-</form>
-<?php cms_footer();
+</section>
+<?php
+editor_close('download', $row);

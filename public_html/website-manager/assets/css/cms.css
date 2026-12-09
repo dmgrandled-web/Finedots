@@ -143,8 +143,8 @@ body.sb-collapsed .main { margin-left: var(--sb-w-collapsed); }
 .page-head p { color: var(--muted); margin-top: 4px; max-width: 70ch; }
 .page-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.demo-note { display: flex; gap: 10px; align-items: flex-start; background: var(--info-bg); color: #1B4A85; border: 1px solid #CFE0F5; padding: 10px 14px; border-radius: var(--radius); margin-bottom: 20px; font-size: 13px; }
-.demo-note .i { margin-top: 1px; }
+.note-box { display: flex; gap: 10px; align-items: flex-start; background: var(--info-bg); color: #1B4A85; border: 1px solid #CFE0F5; padding: 10px 14px; border-radius: var(--radius); margin-bottom: 20px; font-size: 13px; }
+.note-box .i { margin-top: 1px; }
 
 /* ---------- Buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 600; font-size: 13.5px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, color .15s, box-shadow .15s; user-select: none; }
@@ -609,3 +609,20 @@ body[data-view="list"] .media-meta strong { flex: 1; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .i-sm { width: 14px; height: 14px; vertical-align: -2px; }
+.field-error { font-size: 12px; color: var(--danger); font-weight: 600; }
+.rte.is-invalid { border-color: var(--danger); }
+.flash { margin-bottom: 16px; }
+.alert ul { margin: 4px 0 0; padding-left: 18px; }
+.media-field-preview .i { width: 28px; height: 28px; }
+.uploading { opacity: .6; pointer-events: none; }
+.media-tile .media-tile-icon { aspect-ratio: 4/3; display: grid; place-items: center; color: var(--muted); }
+.token-box { display: flex; gap: 8px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.token-box code { flex: 1; background: none; padding: 0; }
+
+/* Phase 2: empty states and inline forms */
+.empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 40px 18px; color: var(--muted); }
+.empty .i { width: 28px; height: 28px; color: #B5B6BD; }
+.empty strong { color: var(--text); font-size: 15px; }
+.empty p { margin: 0; max-width: 46ch; }
+.inline-form { display: inline-flex; margin: 0; }
+fieldset.plain { border: 0; margin: 0; padding: 0; min-width: 0; }

@@ -1,40 +1,18 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
-cms_require_login();
-$isNew = q('new') === '1';
-$id = (int) q('id', '1');
-$t = null;
-foreach (demo_testimonials() as $row) {
-    if ($row['id'] === $id) {
-        $t = $row;
-    }
-}
-if ($isNew || !$t) {
-    $t = ['id' => 0, 'name' => '', 'subtitle' => '', 'company' => '', 'designation' => '', 'rating' => 5, 'text' => '', 'date' => '', 'order' => count(demo_testimonials()) + 1, 'status' => 'draft'];
-    $isNew = true;
-}
-cms_header(['title' => $isNew ? 'Add testimonial' : 'Edit testimonial', 'section' => 'reviews', 'crumbs' => [['Reviews', url('reviews/index')], [$isNew ? 'New testimonial' : $t['name'], null]]]);
-echo page_head($isNew ? 'Add testimonial' : $t['name'], 'Shown in the CLIENT TRUST section on the homepage.');
-echo demo_note('Demo form. Nothing is saved in Phase 1.');
-?>
-<form class="editor editor-form" method="post" action="#" novalidate>
-  <?= csrf_field() ?>
-  <div class="editor-main">
-    <?= section_card('Customer',
-        field('Customer name', 'name', $t['name'], ['required' => true])
-        . field('Label under name', 'subtitle', $t['subtitle'], ['placeholder' => 'e.g. Local Guide · 9 reviews'])
-        . field('Company name', 'company', $t['company'])
-        . field('Designation', 'designation', $t['designation'])
-        . media_field('Profile image', '', 'Optional. Initials are shown when no image is set.')
-    ) ?>
-    <?= section_card('Review',
-        field('Star rating', 'rating', $t['rating'] . ' stars', ['type' => 'select', 'options' => ['5 stars', '4 stars', '3 stars', '2 stars', '1 star'], 'required' => true])
-        . field('Review date', 'review_date', $t['date'], ['type' => 'date'])
-        . field('Review content', 'text', $t['text'], ['type' => 'textarea', 'rows' => 5, 'wide' => true, 'required' => true])
-        . field('Display order', 'display_order', (string) $t['order'], ['type' => 'number'])
-        . '<div class="field field-wide"><label class="switch"><input type="checkbox" checked><span class="track"></span>I confirm this is a genuine review from this customer</label></div>'
-    ) ?>
-  </div>
-  <?= editor_sidebar($t['status'], $isNew ? '' : '/', '', 'Demo Marketing Admin', ['Homepage · CLIENT TRUST section']) ?>
-</form>
-<?php cms_footer();
+[$t, $row, $d, $ro] = editor_load('review');
+editor_open('review', $row, $d, $ro, []);
+echo section_card('Customer',
+    field('Customer name', 'title', dv($d, 'title'), ['required' => true, 'max' => 120])
+    . field('Label under name', 'subtitle', dv($d, 'subtitle'), ['placeholder' => 'e.g. Local Guide · 9 reviews', 'max' => 120])
+    . field('Company name', 'company', dv($d, 'company'), ['max' => 150])
+    . field('Designation', 'designation', dv($d, 'designation'), ['max' => 120])
+    . media_field('Profile image', 'profile_image', dv($d, 'profile_image'), 'Optional. Initials are shown when no image is set.', 'image/*', 'Reviews')
+);
+echo section_card('Review',
+    field('Star rating', 'rating', dv($d, 'rating', '5'), ['type' => 'select', 'options' => ['5' => '5 stars', '4' => '4 stars', '3' => '3 stars', '2' => '2 stars', '1' => '1 star'], 'keyed' => true, 'required' => true])
+    . field('Review date', 'review_date', dv($d, 'review_date'), ['type' => 'date'])
+    . field('Review content', 'text', dv($d, 'text'), ['type' => 'textarea', 'rows' => 5, 'wide' => true, 'required' => true])
+    . '<div class="field field-wide"><label class="switch"><input type="checkbox" name="genuine" value="1" required' . (!empty($d['genuine']) ? ' checked' : '') . '><span class="track"></span>I confirm this is a genuine review from this customer</label><small class="help">Required before publishing.</small></div>'
+);
+editor_close('review', $row);

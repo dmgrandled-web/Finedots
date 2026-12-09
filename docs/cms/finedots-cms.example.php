@@ -1,25 +1,32 @@
 <?php
 /**
- * FineDots CMS private configuration — TEMPLATE.
+ * FineDots CMS private configuration — TEMPLATE. Never commit the real file.
  *
- * Copy to the private folder OUTSIDE public_html on Hostinger:
+ * Copy to the private folder OUTSIDE public_html on Hostinger, next to the
+ * employee portal's finedots-secrets.php:
  *     /home/<account>/domains/finedots.in/private/finedots-cms.php
- * (the same "private" folder the employee portal already uses), then
- * set permissions to 600. Never commit the real file.
- *
- * Phase 1 only reads 'ui_preview'. Later phases add the keys below.
+ * and set permissions to 600 (owner read/write only).
  */
 return [
-    // Phase 1: set true ONLY while reviewing the demo UI on the live server,
-    // then set back to false. When false, /website-manager returns HTTP 503.
-    'ui_preview' => false,
+    // The portal answers HTTP 503 until this is true.
+    'enabled' => false,
 
-    // Phase 2+ (leave empty until then; reuse the existing DB user or a
-    // restricted CMS user — do not paste values into chat or Git)
+    // Database: leave these out to reuse DB_HOST / DB_NAME / DB_USER / DB_PASS from the
+    // existing private/finedots-secrets.php (nothing is copied). Set them only if the CMS
+    // should use a different, restricted MySQL user. Do not paste real values into chat or Git.
     // 'db_host' => 'localhost',
     // 'db_name' => '',
     // 'db_user' => '',
     // 'db_pass' => '',
+
+    // One-time browser setup of the first Super Admin (setup.php). Use a random value of at
+    // least 32 characters, for example the output of:  php -r "echo bin2hex(random_bytes(24));"
+    // Remove this line again as soon as the first admin exists.
+    // 'setup_token' => '',
+
+    // Optional: sender address for invitation and password reset emails (PHP mail()).
+    // Without it, the portal shows one-time links to the Super Admin instead of emailing them.
+    // 'mail_from' => 'no-reply@finedots.in',
 
     // Phase 5
     // 'ga4_property_id' => '',
