@@ -34,6 +34,19 @@ if (file_exists('index.php')) {
                             <a href="https://www.youtube.com/@Grandled_FineDots" target="_blank" aria-label="YouTube" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-youtube-logo text-lg lg:text-xl"></i></a>
                             <a href="https://whatsapp.com/channel/0029VbDOYsl1yT24B4l7Ga2R" aria-label="Communities" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-brand-red hover:border-brand-red transition-all"><i class="ph-fill ph-users-three text-lg lg:text-xl"></i></a>
                         </div>
+
+                        <!-- Latest Instagram posts (FineDots FeedSnap feed, loaded when the footer nears the viewport) -->
+                        <div id="footer-instagram" class="footer-ig" data-feed-id="RRpjPfvt">
+                            <p class="footer-ig__title">Latest on Instagram</p>
+                            <ul class="footer-ig__grid" aria-label="Latest Instagram posts">
+                                <li class="footer-ig__tile is-placeholder" aria-hidden="true"></li>
+                                <li class="footer-ig__tile is-placeholder" aria-hidden="true"></li>
+                                <li class="footer-ig__tile is-placeholder" aria-hidden="true"></li>
+                                <li class="footer-ig__tile is-placeholder" aria-hidden="true"></li>
+                                <li class="footer-ig__tile is-placeholder" aria-hidden="true"></li>
+                                <li class="footer-ig__tile is-placeholder" aria-hidden="true"></li>
+                            </ul>
+                        </div>
                     </div>
                                                                                                                                                                                     
                     <!-- Column 2: Quick Links -->
@@ -130,6 +143,166 @@ if (file_exists('index.php')) {
             </div>
             
         </footer>
+
+        <?php if (!defined('FINEDOTS_FOOTER_INSTAGRAM')) { define('FINEDOTS_FOOTER_INSTAGRAM', true); ?>
+        <script>
+            (function () {
+                var root = document.getElementById('footer-instagram');
+                if (!root || !window.fetch) return;
+
+                var feedId = root.getAttribute('data-feed-id');
+                var apiBase = 'https://feedsnap.app';
+                var cacheKey = 'fd-footer-ig:' + feedId;
+                var cacheTtl = 15 * 60 * 1000;
+                var postLimit = 6;
+                var started = false;
+
+                function absolute(url) {
+                    if (!url) return '';
+                    return url.charAt(0) === '/' ? apiBase + url : url;
+                }
+
+                // FeedSnap serves resizable images from its own API paths; request a small thumbnail.
+                function thumbnail(url) {
+                    url = absolute(url);
+                    if (/\/api\/(media|feed\/img|post\/img)\//.test(url)) {
+                        url += (url.indexOf('?') === -1 ? '?' : '&') + 'w=320';
+                    }
+                    return url;
+                }
+
+                function safeLink(url) {
+                    return /^https:\/\//i.test(url || '') ? url : '';
+                }
+
+                function normalise(posts) {
+                    var items = [];
+                    for (var i = 0; i < posts.length && items.length < postLimit; i++) {
+                        var post = posts[i] || {};
+                        var image = post.image_url || (post.children && post.children[0] && post.children[0].image_url);
+                        var href = safeLink(post.permalink) || safeLink(post.link_url);
+                        if (!image || !href) continue;
+                        items.push({
+                            href: href,
+                            image: thumbnail(image),
+                            type: post.media_type === 'VIDEO' ? 'video'
+                                : (post.media_type === 'CAROUSEL_ALBUM' ? 'carousel' : 'image'),
+                            caption: String(post.caption || '').replace(/\s+/g, ' ').trim().slice(0, 90)
+                        });
+                    }
+                    return items;
+                }
+
+                function readCache() {
+                    try {
+                        var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+                        if (cached && Date.now() - cached.time < cacheTtl && cached.items && cached.items.length) {
+                            return cached.items;
+                        }
+                    } catch (e) {}
+                    return null;
+                }
+
+                function writeCache(items) {
+                    try {
+                        sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), items: items }));
+                    } catch (e) {}
+                }
+
+                var icons = {
+                    video: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.04-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/></svg>',
+                    carousel: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 3h11a3 3 0 0 1 3 3v11a1 1 0 0 1-2 0V6a1 1 0 0 0-1-1H7a1 1 0 0 1 0-2Zm-1 4h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/></svg>'
+                };
+
+                function render(items) {
+                    var grid = root.querySelector('.footer-ig__grid');
+                    var fragment = document.createDocumentFragment();
+                    items.forEach(function (item) {
+                        var tile = document.createElement('li');
+                        tile.className = 'footer-ig__tile';
+
+                        var link = document.createElement('a');
+                        link.href = item.href;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                        link.className = 'footer-ig__link';
+                        link.setAttribute('aria-label', (item.type === 'video' ? 'Instagram reel' : 'Instagram post') + (item.caption ? ': ' + item.caption : '') + ' (opens in a new tab)');
+
+                        var img = document.createElement('img');
+                        img.src = item.image;
+                        img.alt = '';
+                        img.loading = 'lazy';
+                        img.decoding = 'async';
+                        img.width = 160;
+                        img.height = 160;
+                        img.addEventListener('error', function () { tile.classList.add('is-broken'); });
+                        link.appendChild(img);
+
+                        if (icons[item.type]) {
+                            var badge = document.createElement('span');
+                            badge.className = 'footer-ig__badge';
+                            badge.innerHTML = icons[item.type];
+                            link.appendChild(badge);
+                        }
+
+                        var hover = document.createElement('span');
+                        hover.className = 'footer-ig__hover';
+                        hover.setAttribute('aria-hidden', 'true');
+                        hover.innerHTML = '<i class="ph-fill ph-instagram-logo"></i>';
+                        link.appendChild(hover);
+
+                        tile.appendChild(link);
+                        fragment.appendChild(tile);
+                    });
+                    grid.replaceChildren(fragment);
+                    root.classList.add('is-loaded');
+                }
+
+                function fail() {
+                    root.hidden = true;
+                }
+
+                function load() {
+                    if (started) return;
+                    started = true;
+
+                    var cached = readCache();
+                    if (cached) { render(cached); return; }
+
+                    var controller = 'AbortController' in window ? new AbortController() : null;
+                    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : 0;
+                    fetch(apiBase + '/api/feed/' + encodeURIComponent(feedId), controller ? { signal: controller.signal } : {})
+                        .then(function (response) {
+                            if (!response.ok) throw new Error('Feed request failed');
+                            return response.json();
+                        })
+                        .then(function (data) {
+                            clearTimeout(timer);
+                            var items = normalise((data && (data.all_posts || data.posts)) || []);
+                            if (!items.length) { fail(); return; }
+                            writeCache(items);
+                            render(items);
+                        })
+                        .catch(function () {
+                            clearTimeout(timer);
+                            fail();
+                        });
+                }
+
+                if ('IntersectionObserver' in window) {
+                    var observer = new IntersectionObserver(function (entries) {
+                        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                            observer.disconnect();
+                            load();
+                        }
+                    }, { rootMargin: '600px 0px' });
+                    observer.observe(root);
+                } else {
+                    window.addEventListener('load', load);
+                }
+            })();
+        </script>
+        <?php } ?>
 
         <?php
         $salesIqRequestPath = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
