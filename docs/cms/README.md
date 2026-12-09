@@ -3,7 +3,33 @@
 Management portal for finedots.in, served from `public_html/website-manager/`
 and reached at `https://finedots.in/website-manager`.
 
-## Status: Phase 4 — the website reads published CMS content
+## Status: Phase 5 — Google Analytics, Zoho blogs and Google reviews
+
+**Phase 5 (integrations).** Nothing is shown as connected until a real request has succeeded,
+and no number is ever estimated: without a working connection the screens say why.
+
+* **Website Analytics** reads GA4 through the official Data API with a read-only service account
+  (signed with PHP's OpenSSL, no SDK). Totals, users and sessions over time (daily, weekly or
+  monthly, with hover details and a table view), channels, top pages, devices, countries and the
+  conversion events GA4 actually recorded. Reports are cached for 15 minutes; the dashboard shows
+  real 30-day visitors. The website itself currently sends only GA4's automatic events, so the
+  quote/contact/newsletter conversions show "Not recorded" until the site sends such events.
+* **Zoho Sites posts** are listed read-only under Blogs, straight from the same public RSS feed
+  the Blogs page uses (cached 10 minutes; a failure shows the reason and the last good list).
+* **Google Business Profile**: once a Super Admin authorises with the profile owner's Google
+  account, the Reviews screen shows the real reviews, lets editors post, edit or remove the
+  owner reply, and copies a review into website testimonials as a draft to check and publish.
+  Customer reviews themselves cannot be changed. This needs Google to approve Business Profile
+  API access for the Cloud project first.
+* **Settings → Integrations** and the dashboard show each connection's real state (Connected,
+  Error with Google's reason, Not connected with what is missing) and a "Test connection" button.
+* Credentials stay in the private config (and `private/gbp-oauth.json`), are never shown, logged
+  or stored in the database. Code: `includes/integrations.php`, `integrations/action.php`,
+  `settings/google-auth.php`. Setup steps: [DEPLOYMENT.md](DEPLOYMENT.md#9-connect-google-analytics-google-business-profile-and-the-zoho-feed-phase-5).
+* Tests use `tools/dev-mock-apis.php`, a local stand-in for the Google and Zoho endpoints; the
+  portal only talks to it when `FD_API_MOCK_BASE` is set under PHP's built-in server.
+
+### Phase 4: the website reads published CMS content
 
 **Phase 4 (live site integration).** Public pages read published content from the CMS once the
 private config sets `'public_enabled' => true`. Until then, or whenever the database cannot be
@@ -96,10 +122,11 @@ Shared code lives in `includes/` (blocked from the web by `.htaccess`):
 `bootstrap.php` (security headers, session, CSRF, URL helpers), `db.php` (PDO, credentials
 lookup), `auth.php` (sign-in, sessions, permissions), `content.php` (content types and
 lifecycle), `media.php` (uploads), `sanitize.php` (input cleaning, HTML allowlist),
-`activity.php`, `layout.php`, `ui.php`, `listing.php`, `editor.php`, `icons.php`.
+`activity.php`, `layout.php`, `ui.php`, `listing.php`, `editor.php`, `icons.php`, `import.php`,
+`integrations.php` (GA4, Zoho feed, Google Business Profile).
 
 All state changes go through POST with a CSRF token: `action.php` (content), `media/action.php`,
-`users/action.php`, `settings/action.php`, `blogs/comments.php`, and the JSON endpoints
+`users/action.php`, `settings/action.php`, `integrations/action.php`, `blogs/comments.php`, and the JSON endpoints
 `api/media-list.php` and `api/media-upload.php`. First-run and account pages: `setup.php`,
 `set-password.php`.
 
@@ -149,5 +176,5 @@ on a seeded database the import skips those items and says so.)
 
 3. Content migration (done): see above and [CONTENT-MAPPING.md](CONTENT-MAPPING.md).
 4. Live integration (done): see above.
-5. Integrations: GA4 Data API, Zoho feed status, Google Business Profile (if API access is granted).
+5. Integrations (done): see above.
 6. Production deployment with backups, migrations and verification.

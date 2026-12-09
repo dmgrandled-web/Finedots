@@ -1,7 +1,8 @@
-# Deploying the FineDots CMS (Phase 2)
+# Deploying the FineDots CMS
 
-Phase 2 adds the CMS database tables and real sign-in. The public website keeps working exactly
-as before: it does not read the CMS tables until Phase 4. These steps are for when you decide
+Steps 1–7 install the CMS (Phase 2–3), step 8 connects the public website (Phase 4) and step 9
+connects Google Analytics, Google Business Profile and the Zoho feed (Phase 5). The public website
+keeps working exactly as before until step 8. These steps are for when you decide
 to install it on Hostinger; nothing here has been run on the live server.
 
 ## What the migration does and does not do
@@ -97,6 +98,50 @@ on the public site. Running it again is safe. The mapping is described in
    `https://www.finedots.in/sitemap.xml` lists the product, solution and blog pages; editing a
    product heading in the CMS and publishing it shows on the product page at once; "Preview"
    shows a draft without publishing it; Settings → System says the public website reads the CMS.
+
+## 9. Connect Google Analytics, Google Business Profile and the Zoho feed (Phase 5)
+
+Phase 5 changes only files inside `public_html/website-manager/` and adds no database tables. The
+server needs PHP's `curl` and `openssl` extensions (standard on Hostinger). Credentials go only in
+`private/finedots-cms.php` or files next to it, never in `public_html`, Git or chat.
+
+**Zoho Sites blogs.** Nothing to set up. Blogs shows the Zoho posts read-only and Settings →
+Integrations shows whether the feed answered.
+
+**Google Analytics 4 (read-only reports).**
+1. In Google Cloud Console, pick or create a project and enable the **Google Analytics Data API**.
+2. IAM & Admin → Service accounts → create one (no roles needed) → Keys → Add key → JSON. Upload
+   the file to the private folder, for example `private/ga4-service-account.json`, permissions 600.
+3. In Google Analytics: Admin → Property access management → add the service account's email
+   (`…@….iam.gserviceaccount.com`) with the **Viewer** role.
+4. Admin → Property details: copy the numeric **Property ID**.
+5. In `private/finedots-cms.php` set `'ga4_property_id'` and `'ga4_service_account_json'` (full
+   path to the key file). The portal refuses a key file inside `public_html`.
+6. Settings → Integrations → Google Analytics 4 → **Test connection**. Website Analytics then
+   shows the reports.
+
+**Google Business Profile (reviews and owner replies).**
+1. Google gives Business Profile API access per Cloud project on request (the "Business Profile
+   API" access form; until it is approved the quota is 0 and the CMS shows Google's error).
+2. In the same project enable the **My Business Account Management API**, **My Business Business
+   Information API** and **Google My Business API** (reviews).
+3. OAuth consent screen: External, add the scope `https://www.googleapis.com/auth/business.manage`,
+   and publish the app ("In production"). In "Testing" mode Google expires the authorisation after
+   7 days.
+4. Credentials → Create OAuth client ID → Web application. Authorised redirect URI: the address
+   shown under Google Business Profile in Settings → Integrations, normally
+   `https://finedots.in/website-manager/settings/google-auth.php` (use the host name you sign in on).
+5. Set `'gbp_client_id'` and `'gbp_client_secret'` in the private config.
+6. Signed in as Super Admin: Settings → Integrations → **Authorise with Google**, and sign in with
+   the Google account that owns or manages the Business Profile. The long-lived token is saved as
+   `private/gbp-oauth.json` (permissions 600). If that account manages several locations, set
+   `'gbp_location'` as the message on screen explains.
+7. Reviews → Google Business Profile shows the reviews. Replies posted there are public on Google.
+
+**Undo.** Remove the `ga4_*` lines to stop reading Analytics. "Disconnect" under Google Business
+Profile revokes the Google authorisation and deletes `private/gbp-oauth.json` (access can also be
+removed in the Google account under Security → third-party connections). Testimonials already
+copied from Google stay as normal testimonials.
 
 ## Rollback
 

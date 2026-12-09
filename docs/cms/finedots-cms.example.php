@@ -33,7 +33,23 @@ return [
     // Without it, the portal shows one-time links to the Super Admin instead of emailing them.
     // 'mail_from' => 'no-reply@finedots.in',
 
-    // Phase 5
+    // Phase 5: Google Analytics 4 reports (read-only). The numeric property ID from
+    // GA4 Admin -> Property details (not the G- measurement ID), and the path to a Google Cloud
+    // service-account JSON key stored in this private folder (chmod 600). The key file is refused
+    // if it is inside public_html. Add the service account's email as a Viewer on the property.
     // 'ga4_property_id' => '',
     // 'ga4_service_account_json' => '/home/<account>/domains/finedots.in/private/ga4-service-account.json',
+
+    // Phase 5: Google Business Profile reviews and owner replies. A Google Cloud OAuth client
+    // (type "Web application") in a project with Business Profile API access approved.
+    // After these are set, a Super Admin clicks "Authorise with Google" in Settings -> Integrations;
+    // the resulting token is stored as private/gbp-oauth.json (never in the database).
+    // 'gbp_client_id' => '',
+    // 'gbp_client_secret' => '',
+    // Only if the Google account manages more than one location, e.g. 'accounts/123/locations/456':
+    // 'gbp_location' => '',
+    // Only if the redirect URI shown in Settings is not the one registered on the OAuth client:
+    // 'gbp_redirect_uri' => 'https://finedots.in/website-manager/settings/google-auth.php',
+
+    // The Zoho Sites blog feed needs no settings: it is the public RSS feed the Blogs page already reads.
 ];

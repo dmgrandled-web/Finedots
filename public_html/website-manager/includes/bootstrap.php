@@ -17,7 +17,7 @@ if (defined('CMS_BOOTSTRAPPED')) {
 }
 define('CMS_BOOTSTRAPPED', true);
 define('CMS_ROOT', dirname(__DIR__));
-define('CMS_PHASE', 3);
+define('CMS_PHASE', 5);
 define('CMS_NAME', 'FineDots CMS');
 define('CMS_COMPANY', 'FineDots Visual Technology Private Limited');
 define('CMS_LIVE_SITE', 'https://finedots.in');
@@ -97,7 +97,7 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: same-origin');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://finedots.in https://www.finedots.in https://www.youtube.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://finedots.in https://www.finedots.in https://www.youtube.com https://player.vimeo.com; form-action 'self' https://accounts.google.com; base-uri 'self'; frame-ancestors 'self'");
 header('Cache-Control: no-store, private');
 
 if (PHP_SAPI !== 'cli' && !cms_enabled()) {
@@ -243,3 +243,4 @@ require __DIR__ . '/layout.php';
 require __DIR__ . '/listing.php';
 require __DIR__ . '/editor.php';
 require __DIR__ . '/import.php';
+require __DIR__ . '/integrations.php';

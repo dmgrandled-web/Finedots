@@ -54,17 +54,38 @@ $dis = $canEdit ? '' : ' disabled';
     </form>
 
     <section class="tab-panel card" id="integrations">
-      <header class="card-h"><div><h2>Integrations</h2><p>Nothing is shown as connected until a real connection has been made and checked.</p></div></header>
-      <?php foreach ([
-          ['GA', 'Google Analytics 4', 'Reports via the official Data API. Website tag ' . CMS_GA4_MEASUREMENT_ID . ' is already installed on the site.', 'Property ID and service-account key stored in the private server config (Phase 5)'],
-          ['G', 'Google Business Profile', 'View reviews and manage owner replies once API access is approved.', 'OAuth authorisation by the profile owner (Phase 5)'],
-          ['Z', 'Zoho Sites blogs', 'Read-only feed from finedots.zohosites.in. Zoho posts are edited in Zoho.', 'Public RSS feed, no credentials (Phase 5)'],
-          ['FD', 'Website content connection', 'Public pages read published CMS content with a safe fallback.', 'Enabled in Phase 4'],
-      ] as [$logo, $name, $desc, $how]): ?>
+      <header class="card-h"><div><h2>Integrations</h2><p>Nothing is shown as connected until a real request has succeeded. Credentials live only in the private configuration outside public_html and are never displayed.</p></div></header>
+      <?php
+      $intForm = static fn(string $do, string $service, string $label, string $variant = 'secondary', string $extra = ''): string => '<form method="post" action="' . e(url('integrations/action')) . '" class="inline-form">' . csrf_field()
+          . '<input type="hidden" name="do" value="' . e($do) . '"><input type="hidden" name="service" value="' . e($service) . '"><input type="hidden" name="back" value="' . e(url('settings/index') . '#integrations') . '">'
+          . '<button type="submit" class="btn btn-' . $variant . ' btn-sm"' . $extra . '><span>' . e($label) . '</span></button></form>';
+      $ga4Problem = cms_ga4_problem();
+      $gbpProblem = cms_gbp_problem();
+      $rows = [
+          ['GA', 'Google Analytics 4', 'Reports via the official Data API (read-only). Website tag ' . CMS_GA4_MEASUREMENT_ID . ' is already installed on the site.',
+              "Private config: 'ga4_property_id' and 'ga4_service_account_json' (path to the key file in the private folder). Add the service account's email as a Viewer on the GA4 property.",
+              cms_int_chip('ga4', $ga4Problem), $canEdit && $ga4Problem === '' ? $intForm('test', 'ga4', 'Test connection') : ''],
+          ['G', 'Google Business Profile', 'Read reviews, reply as owner and copy reviews into website testimonials.',
+              "Private config: 'gbp_client_id' and 'gbp_client_secret' (Google Cloud OAuth web client with the Business Profile APIs enabled and approved). Authorised redirect URI: " . cms_gbp_redirect_uri(),
+              cms_int_chip('gbp', $gbpProblem),
+              (cms_is_super_admin() && cms_gbp_client() ? $intForm('gbp_connect', 'gbp', cms_gbp_refresh_token() === '' ? 'Authorise with Google' : 'Authorise again', cms_gbp_refresh_token() === '' ? 'primary' : 'secondary') : '')
+              . ($canEdit && $gbpProblem === '' ? $intForm('test', 'gbp', 'Test connection') : '')
+              . (cms_is_super_admin() && cms_gbp_refresh_token() !== '' && empty(cms_private_config()['gbp_refresh_token']) ? $intForm('gbp_disconnect', 'gbp', 'Disconnect', 'ghost', ' data-confirm="soft" data-confirm-title="Disconnect Google Business Profile?" data-confirm-body="The stored authorisation is revoked and deleted. Reviews stay on Google; testimonials already copied stay in the CMS." data-confirm-ok="Disconnect"') : '')],
+          ['Z', 'Zoho Sites blogs', 'Read-only feed from finedots.zohosites.in, listed under Blogs. Zoho posts are edited in Zoho.',
+              'Public RSS feed ' . ZOHO_BLOG_FEED_URL . ', no credentials.',
+              cms_int_chip('zoho', ''), $canEdit ? $intForm('test', 'zoho', 'Test connection') : ''],
+          ['FD', 'Website content connection', 'Public pages read published CMS content, with a safe fallback to the written pages.',
+              "Private config: 'public_enabled' => true.",
+              fdc_enabled() ? ['conn-ok', 'On', 'The public website shows published CMS content.'] : ['conn-off', 'Off', 'Every page renders exactly as written.'], ''],
+      ];
+      foreach ($rows as [$logo, $name, $desc, $how, [$cls, $state, $detail], $actions]): ?>
         <div class="integration">
           <span class="logo-tile"><?= e($logo) ?></span>
-          <div class="grow"><strong><?= e($name) ?></strong><small><?= e($desc) ?></small><br><small class="muted"><?= icon('lock', 'i-sm') ?> <?= e($how) ?></small></div>
-          <span class="conn conn-off">Not connected</span>
+          <div class="grow"><strong><?= e($name) ?></strong><small><?= e($desc) ?></small><br><small class="muted"><?= icon('lock', 'i-sm') ?> <?= e($how) ?></small>
+            <?php if ($detail !== ''): ?><br><small class="<?= $cls === 'conn-warn' ? '' : 'muted' ?>"><?= e($detail) ?></small><?php endif; ?>
+            <?php if ($actions !== ''): ?><div class="integration-actions"><?= $actions ?></div><?php endif; ?>
+          </div>
+          <span class="conn <?= e($cls) ?>"><?= e($state) ?></span>
         </div>
       <?php endforeach; ?>
     </section>

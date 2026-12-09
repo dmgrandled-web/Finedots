@@ -1,0 +1,175 @@
+<?php
+/**
+ * Local stand-in for the Google and Zoho APIs used by the CMS integrations (Phase 5).
+ * Development and tests only. Never deploy.
+ *
+ *   php -S 127.0.0.1:8091 tools/dev-mock-apis.php
+ *   FD_API_MOCK_BASE=http://127.0.0.1:8091 php -S 127.0.0.1:8090 ../tools/dev-router.php   (from public_html)
+ *
+ * The portal only honours FD_API_MOCK_BASE under the CLI / built-in server, never on the live site.
+ * MOCK_STATE_DIR (default: system temp) holds mode.txt ("ok", "ga4-denied", "gbp-denied", "zoho-down"),
+ * sa-public.pem (to verify the service-account JWT) and the stored review replies.
+ */
+
+$dir = getenv('MOCK_STATE_DIR') ?: sys_get_temp_dir() . '/fd-mock-apis';
+@mkdir($dir, 0700, true);
+$mode = trim((string) @file_get_contents($dir . '/mode.txt')) ?: 'ok';
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$method = $_SERVER['REQUEST_METHOD'];
+$body = (string) file_get_contents('php://input');
+file_put_contents($dir . '/requests.log', $method . ' ' . $_SERVER['REQUEST_URI'] . "\n", FILE_APPEND);
+
+$json = static function ($data, int $code = 200): void {
+    http_response_code($code);
+    header('Content-Type: application/json');
+    echo json_encode($data, JSON_UNESCAPED_SLASHES);
+    exit;
+};
+$gerr = static fn(int $code, string $status, string $msg) => $json(['error' => ['code' => $code, 'message' => $msg, 'status' => $status]], $code);
+$bearer = static function () use ($gerr): string {
+    $h = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+    if (!preg_match('/^Bearer (\S+)$/', $h, $m)) {
+        $gerr(401, 'UNAUTHENTICATED', 'Request is missing required authentication credential.');
+    }
+    return $m[1];
+};
+$b64d = static fn(string $s): string => base64_decode(strtr($s, '-_', '+/') . str_repeat('=', (4 - strlen($s) % 4) % 4));
+
+// ---- OAuth token endpoint
+if ($path === '/oauth2.googleapis.com/token' && $method === 'POST') {
+    parse_str($body, $f);
+    $grant = $f['grant_type'] ?? '';
+    if ($grant === 'urn:ietf:params:oauth:grant-type:jwt-bearer') {
+        $parts = explode('.', (string) ($f['assertion'] ?? ''));
+        $pub = @file_get_contents($dir . '/sa-public.pem');
+        if (count($parts) !== 3 || !$pub || openssl_verify($parts[0] . '.' . $parts[1], $b64d($parts[2]), $pub, OPENSSL_ALGO_SHA256) !== 1) {
+            $json(['error' => 'invalid_grant', 'error_description' => 'Invalid JWT Signature.'], 400);
+        }
+        $claims = json_decode($b64d($parts[1]), true);
+        if (($claims['aud'] ?? '') !== 'https://oauth2.googleapis.com/token' || ($claims['exp'] ?? 0) < time()) {
+            $json(['error' => 'invalid_grant', 'error_description' => 'Bad audience or expired.'], 400);
+        }
+        $json(['access_token' => 'ya29.sa-' . md5($claims['scope']), 'expires_in' => 3599, 'token_type' => 'Bearer']);
+    }
+    if ($grant === 'authorization_code') {
+        if (($f['code'] ?? '') !== 'good-code' || ($f['client_id'] ?? '') === '' || ($f['client_secret'] ?? '') === '') {
+            $json(['error' => 'invalid_grant', 'error_description' => 'Bad Request'], 400);
+        }
+        $json(['access_token' => 'ya29.user', 'refresh_token' => '1//refresh-test', 'expires_in' => 3599, 'scope' => 'https://www.googleapis.com/auth/business.manage', 'token_type' => 'Bearer']);
+    }
+    if ($grant === 'refresh_token') {
+        if (($f['refresh_token'] ?? '') !== '1//refresh-test') {
+            $json(['error' => 'invalid_grant', 'error_description' => 'Token has been expired or revoked.'], 400);
+        }
+        $json(['access_token' => 'ya29.user', 'expires_in' => 3599, 'token_type' => 'Bearer']);
+    }
+    $json(['error' => 'unsupported_grant_type'], 400);
+}
+if ($path === '/oauth2.googleapis.com/revoke') {
+    file_put_contents($dir . '/revoked.txt', $body);
+    $json([]);
+}
+
+// ---- GA4 Data API
+if (preg_match('#^/analyticsdata\.googleapis\.com/v1beta/properties/(\d+):batchRunReports$#', $path, $m)) {
+    $bearer();
+    if ($mode === 'ga4-denied') {
+        $gerr(403, 'PERMISSION_DENIED', 'User does not have sufficient permissions for this property.');
+    }
+    $req = json_decode($body, true);
+    $reports = [];
+    foreach ($req['requests'] as $r) {
+        $dims = array_column($r['dimensions'] ?? [], 'name');
+        $mets = array_column($r['metrics'], 'name');
+        $rows = [];
+        $mv = static fn(array $vals) => array_map(static fn($v) => ['value' => (string) $v], $vals);
+        $dv = static fn(array $vals) => array_map(static fn($v) => ['value' => (string) $v], $vals);
+        if (!$dims) {
+            $rows[] = ['metricValues' => $mv([1234, 1100, 870, 1650, 4321, 158400, 0.6123, 37])];
+        } elseif ($dims[0] === 'date') {
+            $s = strtotime($r['dateRanges'][0]['startDate']);
+            $e = strtotime($r['dateRanges'][0]['endDate']);
+            for ($t = $s, $i = 0; $t <= $e; $t += 86400, $i++) {
+                if ($i === 2) {
+                    continue; // GA leaves out days without data
+                }
+                $rows[] = ['dimensionValues' => $dv([date('Ymd', $t)]), 'metricValues' => $mv([30 + ($i * 7) % 25, 40 + ($i * 11) % 30])];
+            }
+        } elseif ($dims[0] === 'yearWeek' || $dims[0] === 'yearMonth') {
+            $rows[] = ['dimensionValues' => $dv([$dims[0] === 'yearWeek' ? '202648' : '202611']), 'metricValues' => $mv([300, 420])];
+            $rows[] = ['dimensionValues' => $dv([$dims[0] === 'yearWeek' ? '202649' : '202612']), 'metricValues' => $mv([350, 470])];
+        } else {
+            $sets = [
+                'sessionDefaultChannelGroup' => [['Organic Search', 800], ['Direct', 500], ['Referral', 200], ['Organic Social', 150]],
+                'pagePath' => [['/', 2100], ['/products.php', 900], ['/contact.php', 300]],
+                'deviceCategory' => [['desktop', 700], ['mobile', 380], ['tablet', 20]],
+                'country' => [['India', 1000], ['United Arab Emirates', 60], ['(not set)', 5]],
+                'eventName' => [['page_view', 4321, 1100, 0], ['session_start', 1650, 1100, 0], ['file_download', 42, 30, 0], ['generate_lead', 9, 9, 9]],
+            ];
+            foreach ($sets[$dims[0]] ?? [] as $row) {
+                $rows[] = ['dimensionValues' => $dv([$row[0]]), 'metricValues' => $mv(array_slice($row, 1, count($mets)))];
+            }
+        }
+        $reports[] = ['dimensionHeaders' => array_map(static fn($d) => ['name' => $d], $dims), 'metricHeaders' => array_map(static fn($n) => ['name' => $n, 'type' => 'TYPE_INTEGER'], $mets), 'rows' => $rows, 'rowCount' => count($rows), 'kind' => 'analyticsData#runReport'];
+    }
+    $json(['reports' => $reports, 'kind' => 'analyticsData#batchRunReports']);
+}
+
+// ---- Google Business Profile
+if (str_starts_with($path, '/mybusiness')) {
+    if ($bearer() !== 'ya29.user') {
+        $gerr(401, 'UNAUTHENTICATED', 'Invalid credentials');
+    }
+    if ($mode === 'gbp-denied') {
+        $gerr(403, 'PERMISSION_DENIED', 'Google My Business API has not been used in project 123 before or it is disabled.');
+    }
+}
+if ($path === '/mybusinessaccountmanagement.googleapis.com/v1/accounts') {
+    $json(['accounts' => [['name' => 'accounts/111', 'accountName' => 'FineDots', 'type' => 'PERSONAL']]]);
+}
+if ($path === '/mybusinessbusinessinformation.googleapis.com/v1/accounts/111/locations') {
+    $json(['locations' => [['name' => 'locations/222', 'title' => 'FineDots Visual Technology']]]);
+}
+$repliesFile = $dir . '/replies.json';
+$replies = json_decode((string) @file_get_contents($repliesFile), true) ?: ['r1' => ['comment' => 'Thank you!', 'updateTime' => '2026-11-02T10:00:00Z']];
+if ($path === '/mybusiness.googleapis.com/v4/accounts/111/locations/222/reviews' && $method === 'GET') {
+    $all = [
+        ['reviewId' => 'r1', 'name' => 'accounts/111/locations/222/reviews/r1', 'reviewer' => ['displayName' => 'Asha Menon'], 'starRating' => 'FIVE', 'comment' => 'Excellent LED wall installation, on time and very professional.', 'createTime' => '2026-11-01T09:00:00Z', 'updateTime' => '2026-11-01T09:00:00Z'],
+        ['reviewId' => 'r2', 'name' => 'accounts/111/locations/222/reviews/r2', 'reviewer' => ['displayName' => 'Ravi K'], 'starRating' => 'FOUR', 'comment' => "Good support team.\n\n(Translated by Google)\nGood support team.", 'createTime' => '2026-10-15T12:00:00Z', 'updateTime' => '2026-10-15T12:00:00Z'],
+        ['reviewId' => 'r3', 'name' => 'accounts/111/locations/222/reviews/r3', 'reviewer' => ['isAnonymous' => true], 'starRating' => 'THREE', 'createTime' => '2026-09-01T08:00:00Z', 'updateTime' => '2026-09-01T08:00:00Z'],
+    ];
+    foreach ($all as &$r) {
+        if (isset($replies[$r['reviewId']])) {
+            $r['reviewReply'] = $replies[$r['reviewId']];
+        }
+    }
+    $json(['reviews' => $all, 'averageRating' => 4.0, 'totalReviewCount' => 3]);
+}
+if (preg_match('#^/mybusiness\.googleapis\.com/v4/accounts/111/locations/222/reviews/(\w+)/reply$#', $path, $m)) {
+    if ($method === 'PUT') {
+        $replies[$m[1]] = ['comment' => json_decode($body, true)['comment'] ?? '', 'updateTime' => gmdate('Y-m-d\TH:i:s\Z')];
+        file_put_contents($repliesFile, json_encode($replies));
+        $json($replies[$m[1]]);
+    }
+    if ($method === 'DELETE') {
+        unset($replies[$m[1]]);
+        file_put_contents($repliesFile, json_encode($replies));
+        $json([]);
+    }
+}
+
+// ---- Zoho Sites feed
+if ($path === '/finedots.zohosites.in/blogs/feed') {
+    if ($mode === 'zoho-down') {
+        http_response_code(503);
+        exit;
+    }
+    header('Content-Type: application/rss+xml');
+    echo '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>FineDots</title>'
+        . '<item><title>LED walls for retail</title><link>https://finedots.zohosites.in/blogs/post/led-walls-for-retail</link><pubDate>Mon, 01 Dec 2026 10:00:00 +0530</pubDate><dc:creator>FineDots Team</dc:creator><description>How retail brands use LED walls.</description><content:encoded><![CDATA[<p><img src="https://finedots.zohosites.in/x.jpg">Body text</p>]]></content:encoded></item>'
+        . '<item><title>Choosing pixel pitch</title><link>https://finedots.zohosites.in/blogs/post/choosing-pixel-pitch</link><pubDate>Fri, 14 Nov 2026 10:00:00 +0530</pubDate><dc:creator>FineDots Team</dc:creator><description>A short guide.</description><content:encoded><![CDATA[<p>Guide</p>]]></content:encoded></item>'
+        . '</channel></rss>';
+    exit;
+}
+
+$gerr(404, 'NOT_FOUND', 'Mock: no route for ' . $method . ' ' . $path);

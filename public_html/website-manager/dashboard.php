@@ -56,10 +56,21 @@ if ($pendingComments) {
       <div class="stat-val"><?= (int) $n ?></div>
     </<?= $href ? 'a' : 'div' ?>>
   <?php endforeach; ?>
-  <a class="stat stat-na" href="<?= e(url('analytics/index')) ?>">
+  <?php
+  $visitors = null;
+  $visitorsNote = 'Connect Google Analytics';
+  if (can('analytics', 'view') && cms_ga4_problem() === '') {
+      try {
+          [$va, $vb] = cms_ga4_dates('30d');
+          $visitors = (int) cms_ga4_report($va, $vb)['totals']['activeUsers'];
+      } catch (CmsIntegrationError $e) {
+          $visitorsNote = 'Google Analytics unavailable';
+      }
+  } ?>
+  <a class="stat<?= $visitors === null ? ' stat-na' : '' ?>" href="<?= e(url('analytics/index')) ?>">
     <div class="stat-top"><span>Website visitors</span><span class="stat-ico"><?= icon('chart') ?></span></div>
-    <div class="stat-val">Not connected</div>
-    <div class="stat-sub">Connect Google Analytics</div>
+    <div class="stat-val"><?= $visitors === null ? 'Not connected' : e(number_format($visitors)) ?></div>
+    <div class="stat-sub"><?= $visitors === null ? e($visitorsNote) : 'Active users, last 30 days' ?></div>
   </a>
 </div>
 
@@ -110,9 +121,10 @@ if ($pendingComments) {
       <header class="card-h"><h2>Connection status</h2></header>
       <div class="status-list">
         <div><span class="row"><?= icon('database') ?>CMS database</span><span class="conn conn-ok">Connected</span></div>
-        <div><span class="row"><?= icon('globe') ?>Website reads CMS content</span><span class="conn conn-off">Not yet · Phase 4</span></div>
-        <div><span class="row"><?= icon('chart') ?>Google Analytics 4</span><span class="conn conn-off">Not connected</span></div>
-        <div><span class="row"><?= icon('file-text') ?>Zoho Sites blog feed</span><span class="conn conn-off">Not connected · Phase 5</span></div>
+        <div><span class="row"><?= icon('globe') ?>Website reads CMS content</span><?= fdc_enabled() ? '<span class="conn conn-ok">On</span>' : '<span class="conn conn-off">Off</span>' ?></div>
+        <?php foreach ([['chart', 'Google Analytics 4', 'ga4', cms_ga4_problem()], ['star', 'Google Business Profile', 'gbp', cms_gbp_problem()], ['file-text', 'Zoho Sites blog feed', 'zoho', '']] as [$ico, $label, $svc, $prob]): [$cls, $state, $detail] = cms_int_chip($svc, $prob); ?>
+        <div><span class="row"><?= icon($ico) ?><?= e($label) ?></span><span class="conn <?= e($cls) ?>" title="<?= e($detail) ?>"><?= e($state) ?></span></div>
+        <?php endforeach; ?>
       </div>
       <div class="card-f small muted">Only real, checked connections are shown as connected.</div>
     </section>

@@ -597,6 +597,41 @@
     }
   });
 
+  /* ---------- Analytics line chart: crosshair and tooltip ---------- */
+  $$('[data-line-chart]').forEach((wrap) => {
+    const svg = $('svg', wrap);
+    const tip = $('.chart-tip', wrap);
+    const cross = $('.crosshair', wrap);
+    if (!svg || !tip || !cross) return;
+    $$('.hit > title', svg).forEach((t) => t.remove());
+    const hide = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); };
+    $$('.hit', svg).forEach((r) => {
+      r.addEventListener('mouseenter', () => {
+        const [label, users, sessions] = (r.dataset.tip || '').split('|');
+        tip.textContent = '';
+        const b = document.createElement('strong');
+        b.textContent = label;
+        tip.appendChild(b);
+        [['lg-users', 'Active users', users], ['lg-sessions', 'Sessions', sessions]].forEach(([c, l, v]) => {
+          const d = document.createElement('span');
+          d.className = 'lg ' + c;
+          d.textContent = l + ': ' + v;
+          tip.appendChild(d);
+        });
+        cross.setAttribute('x1', r.dataset.x);
+        cross.setAttribute('x2', r.dataset.x);
+        cross.setAttribute('visibility', 'visible');
+        tip.hidden = false;
+        const sr = svg.getBoundingClientRect();
+        const wr = wrap.getBoundingClientRect();
+        const px = sr.left - wr.left + parseFloat(r.dataset.x) * (sr.width / svg.viewBox.baseVal.width);
+        tip.style.left = Math.max(0, Math.min(px + 12, wrap.clientWidth - tip.offsetWidth)) + 'px';
+        tip.style.top = (sr.top - wr.top + 8) + 'px';
+      });
+    });
+    svg.addEventListener('mouseleave', hide);
+  });
+
   /* ---------- Auto-hide success messages ---------- */
   $$('.flash.alert-ok').forEach(f => setTimeout(() => { f.style.transition = 'opacity .4s'; f.style.opacity = '0'; setTimeout(() => f.remove(), 450); }, 6000));
 })();
