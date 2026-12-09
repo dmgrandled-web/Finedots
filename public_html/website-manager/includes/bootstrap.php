@@ -17,7 +17,7 @@ if (defined('CMS_BOOTSTRAPPED')) {
 }
 define('CMS_BOOTSTRAPPED', true);
 define('CMS_ROOT', dirname(__DIR__));
-define('CMS_PHASE', 2);
+define('CMS_PHASE', 3);
 define('CMS_NAME', 'FineDots CMS');
 define('CMS_COMPANY', 'FineDots Visual Technology Private Limited');
 define('CMS_LIVE_SITE', 'https://finedots.in');
@@ -241,3 +241,4 @@ require __DIR__ . '/ui.php';
 require __DIR__ . '/layout.php';
 require __DIR__ . '/listing.php';
 require __DIR__ . '/editor.php';
+require __DIR__ . '/import.php';

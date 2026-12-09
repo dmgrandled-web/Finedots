@@ -26,6 +26,7 @@ function content_types(): array
             'required' => ['title' => 'Product name', 'heading' => 'Main heading', 'cta_text' => 'CTA button text', 'cta_url' => 'CTA destination URL'],
             'fields' => [
                 'title' => ['text', 200], 'category_id' => ['category'], 'heading' => ['text', 200], 'subheading' => ['text', 200],
+                'series' => ['text', 120], 'tagline' => ['text', 150],
                 'short_description' => ['textarea', 600], 'detailed_description' => ['html'], 'brochure' => ['media'],
                 'hero_image' => ['media'], 'hero_alt' => ['text', 250], 'gallery' => ['gallery'],
                 'videos' => ['list', ['url', 'title']],
@@ -70,7 +71,7 @@ function content_types(): array
                 'title' => ['text', 200], 'category_id' => ['category'], 'description' => ['textarea', 1000],
                 'file_type' => ['select', ['PDF', 'WEBP', 'JPG', 'PNG', 'ZIP', 'MP4', 'Link']], 'version' => ['text', 40],
                 'icon' => ['select', ['auto', 'document', 'image', 'software', 'link']], 'file_path' => ['media'], 'external_url' => ['url'],
-                'thumbnail' => ['media'], 'file_size' => ['text', 30],
+                'thumbnail' => ['media'], 'file_size' => ['text', 30], 'download_name' => ['text', 150],
             ],
             'appears' => ['Downloads page'],
         ],

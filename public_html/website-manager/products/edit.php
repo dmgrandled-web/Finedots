@@ -8,6 +8,8 @@ echo section_card('Basic details',
     . field('Product category', 'category_id', dv($d, 'category_id'), ['type' => 'select', 'options' => category_options('product'), 'keyed' => true])
     . field('Main heading', 'heading', dv($d, 'heading'), ['required' => true, 'max' => 200, 'help' => 'Large hero title on the product page.'])
     . field('Subheading', 'subheading', dv($d, 'subheading'), ['max' => 200])
+    . field('Series label', 'series', dv($d, 'series'), ['max' => 120, 'placeholder' => 'e.g. P2.5, P2, P1.8 Series', 'help' => 'Shown on the Products page card.'])
+    . field('Card tagline', 'tagline', dv($d, 'tagline'), ['max' => 150, 'placeholder' => 'e.g. GRAND LED • Indoor Series', 'help' => 'Small label above the card title on the Products page.'])
     . field('Short description', 'short_description', dv($d, 'short_description'), ['type' => 'textarea', 'rows' => 2, 'wide' => true, 'counter' => 200, 'help' => 'Used on the Products page card and the homepage carousel.'])
 , 'Name, category and summary used across the website.', 'sec-basic');
 

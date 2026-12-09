@@ -151,6 +151,9 @@ function db_exec(string $sql, array $params = []): int
 function db_tx(callable $fn)
 {
     $pdo = cms_db();
+    if ($pdo->inTransaction()) {
+        return $fn($pdo); // nested: the outer transaction commits or rolls back
+    }
     $pdo->beginTransaction();
     try {
         $result = $fn($pdo);

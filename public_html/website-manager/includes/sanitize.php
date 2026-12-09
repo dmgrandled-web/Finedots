@@ -49,7 +49,7 @@ function clean_media_path($v): string
     if ($s === '' || str_contains($s, '..') || str_contains($s, '\\')) {
         return '';
     }
-    if (preg_match('#^[A-Za-z0-9][A-Za-z0-9 ._\-/%()]*$#', $s)) {
+    if (preg_match('#^[A-Za-z0-9][A-Za-z0-9 ._\-/%(),&+]*$#', $s)) {
         return $s;
     }
     return clean_url($s);

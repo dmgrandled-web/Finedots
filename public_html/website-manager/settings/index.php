@@ -107,8 +107,66 @@ $dis = $canEdit ? '' : ' disabled';
       <header class="card-h"><div><h2>Backup & recovery</h2><p>Exports CMS content, categories, media details, settings and redirects. Full database and file backups stay in Hostinger.</p></div></header>
       <div class="card-b stack">
         <div class="row"><?= btn('Export CMS content (JSON)', ['icon' => 'download', 'href' => url('settings/action', ['export' => 'json'])]) ?></div>
-        <p class="muted small">Restoring from an export file is added with the content migration tools in Phase 3, with a preview of every change before it is applied. Until then, use a Hostinger database backup to roll back.</p>
+        <p class="muted small">To roll back, restore a Hostinger database backup. Take one before importing content or running migrations.</p>
       </div>
+      <?php if (cms_is_super_admin()): ?>
+      <div class="card-b stack" id="import">
+        <h3>Import existing website content</h3>
+        <p class="muted small">Copies the products, solutions, blogs, downloads and testimonials that are on the website today into the CMS, and registers their images and files in the Media Library without moving them. Items that were already imported are skipped, so edits made in the CMS are never overwritten. The public website does not change.</p>
+        <?php
+        $imported = [];
+        foreach (content_types() as $key => $t) {
+            $imported[$t['plural']] = (int) db_val("SELECT COUNT(*) FROM {$t['table']} WHERE import_key IS NOT NULL");
+        }
+        $bundled = is_file(cms_import_bundle_path());
+        $pv = $_SESSION['cms_import_preview'] ?? null;
+        ?>
+        <div class="status-list">
+          <?php foreach ($imported as $label => $n): ?>
+          <div><span class="row"><?= e($label) ?></span><strong><?= $n ? $n . ' imported' : 'Not imported yet' ?></strong></div>
+          <?php endforeach; ?>
+        </div>
+        <?php if ($pv): $r = $pv['report']; ?>
+        <div class="note-box" role="status"><?= icon('info') ?><div>
+          <strong><?= e(cms_import_summary($r)) ?></strong>
+          <?php if ($r['dry_run']): ?><br><span class="small">Source: <?= e($pv['source']) ?><?= !empty($pv['generated_at']) ? ', extracted ' . e(substr($pv['generated_at'], 0, 10)) : '' ?>. Nothing has been changed yet.</span><?php endif; ?>
+        </div></div>
+        <table class="table">
+          <thead><tr><th>Module</th><th><?= $r['dry_run'] ? 'Will be added' : 'Added' ?></th><th>Already in the CMS</th></tr></thead>
+          <tbody>
+          <?php foreach (content_types() as $key => $t): ?>
+            <tr><td><?= e($t['plural']) ?></td>
+              <td><?= e(implode(', ', array_map(static fn($x) => $x[0] . ($x[1] !== 'published' ? ' (as draft)' : ''), $r['created'][$key] ?? []))) ?: '<span class="muted">None</span>' ?></td>
+              <td><?= count($r['skipped'][$key] ?? []) ?></td></tr>
+          <?php endforeach; ?>
+            <tr><td>Media Library</td><td><?= (int) $r['media']['added'] ?> files</td><td><?= (int) $r['media']['existing'] ?></td></tr>
+            <?php if ($r['categories'] || $r['settings']): ?>
+            <tr><td>Categories and settings</td><td><?= e(implode(', ', array_merge($r['categories'], array_map(static fn($k) => 'setting ' . $k, $r['settings'])))) ?></td><td></td></tr>
+            <?php endif; ?>
+          </tbody>
+        </table>
+        <?php if ($r['media']['missing'] || $r['warnings']): ?>
+        <ul class="small">
+          <?php foreach ($r['warnings'] as $w): ?><li><?= e($w) ?></li><?php endforeach; ?>
+          <?php foreach ($r['media']['missing'] as $m): ?><li>Media file not found on the server: <?= e($m) ?></li><?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+        <?php endif; ?>
+        <form method="post" action="<?= e(url('settings/action')) ?>" enctype="multipart/form-data" class="stack">
+          <?= csrf_field() ?>
+          <input type="hidden" name="section" value="import">
+          <?php if (!$bundled): ?>
+          <?= field('Content file', 'import_file', '', ['type' => 'file', 'attrs' => ' accept=".json,application/json"', 'help' => 'The website-content.json file from migrations/cms/content in the repository. It was not found on the server.']) ?>
+          <?php endif; ?>
+          <div class="row">
+            <button type="submit" name="mode" value="preview" class="btn btn-secondary"><?= icon('eye') ?><span>Preview import</span></button>
+            <?php if ($pv && $pv['report']['dry_run'] && array_sum(array_map('count', $pv['report']['created'])) + $pv['report']['media']['added'] > 0): ?>
+            <button type="submit" name="mode" value="apply" class="btn btn-primary"><?= icon('download') ?><span>Import now</span></button>
+            <?php endif; ?>
+          </div>
+        </form>
+      </div>
+      <?php endif; ?>
     </section>
   </div>
 </div>

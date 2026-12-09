@@ -57,11 +57,27 @@ Either:
 Invite everyone else from **User Management**; each person sets their own password from a
 one-time link.
 
-## 6. Check
+## 6. Import the existing website content
+
+Make sure the backup from step 1 is recent, then either:
+
+* over SSH, from the repository folder (outside `public_html`):
+  `php tools/cms-import-content.php --dry-run`, check the list, then
+  `php tools/cms-import-content.php`; or
+* signed in as the Super Admin: Settings → Backup & recovery → **Preview import**, check the
+  list, then **Import now**. If the repository's `migrations/` folder is not on the server, the
+  screen asks for `migrations/cms/content/website-content.json` to be uploaded instead.
+
+The import only adds rows to `cms_*` tables, skips anything already imported and changes nothing
+on the public site. Running it again is safe. The mapping is described in
+[CONTENT-MAPPING.md](CONTENT-MAPPING.md).
+
+## 7. Check
 
 * `https://finedots.in/website-manager/` → sign-in page; responses carry `X-Robots-Tag: noindex`.
 * `https://finedots.in/website-manager/includes/db.php` → 403.
 * Upload an image in the Media Library; open its URL; it should display.
+* Products, Solutions, Blogs, Downloads and Testimonials list the imported items as Published.
 * Settings → System shows the database as connected and the upload folder as writable.
 
 ## Rollback
@@ -73,6 +89,5 @@ one-time link.
 
 ## Before Phase 4
 
-Phase 3 imports the existing products, solutions, blogs, downloads and testimonials into these
-tables and produces the content mapping document. Only in Phase 4 do public pages start reading
-published CMS content (with a fallback to the current pages).
+Only in Phase 4 do public pages start reading published CMS content (with a fallback to the
+current pages). Until then, edits made in the CMS are not visible on finedots.in.

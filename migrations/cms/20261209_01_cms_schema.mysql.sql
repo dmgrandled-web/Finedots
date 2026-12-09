@@ -357,9 +357,10 @@ INSERT IGNORE INTO cms_download_categories (name, slug, display_order) VALUES
   ('Manuals & Software','manuals-software',3);
 
 INSERT IGNORE INTO cms_solution_categories (name, slug, display_order) VALUES
-  ('Advertising','advertising',1),('Transport','transport',2),('Education','education',3),
-  ('Healthcare','healthcare',4),('Retail','retail',5),('Hospitality','hospitality',6),
-  ('Entertainment','entertainment',7),('Worship','worship',8);
+  -- Same filters as the Solutions page on the website.
+  ('Advertising','advertising',1),('Education','education',2),('Entertainment','entertainment',3),
+  ('Healthcare','healthcare',4),('Hospitality','hospitality',5),('Retail','retail',6),
+  ('Specialty','specialty',7),('Transit','transit',8),('Worship','worship',9);
 
 INSERT IGNORE INTO cms_blog_categories (name, slug, display_order) VALUES
   ('Industry Insights','industry-insights',1),('Applications','applications',2),

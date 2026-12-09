@@ -31,6 +31,61 @@ if (q('export') === 'json') {
 require_post_csrf();
 require_can('settings', 'edit');
 $section = (string) ($_POST['section'] ?? '');
+if ($section === 'import') {
+    // Import the existing website content. Super Admin only; preview first, then apply.
+    if (!cms_is_super_admin()) {
+        http_response_code(403);
+        exit('Only a Super Admin can import website content.');
+    }
+    $mode = (string) ($_POST['mode'] ?? 'preview');
+    $json = '';
+    $source = '';
+    if (!empty($_FILES['import_file']['name'])) {
+        $f = $_FILES['import_file'];
+        if (($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || $f['size'] > 5 * 1024 * 1024 || !is_uploaded_file($f['tmp_name'])) {
+            flash('The content file could not be read. Choose the website-content.json file (up to 5 MB).', 'error');
+            redirect(url('settings/index') . '#backup');
+        }
+        $json = (string) file_get_contents($f['tmp_name']);
+        $source = 'uploaded file';
+    } elseif ($mode === 'apply' && isset($_SESSION['cms_import_json'])) {
+        $json = (string) $_SESSION['cms_import_json'];
+        $source = 'uploaded file';
+    } elseif (is_file(cms_import_bundle_path())) {
+        $json = (string) file_get_contents(cms_import_bundle_path());
+        $source = 'bundled file';
+    }
+    if ($json === '') {
+        flash('No content file found. Upload migrations/cms/content/website-content.json from the repository.', 'error');
+        redirect(url('settings/index') . '#backup');
+    }
+    [$bundle, $err] = cms_import_parse($json);
+    if ($err) {
+        flash($err, 'error');
+        redirect(url('settings/index') . '#backup');
+    }
+    $hash = hash('sha256', $json);
+    if ($mode === 'apply') {
+        if (($_SESSION['cms_import_preview']['hash'] ?? '') !== $hash) {
+            flash('Preview the import again before applying it; the content file has changed.', 'error');
+            redirect(url('settings/index') . '#backup');
+        }
+        $u = cms_user();
+        $report = cms_import_run($bundle, false, 'by ' . ($u['name'] ?? 'Super Admin'));
+        unset($_SESSION['cms_import_json']);
+        $_SESSION['cms_import_preview'] = ['hash' => '', 'source' => $source, 'report' => $report];
+        flash(cms_import_summary($report));
+    } else {
+        $report = cms_import_run($bundle, true);
+        if ($source === 'uploaded file') {
+            $_SESSION['cms_import_json'] = $json;
+        } else {
+            unset($_SESSION['cms_import_json']);
+        }
+        $_SESSION['cms_import_preview'] = ['hash' => $hash, 'source' => $source, 'generated_at' => (string) ($bundle['generated_at'] ?? ''), 'report' => $report];
+    }
+    redirect(url('settings/index') . '#backup');
+}
 $values = [];
 $errors = [];
 if ($section === 'website') {

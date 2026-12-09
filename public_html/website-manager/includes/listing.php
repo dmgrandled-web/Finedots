@@ -48,7 +48,7 @@ function content_listing(string $type, array $extra = [], bool $showCategory = t
       <?= table_toolbar($tableId, ($hasCat && $cats ? ['category' => ['All categories', $cats]] : []), 'Search ' . strtolower($t['plural']) . '…') ?>
       <?= bulk_bar($tableId, $type, $bulk) ?>
       <?php if (!$rows): ?>
-        <div class="empty"><?= icon('file') ?><strong><?= $status === '' ? 'No ' . e(strtolower($t['plural'])) . ' yet' : 'Nothing here' ?></strong><p class="muted"><?= $status === '' ? (can($m, 'create') ? 'Use “Add ' . e(strtolower($t['label'])) . '” to create the first one. Existing website content is imported in the content migration phase.' : 'Nothing has been added yet.') : 'No ' . e(strtolower($t['plural'])) . ' have this status.' ?></p></div>
+        <div class="empty"><?= icon('file') ?><strong><?= $status === '' ? 'No ' . e(strtolower($t['plural'])) . ' yet' : 'Nothing here' ?></strong><p class="muted"><?= $status === '' ? (can($m, 'create') ? 'Use “Add ' . e(strtolower($t['label'])) . '” to create the first one. A Super Admin can import the existing website content from Settings → Backup & recovery.' : 'Nothing has been added yet.') : 'No ' . e(strtolower($t['plural'])) . ' have this status.' ?></p></div>
       <?php else: ?>
       <div class="table-wrap">
         <table class="table table-cards" id="<?= e($tableId) ?>"<?= $bulk ? ' data-selectable' : '' ?><?= $canReorder ? ' data-reorder="' . e($type) . '" data-action="' . e(url('action')) . '"' : '' ?>>

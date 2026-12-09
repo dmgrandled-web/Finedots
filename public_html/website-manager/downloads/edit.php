@@ -28,6 +28,7 @@ echo section_card('Download details',
     <?php endif; ?>
     <?= field('External download URL', 'external_url', dv($d, 'external_url'), ['type' => 'url', 'placeholder' => 'https://…', 'help' => 'Use for software hosted by the manufacturer. Leave blank when a file is uploaded.']) ?>
     <?= field('File size label', 'file_size', dv($d, 'file_size'), ['placeholder' => 'Filled in automatically on upload', 'max' => 30]) ?>
+    <?= field('Saved file name', 'download_name', dv($d, 'download_name'), ['placeholder' => 'Optional, e.g. Outdoor-Billboard-Installation.webp', 'max' => 150, 'help' => 'The name the visitor\'s browser saves the file as.']) ?>
     <?= media_field('Thumbnail', 'thumbnail', dv($d, 'thumbnail'), 'Optional. Shown on media asset cards.', 'image/*', 'Downloads') ?>
   </div>
 </section>

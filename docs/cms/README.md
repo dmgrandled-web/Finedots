@@ -3,10 +3,28 @@
 Management portal for finedots.in, served from `public_html/website-manager/`
 and reached at `https://finedots.in/website-manager`.
 
-## Status: Phase 2 — sign-in, database and editing
+## Status: Phase 3 — existing content imported
 
-The portal now reads and writes its own `cms_*` tables. The public website does **not** read
+The portal reads and writes its own `cms_*` tables. The public website does **not** read
 them yet (that is Phase 4), so nothing on finedots.in changes when content is edited here.
+
+**Phase 3 (content migration).** The site's current content is extracted into
+`migrations/cms/content/website-content.json` (6 products, 9 solutions, 2 local blogs,
+8 downloads, 7 testimonials, 281 image and file references) and imported into the CMS as
+published items. What came from where, and the decisions to confirm, are in
+[CONTENT-MAPPING.md](CONTENT-MAPPING.md).
+
+* `php tools/cms-extract-content.php` rebuilds the JSON and the mapping document from the PHP
+  pages. Run it after changing the pages, and review the JSON diff in the pull request.
+* `php tools/cms-import-content.php --dry-run` previews the import; without `--dry-run` it
+  imports. A Super Admin can do the same from Settings → Backup & recovery (Preview import,
+  then Import now).
+* The import only inserts into `cms_*` tables. Each item has an import key, so an item that is
+  already in the CMS is skipped and CMS edits are never overwritten; it is safe to run twice.
+  Existing images and files are registered in the Media Library where they are; nothing is
+  copied, converted or deleted (the Media Library only deletes files under `uploads/cms/`).
+
+**Phase 2 (sign-in, roles and editing):**
 
 * Real sign-in with `password_hash()`, rate limiting (5 failed attempts per account, 20 per IP,
   per 15 minutes), idle timeout, "sign out everywhere", invitations and reset links.
@@ -83,7 +101,9 @@ cd public_html && php -S 127.0.0.1:8000
 ```
 
 Open http://127.0.0.1:8000/website-manager/login.php. Without the seed, create an admin with
-`php tools/cms-create-admin.php "Your Name" you@example.com`.
+`php tools/cms-create-admin.php "Your Name" you@example.com`, then import the real content with
+`php tools/cms-import-content.php`. (The sample seed uses the same slugs as the real products, so
+on a seeded database the import skips those items and says so.)
 
 ## Findings from the repository inspection
 
@@ -105,8 +125,7 @@ Open http://127.0.0.1:8000/website-manager/login.php. Without the seed, create a
 
 ## Next phases
 
-3. Content migration: import every product, solution, download, testimonial and local blog into
-   the CMS tables, plus a content mapping document.
+3. Content migration (done): see above and [CONTENT-MAPPING.md](CONTENT-MAPPING.md).
 4. Live integration: public templates read published content (with safe fallback), navigation
    sync, sitemap, redirects/410, cache invalidation, real draft preview.
 5. Integrations: GA4 Data API, Zoho feed status, Google Business Profile (if API access is granted).
