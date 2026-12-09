@@ -78,6 +78,7 @@ $dis = $canEdit ? '' : ' disabled';
         <div><span class="row"><?= icon('layers') ?>CMS tables</span><?= $pending ? '<span class="conn conn-off">Missing: ' . e(implode(', ', $pending)) . '</span>' : '<strong>Installed</strong>' ?></div>
         <div><span class="row"><?= icon('zap') ?>PHP version</span><strong><?= e(PHP_VERSION) ?></strong></div>
         <div><span class="row"><?= icon('image') ?>WebP conversion (GD)</span><strong><?= function_exists('imagewebp') ? 'Available' : 'Not available on this server' ?></strong></div>
+        <div><span class="row"><?= icon('globe') ?>Public website reads the CMS</span><strong><?= fdc_enabled() ? 'On' : "Off (set 'public_enabled' => true in the private config)" ?></strong></div>
         <div><span class="row"><?= icon('upload') ?>Upload folder</span><strong><?= is_dir(media_root()) && is_writable(media_root()) ? 'Writable' : 'Not writable' ?></strong></div>
         <div><span class="row"><?= icon('clock') ?>Timezone</span><strong><?= e(date_default_timezone_get()) ?></strong></div>
       </div>

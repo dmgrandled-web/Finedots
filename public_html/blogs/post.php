@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../includes/cms.php'; ?>
 <?php
 require_once __DIR__ . '/../includes/zoho-blogs.php';
 
@@ -244,9 +245,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <div>
                                         <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Explore</p>
                                         <div class="flex flex-wrap gap-2 mt-2">
-                                            <a href="../products/indoor-video-walls.php" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Indoor Walls</a>
-                                            <a href="../products/outdoor-video-walls.php" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Outdoor Walls</a>
-                                            <a href="../products/3d-video-walls.php" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">3D Video Walls</a>
+                                            <a href="<?= fdc_href('product', 'indoor-video-walls', '../products/indoor-video-walls.php', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Indoor Walls</a>
+                                            <a href="<?= fdc_href('product', 'outdoor-video-walls', '../products/outdoor-video-walls.php', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Outdoor Walls</a>
+                                            <a href="<?= fdc_href('product', '3d-video-walls', '../products/3d-video-walls.php', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">3D Video Walls</a>
                                         </div>
                                     </div>
                                 </div>

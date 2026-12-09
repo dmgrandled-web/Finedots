@@ -33,10 +33,6 @@ if (stripos($dbName, 'u809267209') !== false) {
     fwrite(STDERR, "Refusing to seed what looks like the production database ({$dbName}).\n");
     exit(1);
 }
-if ((int) db_val('SELECT COUNT(*) FROM cms_products') > 0) {
-    fwrite(STDERR, "Content already exists; nothing seeded.\n");
-    exit(0);
-}
 
 $users = [
     [1, 'Dev Super Admin', 'super@dev.local', 'super'],
@@ -47,6 +43,10 @@ $users = [
 foreach ($users as [$role, $name, $email, $username]) {
     db_exec("INSERT IGNORE INTO cms_users (name, email, username, password_hash, role_id, status, password_changed_at) VALUES (?, ?, ?, ?, ?, 'active', NOW())",
         [$name, $email, $username, cms_hash_password($seedPw), $role]);
+}
+if ((int) db_val('SELECT COUNT(*) FROM cms_products') > 0) {
+    fwrite(STDOUT, "Users created. Content already exists (for example imported), so no sample content was added.\n");
+    exit(0);
 }
 
 $cat = static fn(string $table, string $slug) => db_val("SELECT id FROM {$table} WHERE slug = ?", [$slug]) ?: null;

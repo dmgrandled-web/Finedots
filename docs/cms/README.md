@@ -3,10 +3,32 @@
 Management portal for finedots.in, served from `public_html/website-manager/`
 and reached at `https://finedots.in/website-manager`.
 
-## Status: Phase 3 — existing content imported
+## Status: Phase 4 — the website reads published CMS content
 
-The portal reads and writes its own `cms_*` tables. The public website does **not** read
-them yet (that is Phase 4), so nothing on finedots.in changes when content is edited here.
+**Phase 4 (live site integration).** Public pages read published content from the CMS once the
+private config sets `'public_enabled' => true`. Until then, or whenever the database cannot be
+reached, every page renders exactly as written.
+
+* The written pages keep their design. A CMS field replaces the page's own text only after it is
+  changed and published, so the site looks identical right after the import (checked by rendering
+  every connected page with and without the CMS and comparing the HTML).
+* What each page takes from the CMS is listed in [CONTENT-MAPPING.md](CONTENT-MAPPING.md):
+  headings, hero images, SEO and sharing tags, product specifications, blog articles, the
+  Products page cards, downloads, homepage testimonials, and the product and solution links in
+  the menus and footer.
+* Products, solutions and blog posts created in the CMS get their own page at
+  `/products|solutions|blogs/<slug>` from shared templates built from the existing designs
+  (`public_html/includes/cms-templates/`), and are added to listings, menus and the sitemap.
+* Hidden or deleted pages answer 404, permanently deleted ones 410, and a changed slug 301 to the
+  new URL (a written page keeps its own design at the new URL).
+* **Preview:** "Preview" in the editor opens the real page with the saved draft, through a link
+  that works for 30 minutes, is marked noindex and is never cached.
+* `/sitemap.xml` is built from published content (it also fixes three wrong URLs in the old
+  file). The public reader caches content in `private/cms-cache/` for up to 5 minutes and every
+  change in the CMS clears it, so a publish shows immediately.
+* Public code: `public_html/includes/cms.php` (read-only, prepared statements, no session),
+  `public_html/cms-page.php`, `public_html/sitemap.php` and two rules in `public_html/.htaccess`.
+  Locally, `php -S 127.0.0.1:8000 ../tools/dev-router.php` from `public_html` mimics those rules.
 
 **Phase 3 (content migration).** The site's current content is extracted into
 `migrations/cms/content/website-content.json` (6 products, 9 solutions, 2 local blogs,
@@ -97,7 +119,7 @@ export FD_DB_HOST=127.0.0.1 FD_DB_NAME=fd_cms_dev FD_DB_USER=root FD_DB_PASS=''
 # Optional sample content + one user per role (super, marketing, editor, viewer):
 FD_CMS_ENV=development FD_SEED_PASSWORD='choose-a-local-password' php tools/cms-dev-seed.php
 
-cd public_html && php -S 127.0.0.1:8000
+cd public_html && php -S 127.0.0.1:8000 ../tools/dev-router.php
 ```
 
 Open http://127.0.0.1:8000/website-manager/login.php. Without the seed, create an admin with
@@ -126,7 +148,6 @@ on a seeded database the import skips those items and says so.)
 ## Next phases
 
 3. Content migration (done): see above and [CONTENT-MAPPING.md](CONTENT-MAPPING.md).
-4. Live integration: public templates read published content (with safe fallback), navigation
-   sync, sitemap, redirects/410, cache invalidation, real draft preview.
+4. Live integration (done): see above.
 5. Integrations: GA4 Data API, Zoho feed status, Google Business Profile (if API access is granted).
 6. Production deployment with backups, migrations and verification.

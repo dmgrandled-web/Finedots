@@ -377,7 +377,12 @@ function editor_sidebar(string $type, ?array $row): string
     if ($canEdit) {
         $out .= btn('Save draft', ['icon' => 'save', 'type' => 'submit', 'attrs' => 'name="do" value="save"']);
     }
-    $out .= $public !== '' && $status === 'published' ? btn('View live', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $public, 'external' => true]) : btn('Preview', ['icon' => 'eye', 'attrs' => 'disabled title="Draft preview arrives in Phase 4"']);
+    if (!$isNew && $status !== 'deleted') {
+        $out .= btn($hasChanges || $status !== 'published' ? 'Preview changes' : 'Preview', ['icon' => 'eye', 'href' => url('preview', ['type' => $type, 'id' => (int) $row['id']])]);
+    }
+    if ($public !== '' && $status === 'published') {
+        $out .= btn('View live', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $public, 'external' => true]);
+    }
     if ($canEdit && can($m, 'publish')) {
         $out .= btn($status === 'published' ? 'Publish changes' : 'Publish', ['variant' => 'primary', 'icon' => 'send', 'type' => 'submit', 'attrs' => 'name="do" value="publish" data-validate-publish']);
     } elseif ($canEdit) {

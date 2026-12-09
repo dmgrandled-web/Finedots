@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../includes/cms.php'; $cms = fdc_page('solution', 'hospitals-video-walls'); ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth bg-[#0a0a0a]">
 <head>
@@ -12,8 +13,9 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="FineDots Hospital LED Displays. Enhance hospital communication with high-quality indoor and outdoor LED video walls for clear and reliable information display.">
-    <title>Hospital Solutions | FineDots Visual Technology</title>
+    <meta name="description" content="<?= fdc_t($cms, 'meta_description', 'FineDots Hospital LED Displays. Enhance hospital communication with high-quality indoor and outdoor LED video walls for clear and reliable information display.') ?>">
+    <title><?= fdc_seo_title($cms, 'Hospital Solutions | FineDots Visual Technology') ?></title><?= fdc_seo_extra($cms) ?>
+
     
     <!-- ================= FAVICON ================= -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logos/FineDots-Logo.ico">
@@ -171,24 +173,30 @@
         <section class="relative w-full h-[100svh] md:min-h-[800px] flex items-center justify-center overflow-hidden bg-black" id="hero-section">
                     
             <div class="absolute inset-0 z-0 w-full h-full" id="hero-img-container">
-                <img src="../assets/images/solutions-images/outdoor-hospital/ChatGPT Image Jun 20, 2026, 02_37_28 PM.webp" alt="Hospital & Medical Care LED" class="w-full h-[110%] object-cover object-center opacity-70 img-zoom hero-bg-parallax">
+                <img src="<?= fdc_src($cms, 'hero_image', '../assets/images/solutions-images/outdoor-hospital/ChatGPT Image Jun 20, 2026, 02_37_28 PM.webp') ?>" alt="<?= fdc_t($cms, 'hero_alt', 'Hospital & Medical Care LED') ?>" class="w-full h-[110%] object-cover object-center opacity-70 img-zoom hero-bg-parallax">
             </div>
 
             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/40 to-black/80 z-10"></div>
 
             <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start gs-hero-fade">
-                <h1 class="gs-hero-text text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl mb-2">
+                <h1 class="gs-hero-text text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl mb-2"><?php if ($fdcH = fdc_heading_parts($cms, 'heading', 'Visitor Experience.')): ?>
+
+                    <?= $fdcH[0] ?><br>
+                    <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2"><?= $fdcH[1] ?></span>
+                <?php else: ?>
+
                     Elevating<br>
                     <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2">Visitor Experience.</span>
-                </h1>
+                <?php endif; ?></h1>
 
                 <div class="flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
                     <div class="inline-flex items-center gap-3 px-5 py-2 bg-black/40 backdrop-blur-md border border-white/10 rounded-full">
                         <div class="w-2 h-2 bg-brand-red rounded-full animate-pulse shadow-glow"></div>
-                        <span class="text-white font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase">Hospitality Solutions</span>
+                        <span class="text-white font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase"><?= fdc_t($cms, 'subheading', 'Hospitality Solutions') ?></span>
                     </div>
                     <p class="text-brand-red text-xs md:text-sm font-medium tracking-wide uppercase max-w-xs md:max-w-none border-l border-brand-red pl-4">
-                        Hospitals.Resorts.Waiting lounges
+                        <?= fdc_t($cms, 'tagline', 'Hospitals.Resorts.Waiting lounges') ?>
+
                     </p>
                 </div>
             </div>
@@ -773,6 +781,6 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />
 </noscript>
-</body>
+<?= fdc_preview_banner() ?></body>
 
 </html>

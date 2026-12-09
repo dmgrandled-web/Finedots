@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/cms.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -694,7 +695,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">01</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Outdoor Video Walls</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">P3, P4, P5, P6 Series engineered to captivate audiences in harsh environments.</p>
-                        <a href="products/outdoor-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'outdoor-video-walls', 'products/outdoor-video-walls.php') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Outdoor Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -704,7 +705,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">02</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Indoor Video Walls</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">High-refresh-rate screens perfectly calibrated for premium interior aesthetics.</p>
-                        <a href="products/indoor-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'indoor-video-walls', 'products/indoor-video-walls.php') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Indoor Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -714,7 +715,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">03</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Vehicle Advertising</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Heavy-duty, vibration-resistant digital panels explicitly for mobile showrooms.</p>
-                        <a href="products/vehicle-advertising.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'vehicle-advertising', 'products/vehicle-advertising.php') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Vehicle Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -724,7 +725,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">04</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">3D Video Walls</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Next-gen Naked-Eye 3D technology that brings forced-perspective content to life.</p>
-                        <a href="products/3d-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', '3d-video-walls', 'products/3d-video-walls.php') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View 3D Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -734,7 +735,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">05</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Industrial Displays</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Ruggedized visual solutions designed specifically for factories and heavy industries.</p>
-                        <a href="products/industrial-displays.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'industrial-displays', 'products/industrial-displays.php') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Industrial Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -744,7 +745,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">06</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Creative Displays</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Custom-shaped visual canvases designed for unique architectural integration.</p>
-                        <a href="products/creative-displays.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'creative-displays', 'products/creative-displays.php') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Creative Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -897,7 +898,41 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
             <div class="marquee-desktop-left swipe-wrapper pb-6" data-direction="left" data-speed="0.08">
                 <!-- Wrapper for Infinite Loop, contains 2 identical blocks of 7 reviews -->
-                <div class="marquee-content flex w-max pr-6 lg:pr-8 gap-6 lg:gap-8">
+                <div class="marquee-content flex w-max pr-6 lg:pr-8 gap-6 lg:gap-8"><?php if (($fdcList = fdc_list('review', '', 7)) !== null): ?>
+
+<?php foreach ([false, true] as $fdcClone): ?>
+
+                    <div class="flex gap-6 lg:gap-8 w-max"<?= $fdcClone ? ' aria-hidden="true"' : '' ?>>
+<?php foreach ($fdcList as $fdcR): $d = $fdcR['data']; ?>
+
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <?= str_repeat('<i class="ph-fill ph-star text-lg"></i>', max(1, min(5, (int) ($d['rating'] ?? 5)))) ?>
+
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"<?= fdc_e($d['text'] ?? '') ?>"</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+<?php if (($d['profile_image'] ?? '') !== ''): ?>
+
+                                <img loading="lazy" decoding="async" src="<?= fdc_e(fdc_media_url($d['profile_image'])) ?>" alt="" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full object-cover">
+<?php else: ?>
+
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base"><?= fdc_e(fdc_initials($d['title'] ?? '')) ?></div>
+<?php endif; ?>
+
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base"><?= fdc_e($d['title'] ?? '') ?></h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1"><?= fdc_e(fdc_review_subtitle($d)) ?></p>
+                                </div>
+                            </div>
+                        </div>
+<?php endforeach; ?>
+
+                    </div>
+<?php endforeach; ?><?php else: ?>
+
                     
                     <!-- BLOCK 1 (7 Reviews) -->
                     <div class="flex gap-6 lg:gap-8 w-max">
@@ -1137,7 +1172,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             </div>
                         </div>
 
-                    </div>
+                    </div><?php endif; ?>
+
                 </div>
             </div>
         </section>

@@ -230,6 +230,7 @@ function redirect(string $to): void
     exit;
 }
 
+require dirname(__DIR__, 2) . '/includes/cms.php'; // public site reader: cache flush, shared helpers
 require __DIR__ . '/db.php';
 require __DIR__ . '/icons.php';
 require __DIR__ . '/auth.php';

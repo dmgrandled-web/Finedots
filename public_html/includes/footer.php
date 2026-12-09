@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/cms.php";
 // Compute path prefix based on file existence to ensure proper linking regardless of page location or hosting directory
 $path_prefix = '';
 if (file_exists('index.php')) {
@@ -76,12 +77,9 @@ if (file_exists('index.php')) {
                     <div class="col-span-1 md:col-span-1 lg:col-span-1">
                         <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Products</h4>
                         <ul class="space-y-3">
-                            <li><a href="<?php echo $path_prefix; ?>products/indoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Indoor Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/outdoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Outdoor Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/creative-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Creative Displays</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/vehicle-advertising-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Vehicle Advertising</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/3d-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">3D Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/industrial-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Industrial Displays</a></li>
+<?php foreach (fdc_nav('product', [['indoor-video-walls', 'Indoor Video Walls'], ['outdoor-video-walls', 'Outdoor Video Walls'], ['creative-displays', 'Creative Displays'], ['vehicle-advertising-displays', 'Vehicle Advertising'], ['3d-video-walls', '3D Video Walls'], ['industrial-displays', 'Industrial Displays']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                            <li><a href="<?php echo $fdcHref; ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm"><?php echo $fdcLabel; ?></a></li>
+<?php endforeach; ?>
                             <li><a href="<?php echo $path_prefix; ?>products.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Products</a></li>
                         </ul>
                     </div>
@@ -90,15 +88,9 @@ if (file_exists('index.php')) {
                     <div class="col-span-1 md:col-span-1 lg:col-span-1">
                         <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Solutions</h4>
                         <ul class="space-y-3">
-                            <li><a href="<?php echo $path_prefix; ?>solutions/advertising-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Advertising</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/bus-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Bus Solutions</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/educational-institution.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Educational Institutions</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/hospitals-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Hospitals Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/highways-traffic.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Highways & Traffic</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/retail-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Retail Solutions</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/restaurants-pubs.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Restaurants & Pubs</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/media-entertainment.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Media & Entertainment</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/worship-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Worship Solutions</a></li>                                                                                                               
+<?php foreach (fdc_nav('solution', [['advertising-solutions', 'Advertising'], ['bus-solutions', 'Bus Solutions'], ['educational-institution', 'Educational Institutions'], ['hospitals-video-walls', 'Hospitals Video Walls'], ['highways-traffic', 'Highways & Traffic'], ['retail-solutions', 'Retail Solutions'], ['restaurants-pubs', 'Restaurants & Pubs'], ['media-entertainment', 'Media & Entertainment'], ['worship-solutions', 'Worship Solutions']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                            <li><a href="<?php echo $fdcHref; ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm"><?php echo $fdcLabel; ?></a></li>
+<?php endforeach; ?>
                             <li><a href="<?php echo $path_prefix; ?>solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Solutions</a></li>
                         </ul>
                     </div>

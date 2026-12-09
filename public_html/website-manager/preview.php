@@ -1,13 +1,34 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
 cms_require_login();
-$page = q('page', '/');
-// Only allow internal site paths.
-if (!preg_match('#^/[a-z0-9/_-]*$#i', $page)) {
-    $page = '/';
+$type = q('type');
+$note = 'This shows the current page from this server.';
+if ($type !== '' && isset(content_types()[$type])) {
+    // Preview one item: the real page renders its unpublished draft through a short-lived token.
+    $t = content_type($type);
+    require_can($t['module'], 'view');
+    $row = content_get($type, (int) q('id'));
+    if (!$row || $row['status'] === 'deleted') {
+        flash('That item no longer exists.', 'error');
+        redirect(url('dashboard'));
+    }
+    $token = bin2hex(random_bytes(32));
+    db_exec('DELETE FROM cms_preview_tokens WHERE expires_at < NOW()');
+    db_exec('INSERT INTO cms_preview_tokens (token_hash, content_type, content_id, created_by, expires_at) VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))',
+        [hash('sha256', $token), $type, (int) $row['id'], cms_user()['id'] ?? null]);
+    $page = $t['prefix'] !== '' ? $t['prefix'] . $row['slug'] : ($type === 'download' ? '/downloads' : '/');
+    $title = (string) (content_working_data($row)['title'] ?? 'Page');
+    $src = site_url(ltrim($page, '/')) . '?cms_preview=' . $token;
+    $note = 'Shows the latest saved version, including changes that are not published yet. Save your draft first to see your newest edits. The preview link works for 30 minutes and is never shown to search engines.';
+} else {
+    $page = q('page', '/');
+    // Only allow internal site paths.
+    if (!preg_match('#^/[a-z0-9/_-]*$#i', $page)) {
+        $page = '/';
+    }
+    $title = q('title', 'Page');
+    $src = site_url(ltrim($page, '/'));
 }
-$title = q('title', 'Page');
-$src = PHP_SAPI === 'cli-server' ? site_url(ltrim($page, '/') . ($page === '/' ? '' : '.php')) : site_url(ltrim($page, '/'));
 cms_header(['title' => 'Preview', 'section' => '', 'crumbs' => [['Preview', null], [$title, null]]]);
 ?>
 <div class="preview-bar">
@@ -21,7 +42,7 @@ cms_header(['title' => 'Preview', 'section' => '', 'crumbs' => [['Preview', null
   </div>
   <?= btn('View published page', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $page, 'external' => true]) ?>
 </div>
-<?= note_box('This shows the current page from this server. From Phase 4 the website templates render unpublished draft content here, behind your login and marked noindex.') ?>
+<?= note_box($note) ?>
 <div class="preview-stage" data-device="desktop">
   <iframe class="preview-frame" src="<?= e($src) ?>" title="Page preview" loading="lazy"></iframe>
 </div>

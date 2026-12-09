@@ -3,6 +3,8 @@ require_once __DIR__ . '/includes/zoho-blogs.php';
 $forceBlogRefresh = filter_var($_GET['refresh'] ?? false, FILTER_VALIDATE_BOOLEAN);
 $blogFeed = getZohoBlogPosts($forceBlogRefresh);
 $blogPosts = $blogFeed['posts'];
+require_once __DIR__ . '/includes/cms.php';
+$blogPosts = fdc_merge_blog_posts($blogPosts); // adds posts created in the CMS
 $featuredPost = $blogPosts[0] ?? null;
 $recentPosts = count($blogPosts) > 1 ? array_slice($blogPosts, 1) : [];
 ?>
@@ -272,7 +274,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 <?php if ($featuredPost): ?>
                     <?php
-                        $featuredUrl = 'blogs/post.php?slug=' . urlencode($featuredPost['slug']);
+                        $featuredUrl = $featuredPost['url'] ?? 'blogs/post.php?slug=' . urlencode($featuredPost['slug']);
                         $featuredImg = $featuredPost['image'] !== '' ? $featuredPost['image'] : 'blogs/images/banner/blog-1-banner.webp';
                     ?>
                     <a href="<?php echo htmlspecialchars($featuredUrl, ENT_QUOTES, 'UTF-8'); ?>" class="bg-white rounded-[2rem] border border-brand-light/30 shadow-glass hover-card-depth overflow-hidden flex flex-col lg:flex-row group reveal-up cursor-pointer">
@@ -352,7 +354,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
                     <?php foreach ($recentPosts as $index => $post): ?>
                         <?php
-                            $postUrl = 'blogs/post.php?slug=' . urlencode($post['slug']);
+                            $postUrl = $post['url'] ?? 'blogs/post.php?slug=' . urlencode($post['slug']);
                             $fallbackBanner = ($index % 2 === 0) ? 'blogs/images/banner/blog-2-banner.webp' : 'blogs/images/banner/blog3.webp';
                             $postImg = $post['image'] !== '' ? $post['image'] : $fallbackBanner;
                         ?>

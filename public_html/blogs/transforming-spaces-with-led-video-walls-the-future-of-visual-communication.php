@@ -1,6 +1,7 @@
+<?php require_once __DIR__ . '/../includes/cms.php'; $cms = fdc_page('blog', 'transforming-spaces-with-led-video-walls-the-future-of-visual-communication'); ?>
 <?php
 $blogCommentArticleSlug = 'transforming-spaces-with-led-video-walls-the-future-of-visual-communication';
-$blogAuthorName = '';
+$blogAuthorName = fdc_author($cms, '');
 $blogAuthorImage = '';
 ?>
 <!DOCTYPE html>
@@ -25,8 +26,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Transforming Spaces with LED Video Walls: The Future of Visual Communication by Finedots Visual Technology.">
-    <title>Transforming Spaces with LED Video Walls | FineDots Blog</title>
+    <meta name="description" content="<?= fdc_t($cms, 'meta_description', 'Transforming Spaces with LED Video Walls: The Future of Visual Communication by Finedots Visual Technology.') ?>">
+    <title><?= fdc_seo_title($cms, 'Transforming Spaces with LED Video Walls | FineDots Blog') ?></title><?= fdc_seo_extra($cms) ?>
+
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logos/FineDots-Logo.ico">
@@ -138,8 +140,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             <!-- Background Image with Parallax -->
             <div class="absolute inset-0 z-0 bg-brand-dark">
                 <img 
-                    src="../blogs/images/banner/blog-1-banner.webp" 
-                    alt="LED Video Walls transforming spaces" 
+                    src="<?= fdc_src($cms, 'featured_image', '../blogs/images/banner/blog-1-banner.webp') ?>" 
+                    alt="<?= fdc_t($cms, 'title', 'LED Video Walls transforming spaces') ?>" 
                     class="w-full h-full object-cover opacity-50 parallax"
                     data-speed="0.2"
                 >
@@ -159,12 +161,14 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 </div>
                 
                 <h1 class="text-4xl md:text-5xl lg:text-[4.5rem] font-black text-white font-heading tracking-tighter leading-[1.05] mb-6 max-w-5xl reveal-up" style="transition-delay: 0.1s;">
-                    Transforming Spaces with LED Video Walls: The Future of Visual Communication
+                    <?= fdc_t($cms, 'title', 'Transforming Spaces with LED Video Walls: The Future of Visual Communication') ?>
+
                 </h1>
                 
                 <div class="flex flex-wrap items-center gap-6 text-brand-light font-bold text-xs uppercase tracking-widest reveal-up" style="transition-delay: 0.2s;">
                     <div class="flex items-center gap-2">
-                        <i class="ph-bold ph-calendar-blank text-brand-red text-lg"></i> May 5, 2026
+                        <i class="ph-bold ph-calendar-blank text-brand-red text-lg"></i> <?= fdc_date($cms, 'publish_date', 'May 5, 2026') ?>
+
                     </div>
                     <div class="flex items-center gap-2">
                         <i class="ph-bold ph-clock text-brand-red text-lg"></i> 4 Min Read
@@ -179,7 +183,15 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 relative">
                     
                     <!-- Left: Main Article Content -->
-                    <div class="w-full lg:w-[65%] editorial-content">
+                    <div class="w-full lg:w-[65%] editorial-content"><?php if (fdc_changed($cms, 'content')): ?>
+
+                        <div>
+<?= (string) $cms['data']['content'] /* sanitised by the CMS on save */ ?>
+
+                        </div>
+
+<?php else: ?>
+
                         
                         <div class="reveal-up">
                             <p class="text-xl md:text-2xl text-brand-dark font-medium leading-relaxed mb-12">
@@ -262,7 +274,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             <p>Whether you need a retail LED display, a showroom video wall, a temple LED screen, or a custom outdoor advertising solution, Finedots Visual Technology is ready to bring your vision to life. Visit <a href="https://www.finedots.in/" class="text-brand-red font-bold hover:underline" target="_blank">www.finedots.in</a> to explore more.</p>
                         </div>
 
-                        <?php include __DIR__ . '/../includes/blog-author.php'; ?>
+<?php endif; ?>                        <?php include __DIR__ . '/../includes/blog-author.php'; ?>
 
                         <!-- Share Component -->
                         <div class="mt-16 pt-8 border-t border-brand-light/30 flex items-center justify-between reveal-up">
@@ -454,6 +466,6 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         });
     </script>
 <?php include __DIR__ . '/../includes/floating-contact.php'; ?>
-</body>
+<?= fdc_preview_banner() ?></body>
 
 </html>

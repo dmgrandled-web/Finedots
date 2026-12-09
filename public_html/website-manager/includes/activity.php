@@ -12,6 +12,11 @@ function activity_log(string $action, ?string $type, ?int $id, string $summary, 
     } catch (Throwable $e) {
         error_log('FineDots CMS: activity log write failed: ' . get_class($e));
     }
+    // Every change to content, categories, media, redirects or settings is logged here, so this is
+    // where the public website's cache is cleared and the change shows on the site at once.
+    if (!in_array($action, ['login', 'login_failed', 'logout', 'password', 'user', 'permissions', 'submitted', 'comment'], true)) {
+        fdc_cache_flush();
+    }
 }
 
 const CMS_ACTIVITY_ICONS = [

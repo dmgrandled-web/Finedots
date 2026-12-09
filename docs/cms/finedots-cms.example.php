@@ -11,6 +11,11 @@ return [
     // The portal answers HTTP 503 until this is true.
     'enabled' => false,
 
+    // Phase 4: the public website shows published CMS content only when this is true.
+    // While false (or if the database is unreachable) every page renders exactly as written.
+    // The page cache lives in private/cms-cache/ next to this file and is cleared on publish.
+    'public_enabled' => false,
+
     // Database: leave these out to reuse DB_HOST / DB_NAME / DB_USER / DB_PASS from the
     // existing private/finedots-secrets.php (nothing is copied). Set them only if the CMS
     // should use a different, restricted MySQL user. Do not paste real values into chat or Git.

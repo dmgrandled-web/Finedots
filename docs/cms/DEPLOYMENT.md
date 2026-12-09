@@ -80,14 +80,36 @@ on the public site. Running it again is safe. The mapping is described in
 * Products, Solutions, Blogs, Downloads and Testimonials list the imported items as Published.
 * Settings → System shows the database as connected and the upload folder as writable.
 
+## 8. Connect the public website (Phase 4)
+
+1. Upload the changed public files: `public_html/.htaccess`, `public_html/includes/cms.php`,
+   `public_html/includes/cms-templates/`, `public_html/cms-page.php`, `public_html/sitemap.php`,
+   and the updated pages (`index.php`, `products.php`, `solutions.php`, `blogs.php`,
+   `downloads.php`, `case-studies.php`, `includes/navbar.php`, `includes/footer.php`,
+   `products/*.php`, `solutions/*.php`, `blogs/*.php`). With `public_enabled` still false they
+   render exactly as before, so this step is safe on its own.
+2. Run the migration file again (it only adds the new `cms_preview_tokens` table; everything
+   else is `IF NOT EXISTS` / `INSERT IGNORE`).
+3. Make sure PHP can create `private/cms-cache/` next to `finedots-cms.php` (the folder outside
+   `public_html`). If it cannot, the cache falls back to the server's temp folder.
+4. Set `'public_enabled' => true` in `private/finedots-cms.php`.
+5. Check: the home, products, solutions, downloads and blog pages look the same as before;
+   `https://www.finedots.in/sitemap.xml` lists the product, solution and blog pages; editing a
+   product heading in the CMS and publishing it shows on the product page at once; "Preview"
+   shows a draft without publishing it; Settings → System says the public website reads the CMS.
+
 ## Rollback
 
+* To stop the website reading the CMS at once: set `'public_enabled' => false`. Every page
+  renders its written content again (the files are unchanged otherwise).
 * To take the portal offline at once: set `'enabled' => false` (HTTP 503) or delete the
-  `website-manager` folder. The website is unaffected either way.
+  `website-manager` folder.
 * The `cms_*` tables can stay; nothing else uses them. To remove them completely, restore the
   backup from step 1 or drop only the `cms_*` tables in phpMyAdmin.
 
-## Before Phase 4
+## Notes
 
-Only in Phase 4 do public pages start reading published CMS content (with a fallback to the
-current pages). Until then, edits made in the CMS are not visible on finedots.in.
+* If the database is unreachable, public pages show their written content and log the error;
+  they never show an error page because of the CMS.
+* Pages created in the CMS, renamed pages and the sitemap rely on the rules added to
+  `public_html/.htaccess` (section 5b).

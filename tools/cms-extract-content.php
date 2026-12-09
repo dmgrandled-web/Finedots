@@ -6,8 +6,12 @@
  *   docs/cms/CONTENT-MAPPING.md                    where every value came from, and what stays in templates
  *
  * Run from the repository root:  php tools/cms-extract-content.php
- * It never changes a website file and needs no database. Re-run it whenever the pages change
- * before the import; the importer never overwrites content that is already in the CMS.
+ * It never changes a website file and needs no database. The importer never overwrites content
+ * that is already in the CMS.
+ *
+ * Since Phase 4 the written pages print CMS values, so the JSON in the repository (taken from the
+ * pages before Phase 4) is the import source and the CMS is where content is edited.
+ *   php tools/cms-extract-content.php --doc-only   rebuilds CONTENT-MAPPING.md from that JSON
  */
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -16,6 +20,18 @@ if (PHP_SAPI !== 'cli') {
 error_reporting(E_ALL);
 $root = dirname(__DIR__);
 $site = $root . '/public_html';
+if (in_array('--doc-only', $argv, true)) {
+    require __DIR__ . '/cms-mapping-doc.php';
+    $bundle = json_decode((string) file_get_contents($root . '/migrations/cms/content/website-content.json'), true);
+    file_put_contents($root . '/docs/cms/CONTENT-MAPPING.md', cms_mapping_doc($bundle));
+    fwrite(STDOUT, "Rebuilt docs/cms/CONTENT-MAPPING.md from the committed content file.\n");
+    exit(0);
+}
+if (is_file($site . '/includes/cms.php')) {
+    fwrite(STDERR, "The pages already print CMS content (Phase 4), so extracting them again would read template code.\n"
+        . "The committed migrations/cms/content/website-content.json is the import source. Use --doc-only to rebuild the mapping document.\n");
+    exit(1);
+}
 libxml_use_internal_errors(true);
 
 /* ------------------------------------------------------------- helpers -- */

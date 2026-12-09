@@ -38,7 +38,7 @@ echo section_card('Features, benefits & applications',
     repeater('features', 'Features', [['title', 'Title', 'e.g. True Color Accuracy'], ['text', 'Description', 'e.g. Perfect Reproduction']], (array) ($d['features'] ?? []), 'Add feature')
     . repeater('benefits', 'Benefits', [['text', 'Benefit', 'e.g. Low power consumption']], (array) ($d['benefits'] ?? []), 'Add benefit')
     . repeater('applications', 'Applications', [['text', 'Application', 'e.g. Corporate lobbies']], (array) ($d['applications'] ?? []), 'Add application')
-, '', 'sec-lists');
+, 'The first four features are the bullet points on the Products page card.', 'sec-lists');
 
 echo section_card('Brochure & call to action',
     media_field('Product brochure', 'brochure', dv($d, 'brochure'), 'A PDF from the Media Library, or upload one.', '.pdf', 'Brochures')

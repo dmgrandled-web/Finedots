@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../includes/cms.php'; $cms = fdc_page('product', 'outdoor-video-walls'); ?>
 
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth bg-[#0a0a0a]">
@@ -30,8 +31,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="FineDots Outdoor LED Video Walls. Built for extreme weather, high brightness, and maximum impact. Leading Manufacturer of P4, P5, and P6 Outdoor LED Video Walls from Salem.">
-    <title>Outdoor Video Walls | FineDots Visual Technology</title>
+    <meta name="description" content="<?= fdc_t($cms, 'meta_description', 'FineDots Outdoor LED Video Walls. Built for extreme weather, high brightness, and maximum impact. Leading Manufacturer of P4, P5, and P6 Outdoor LED Video Walls from Salem.') ?>">
+    <title><?= fdc_seo_title($cms, 'Outdoor Video Walls | FineDots Visual Technology') ?></title><?= fdc_seo_extra($cms) ?>
+
     
     <!-- ================= FAVICON ================= -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logos/FineDots-Logo.ico">
@@ -167,7 +169,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         <section class="relative w-full h-[100svh] min-h-[800px] flex items-center justify-center overflow-hidden bg-black" id="hero-section">
             
             <div class="absolute inset-0 z-0 w-full h-full" id="hero-img-container">
-                <img src="../assets/images/products-images/vehicles/outdoor/33.webp" alt="Outdoor LED"class="w-full h-[110%] object-cover object-center opacity-70 img-zoom hero-bg-parallax">
+                <img src="<?= fdc_src($cms, 'hero_image', '../assets/images/products-images/vehicles/outdoor/33.webp') ?>" alt="<?= fdc_t($cms, 'hero_alt', 'Outdoor LED') ?>"class="w-full h-[110%] object-cover object-center opacity-70 img-zoom hero-bg-parallax">
             </div>
 
             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-black/60 z-10"></div>
@@ -175,18 +177,24 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start gs-hero-fade">
                 
                 <!-- Action Font Title placed above tags -->
-                <h1 class="text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl">
+                <h1 class="text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl"><?php if ($fdcH = fdc_heading_parts($cms, 'heading', 'Video Walls.')): ?>
+
+                    <?= $fdcH[0] ?><br>
+                    <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2"><?= $fdcH[1] ?></span>
+                <?php else: ?>
+
                     Outdoor LED<br>
                     <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2">Video Walls.</span>
-                </h1>
+                <?php endif; ?></h1>
 
                 <div class="flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
                     <div class="inline-flex items-center gap-3 px-5 py-2 bg-black/40 backdrop-blur-md border border-white/10 rounded-full">
                         <div class="w-2 h-2 bg-brand-red rounded-full animate-pulse shadow-glow"></div>
-                        <span class="text-white font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase">Leading Manufacturer from Salem</span>
+                        <span class="text-white font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase"><?= fdc_t($cms, 'subheading', 'Leading Manufacturer from Salem') ?></span>
                     </div>
                     <p class="text-brand-red text-xs md:text-sm font-medium tracking-wide uppercase max-w-xs md:max-w-none border-l border-brand-red pl-4">
-                        GRAND LED • Outdoor series
+                        <?= fdc_t($cms, 'tagline', 'GRAND LED • Outdoor series') ?>
+
                     </p>
                 </div>
             </div>
@@ -303,7 +311,13 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <h3 class="text-4xl md:text-5xl font-black text-brand-dark tracking-tighter font-heading mb-10">Technical Data.</h3>
                         
                         <div class="space-y-6">
+<?php if (fdc_changed_any($cms, ['pixel_pitch', 'brightness', 'refresh_rate', 'viewing_distance', 'dimensions', 'resolution', 'ip_rating', 'specs'])): ?><?php foreach (fdc_spec_rows($cms) as [$fdcL, $fdcV]): ?>
+
                             <div class="flex justify-between items-center border-b border-brand-dark/10 pb-4 group gap-4">
+                                <span class="text-brand-slate text-sm font-medium tracking-wide"><?= fdc_e($fdcL) ?></span>
+                                <span class="text-sm sm:text-base md:text-2xl font-black text-brand-dark font-heading group-hover:text-brand-red transition-colors text-right max-w-[60%]"><?= fdc_e($fdcV) ?></span>
+                            </div>
+<?php endforeach; ?><?php else: ?>                            <div class="flex justify-between items-center border-b border-brand-dark/10 pb-4 group gap-4">
                                 <span class="text-brand-slate text-sm font-medium tracking-wide">Pixel Pitch Options</span>
                                 <span class="text-sm sm:text-base md:text-2xl font-black text-brand-dark font-heading group-hover:text-brand-red transition-colors text-right max-w-[60%]">P3,P4,P5,P6</span>
                             </div>
@@ -331,7 +345,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                 <span class="text-brand-slate text-sm font-medium tracking-wide">Country of Origin</span>
                                 <span class="text-sm sm:text-base md:text-2xl font-black text-brand-dark font-heading group-hover:text-brand-red transition-colors text-right max-w-[60%]">Made in India</span>
                             </div>
-                        </div>
+<?php endif; ?>                        </div>
 
                         <a href="../contact.php" class="mt-10 inline-flex items-center gap-3 text-brand-dark font-bold text-xs tracking-widest uppercase hover:text-brand-red transition-colors w-max group cursor-hover">
                             <i class="ph-bold ph-envelope-simple text-lg"></i> Contact Us
@@ -765,7 +779,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />
 </noscript>
-</body>
+<?= fdc_preview_banner() ?></body>
 
 </html>
 

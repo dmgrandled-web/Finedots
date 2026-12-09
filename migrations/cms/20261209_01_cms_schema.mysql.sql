@@ -316,6 +316,20 @@ CREATE TABLE IF NOT EXISTS cms_redirects (
   UNIQUE KEY uq_cms_redirects_from (from_path)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Short-lived links that let a signed-in CMS user see unpublished changes on the real page.
+CREATE TABLE IF NOT EXISTS cms_preview_tokens (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  token_hash    CHAR(64) NOT NULL,
+  content_type  VARCHAR(20) NOT NULL,
+  content_id    INT UNSIGNED NOT NULL,
+  created_by    INT UNSIGNED NULL,
+  expires_at    DATETIME NOT NULL,
+  created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_cms_preview_token (token_hash),
+  KEY ix_cms_preview_expires (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ------------------------------------------------------------- Seed data --
 INSERT IGNORE INTO cms_roles (id, name, description, is_system) VALUES
   (1, 'Super Admin',     'Full access, users, permissions, settings and permanent deletion.', 1),
