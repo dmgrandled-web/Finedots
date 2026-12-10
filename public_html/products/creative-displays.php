@@ -172,8 +172,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/40 to-black/80 z-10"></div>
 
-            <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start gs-hero-fade">
-                <h1 class="gs-hero-text text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl mb-2"><?php if ($fdcH = fdc_heading_parts($cms, 'heading', 'Innovation.')): ?>
+            <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start">
+                <h1 class="text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl mb-2"><?php if ($fdcH = fdc_heading_parts($cms, 'heading', 'Innovation.')): ?>
 
                     <?= $fdcH[0] ?><br>
                     <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2"><?= $fdcH[1] ?></span>
@@ -183,7 +183,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2">Innovation.</span>
                 <?php endif; ?></h1>
 
-                <div class="flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
+                <div class="gs-hero-fade flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
                     <div class="inline-flex items-center gap-3 px-5 py-2 bg-black/40 backdrop-blur-md border border-white/10 rounded-full">
                         <div class="w-2 h-2 bg-brand-red rounded-full animate-pulse shadow-glow"></div>
                         <span class="text-white font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase"><?= fdc_t($cms, 'subheading', 'Specialty Displays') ?></span>
@@ -694,10 +694,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 scrollTrigger: { trigger: "#hero-section", start: "top top", end: "bottom top", scrub: true }
             });
 
-            gsap.fromTo(".gs-hero-text", 
-                { opacity: 0, scale: 0.9, y: 50 },
-                { opacity: 1, scale: 1, y: 0, duration: 1.5, ease: "expo.out", delay: 0.2 }
-            );
+            // Hero heading: shown immediately (no fade-in), so it is visible on first paint.
 
             gsap.fromTo(".gs-hero-fade",
                 { opacity: 0, y: 20 },

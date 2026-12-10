@@ -40,7 +40,7 @@ Branch: `claude/project-thread-0ombjc` (based on `main` at `c6135fa`, after the 
 | 16 | Instagram feed fetched from FeedSnap by every visitor | no server cache | Yes (30 min server cache) |
 | 17 | Floating contact button re-measured layout on every DOM change | MutationObserver on the whole body | Yes |
 | 18 | 2 icons never rendered (`ph-user-circle` on Blogs, `ph-tags` on Retail) | missing from the icon CSS / not a Phosphor icon | Yes |
-| 19 | Hero heading fade-in on product/solution pages | LCP waits for the GSAP fade (0.8 s delay by design) | **No – design decision, see §7** |
+| 19 | Hero heading fade-in on product/solution pages | LCP waited for the GSAP fade (0.8 s delay) | Yes – heading shown immediately (your decision) |
 
 ## 3. Results (local, median of 3)
 
@@ -49,11 +49,13 @@ Branch: `claude/project-thread-0ombjc` (based on `main` at `c6135fa`, after the 
 | Page | Score before → after | LCP | Speed Index | TBT | Transfer size |
 |------|------|------|------|------|------|
 | Home | 88 → **94** | 1.50 → 0.95 s | 2.01 → 1.48 s | 482 → 247 ms | 1,200 → 223 KiB |
-| Products | 94 → **95** | 1.43 → 2.40 s* | 1.78 → 1.30 s | 275 → 188 ms | 1,191 → 213 KiB |
+| Products | 94 → **95** | 1.43 → 2.40 s | 1.78 → 1.30 s | 275 → 188 ms | 1,191 → 213 KiB |
 | Retail solutions | 98 → **100** | 1.59 → 0.91 s | 2.67 → 1.14 s | 100 → 62 ms | 2,948 → 692 KiB |
 | Blogs | 71 → **91** | 11.29 → 3.46 s | 3.78 → 1.87 s | 195 → 77 ms | 1,766 → 366 KiB |
 | Downloads | 73 → **96** | 9.46 → 2.70 s | 1.62 → 1.31 s | 179 → 65 ms | 1,455 → 248 KiB |
-| Indoor video walls | 97 → **88** | 0.96 → 3.72 s* | 3.01 → 1.61 s | 186 → 145 ms | 2,283 → 752 KiB |
+| Indoor video walls | 97 → **99** | 0.96 → 0.91 s | 3.01 → 1.26 s | 186 → 113 ms | 2,283 → 752 KiB |
+| 3D video walls (after only) | **98** | 0.91 s | 1.49 s | 153 ms | 685 KiB |
+| Hospitals solutions (after only) | **97** | 0.91 s | 1.75 s | 163 ms | 656 KiB |
 
 ### Desktop
 
@@ -64,18 +66,17 @@ Branch: `claude/project-thread-0ombjc` (based on `main` at `c6135fa`, after the 
 | Retail solutions | 100 → **100** | 0.46 → 0.25 s | 0.71 → 0.42 s | 13 → 0 ms | 3,140 → 1,071 KiB |
 | Blogs | 91 → **100** | 1.89 → 0.69 s | 1.21 → 0.83 s | 0 → 0 ms | 1,622 → 291 KiB |
 | Downloads | 95 → **100** | 1.53 → 0.59 s | 0.60 → 0.59 s | 2 → 0 ms | 1,311 → 246 KiB |
-| Indoor video walls | 100 → **99** | 0.27 → 0.96 s | 0.85 → 0.50 s | 5 → 10 ms | 2,139 → 876 KiB |
+| Indoor video walls | 100 → **100** | 0.27 → 0.25 s | 0.85 → 0.42 s | 5 → 0 ms | 2,139 → 876 KiB |
 
 CLS stayed at 0.000–0.001 everywhere. Network requests went down by 1 on every page (17 → 16 on
 the homepage; 39 → 22 on Retail solutions because the YouTube players no longer load up front).
 
-\* **Why some LCP values went up.** On product pages the largest element is the hero heading,
-which the page's own script fades in (opacity 0 → 1, 0.8 s delay). Before, the pages were so heavy
-that the browser painted the heading *before* the script hid it, so Lighthouse recorded that first
-flash as LCP (visitors actually saw the text appear, vanish, then fade in). Now the script runs
-before the first paint, there is no flash, and LCP honestly reports the end of the fade. In a real
-throttled browser the indoor page's LCP is earlier than before (1.16 s vs 1.65 s) and its hero
-image arrives at 2.2 s instead of 6.2 s. See §7 for the option to fix this.
+**Hero headings (decided 10 Dec):** on the 6 product and 9 solution detail pages (and the CMS
+product/solution templates) the hero heading is now visible immediately instead of fading in; the
+subtitle/tagline row and the "Scroll" indicator still fade in as before. Before this change the
+heading's fade (0.8 s delay) made it the slowest element (indoor page: mobile 88, LCP 3.72 s).
+The overview page `/products` keeps its own animation; its LCP (2.4 s) is a below-the-heading
+element and is still within the 2.5 s target.
 
 ## 4. Implemented fixes
 
@@ -195,9 +196,7 @@ Upload whole folders/new files:
 
 ## 7. Remaining limitations and decisions for you
 
-1. **Hero fade-in on product/solution pages** (LCP 2.4–3.7 s on mobile). The hero heading fades in
-   0.8 s after the script starts. To reach ≥ 95 there, the heading would need to be visible
-   immediately (no fade, or fade only the subtitle). That changes an animation, so it was left as is.
+1. Hero fade-in on product/solution pages: resolved by showing the heading immediately (your choice).
 2. **Third-party scripts** (GA4 ~150 KB, Meta, LinkedIn, SalesIQ) are outside our control. They are
    now loaded after the page, but they still use the main thread and will lower the real mobile
    score compared to the local numbers. Delaying GA4 too would gain more but risks losing page views
@@ -268,14 +267,14 @@ page updates at once; hidden/deleted CMS items stay hidden.
 | `includes/navbar.php` | clean links |
 | `includes/floating-contact.php` | cheaper SalesIQ alignment observer |
 | `includes/zoho-blogs.php` | blog feed/author caching |
-| `includes/cms-templates/_top.php`, `_bottom.php`, `blog.php` | fonts, versioning, deferred pixels, reveals |
+| `includes/cms-templates/_top.php`, `_bottom.php`, `blog.php`, `product.php`, `solution.php` | fonts, versioning, deferred pixels, reveals |
 | `includes/solutions.php` | same changes as the pages (unused copy kept in sync) |
 | `instagram-feed.php` (new) | server-cached Instagram feed |
 | `index.php` | fonts, versioning, links, deferred pixels, reveals, particles (incl. phone fix), navbar/carousel listeners |
 | `about.php`, `contact.php`, `join.php`, `signin.php`, `privacy-policy.php`, `newsletter-unsubscribe.php` | perf.php include, fonts, versioning, links, deferred pixels, reveals |
 | `products.php`, `solutions.php`, `blogs.php`, `downloads.php`, `case-studies.php`, `newsletter-admin.php` | fonts, versioning, links, deferred pixels, reveals, lazy images |
-| `products/*.php` (6) | fonts, versioning, links, deferred pixels, reveals, lazy images |
-| `solutions/*.php` (9) | fonts, versioning, links, deferred LinkedIn, reveals, lazy images/YouTube, `ph-tag` fix |
+| `products/*.php` (6) | fonts, versioning, links, deferred pixels, reveals, lazy images, hero heading shown immediately |
+| `solutions/*.php` (9) | fonts, versioning, links, deferred LinkedIn, reveals, lazy images/YouTube, `ph-tag` fix, hero heading shown immediately |
 | `blogs/*.php` (3) | fonts, versioning, links, deferred pixels, reveals |
 | `scripts/*`, `package.json`, `package-lock.json` | build tools (do not upload) |
 | `docs/performance/PERFORMANCE-REPORT.md` | this report |
