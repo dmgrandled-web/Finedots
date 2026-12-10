@@ -1,30 +1,48 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import subsetFont from 'subset-font';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const assetRoot = join(root, 'assets');
 const phosphorSource = join(root, 'node_modules', '@phosphor-icons', 'web', 'src');
 const gsapSource = join(root, 'node_modules', 'gsap', 'dist');
 const phosphorDestination = join(assetRoot, 'vendor', 'phosphor');
-const usedIcons = new Set();
+const weightNames = ['regular', 'bold', 'fill', 'duotone'];
+const weightClass = { regular: 'ph', bold: 'ph-bold', fill: 'ph-fill', duotone: 'ph-duotone' };
+const weightClassList = Object.values(weightClass);
+const usedIcons = Object.fromEntries(weightNames.map((weight) => [weight, new Set()]));
 
 async function collectIconClasses(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (!['node_modules', 'kpi', 'my-project'].includes(entry.name)) {
+      if (!['node_modules', 'kpi', 'my-project', 'oldcode', 'php', 'portal', 'quote', 'website-manager'].includes(entry.name)) {
         await collectIconClasses(join(directory, entry.name));
       }
       continue;
     }
 
-    if (entry.isFile() && entry.name.endsWith('.php')) {
+    // .js and .html are scanned too: icons swapped in by scripts (menu ph-list/ph-x, Instagram hover)
+    // would otherwise be dropped from the CSS and disappear.
+    if (entry.isFile() && /\.(php|js|html)$/.test(entry.name) && !entry.name.endsWith('.min.js')) {
       const source = await readFile(join(directory, entry.name), 'utf8');
-      for (const [icon] of source.matchAll(/\bph-[a-z0-9-]+\b/g)) {
-        usedIcons.add(icon);
+      // Pair each icon with the weight classes written next to it (class="ph-fill ph-phone"), so a
+      // weight's CSS and font only carry the icons used in that weight. An icon written without a
+      // weight (a script swapping ph-list for ph-x, an 'icon' => 'name' array) is kept in every weight.
+      for (const [, text] of source.matchAll(/["'`]([^"'`\n]*\bph-[a-z0-9-]+[^"'`\n]*)["'`]/g)) {
+        const tokens = text.split(/[\s.]+/);
+        const weights = weightNames.filter((weight) => tokens.includes(weightClass[weight]));
+        const icons = tokens.filter((token) => /^ph-[a-z0-9-]+$/.test(token) && !weightClassList.includes(token));
+        for (const icon of icons) {
+          for (const weight of weights.length ? weights : weightNames) {
+            usedIcons[weight].add(icon);
+          }
+        }
       }
       for (const [, icon] of source.matchAll(/["']icon["']\s*=>\s*["']([a-z0-9-]+)["']/gi)) {
-        usedIcons.add(`ph-${icon}`);
+        for (const weight of weightNames) {
+          usedIcons[weight].add(`ph-${icon}`);
+        }
       }
     }
   }
@@ -36,9 +54,10 @@ await collectIconClasses(root);
 
 const gsap = await readFile(join(gsapSource, 'gsap.min.js'), 'utf8');
 const scrollTrigger = await readFile(join(gsapSource, 'ScrollTrigger.min.js'), 'utf8');
-await writeFile(join(assetRoot, 'js', 'vendor.min.js'), `${gsap}\n${scrollTrigger}\n`);
+const runtime = await readFile(join(root, 'scripts', 'fd-runtime.js'), 'utf8');
+await writeFile(join(assetRoot, 'js', 'vendor.min.js'), `${gsap}\n${scrollTrigger}\n${runtime}`);
 
-for (const weight of ['regular', 'bold', 'fill', 'duotone']) {
+for (const weight of weightNames) {
   const fontName = {
     regular: 'Phosphor.woff2',
     bold: 'Phosphor-Bold.woff2',
@@ -60,7 +79,7 @@ for (const weight of ['regular', 'bold', 'fill', 'duotone']) {
         return true;
       }
       return [...selector.matchAll(/\.(ph-[a-z0-9-]+):(before|after)/g)]
-        .some(([, icon]) => usedIcons.has(icon));
+        .some(([, icon]) => usedIcons[weight].has(icon));
     })
     .map(([, selector, declarations]) => {
       const normalizedDeclarations = declarations
@@ -73,6 +92,13 @@ for (const weight of ['regular', 'bold', 'fill', 'duotone']) {
     })
     .join('\n');
 
+  // Subset the icon font to the glyphs the kept rules use (the full fonts are 130–165 KB each).
+  const glyphs = [...css.matchAll(/content:\s*"\\([0-9a-f]+)"/gi)]
+    .map(([, hex]) => String.fromCodePoint(parseInt(hex, 16)))
+    .join('');
+  const subset = await subsetFont(font, glyphs, { targetFormat: 'woff2' });
+
   await writeFile(join(phosphorDestination, `${weight}.css`), css);
-  await writeFile(join(phosphorDestination, fontName), font);
+  await writeFile(join(phosphorDestination, fontName), subset);
+  console.log(`${weight}: ${[...new Set(glyphs)].length} glyphs, ${font.length} -> ${subset.length} bytes`);
 }

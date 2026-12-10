@@ -1,6 +1,7 @@
+<?php require_once __DIR__ . '/../includes/cms.php'; $cms = fdc_page('blog', 'how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces'); ?>
 <?php
 $blogCommentArticleSlug = 'how-led-video-walls-are-revolutionizing-retail-worship-advertising-spaces';
-$blogAuthorName = '';
+$blogAuthorName = fdc_author($cms, '');
 $blogAuthorImage = '';
 ?>
 <!DOCTYPE html>
@@ -8,15 +9,16 @@ $blogAuthorImage = '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="How LED Video Walls Are Revolutionizing Retail, Worship & Advertising Spaces by Finedots Visual Technology.">
-    <title>Revolutionizing Spaces with LED Video Walls | FineDots Blog</title>
+    <meta name="description" content="<?= fdc_t($cms, 'meta_description', 'How LED Video Walls Are Revolutionizing Retail, Worship & Advertising Spaces by Finedots Visual Technology.') ?>">
+    <title><?= fdc_seo_title($cms, 'Revolutionizing Spaces with LED Video Walls | FineDots Blog') ?></title><?= fdc_seo_extra($cms) ?>
+
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logos/FineDots-Logo.ico">
     
     <!-- Google Fonts -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     <link rel="stylesheet" href="/assets/css/blog-comments.css?v=1">
     
     <!-- Tailwind CSS -->
@@ -32,7 +34,7 @@ $blogAuthorImage = '';
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -40,7 +42,7 @@ $blogAuthorImage = '';
 
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -119,9 +121,9 @@ $blogAuthorImage = '';
         <section class="relative pt-40 pb-20 md:pt-48 md:pb-24 overflow-hidden min-h-[60vh] flex items-end">
             <!-- Background Image with Parallax -->
             <div class="absolute inset-0 z-0 bg-brand-dark">
-                <img 
-                    src="../blogs/images/banner/blog-2-banner.webp" 
-                    alt="Digital LED Billboard display abstract" 
+                <img loading="lazy" decoding="async" 
+                    src="<?= fdc_src($cms, 'featured_image', '../blogs/images/banner/blog-2-banner.webp') ?>" 
+                    alt="<?= fdc_t($cms, 'title', 'Digital LED Billboard display abstract') ?>" 
                     class="w-full h-full object-cover opacity-60 parallax"
                     data-speed="0.2"
                 >
@@ -133,20 +135,22 @@ $blogAuthorImage = '';
             <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
                 <!-- Breadcrumb -->
                 <div class="flex items-center gap-3 mb-6 reveal-up">
-                    <a href="../index.php" class="cursor-hover text-white/60 hover:text-white font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center gap-2">
+                    <a href="/" class="cursor-hover text-white/60 hover:text-white font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center gap-2">
                         <i class="ph-bold ph-arrow-left"></i> Home
                     </a>
                     <span class="text-white/30">•</span>
-                    <a href="../blogs.php" class="bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full hover:opacity-90 transition-opacity">Blogs</a>
+                    <a href="/blogs" class="bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full hover:opacity-90 transition-opacity">Blogs</a>
                 </div>
                 
                 <h1 class="text-4xl md:text-5xl lg:text-[4.5rem] font-black text-white font-heading tracking-tighter leading-[1.05] mb-6 max-w-5xl reveal-up" style="transition-delay: 0.1s;">
-                    How LED Video Walls Are Revolutionizing Retail, Worship & Advertising Spaces
+                    <?= fdc_t($cms, 'title', 'How LED Video Walls Are Revolutionizing Retail, Worship & Advertising Spaces') ?>
+
                 </h1>
                 
                 <div class="flex flex-wrap items-center gap-6 text-brand-light font-bold text-xs uppercase tracking-widest reveal-up" style="transition-delay: 0.2s;">
                     <div class="flex items-center gap-2">
-                        <i class="ph-bold ph-calendar-blank text-brand-red text-lg"></i> May 5, 2026
+                        <i class="ph-bold ph-calendar-blank text-brand-red text-lg"></i> <?= fdc_date($cms, 'publish_date', 'May 5, 2026') ?>
+
                     </div>
                     <div class="flex items-center gap-2">
                         <i class="ph-bold ph-clock text-brand-red text-lg"></i> 3 Min Read
@@ -161,7 +165,15 @@ $blogAuthorImage = '';
                 <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 relative">
                     
                     <!-- Left: Main Article Content -->
-                    <div class="w-full lg:w-[65%] editorial-content">
+                    <div class="w-full lg:w-[65%] editorial-content"><?php if (fdc_changed($cms, 'content')): ?>
+
+                        <div>
+<?= (string) $cms['data']['content'] /* sanitised by the CMS on save */ ?>
+
+                        </div>
+
+<?php else: ?>
+
                         
                         <div class="reveal-up">
                             <p class="text-xl md:text-2xl text-brand-dark font-medium leading-relaxed mb-12">
@@ -209,7 +221,7 @@ $blogAuthorImage = '';
 
                         <!-- Inline Image Break -->
                         <div class="my-12 rounded-[2rem] overflow-hidden border border-brand-light/30 shadow-glass group cursor-hover reveal-up">
-                            <img src="../blogs/images/inside-image/blog-2-inside.webp" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" alt="Large Event Display Setup">
+                            <img loading="lazy" decoding="async" src="../blogs/images/inside-image/blog-2-inside.webp" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" alt="Large Event Display Setup">
                         </div>
 
                         <div class="reveal-up">
@@ -261,7 +273,7 @@ $blogAuthorImage = '';
                             <p>LED video walls are changing how businesses, institutions, and public spaces connect with people. They are not just displays — they are powerful digital communication tools that enhance visibility, engagement, and brand presence.</p>
                         </div>
 
-                        <?php include __DIR__ . '/../includes/blog-author.php'; ?>
+<?php endif; ?>                        <?php include __DIR__ . '/../includes/blog-author.php'; ?>
 
                         <!-- Share Component -->
                         <div class="mt-16 pt-8 border-t border-brand-light/30 flex items-center justify-between reveal-up">
@@ -309,7 +321,7 @@ $blogAuthorImage = '';
                                 </div>
 
                                 <div class="mt-10">
-                                    <a href="../contact.php" class="cursor-hover w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
+                                    <a href="/contact" class="cursor-hover w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
                                         Get a Custom Quote <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                                     </a>
                                 </div>
@@ -338,7 +350,7 @@ $blogAuthorImage = '';
                     Our engineering team specializes in custom LED architecture. Let us build a bespoke visual experience tailored exactly to your environment.
                 </p>
                 
-                <a href="../contact.php" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Start Custom Project <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -349,7 +361,7 @@ $blogAuthorImage = '';
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <!-- GSAP Scripts -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -433,25 +445,11 @@ $blogAuthorImage = '';
             });
 
             // 5. GSAP Reveal Animations
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 30 }, 
-                    { 
-                        scrollTrigger: { 
-                            trigger: elem, 
-                            start: "top 90%" 
-                        }, 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.8, 
-                        ease: "power3.out" 
-                    }
-                );
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.90);
 
         });
     </script>
 <?php include __DIR__ . '/../includes/floating-contact.php'; ?>
-</body>
+<?= fdc_preview_banner() ?></body>
 
 </html>

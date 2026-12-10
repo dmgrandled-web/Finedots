@@ -1,0 +1,165 @@
+<?php
+/**
+ * FineDots WMS deployment check. Read-only: it never writes to the database or changes a file.
+ * Run it over SSH on Hostinger from the WMS site folder:
+ *
+ *   cd ~/domains/wms.finedots.in
+ *   php tools/wms-deploy-check.php
+ *
+ * Options: --root=PATH (WMS site folder containing public_html/ and private/).
+ * Locally (project layout wms/ + private/ + public_html/) run:  php tools/wms-deploy-check.php --local
+ *
+ * It prints only names, states and counts. It never prints a password, secret or key.
+ */
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+$opts = getopt('', ['root:', 'local']);
+$local = isset($opts['local']);
+$root = rtrim($opts['root'] ?? ($local ? dirname(__DIR__) : dirname(__DIR__)), '/');
+$app = $local ? "$root/wms" : "$root/public_html";
+$priv = "$root/private";
+
+$counts = ['PASS' => 0, 'WARN' => 0, 'FAIL' => 0];
+$say = static function (string $level, string $msg) use (&$counts): void {
+    $counts[$level]++;
+    echo str_pad($level, 5) . ' ' . $msg . "\n";
+};
+$section = static fn(string $t) => print("\n== $t\n");
+
+/* ----------------------------------------------------------------- PHP -- */
+$section('PHP');
+version_compare(PHP_VERSION, '8.1.0', '>=') ? $say('PASS', 'PHP ' . PHP_VERSION) : $say('FAIL', 'PHP ' . PHP_VERSION . ' (8.1 or newer needed)');
+foreach (['pdo_mysql' => 'database', 'mbstring' => 'text', 'fileinfo' => 'upload checks', 'curl' => 'integrations and cache purge', 'openssl' => 'Google sign-in', 'gd' => 'WebP conversion (optional)', 'dom' => 'rich text cleaning'] as $ext => $why) {
+    extension_loaded($ext) ? $say('PASS', "extension $ext") : $say($ext === 'gd' ? 'WARN' : 'FAIL', "extension $ext missing ($why)");
+}
+$ob = (string) ini_get('open_basedir');
+$say('PASS', 'open_basedir: ' . ($ob === '' ? 'not set' : $ob));
+
+/* ------------------------------------------------------------- Folders -- */
+$section('WMS folders');
+is_file("$app/includes/bootstrap.php") ? $say('PASS', 'WMS application found in ' . basename($app) . '/') : $say('FAIL', "WMS files not found in $app (upload the package's wms.finedots.in/public_html/ there)");
+is_file("$app/.htaccess") ? $say('PASS', '.htaccess present (HTTPS, blocked folders, clean URLs)') : $say('FAIL', '.htaccess missing in the WMS document root: hidden files are often skipped by uploads');
+is_file("$app/robots.txt") ? $say('PASS', 'robots.txt present (Disallow: /)') : $say('WARN', 'robots.txt missing');
+is_dir($priv) ? $say('PASS', 'private folder found next to the document root') : $say('FAIL', "private folder not found: create $priv");
+foreach (['finedots-cms.php', 'finedots-secrets.php', 'ga4-service-account.json', 'gbp-oauth.json'] as $f) {
+    if (is_file("$app/$f")) {
+        $say('FAIL', basename($app) . "/$f exists: secrets must not be inside the document root");
+    }
+}
+
+/* -------------------------------------------------------------- Config -- */
+$section('WMS private configuration (names only)');
+$cfgFile = "$priv/finedots-cms.php";
+$cfg = [];
+if (!is_file($cfgFile)) {
+    $say('FAIL', 'private/finedots-cms.php not found (template: docs/cms/wms-private-config.example.php)');
+} else {
+    $mode = fileperms($cfgFile) & 0777;
+    ($mode & 0007) ? $say('WARN', sprintf('private/finedots-cms.php is readable by everyone (mode %o): set 600', $mode)) : $say('PASS', sprintf('private/finedots-cms.php (mode %o)', $mode));
+    try {
+        $cfg = require $cfgFile;
+    } catch (Throwable $e) {
+        $say('FAIL', 'private/finedots-cms.php does not load: ' . get_class($e));
+    }
+    $cfg = is_array($cfg) ? $cfg : [];
+}
+$val = static function (string $key, string $env) use ($cfg): string {
+    $v = getenv($env);
+    return $v !== false && $v !== '' ? $v : (isset($cfg[$key]) && is_scalar($cfg[$key]) ? trim((string) $cfg[$key]) : '');
+};
+$say(($cfg['enabled'] ?? false) === true ? 'PASS' : 'WARN', "'enabled' = " . (($cfg['enabled'] ?? false) === true ? 'true (portal open)' : 'false (portal answers 503)'));
+$wmsUrl = $val('wms_base_url', 'FD_WMS_BASE_URL');
+$siteUrl = $val('public_site_url', 'FD_PUBLIC_SITE_URL');
+$local || $wmsUrl === 'https://wms.finedots.in' ? $say('PASS', "wms_base_url = " . ($wmsUrl ?: '(default)')) : $say('WARN', "wms_base_url = '$wmsUrl' (expected https://wms.finedots.in)");
+$local || $siteUrl === 'https://www.finedots.in' ? $say('PASS', "public_site_url = " . ($siteUrl ?: '(default)')) : $say('WARN', "public_site_url = '$siteUrl' (expected https://www.finedots.in)");
+if (!empty($cfg['setup_token'])) {
+    $say('WARN', "'setup_token' is set: remove it once the first Super Admin exists");
+}
+
+/* ------------------------------------------------------- Public website -- */
+$section('Public website folder (PUBLIC_SITE_ROOT_PATH)');
+$siteRoot = $val('public_site_root', 'FD_PUBLIC_SITE_ROOT');
+if ($siteRoot === '') {
+    foreach ([dirname($app) . '/public_html', dirname($root) . '/finedots.in/public_html'] as $try) {
+        if (is_file("$try/includes/cms.php") && realpath($try) !== realpath($app)) {
+            $siteRoot = $try;
+            break;
+        }
+    }
+    $say($siteRoot === '' ? 'FAIL' : 'WARN', $siteRoot === '' ? "public_site_root not set and not found automatically" : "public_site_root not set; found $siteRoot automatically (set it explicitly)");
+}
+$siteReal = $siteRoot !== '' ? realpath($siteRoot) : false;
+if ($siteReal === false) {
+    $say('FAIL', "public website folder not reachable: $siteRoot" . ($ob !== '' ? ' (check open_basedir above)' : ''));
+} else {
+    $say('PASS', "public website folder: $siteReal");
+    is_file("$siteReal/includes/cms.php") ? $say('PASS', 'includes/cms.php readable (content cache, shared helpers)') : $say('FAIL', 'includes/cms.php not found in the public website folder');
+    is_file("$siteReal/includes/zoho-blogs.php") ? $say('PASS', 'includes/zoho-blogs.php readable') : $say('FAIL', 'includes/zoho-blogs.php not found');
+    is_file("$siteReal/cms-cache-purge.php") ? $say('PASS', 'cms-cache-purge.php present on the website') : $say('WARN', 'cms-cache-purge.php not uploaded to the website yet (page cache refreshes only when it expires)');
+    $up = "$siteReal/uploads/cms";
+    is_dir($up) && is_writable($up) ? $say('PASS', 'MEDIA_STORAGE_PATH uploads/cms is writable') : $say('FAIL', 'uploads/cms is missing or not writable by PHP');
+    is_file("$up/.htaccess") ? $say('PASS', 'uploads/cms/.htaccess (blocks scripts) present') : $say('FAIL', 'uploads/cms/.htaccess missing: uploaded files could run as code');
+    $sitePriv = dirname($siteReal) . '/private';
+    $cache = "$sitePriv/cms-cache";
+    is_dir($cache) && is_writable($cache) ? $say('PASS', "website content cache writable ($cache)") : $say('WARN', "website content cache $cache missing or not writable: changes show after up to the cache lifetime");
+    if (is_file("$sitePriv/finedots-cms.php")) {
+        $siteCfg = [];
+        try {
+            $siteCfg = require "$sitePriv/finedots-cms.php";
+        } catch (Throwable $e) {
+        }
+        $siteCfg = is_array($siteCfg) ? $siteCfg : [];
+        $say(($siteCfg['public_enabled'] ?? false) === true ? 'PASS' : 'WARN', "website 'public_enabled' = " . (($siteCfg['public_enabled'] ?? false) === true ? 'true' : 'false (the website shows its written pages, not CMS content)'));
+        $a = (string) ($cfg['cache_purge_secret'] ?? '');
+        $b = (string) ($siteCfg['cache_purge_secret'] ?? '');
+        if ($a === '' && $b === '') {
+            $say('WARN', 'cache_purge_secret not set on either side: LiteSpeed page cache is not purged on publish');
+        } elseif (strlen($a) < 32 || !hash_equals($a, $b)) {
+            $say('FAIL', 'cache_purge_secret differs between the WMS and website private configs, or is shorter than 32 characters');
+        } else {
+            $say('PASS', 'cache_purge_secret matches on both sides');
+        }
+    } else {
+        $say('WARN', "website private config $sitePriv/finedots-cms.php not readable from here");
+    }
+    if (is_dir("$siteReal/website-manager")) {
+        $say('WARN', 'old public_html/website-manager/ still exists: back it up and remove it after verifying the WMS (docs/cms/WMS-DEPLOYMENT.md step 7)');
+    } else {
+        $say('PASS', 'old public_html/website-manager/ removed');
+    }
+    $ht = (string) @file_get_contents("$siteReal/.htaccess");
+    str_contains($ht, 'website-manager(/.*)?$ - [G') ? $say('PASS', 'website .htaccess retires /website-manager (410)') : $say('WARN', 'website .htaccess does not retire /website-manager yet (step 7)');
+}
+
+/* ------------------------------------------------------------ Database -- */
+$section('Database (read-only)');
+$db = static function (string $k, string $env, string $def = '') use ($val): string {
+    $v = $val($k, $env);
+    return $v !== '' ? $v : $def;
+};
+try {
+    $pdo = new PDO(sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $db('db_host', 'FD_DB_HOST', 'localhost'), (int) $db('db_port', 'FD_DB_PORT', '3306'), $db('db_name', 'FD_DB_NAME')),
+        $db('db_user', 'FD_DB_USER'), $db('db_pass', 'FD_DB_PASS'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 5]);
+    $say('PASS', 'connected to database ' . $pdo->query('SELECT DATABASE()')->fetchColumn());
+    $tables = $pdo->query('SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE()')->fetchAll(PDO::FETCH_COLUMN);
+    foreach (['cms_users', 'cms_products', 'cms_solutions', 'cms_blogs', 'cms_downloads', 'cms_reviews', 'cms_media', 'cms_blog_authors'] as $t) {
+        in_array($t, $tables, true) ? null : $say('FAIL', "table $t missing (run the migrations in migrations/cms/)");
+    }
+    if (in_array('cms_users', $tables, true)) {
+        $n = (int) $pdo->query("SELECT COUNT(*) FROM cms_users WHERE status = 'active'")->fetchColumn();
+        $say($n ? 'PASS' : 'FAIL', "$n active CMS user(s) (existing accounts and password hashes are reused)");
+    }
+    foreach (['cms_products' => 'products', 'cms_blogs' => 'blogs', 'cms_media' => 'media files'] as $t => $label) {
+        if (in_array($t, $tables, true)) {
+            $say('PASS', (int) $pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn() . " $label");
+        }
+    }
+} catch (Throwable $e) {
+    $say('FAIL', 'cannot connect to the database (error code ' . $e->getCode() . ')');
+}
+
+echo "\nResult: {$counts['PASS']} passed, {$counts['WARN']} warnings, {$counts['FAIL']} failed.\n";
+exit($counts['FAIL'] ? 1 : 0);

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/cms.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -16,9 +17,9 @@
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -37,7 +38,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261209">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- ================= TAILWIND CSS ================= -->
 
@@ -53,7 +54,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -61,7 +62,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -538,7 +539,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     <!-- Visible Buttons -->
                     <div class="flex flex-col sm:flex-row items-center reveal-up w-full sm:w-auto relative z-[60]">
                         <div class="flex flex-col items-center sm:items-start justify-center">
-                            <a href="products.php" class="flex items-center gap-2 text-brand-red font-bold text-xs md:text-sm tracking-widest uppercase hover:text-brand-dark transition-colors group">
+                            <a href="/products" class="flex items-center gap-2 text-brand-red font-bold text-xs md:text-sm tracking-widest uppercase hover:text-brand-dark transition-colors group">
                                 Explore Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
                             </a>
                         </div>
@@ -547,7 +548,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="hidden sm:block w-[2px] h-8 bg-brand-light/40 mt-2.5 rounded-full"></div>
                         
                         <div class="flex flex-col items-center sm:items-start justify-center">
-                            <a href="solutions.php" class="flex items-center gap-2 text-brand-red font-bold text-xs md:text-sm tracking-widest uppercase hover:text-brand-dark transition-colors group">
+                            <a href="/solutions" class="flex items-center gap-2 text-brand-red font-bold text-xs md:text-sm tracking-widest uppercase hover:text-brand-dark transition-colors group">
                                 View All Solutions <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
                             </a>
                         </div>
@@ -643,7 +644,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <h3 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tighter font-heading mb-6 reveal-up">Innovating Visual Space.</h3>
                 <p class="text-brand-slate font-medium max-w-2xl text-sm md:text-base leading-relaxed mb-8 reveal-up">FineDots Is Dedicated To Pushing The Boundaries Of Digital Display Architecture.From Conceptualization To Final Deployment, Our Passionate Team Is Committed To Delivering Exceptional Service, Ensuring Every Project Is Executed With Precision And Care.
                 </p>
-                <a href="about.php" class="bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-[11px] md:text-xs uppercase tracking-widest hover:bg-brand-red transition-all duration-300 shadow-xl group reveal-up flex items-center gap-2">
+                <a href="/about" class="bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-[11px] md:text-xs uppercase tracking-widest hover:bg-brand-red transition-all duration-300 shadow-xl group reveal-up flex items-center gap-2">
                     Know More About Us <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                 </a>
             </div>
@@ -694,7 +695,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">01</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Outdoor Video Walls</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">P3, P4, P5, P6 Series engineered to captivate audiences in harsh environments.</p>
-                        <a href="products/outdoor-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Outdoor Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -704,7 +705,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">02</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Indoor Video Walls</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">High-refresh-rate screens perfectly calibrated for premium interior aesthetics.</p>
-                        <a href="products/indoor-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Indoor Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -714,7 +715,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">03</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Vehicle Advertising</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Heavy-duty, vibration-resistant digital panels explicitly for mobile showrooms.</p>
-                        <a href="products/vehicle-advertising.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'vehicle-advertising', '/products/vehicle-advertising') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Vehicle Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -724,7 +725,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">04</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">3D Video Walls</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Next-gen Naked-Eye 3D technology that brings forced-perspective content to life.</p>
-                        <a href="products/3d-video-walls.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View 3D Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -734,7 +735,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">05</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Industrial Displays</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Ruggedized visual solutions designed specifically for factories and heavy industries.</p>
-                        <a href="products/industrial-displays.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'industrial-displays', '/products/industrial-displays') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Industrial Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -744,7 +745,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         <div class="text-3xl md:text-4xl lg:text-6xl font-black outline-text-dark mb-1 lg:mb-2 font-heading">06</div>
                         <h4 class="text-xl md:text-2xl lg:text-5xl font-black text-white mb-2 font-heading">Creative Displays</h4>
                         <p class="text-brand-light font-medium text-xs md:text-sm lg:text-base mb-4 lg:mb-6 max-w-[90%] md:max-w-md mx-auto lg:mx-0">Custom-shaped visual canvases designed for unique architectural integration.</p>
-                        <a href="products/creative-displays.php" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
+                        <a href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>" class="inline-flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-glow group">
                             View Creative Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1 text-lg"></i>
                         </a>
                     </div>
@@ -878,7 +879,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             </div>
 
             <div class="max-w-7xl mx-auto px-6 lg:px-8 mt-10 text-center relative z-10 flex justify-center pb-4">
-                <a href="solutions.php" class="inline-flex items-center gap-3 border-2 border-brand-red text-brand-red px-8 py-4 rounded-full font-black text-xs md:text-sm tracking-widest uppercase hover:bg-brand-red hover:text-white transition-all duration-300 shadow-sm group">
+                <a href="/solutions" class="inline-flex items-center gap-3 border-2 border-brand-red text-brand-red px-8 py-4 rounded-full font-black text-xs md:text-sm tracking-widest uppercase hover:bg-brand-red hover:text-white transition-all duration-300 shadow-sm group">
                     Explore All Solutions <i class="ph-bold ph-arrow-right text-lg transition-transform group-hover:translate-x-1"></i>
                 </a>
             </div>
@@ -897,7 +898,41 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
             <div class="marquee-desktop-left swipe-wrapper pb-6" data-direction="left" data-speed="0.08">
                 <!-- Wrapper for Infinite Loop, contains 2 identical blocks of 7 reviews -->
-                <div class="marquee-content flex w-max pr-6 lg:pr-8 gap-6 lg:gap-8">
+                <div class="marquee-content flex w-max pr-6 lg:pr-8 gap-6 lg:gap-8"><?php if (($fdcList = fdc_list('review', '', 7)) !== null): ?>
+
+<?php foreach ([false, true] as $fdcClone): ?>
+
+                    <div class="flex gap-6 lg:gap-8 w-max"<?= $fdcClone ? ' aria-hidden="true"' : '' ?>>
+<?php foreach ($fdcList as $fdcR): $d = $fdcR['data']; ?>
+
+                        <div class="w-[85vw] md:w-[450px] lg:w-[450px] bg-white border border-brand-light/30 rounded-[1.5rem] lg:rounded-[2rem] p-6 lg:p-8 hover-card-depth flex flex-col justify-between shrink-0 h-[300px] lg:h-[350px]">
+                            <div class="overflow-y-auto no-scrollbar pb-4">
+                                <div class="flex gap-1 text-brand-red mb-4">
+                                    <?= str_repeat('<i class="ph-fill ph-star text-lg"></i>', max(1, min(5, (int) ($d['rating'] ?? 5)))) ?>
+
+                                </div>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"<?= fdc_e($d['text'] ?? '') ?>"</p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
+<?php if (($d['profile_image'] ?? '') !== ''): ?>
+
+                                <img loading="lazy" decoding="async" src="<?= fdc_e(fdc_media_url($d['profile_image'])) ?>" alt="" class="w-10 h-10 lg:w-12 lg:h-12 rounded-full object-cover">
+<?php else: ?>
+
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base"><?= fdc_e(fdc_initials($d['title'] ?? '')) ?></div>
+<?php endif; ?>
+
+                                <div>
+                                    <h4 class="text-brand-dark font-black text-sm lg:text-base"><?= fdc_e($d['title'] ?? '') ?></h4>
+                                    <p class="text-brand-slate text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-1"><?= fdc_e(fdc_review_subtitle($d)) ?></p>
+                                </div>
+                            </div>
+                        </div>
+<?php endforeach; ?>
+
+                    </div>
+<?php endforeach; ?><?php else: ?>
+
                     
                     <!-- BLOCK 1 (7 Reviews) -->
                     <div class="flex gap-6 lg:gap-8 w-max">
@@ -1137,7 +1172,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             </div>
                         </div>
 
-                    </div>
+                    </div><?php endif; ?>
+
                 </div>
             </div>
         </section>
@@ -1281,7 +1317,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     Partner with India's leading visual technology experts. Let's build something extraordinary together.
                 </p>
                 
-                <a href="contact.php" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 reveal-up relative z-20">
+                <a href="/contact" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 reveal-up relative z-20">
                     Initiate Project <i class="ph-bold ph-arrow-right text-lg lg:text-xl"></i>
                 </a>
             </div>
@@ -1294,7 +1330,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     <h3 class="text-xl md:text-2xl font-black text-brand-dark font-heading tracking-tight">Interested in joining our team?</h3>
                     <p class="text-brand-slate text-sm font-medium mt-1">Explore career opportunities and grow with FineDots.</p>
                 </div>
-                <a href="join.php" class="shrink-0 border-2 border-brand-dark text-brand-dark px-8 py-3 rounded-full font-bold text-[11px] uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-all duration-300">
+                <a href="/join" class="shrink-0 border-2 border-brand-dark text-brand-dark px-8 py-3 rounded-full font-bold text-[11px] uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-all duration-300">
                     Join Us Today
                 </a>
             </div>
@@ -1307,19 +1343,15 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <!-- =========================================================================
          SCRIPT SECTION: GSAP Engine, Custom Logic
          ========================================================================= -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
     <script>
         // -----------------------------------------------------------------
         // 1. Safe Custom Text Splitter & Grid Populator
         // -----------------------------------------------------------------
         function initTextReveal() {
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, { opacity: 0, y: 30 }, { scrollTrigger: { trigger: elem, start: "top 95%" }, opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.95);
             // Safe heading reveal
-            gsap.utils.toArray('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2').forEach(elem => {
-                gsap.fromTo(elem, { transform: "translateY(100%)" }, { scrollTrigger: { trigger: elem.parentElement, start: "top 90%" }, transform: "translateY(0%)", duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2', function (elem) { return elem.parentElement; }, { transform: "translateY(100%)" }, { transform: "translateY(0%)", duration: 0.8, ease: "power3.out" }, 0.90);
         }
 
         function initHeroDotsGrid() {
@@ -1382,63 +1414,130 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             initTextReveal();
             initScrollAnimations();
 
-            if (window.matchMedia('(min-width: 768px)').matches) {
-                initParticles();
-            }
+            // Background particles start once the page has loaded and the browser is idle,
+            // on every screen size (see initParticles).
+            const startParticles = () => ('requestIdleCallback' in window) ? requestIdleCallback(initParticles, { timeout: 1500 }) : setTimeout(initParticles, 200);
+            if (document.readyState === 'complete') startParticles(); else window.addEventListener('load', startParticles, { once: true });
         });
 
         // -----------------------------------------------------------------
         // 3. HTML5 Canvas Particle System (Background)
+        //    Runs on every screen size, phones included. It used to start only when the
+        //    window was at least 768px wide at page load, which is why it showed when a
+        //    desktop window was narrowed but never on a real phone.
+        //    - Same particles, colours, density (one per 9,000 px²) and lines as before.
+        //    - Starts after the page has loaded, so it never delays the first render.
+        //    - Phones/tablets (touch screens or < 768px) draw at ~30 fps; desktop as before.
+        //    - Pauses while the hero is off screen or the tab is hidden.
+        //    - Skipped when the visitor has asked the system for reduced motion.
+        //    - Drawn at the screen's pixel density (max 2x) so it is sharp on phones.
         // -----------------------------------------------------------------
         function initParticles() {
             const canvas = document.getElementById('particle-canvas');
+            if (!canvas || !canvas.getContext) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const ctx = canvas.getContext('2d');
-            let particlesArray;
-            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            if (!ctx) return;
+            const lowPower = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+            const frameInterval = lowPower ? 1000 / 30 : 0;
+            let particlesArray = [];
+            let W = 0, H = 0;
             let mouse = { x: null, y: null, radius: 100 };
-            window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+            window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; }, { passive: true });
+
+            // Same size as before (the window), shown at that CSS size and drawn at the
+            // screen's pixel density so the dots and lines stay sharp on phones.
+            function sizeCanvas() {
+                W = Math.max(1, window.innerWidth);
+                H = Math.max(1, window.innerHeight);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(W * dpr);
+                canvas.height = Math.round(H * dpr);
+                canvas.style.width = W + 'px';
+                canvas.style.height = H + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
             class Particle {
                 constructor(x, y, directionX, directionY, size, color) {
                     this.x = x; this.y = y; this.directionX = directionX; this.directionY = directionY; this.size = size; this.color = color;
                 }
                 draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false); ctx.fillStyle = this.color; ctx.fill(); }
                 update() {
-                    if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
-                    if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
-                    let dx = mouse.x - this.x, dy = mouse.y - this.y, distance = Math.sqrt(dx*dx + dy*dy);
-                    if (distance < mouse.radius + this.size) {
-                        if (mouse.x < this.x && this.x < canvas.width - this.size * 10) this.x += 1;
-                        if (mouse.x > this.x && this.x > this.size * 10) this.x -= 1;
-                        if (mouse.y < this.y && this.y < canvas.height - this.size * 10) this.y += 1;
-                        if (mouse.y > this.y && this.y > this.size * 10) this.y -= 1;
+                    if (this.x > W || this.x < 0) this.directionX = -this.directionX;
+                    if (this.y > H || this.y < 0) this.directionY = -this.directionY;
+                    if (mouse.x !== null) {
+                        let dx = mouse.x - this.x, dy = mouse.y - this.y, distance = Math.sqrt(dx*dx + dy*dy);
+                        if (distance < mouse.radius + this.size) {
+                            if (mouse.x < this.x && this.x < W - this.size * 10) this.x += 1;
+                            if (mouse.x > this.x && this.x > this.size * 10) this.x -= 1;
+                            if (mouse.y < this.y && this.y < H - this.size * 10) this.y += 1;
+                            if (mouse.y > this.y && this.y > this.size * 10) this.y -= 1;
+                        }
                     }
                     this.x += this.directionX; this.y += this.directionY; this.draw();
                 }
             }
             function init() {
-                particlesArray = []; let numberOfParticles = (canvas.height * canvas.width) / 9000;
+                particlesArray = []; let numberOfParticles = (H * W) / 9000;
                 for (let i = 0; i < numberOfParticles; i++) {
                     let size = (Math.random() * 2) + 1;
-                    let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2), y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                    let x = (Math.random() * ((W - size * 2) - (size * 2)) + size * 2), y = (Math.random() * ((H - size * 2) - (size * 2)) + size * 2);
                     let directionX = (Math.random() * 0.4) - 0.2, directionY = (Math.random() * 0.4) - 0.2;
                     particlesArray.push(new Particle(x, y, directionX, directionY, size, 'rgba(190, 5, 9, 0.3)'));
                 }
             }
             function connect() {
-                let opacityValue = 1;
+                const maxDistance = (W / 10) * (H / 10);
+                ctx.lineWidth = 1;
                 for (let a = 0; a < particlesArray.length; a++) {
                     for (let b = a; b < particlesArray.length; b++) {
                         let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
-                        if (distance < (canvas.width / 10) * (canvas.height / 10)) {
-                            opacityValue = 1 - (distance / 10000); ctx.strokeStyle = 'rgba(190, 5, 9,' + opacityValue * 0.2 + ')'; ctx.lineWidth = 1;
+                        if (distance < maxDistance) {
+                            let opacityValue = 1 - (distance / 10000); ctx.strokeStyle = 'rgba(190, 5, 9,' + opacityValue * 0.2 + ')';
                             ctx.beginPath(); ctx.moveTo(particlesArray[a].x, particlesArray[a].y); ctx.lineTo(particlesArray[b].x, particlesArray[b].y); ctx.stroke();
                         }
                     }
                 }
             }
-            function animate() { requestAnimationFrame(animate); ctx.clearRect(0, 0, innerWidth, innerHeight); for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].update(); } connect(); }
-            window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; init(); });
-            init(); animate();
+
+            let frameId = 0, lastFrame = 0, heroVisible = true;
+            function animate(now) {
+                frameId = requestAnimationFrame(animate);
+                // ~30 fps on phones: the particles move 0.2px per frame, so on a 30 fps step
+                // they move twice as far to keep the same speed as on desktop.
+                if (frameInterval) {
+                    if (now - lastFrame < frameInterval - 2) return;
+                    lastFrame = now;
+                }
+                const steps = frameInterval ? 2 : 1;
+                ctx.clearRect(0, 0, W, H);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    for (let s = 1; s < steps; s++) { particlesArray[i].x += particlesArray[i].directionX; particlesArray[i].y += particlesArray[i].directionY; }
+                    particlesArray[i].update();
+                }
+                connect();
+            }
+            function syncLoop() {
+                const shouldRun = heroVisible && !document.hidden;
+                if (shouldRun && !frameId) { frameId = requestAnimationFrame(animate); }
+                else if (!shouldRun && frameId) { cancelAnimationFrame(frameId); frameId = 0; }
+            }
+            // Re-layout only when the size really changes: on phones, showing/hiding the
+            // address bar while scrolling fires resize events and must not reshuffle the particles.
+            let resizeTimer = 0;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (Math.abs(window.innerWidth - W) < 2 && Math.abs(window.innerHeight - H) < 120) return;
+                    sizeCanvas(); init();
+                }, 150);
+            }, { passive: true });
+
+            sizeCanvas(); init(); syncLoop();
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; syncLoop(); }).observe(canvas);
+            }
+            document.addEventListener('visibilitychange', syncLoop);
         }
 
         // -----------------------------------------------------------------
@@ -1540,12 +1639,17 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
             // Navbar Scroll Logic
             const header = document.getElementById('header'), navbar = document.getElementById('navbar');
+            // Only touches the classes when the header crosses the 50px mark (not on every scroll event).
+            let navCompact = null;
             window.addEventListener('scroll', () => {
                 if(header && navbar) {
-                    if (window.scrollY > 50) { header.classList.add('pt-2'); header.classList.remove('pt-4'); navbar.classList.add('py-2', 'bg-white/95'); navbar.classList.remove('py-3', 'bg-white/85'); } 
+                    const compact = window.scrollY > 50;
+                    if (compact === navCompact) return;
+                    navCompact = compact;
+                    if (compact) { header.classList.add('pt-2'); header.classList.remove('pt-4'); navbar.classList.add('py-2', 'bg-white/95'); navbar.classList.remove('py-3', 'bg-white/85'); } 
                     else { header.classList.add('pt-4'); header.classList.remove('pt-2'); navbar.classList.add('py-3', 'bg-white/85'); navbar.classList.remove('py-2', 'bg-white/95'); }
                 }
-            });
+            }, { passive: true });
 
             // Mobile Menu
             const mobileBtn = document.getElementById('mobile-menu-btn'), mobileMenu = document.getElementById('mobile-menu'), menuIcon = document.getElementById('menu-icon');
@@ -1624,7 +1728,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     updateArrowPosition();
                 }
                 
-                window.addEventListener('resize', updateCubeLayout);
+                let cubeResizeFrame = 0;
+                window.addEventListener('resize', () => { cancelAnimationFrame(cubeResizeFrame); cubeResizeFrame = requestAnimationFrame(updateCubeLayout); }, { passive: true });
                 window.addEventListener('load', updateArrowPosition);
                 if(document.fonts && document.fonts.ready) {
                     document.fonts.ready.then(updateArrowPosition);
@@ -1745,7 +1850,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

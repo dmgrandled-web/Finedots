@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/cms.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -16,9 +17,9 @@
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -37,7 +38,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- Google Fonts -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- Tailwind CSS -->
 
@@ -52,7 +53,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -61,7 +62,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ExtraBlack Font for the Action Word */
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -227,7 +228,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         
 
         <!-- ================= 1. INDOOR VIDEO WALLS (Image Left, Text Right) ================= -->
-        <section id="indoor" class="product-section py-16 md:py-24 bg-brand-surface relative overflow-hidden border-b border-brand-light/20">
+        <?php if (fdc_visible('product', 'indoor-video-walls')): $fdcP = fdc_written('product', 'indoor-video-walls'); ?><section id="indoor" class="product-section py-16 md:py-24 bg-brand-surface relative overflow-hidden border-b border-brand-light/20">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-16">
                     
@@ -243,20 +244,29 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </div>
                         
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-4 font-heading tracking-tighter leading-tight">
-                            Indoor Video Walls
+                            <?= fdc_t($fdcP, 'title', 'Indoor Video Walls') ?>
+
                         </h2>
                         <h3 class="text-lg md:text-xl text-brand-slate font-bold mb-8 tracking-widest uppercase">
-                            P2.5, P2, P1.8 Series
+                            <?= fdc_t($fdcP, 'series', 'P2.5, P2, P1.8 Series') ?>
+
                         </h3>
                         
                         <p class="text-lg md:text-xl text-brand-slate font-medium leading-relaxed mb-12">
-                            Designed for precision viewing. Featuring ultra-fine pixel pitch and high refresh rates, these seamless displays produce crystal-clear, flicker-free visuals for corporate, retail, and control room environments.
+                            <?= fdc_t($fdcP, 'short_description', 'Designed for precision viewing. Featuring ultra-fine pixel pitch and high refresh rates, these seamless displays produce crystal-clear, flicker-free visuals for corporate, retail, and control room environments.') ?>
+
                         </p>
 
                         <div class="mb-12 p-8 bg-white rounded-3xl border border-brand-light/20 shadow-sm hover-card-depth cursor-default">
                             <h4 class="text-brand-dark font-black text-sm uppercase tracking-widest mb-6">Key Specifications</h4>
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+<?php if (fdc_changed($fdcP, 'features')): ?><?php foreach (fdc_card_features($fdcP) as $fdcF): ?>
+
                                 <li class="flex items-start gap-3 feature-item cursor-hover">
+                                    <i class="ph-bold ph-check-circle text-brand-dark mt-1"></i>
+                                    <span class="text-brand-dark font-bold text-sm"><?= fdc_e($fdcF) ?></span>
+                                </li>
+<?php endforeach; ?><?php else: ?>                                <li class="flex items-start gap-3 feature-item cursor-hover">
                                     <i class="ph-bold ph-check-circle text-brand-dark mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Fine Pixel Pitch Technology</span>
                                 </li>
@@ -272,10 +282,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <i class="ph-bold ph-check-circle text-brand-dark mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Accurate Color Reproduction</span>
                                 </li>
-                            </ul>
+<?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="products/indoor-video-walls.php" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -302,9 +312,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 </div>
             </div>
-        </section>
+        </section><?php endif; ?>
+
          <!-- ================= 2. OUTDOOR VIDEO WALLS (Text Left, Image Right) ================= -->
-        <section id="outdoor" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
+        <?php if (fdc_visible('product', 'outdoor-video-walls')): $fdcP = fdc_written('product', 'outdoor-video-walls'); ?><section id="outdoor" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
                     
@@ -320,20 +331,29 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </div>
                         
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-4 font-heading tracking-tighter leading-tight">
-                            Outdoor Video Walls
+                            <?= fdc_t($fdcP, 'title', 'Outdoor Video Walls') ?>
+
                         </h2>
                         <h3 class="text-lg md:text-xl text-brand-red font-bold mb-8 tracking-widest uppercase">
-                            P3, P4, P5, P6 Series
+                            <?= fdc_t($fdcP, 'series', 'P3, P4, P5, P6 Series') ?>
+
                         </h3>
                         
                         <p class="text-lg md:text-xl text-brand-slate font-medium leading-relaxed mb-12">
-                            Engineered for extreme environments. Our outdoor LED systems deliver exceptional brightness, high contrast, and IP65+ protection—ensuring consistent visibility even under direct sunlight and harsh weather conditions.
+                            <?= fdc_t($fdcP, 'short_description', 'Engineered for extreme environments. Our outdoor LED systems deliver exceptional brightness, high contrast, and IP65+ protection—ensuring consistent visibility even under direct sunlight and harsh weather conditions.') ?>
+
                         </p>
 
                         <div class="mb-12 p-8 bg-brand-surface rounded-3xl border border-brand-light/20 hover-card-depth">
                             <h4 class="text-brand-dark font-black text-sm uppercase tracking-widest mb-6">Key Specifications</h4>
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 cursor-default">
+<?php if (fdc_changed($fdcP, 'features')): ?><?php foreach (fdc_card_features($fdcP) as $fdcF): ?>
+
                                 <li class="flex items-start gap-3 feature-item cursor-hover">
+                                    <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
+                                    <span class="text-brand-dark font-bold text-sm"><?= fdc_e($fdcF) ?></span>
+                                </li>
+<?php endforeach; ?><?php else: ?>                                <li class="flex items-start gap-3 feature-item cursor-hover">
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Ultra-High Brightness</span>
                                 </li>
@@ -349,10 +369,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Optimized Power Efficiency</span>
                                 </li>
-                            </ul>
+<?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="products/outdoor-video-walls.php" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -379,9 +399,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 </div>
             </div>
-        </section>
+        </section><?php endif; ?>
+
         <!-- ================= 3. INDUSTRIAL DISPLAYS (Text Left, Image Right, Heavy Duty Theme) ================= -->
-        <section id="industrial" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
+        <?php if (fdc_visible('product', 'industrial-displays')): $fdcP = fdc_written('product', 'industrial-displays'); ?><section id="industrial" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
                     
@@ -396,20 +417,29 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </div>
                         
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-4 font-heading tracking-tighter leading-tight">
-                            Industrial Displays
+                            <?= fdc_t($fdcP, 'title', 'Industrial Displays') ?>
+
                         </h2>
                         <h3 class="text-lg md:text-xl text-brand-red font-bold mb-8 tracking-widest uppercase">
-                            Heavy-Duty Performance Systems
+                            <?= fdc_t($fdcP, 'series', 'Heavy-Duty Performance Systems') ?>
+
                         </h3>
                         
                         <p class="text-lg md:text-xl text-brand-slate font-medium leading-relaxed mb-12">
-                            Built for mission-critical environments. These industrial-grade LED panels ensure clear data visibility and reliable operation in factories, warehouses, and demanding conditions.
+                            <?= fdc_t($fdcP, 'short_description', 'Built for mission-critical environments. These industrial-grade LED panels ensure clear data visibility and reliable operation in factories, warehouses, and demanding conditions.') ?>
+
                         </p>
 
                         <div class="mb-12 p-8 bg-brand-surface rounded-3xl border border-brand-light/20 hover-card-depth cursor-default">
                             <h4 class="text-brand-dark font-black text-sm uppercase tracking-widest mb-6">Key Specifications</h4>
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+<?php if (fdc_changed($fdcP, 'features')): ?><?php foreach (fdc_card_features($fdcP) as $fdcF): ?>
+
                                 <li class="flex items-start gap-3 feature-item cursor-hover">
+                                    <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
+                                    <span class="text-brand-dark font-bold text-sm"><?= fdc_e($fdcF) ?></span>
+                                </li>
+<?php endforeach; ?><?php else: ?>                                <li class="flex items-start gap-3 feature-item cursor-hover">
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Rugged Enclosure Design</span>
                                 </li>
@@ -425,10 +455,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">High Visibility Output</span>
                                 </li>
-                            </ul>
+<?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="products/industrial-displays.php" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-dark shadow-glow hover:shadow-lg group">
+                        <a href="<?= fdc_href('product', 'industrial-displays', '/products/industrial-displays') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-dark shadow-glow hover:shadow-lg group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -454,9 +484,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 </div>
             </div>
-        </section>
+        </section><?php endif; ?>
+
          <!-- ================= 4. 3D VIDEO WALLS (Image Left, Text Right) ================= -->
-        <section id="3d" class="product-section py-16 md:py-24 bg-brand-surface relative overflow-hidden border-b border-brand-light/20">
+        <?php if (fdc_visible('product', '3d-video-walls')): $fdcP = fdc_written('product', '3d-video-walls'); ?><section id="3d" class="product-section py-16 md:py-24 bg-brand-surface relative overflow-hidden border-b border-brand-light/20">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-16">
                     
@@ -471,20 +502,29 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </div>
                         
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-4 font-heading tracking-tighter leading-tight">
-                            3D Video Walls
+                            <?= fdc_t($fdcP, 'title', '3D Video Walls') ?>
+
                         </h2>
                         <h3 class="text-lg md:text-xl text-brand-slate font-bold mb-8 tracking-widest uppercase">
-                            Advanced Naked-Eye 3D
+                            <?= fdc_t($fdcP, 'series', 'Advanced Naked-Eye 3D') ?>
+
                         </h3>
                         
                         <p class="text-lg md:text-xl text-brand-slate font-medium leading-relaxed mb-12">
-                            Transform spaces into immersive visual experiences. Our naked-eye 3D LED solutions create depth, realism, and high-impact engagement without the need for wearable devices.
+                            <?= fdc_t($fdcP, 'short_description', 'Transform spaces into immersive visual experiences. Our naked-eye 3D LED solutions create depth, realism, and high-impact engagement without the need for wearable devices.') ?>
+
                         </p>
 
                         <div class="mb-12 p-8 bg-white rounded-3xl border border-brand-light/20 shadow-sm hover-card-depth cursor-default">
                             <h4 class="text-brand-dark font-black text-sm uppercase tracking-widest mb-6">Key Specifications</h4>
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+<?php if (fdc_changed($fdcP, 'features')): ?><?php foreach (fdc_card_features($fdcP) as $fdcF): ?>
+
                                 <li class="flex items-start gap-3 feature-item cursor-hover">
+                                    <i class="ph-bold ph-check-circle text-brand-dark mt-1"></i>
+                                    <span class="text-brand-dark font-bold text-sm"><?= fdc_e($fdcF) ?></span>
+                                </li>
+<?php endforeach; ?><?php else: ?>                                <li class="flex items-start gap-3 feature-item cursor-hover">
                                     <i class="ph-bold ph-check-circle text-brand-dark mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Curved & Custom Structures</span>
                                 </li>
@@ -500,10 +540,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <i class="ph-bold ph-check-circle text-brand-dark mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Enhanced Depth Perception</span>
                                 </li>
-                            </ul>
+<?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="products/3d-video-walls.php" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -529,10 +569,11 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 </div>
             </div>
-        </section>
+        </section><?php endif; ?>
+
 
         <!-- ================= 5. VEHICLE ADVERTISING (Text Left, Image Right) ================= -->
-        <section id="vehicle" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
+        <?php if (fdc_visible('product', 'vehicle-advertising-displays')): $fdcP = fdc_written('product', 'vehicle-advertising-displays'); ?><section id="vehicle" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
                     
@@ -547,20 +588,29 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </div>
                         
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-4 font-heading tracking-tighter leading-tight">
-                            Vehicle Advertising Displays
+                            <?= fdc_t($fdcP, 'title', 'Vehicle Advertising Displays') ?>
+
                         </h2>
                         <h3 class="text-lg md:text-xl text-brand-red font-bold mb-8 tracking-widest uppercase">
-                            Mobile LED Solutions
+                            <?= fdc_t($fdcP, 'series', 'Mobile LED Solutions') ?>
+
                         </h3>
                         
                         <p class="text-lg md:text-xl text-brand-slate font-medium leading-relaxed mb-12">
-                            Extend your reach beyond fixed spaces. Our vehicle-mounted LED systems are engineered for durability, stability, and performance—turning fleets into powerful mobile advertising platforms.
+                            <?= fdc_t($fdcP, 'short_description', 'Extend your reach beyond fixed spaces. Our vehicle-mounted LED systems are engineered for durability, stability, and performance—turning fleets into powerful mobile advertising platforms.') ?>
+
                         </p>
 
                         <div class="mb-12 p-8 bg-brand-surface rounded-3xl border border-brand-light/20 hover-card-depth cursor-default">
                             <h4 class="text-brand-dark font-black text-sm uppercase tracking-widest mb-6">Key Specifications</h4>
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+<?php if (fdc_changed($fdcP, 'features')): ?><?php foreach (fdc_card_features($fdcP) as $fdcF): ?>
+
                                 <li class="flex items-start gap-3 feature-item cursor-hover">
+                                    <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
+                                    <span class="text-brand-dark font-bold text-sm"><?= fdc_e($fdcF) ?></span>
+                                </li>
+<?php endforeach; ?><?php else: ?>                                <li class="flex items-start gap-3 feature-item cursor-hover">
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Anti-Vibration Engineering</span>
                                 </li>
@@ -576,10 +626,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Reinforced Structural Build</span>
                                 </li>
-                            </ul>
+<?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="products/vehicle-advertising-displays.php" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'vehicle-advertising-displays', '/products/vehicle-advertising-displays') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -605,10 +655,11 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 </div>
             </div>
-        </section>
+        </section><?php endif; ?>
+
         
         <!-- ================= 5. Creative Displays (Text Left, Image Right) ================= -->
-        <section id="creative" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
+        <?php if (fdc_visible('product', 'creative-displays')): $fdcP = fdc_written('product', 'creative-displays'); ?><section id="creative" class="product-section py-16 md:py-24 bg-white relative overflow-hidden border-b border-brand-light/20">
             <div class="max-w-7xl mx-auto px-6 lg:px-8">
                 <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
                     
@@ -623,20 +674,29 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </div>
                         
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-4 font-heading tracking-tighter leading-tight">
-                            Creative Displays
+                            <?= fdc_t($fdcP, 'title', 'Creative Displays') ?>
+
                         </h2>
                         <h3 class="text-lg md:text-xl text-brand-red font-bold mb-8 tracking-widest uppercase">
-                            Transparent LED Solutions
+                            <?= fdc_t($fdcP, 'series', 'Transparent LED Solutions') ?>
+
                         </h3>
                         
                         <p class="text-lg md:text-xl text-brand-slate font-medium leading-relaxed mb-12">
-                            Turn ordinary glass facades and retail windows into dynamic, high-definition advertising canvases.
+                            <?= fdc_t($fdcP, 'short_description', 'Turn ordinary glass facades and retail windows into dynamic, high-definition advertising canvases.') ?>
+
                         </p>
 
                         <div class="mb-12 p-8 bg-brand-surface rounded-3xl border border-brand-light/20 hover-card-depth cursor-default">
                             <h4 class="text-brand-dark font-black text-sm uppercase tracking-widest mb-6">Key Specifications</h4>
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+<?php if (fdc_changed($fdcP, 'features')): ?><?php foreach (fdc_card_features($fdcP) as $fdcF): ?>
+
                                 <li class="flex items-start gap-3 feature-item cursor-hover">
+                                    <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
+                                    <span class="text-brand-dark font-bold text-sm"><?= fdc_e($fdcF) ?></span>
+                                </li>
+<?php endforeach; ?><?php else: ?>                                <li class="flex items-start gap-3 feature-item cursor-hover">
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Crystal Clear Visiblity</span>
                                 </li>
@@ -652,10 +712,10 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <i class="ph-bold ph-check-circle text-brand-red mt-1"></i>
                                     <span class="text-brand-dark font-bold text-sm">Infinite Creativity</span>
                                 </li>
-                            </ul>
+<?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="products/creative-displays.php" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -692,11 +752,83 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 </div>
             </div>
-        </section>
+        </section><?php endif; ?>
+
 
        
 
-        <!-- ================= FAQ SECTION ================= -->
+<?php foreach (fdc_cms_only('product') as $fdcN => $fdcP): ?>
+
+        <section id="<?= fdc_e($fdcP['slug']) ?>" class="product-section py-16 md:py-24 bg-brand-surface relative overflow-hidden border-b border-brand-light/20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-16">
+                    
+                    <!-- Text Content -->
+                    <div class="w-full lg:w-1/2 product-text">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-16 h-16 bg-white border border-brand-light/30 shadow-sm rounded-2xl flex items-center justify-center text-brand-dark hover-card-depth transition-transform cursor-hover">
+                                <i class="ph-fill ph-monitor-play text-3xl"></i>
+                            </div>
+                            <p class="text-brand-slate font-bold text-xs md:text-sm tracking-[0.2em] uppercase border-l-2 border-brand-dark pl-4 py-1">
+                                <?= sprintf('%02d', 6 + $fdcN + 1) ?> — Category
+                            </p>
+                        </div>
+                        
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-4 font-heading tracking-tighter leading-tight">
+                            <?= fdc_e($fdcP['data']['title'] ?? '') ?>
+
+                        </h2>
+                        <h3 class="text-lg md:text-xl text-brand-slate font-bold mb-8 tracking-widest uppercase">
+                            <?= fdc_e($fdcP['data']['series'] ?? '') ?>
+
+                        </h3>
+                        
+                        <p class="text-lg md:text-xl text-brand-slate font-medium leading-relaxed mb-12">
+                            <?= fdc_e($fdcP['data']['short_description'] ?? '') ?>
+
+                        </p>
+
+                        <div class="mb-12 p-8 bg-white rounded-3xl border border-brand-light/20 shadow-sm hover-card-depth cursor-default">
+                            <h4 class="text-brand-dark font-black text-sm uppercase tracking-widest mb-6">Key Specifications</h4>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+<?php foreach (fdc_card_features($fdcP) as $fdcF): ?>
+
+                                <li class="flex items-start gap-3 feature-item cursor-hover">
+                                    <i class="ph-bold ph-check-circle text-brand-dark mt-1"></i>
+                                    <span class="text-brand-dark font-bold text-sm"><?= fdc_e($fdcF) ?></span>
+                                </li>
+<?php endforeach; ?>                            </ul>
+                        </div>
+
+                        <a href="<?= fdc_e('products/' . $fdcP['slug']) ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                            Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+
+                    <!-- Visual Content -->
+                    <div class="w-full lg:w-1/2 product-visual">
+                        <div class="block relative aspect-square md:aspect-[4/3] rounded-[3rem] overflow-hidden group shadow-premium hover-card-depth bg-brand-dark p-8 lg:p-12 border border-white/10 cursor-hover">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-white/10 to-transparent"></div>
+                            
+                            <div class="relative w-full h-full border border-white/5 rounded-2xl flex flex-col items-center justify-center overflow-hidden transition-transform duration-700 group-hover:scale-105">
+                                <i class="ph-fill ph-monitor-play absolute text-[25rem] text-white/[0.03] group-hover:-translate-y-6 transition-all duration-700"></i>
+                                
+                                <div class="z-10 bg-white/10 backdrop-blur-xl border border-white/20 p-10 rounded-[2rem] flex flex-col items-center text-center max-w-[80%] animate-float shadow-glass">
+                                    <div class="w-20 h-20 bg-white text-brand-dark rounded-full flex items-center justify-center shadow-lg mb-6">
+                                        <i class="ph-fill ph-monitor-play text-4xl"></i>
+                                    </div>
+                                    <span class="text-white font-black text-2xl font-heading tracking-tight mb-2"><?= fdc_e($fdcP['data']['title'] ?? '') ?></span>
+                                    <span class="text-brand-light font-medium text-xs tracking-widest uppercase">View Technical Specs</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-0 left-0 h-2 w-0 bg-white transition-all duration-500 group-hover:w-full rounded-b-[3rem]"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+<?php endforeach; ?>        <!-- ================= FAQ SECTION ================= -->
         <section id="faq" class="py-16 md:py-24 bg-brand-surface relative overflow-hidden border-b border-brand-light/20">
             <div class="max-w-4xl mx-auto px-6 lg:px-8">
                 <div class="text-center mb-12 md:mb-16">
@@ -936,7 +1068,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     Our technical engineers are ready to analyze your space, ambient light conditions, and structural requirements to recommend the perfect LED solution.
                 </p>
                 
-                <a href="contact.php" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Schedule Consultation <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -947,7 +1079,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
     <!-- GSAP Scripts -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -1012,21 +1144,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
             // 4. GSAP Reveal Animations
             // Standard reveals for Hero & Contact
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 30 }, 
-                    { 
-                        scrollTrigger: { 
-                            trigger: elem, 
-                            start: "top 90%" 
-                        }, 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.8, 
-                        ease: "power3.out" 
-                    }
-                );
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.90);
 
             // Advanced Staggered Scrolling for Product Sections
             gsap.utils.toArray('.product-section').forEach(section => {
@@ -1096,7 +1214,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

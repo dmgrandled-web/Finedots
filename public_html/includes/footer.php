@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/cms.php";
 // Compute path prefix based on file existence to ensure proper linking regardless of page location or hosting directory
 $path_prefix = '';
 if (file_exists('index.php')) {
@@ -18,9 +19,9 @@ if (file_exists('index.php')) {
 
             <div class="max-w-7xl mx-auto relative z-10">
                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-4 gap-y-8 lg:gap-8 mb-10 lg:mb-16">
-                    <!-- Column 1: Logo & Info -->
-                    <div class="col-span-2 md:col-span-4 lg:col-span-2">
-                        <a href="<?php echo $path_prefix; ?>index.php" class="flex items-center gap-2 mb-4 lg:mb-6 group hover:opacity-80 transition-opacity">
+                    <!-- Column 1: Logo & Info (centered while it spans the full width, below lg) -->
+                    <div class="col-span-2 md:col-span-4 lg:col-span-2 flex flex-col items-center text-center lg:block lg:text-left">
+                        <a href="/" class="flex items-center gap-2 mb-4 lg:mb-6 group hover:opacity-80 transition-opacity">
                             <img src="<?php echo $path_prefix; ?>assets/images/Logos/FineDots-white-logo.png" alt="FineDots Logo" class="h-8 w-auto object-contain" loading="lazy" decoding="async" onerror="this.style.display='none'">
                             <span class="text-2xl lg:text-3xl font-black tracking-tight text-white font-heading">FineDots</span>
                         </a>
@@ -53,12 +54,12 @@ if (file_exists('index.php')) {
                     <div class="col-span-1 md:col-span-1 lg:col-span-1">
                         <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Quick Links</h4>
                         <ul class="space-y-3">
-                            <li><a href="<?php echo $path_prefix; ?>index.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Home</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>about.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">About Us</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>blogs.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Blogs</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>downloads.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Downloads</a></li>
+                            <li><a href="/" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Home</a></li>
+                            <li><a href="/about" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">About Us</a></li>
+                            <li><a href="/blogs" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Blogs</a></li>
+                            <li><a href="/downloads" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Downloads</a></li>
                             <li><a href="<?php echo $path_prefix; ?>index.html" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Portal</a></li>
-                            <li><a href="https://finedots.in/privacy-policy" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Privacy Policy</a></li>
+                            <li><a href="https://www.finedots.in/privacy-policy" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Privacy Policy</a></li>
                         </ul>
                     </div>
 
@@ -66,9 +67,9 @@ if (file_exists('index.php')) {
                     <div class="col-span-1 md:col-span-1 lg:col-span-1">
                         <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Portals</h4>
                         <ul class="space-y-3">
-                            <li><a href="<?php echo $path_prefix; ?>join.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Join Us</a></li>
+                            <li><a href="/join" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Join Us</a></li>
                             <li><a href="https://career.finedots.in/jobs/Careers" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Careers</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>signin.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Sign In</a></li>
+                            <li><a href="/signin" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Sign In</a></li>
                         </ul>
                     </div>
 
@@ -76,13 +77,10 @@ if (file_exists('index.php')) {
                     <div class="col-span-1 md:col-span-1 lg:col-span-1">
                         <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Products</h4>
                         <ul class="space-y-3">
-                            <li><a href="<?php echo $path_prefix; ?>products/indoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Indoor Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/outdoor-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Outdoor Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/creative-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Creative Displays</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/vehicle-advertising-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Vehicle Advertising</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/3d-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">3D Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products/industrial-displays.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Industrial Displays</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>products.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Products</a></li>
+<?php foreach (fdc_nav('product', [['indoor-video-walls', 'Indoor Video Walls'], ['outdoor-video-walls', 'Outdoor Video Walls'], ['creative-displays', 'Creative Displays'], ['vehicle-advertising-displays', 'Vehicle Advertising'], ['3d-video-walls', '3D Video Walls'], ['industrial-displays', 'Industrial Displays']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                            <li><a href="<?php echo $fdcHref; ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm"><?php echo $fdcLabel; ?></a></li>
+<?php endforeach; ?>
+                            <li><a href="/products" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Products</a></li>
                         </ul>
                     </div>
                     
@@ -90,16 +88,10 @@ if (file_exists('index.php')) {
                     <div class="col-span-1 md:col-span-1 lg:col-span-1">
                         <h4 class="text-white font-bold mb-3 lg:mb-4 uppercase tracking-widest text-[10px] lg:text-[11px]">Solutions</h4>
                         <ul class="space-y-3">
-                            <li><a href="<?php echo $path_prefix; ?>solutions/advertising-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Advertising</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/bus-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Bus Solutions</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/educational-institution.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Educational Institutions</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/hospitals-video-walls.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Hospitals Video Walls</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/highways-traffic.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Highways & Traffic</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/retail-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Retail Solutions</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/restaurants-pubs.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Restaurants & Pubs</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/media-entertainment.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Media & Entertainment</a></li>
-                            <li><a href="<?php echo $path_prefix; ?>solutions/worship-solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">Worship Solutions</a></li>                                                                                                               
-                            <li><a href="<?php echo $path_prefix; ?>solutions.php" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Solutions</a></li>
+<?php foreach (fdc_nav('solution', [['advertising-solutions', 'Advertising'], ['bus-solutions', 'Bus Solutions'], ['educational-institution', 'Educational Institutions'], ['hospitals-video-walls', 'Hospitals Video Walls'], ['highways-traffic', 'Highways & Traffic'], ['retail-solutions', 'Retail Solutions'], ['restaurants-pubs', 'Restaurants & Pubs'], ['media-entertainment', 'Media & Entertainment'], ['worship-solutions', 'Worship Solutions']], $path_prefix) as [$fdcHref, $fdcLabel]): ?>
+                            <li><a href="<?php echo $fdcHref; ?>" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm"><?php echo $fdcLabel; ?></a></li>
+<?php endforeach; ?>
+                            <li><a href="/solutions" class="text-brand-slate hover:text-white transition-colors font-medium text-xs lg:text-sm">View all Solutions</a></li>
                         </ul>
                     </div>
                     
@@ -271,10 +263,22 @@ if (file_exists('index.php')) {
 
                     var controller = 'AbortController' in window ? new AbortController() : null;
                     var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : 0;
-                    fetch(apiBase + '/api/feed/' + encodeURIComponent(feedId), controller ? { signal: controller.signal } : {})
-                        .then(function (response) {
+                    var options = controller ? { signal: controller.signal } : {};
+                    var getJson = function (url) {
+                        return fetch(url, options).then(function (response) {
                             if (!response.ok) throw new Error('Feed request failed');
                             return response.json();
+                        });
+                    };
+                    // The site's own cached copy first (/instagram-feed, refreshed on the server at
+                    // most every 30 minutes); FeedSnap directly only if that is unavailable.
+                    getJson('/instagram-feed')
+                        .then(function (data) {
+                            if (!data || !data.posts || !data.posts.length) throw new Error('Empty feed');
+                            return data;
+                        })
+                        .catch(function () {
+                            return getJson(apiBase + '/api/feed/' + encodeURIComponent(feedId));
                         })
                         .then(function (data) {
                             clearTimeout(timer);
@@ -331,7 +335,21 @@ if (file_exists('index.php')) {
                     salesIqScript.src = 'https://salesiq.zohopublic.in/widget?wc=siqc9c77b5a49e1315dacedd1a0f23ffb0fa0b672d449cd2ad3d666bc7888c439cac5c65c729eaf00fcb9da78c00018f364';
                     salesIqScript.defer = true;
                     salesIqScript.async = true;
-                    pageBody.appendChild(salesIqScript);
+                    // Loaded once the page has finished loading and the browser is idle (or at the
+                    // visitor's first tap/scroll/key press, whichever is sooner), so the chat widget
+                    // does not compete with the page's own content. Chat and visitor tracking work as before.
+                    var loadSalesIq = function () {
+                        if (!document.getElementById('zsiqscript')) {
+                            pageBody.appendChild(salesIqScript);
+                        }
+                    };
+                    var runWhenIdle = window.fdDefer || function (f) {
+                        var done = 0, run = function () { if (!done) { done = 1; f(); } };
+                        var go = function () { setTimeout(function () { 'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 3000 }) : run(); }, 0); };
+                        document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+                        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (t) { addEventListener(t, run, { once: true, passive: true }); });
+                    };
+                    runWhenIdle(loadSalesIq);
                 })();
             </script>
         <?php

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/perf.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -16,9 +17,9 @@
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -37,7 +38,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- ================= TAILWIND CSS ================= -->
 
@@ -53,7 +54,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -62,7 +63,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ExtraBlack Font for the Action Word */
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -336,7 +337,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             <div class="mt-10 pt-8 border-t border-white/10 text-center reveal-up" style="animation-delay: 0.3s;">
                                 <p class="text-sm text-brand-slate font-medium">
                                     Unauthorized access is strictly prohibited. <br class="sm:hidden">
-                                    Need access? <a href="contact.php" class="text-white font-bold hover:text-brand-red transition-colors border-b border-white/30 hover:border-brand-red pb-0.5 ml-1">Contact your Administrator</a>
+                                    Need access? <a href="/contact" class="text-white font-bold hover:text-brand-red transition-colors border-b border-white/30 hover:border-brand-red pb-0.5 ml-1">Contact your Administrator</a>
                                 </p>
                             </div>
                         </div>
@@ -376,7 +377,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     Need an account or having trouble logging in? Our dedicated support team is available 24/7 to assist with your portal access.
                 </p>
                 
-                <a href="contact.php" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Contact Support <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -389,33 +390,16 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <!-- =========================================================================
          SCRIPT SECTION: GSAP Engine, Particle Engine
          ========================================================================= -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
         // 1. Fixed Text Reveal Setup (No global stagger delay)
         function initTextReveal() {
-            gsap.utils.toArray('.reveal-up').forEach((elem) => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 20 }, 
-                    { 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.6, 
-                        ease: "power2.out", 
-                        scrollTrigger: { 
-                            trigger: elem, 
-                            start: "top 95%", 
-                            toggleActions: "play none none none"
-                        } 
-                    }
-                );
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.95);
             
             // Fix heading reveal
-            gsap.utils.toArray('.reveal-heading h1, .reveal-heading h2, .reveal-heading h3').forEach(elem => {
-                gsap.fromTo(elem, { transform: "translateY(100%)" }, { scrollTrigger: { trigger: elem.parentElement, start: "top 90%" }, transform: "translateY(0%)", duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-heading h1, .reveal-heading h2, .reveal-heading h3', function (elem) { return elem.parentElement; }, { transform: "translateY(100%)" }, { transform: "translateY(0%)", duration: 0.8, ease: "power3.out" }, 0.90);
         }
 
         // 2. Initial Setup
@@ -567,7 +551,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

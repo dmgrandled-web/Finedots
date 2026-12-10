@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/cms.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -16,9 +17,9 @@
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -37,7 +38,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- Tailwind CSS -->
 
@@ -52,7 +53,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -61,7 +62,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ExtraBlack Font for the Action Word */
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -322,7 +323,40 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 <!-- TAB 1: Brochures (Grid) -->
                 <div id="tab-brochures" class="tab-content active">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"><?php if (($fdcList = fdc_list('download', 'brochures-specs', 3)) !== null): ?>
+
+<?php foreach ($fdcList as $fdcI => $fdcD): $d = $fdcD['data']; ?>
+
+                        <a href="<?= fdc_e(fdc_download_href($d)) ?>"<?= fdc_download_attrs($d) ?> class="dl-card group block bg-white border border-brand-light/40 rounded-[2rem] p-8 flex flex-col justify-between h-full shadow-sm reveal-up">
+                            <div>
+                                <div class="flex justify-between items-start mb-8">
+                                    <div class="w-14 h-14 rounded-2xl bg-brand-surface border border-brand-light/30 flex items-center justify-center text-brand-red shadow-sm group-hover:bg-brand-red/5 transition-colors">
+                                        <i class="ph-duotone <?= ($d['file_type'] ?? '') === 'PDF' ? 'ph-file-pdf' : 'ph-file-text' ?> text-3xl"></i>
+                                    </div>
+                                    <span class="bg-brand-surface border border-brand-light/30 px-3 py-1.5 rounded-full text-[10px] font-black text-brand-dark uppercase tracking-widest"><?= fdc_e($d['file_type'] ?? '') ?></span>
+                                </div>
+                                <h3 class="text-2xl font-black font-heading text-brand-dark mb-4 leading-snug group-hover:text-brand-red transition-colors"><?= fdc_e($d['title'] ?? '') ?></h3>
+<?php if (trim((string) ($d['description'] ?? '')) !== ''): ?>
+
+                                <p class="text-brand-slate text-sm font-medium leading-relaxed"><?= fdc_e($d['description']) ?></p>
+<?php endif; ?>
+
+                            </div>
+                            <div class="flex items-center justify-between pt-6 border-t border-brand-light/30 mt-auto">
+                                <div class="dl-icon-container w-10 h-10 rounded-full border border-brand-light flex items-center justify-center text-brand-dark bg-brand-surface">
+                                    <i class="ph-bold ph-download-simple"></i>
+                                </div>
+<?php if (($d['file_size'] ?? '') !== ''): ?>
+
+                                <span class="text-brand-slate text-[10px] font-bold uppercase tracking-widest"><?= fdc_e($d['file_size']) ?></span>
+<?php endif; ?>
+
+                            </div>
+                        </a>
+<?php endforeach; ?>
+
+<?php else: ?>
+
                         
                         <!-- Card 1 -->
                         <a href="blogs/p2-5-indoor-video-wall.pdf" class="dl-card group block bg-white border border-brand-light/40 rounded-[2rem] p-8 flex flex-col justify-between h-full shadow-sm reveal-up">
@@ -380,7 +414,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </a>
 
 
-                    </div>
+<?php endif; ?>                    </div>
                 </div>
 
                 <!-- TAB 2: Media Assets (Images & Videos) -->
@@ -395,7 +429,24 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             <h3 class="text-3xl font-black font-heading text-brand-dark tracking-tight">High-Resolution Images</h3>
                         </div>
                         
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><?php if (($fdcList = fdc_list('download', 'media-assets', 3)) !== null): ?>
+
+<?php foreach ($fdcList as $fdcD): $d = $fdcD['data']; ?>
+
+                            <a href="<?= fdc_e(fdc_download_href($d)) ?>"<?= fdc_download_attrs($d) ?> class="group relative rounded-[2rem] overflow-hidden aspect-[4/3] shadow-md border border-brand-light/20 block">
+                                <img loading="lazy" decoding="async" src="<?= fdc_e(fdc_media_url(($d['thumbnail'] ?? '') !== '' ? $d['thumbnail'] : ($d['file_path'] ?? ''))) ?>" alt="<?= fdc_e($d['title'] ?? '') ?>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 mix-blend-luminosity group-hover:mix-blend-normal">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                                    <div class="flex justify-between items-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75 border-t border-white/20 pt-4">
+                                        <div class="bg-white text-brand-red w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                            <i class="ph-bold ph-download-simple text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+<?php endforeach; ?>
+
+<?php else: ?>
+
                             <!-- Image 1 -->
                             <a href="assets/images/Logos/LED Video Walls (4).webp" download="P2-5-Indoor-Cabinet-Detail.webp" class="group relative rounded-[2rem] overflow-hidden aspect-[4/3] shadow-md border border-brand-light/20 block">
                                 <img src="assets/images/Logos/LED Video Walls (4).webp" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 mix-blend-luminosity group-hover:mix-blend-normal">
@@ -431,13 +482,40 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     </div>
                                 </div>
                             </a>
-                        </div>
+<?php endif; ?>                        </div>
                     </div>
                 </div> <!-- [FIX]: ADDED MISSING CLOSING DIV FOR TAB-MEDIA HERE -->
 
                  <!-- TAB 3: Manuals & Software (List View) -->
                 <div id="tab-manuals" class="tab-content">
-                    <div class="max-w-4xl mx-auto">
+                    <div class="max-w-4xl mx-auto"><?php if (($fdcList = fdc_list('download', 'manuals-software', 2)) !== null): ?>
+
+<?php foreach ($fdcList as $fdcD): $d = $fdcD['data']; ?>
+
+                        <a href="<?= fdc_e(fdc_download_href($d)) ?>"<?= fdc_download_attrs($d) ?> class="dl-card group flex flex-col sm:flex-row sm:items-center justify-between p-6 md:p-8 bg-white border border-brand-light/40 rounded-[2rem] mb-4 shadow-sm relative overflow-hidden">
+                            <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-light/30 group-hover:bg-brand-red transition-colors"></div>
+                            <div class="flex items-start sm:items-center gap-5 sm:gap-6 mb-4 sm:mb-0 ml-2">
+                                <div class="w-14 h-14 rounded-2xl bg-brand-surface border border-brand-light/30 flex items-center justify-center text-brand-dark shadow-sm flex-shrink-0 group-hover:text-brand-red transition-colors">
+                                    <i class="ph-duotone <?= ($d['file_type'] ?? '') === 'Link' ? 'ph-cloud-arrow-up' : 'ph-sliders-horizontal' ?> text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-brand-dark mb-2 group-hover:text-brand-red transition-colors"><?= fdc_e($d['title'] ?? '') ?></h3>
+<?php if (trim((string) ($d['description'] ?? '')) !== '' || ($d['version'] ?? '') !== ''): ?>
+
+                                    <p class="text-brand-slate text-sm font-medium leading-relaxed"><?= fdc_e(trim(($d['version'] ?? '') !== '' ? 'Version ' . $d['version'] . ' · ' . ($d['description'] ?? '') : ($d['description'] ?? ''), ' ·')) ?></p>
+<?php endif; ?>
+
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-8 sm:ml-6 pt-6 sm:pt-0 border-t border-brand-light/30 sm:border-0 w-full sm:w-auto justify-between sm:justify-end flex-shrink-0">
+                                <div class="text-right"><?= fdc_e($d['file_size'] ?? '') ?></div>
+                                <div class="dl-icon-container w-12 h-12 rounded-full border border-brand-light flex items-center justify-center text-brand-dark bg-brand-surface">
+                                    <i class="ph-bold ph-download-simple text-lg"></i>
+                                </div>
+                            </div>
+                        </a>
+<?php endforeach; ?><?php else: ?>
+
                     
                         <!-- Manual 1 -->
                         <a href="https://www.hdwell.com/Download/index_100000010795715.html#download" class="dl-card group flex flex-col sm:flex-row sm:items-center justify-between p-6 md:p-8 bg-white border border-brand-light/40 rounded-[2rem] mb-4 shadow-sm relative overflow-hidden">
@@ -484,6 +562,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                 </div>
                             </div>
                         </a>
+<?php endif; ?>
 
                     </div>
                 </div>
@@ -521,7 +600,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     If you need specific CAD drawings, specialized software versions, or certification documents, our support team is ready to assist.
                 </p>
 
-                <a href="contact.php" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Request Document <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -532,7 +611,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
     <!-- GSAP Scripts -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -681,7 +760,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

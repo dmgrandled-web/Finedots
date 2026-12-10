@@ -152,11 +152,15 @@
             };
 
             const observedElements = new WeakSet();
-            const observeSalesIqElements = () => {
+            // Runs on every DOM change in the page (counters, carousels, Instagram feed...), so it
+            // only does work when a SalesIQ element appears; the element observers handle the rest.
+            const observeSalesIqElements = (records) => {
                 const launcher = document.getElementById('zsiq_float');
                 const chatWindow = document.getElementById('zsiq_chat_wrap');
+                let foundNew = !records || records.some((record) => record.type === 'attributes');
                 [launcher, chatWindow].forEach((element) => {
                     if (element && !observedElements.has(element)) {
+                        foundNew = true;
                         observedElements.add(element);
                         widgetMutationObserver.observe(element, {
                             attributes: true,
@@ -167,7 +171,9 @@
                         }
                     }
                 });
-                scheduleUpdate();
+                if (foundNew) {
+                    scheduleUpdate();
+                }
             };
 
             const widgetMutationObserver = new MutationObserver(observeSalesIqElements);

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../includes/cms.php'; $cms = fdc_page('solution', 'media-entertainment'); ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth bg-[#0a0a0a]">
 <head>
@@ -12,15 +13,16 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="FineDots Theatre LED Displays. Enhance the theatre lobby experience and auditoriums with advanced, immersive indoor video walls.">
-    <title>Theatre Solutions | FineDots Visual Technology</title>
+    <meta name="description" content="<?= fdc_t($cms, 'meta_description', 'FineDots Theatre LED Displays. Enhance the theatre lobby experience and auditoriums with advanced, immersive indoor video walls.') ?>">
+    <title><?= fdc_seo_title($cms, 'Theatre Solutions | FineDots Visual Technology') ?></title><?= fdc_seo_extra($cms) ?>
+
     
     <!-- ================= FAVICON ================= -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logos/FineDots-Logo.ico">
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- ================= TAILWIND CSS ================= -->
 
@@ -36,7 +38,7 @@
         /* Typography */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -45,7 +47,7 @@
         /* ExtraBlack Font for the Action Word */
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -169,24 +171,30 @@
         <section class="relative w-full h-[100svh] min-h-[800px] flex items-center justify-center overflow-hidden bg-black" id="hero-section">
             
             <div class="absolute inset-0 z-0 w-full h-full" id="hero-img-container">
-                <img src="../assets/images/solutions-images/theatre/ChatGPT Image Jun 20, 2026, 02_37_20 PM.webp" alt="Cinematic Theatre Experience"class="w-full h-[110%] object-cover object-center opacity-70 img-zoom hero-bg-parallax">
+                <img src="<?= fdc_src($cms, 'hero_image', '../assets/images/solutions-images/theatre/ChatGPT Image Jun 20, 2026, 02_37_20 PM.webp') ?>" alt="<?= fdc_t($cms, 'hero_alt', 'Cinematic Theatre Experience') ?>"class="w-full h-[110%] object-cover object-center opacity-70 img-zoom hero-bg-parallax">
             </div>
 
             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/40 to-black/80 z-10"></div>
 
-            <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start gs-hero-fade">
-                <h1 class="gs-hero-text text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl mb-2">
+            <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start">
+                <h1 class="text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl mb-2"><?php if ($fdcH = fdc_heading_parts($cms, 'heading', 'Cinema.')): ?>
+
+                    <?= $fdcH[0] ?><br>
+                    <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2"><?= $fdcH[1] ?></span>
+                <?php else: ?>
+
                     Immersive<br>
                     <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2">Cinema.</span>
-                </h1>
+                <?php endif; ?></h1>
 
-                <div class="flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
+                <div class="gs-hero-fade flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
                     <div class="inline-flex items-center gap-3 px-5 py-2 bg-black/40 backdrop-blur-md border border-white/10 rounded-full">
                         <div class="w-2 h-2 bg-brand-red rounded-full animate-pulse shadow-glow"></div>
-                        <span class="text-white font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase">Theatre Solutions</span>
+                        <span class="text-white font-bold text-[10px] md:text-xs tracking-[0.2em] uppercase"><?= fdc_t($cms, 'subheading', 'Theatre Solutions') ?></span>
                     </div>
                     <p class="text-brand-red text-xs md:text-sm font-medium tracking-wide uppercase max-w-xs md:max-w-none border-l border-brand-red pl-4">
-                        Theatre • Home Cinema • Media
+                        <?= fdc_t($cms, 'tagline', 'Theatre • Home Cinema • Media') ?>
+
                     </p>
                 </div>
             </div>
@@ -221,7 +229,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 lg:h-[50vh]">
                         <!-- Main Large Card -->
                         <div class="relative rounded-3xl overflow-hidden group cursor-hover md:col-span-2 h-[400px] lg:h-full shadow-premium">
-                            <img src="../assets/images/solutions-images/theatre/36.webp" alt="Cinematic Display Setup" class="absolute inset-0 w-full h-full object-cover img-zoom opacity-90 group-hover:opacity-100 transition-opacity">
+                            <img loading="lazy" decoding="async" src="../assets/images/solutions-images/theatre/36.webp" alt="Cinematic Display Setup" class="absolute inset-0 w-full h-full object-cover img-zoom opacity-90 group-hover:opacity-100 transition-opacity">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                             <div class="absolute bottom-6 md:bottom-10 left-6 md:left-10 z-10 pr-6">
                                 <div class="w-12 h-12 rounded-full bg-brand-red/20 backdrop-blur-md flex items-center justify-center text-white mb-4 border border-brand-red/50">
@@ -627,7 +635,7 @@
                     Partner with India's leading visual technology experts. Let's create an unforgettable cinematic experience.
                 </p>
                 
-                <a href="../contact.php" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 relative z-20">
+                <a href="/contact" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 relative z-20">
                     Get Best Quote <i class="ph-bold ph-arrow-right text-lg lg:text-xl"></i>
                 </a>
             </div>
@@ -638,7 +646,7 @@
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <!-- ================= GSAP & Scripts ================= -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -668,13 +676,9 @@
         // Safe Custom Text Splitter & Reveal Engine
         // -----------------------------------------------------------------
         function initTextReveal() {
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, { opacity: 0, y: 30 }, { scrollTrigger: { trigger: elem, start: "top 95%" }, opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.95);
             // Safe heading reveal
-            gsap.utils.toArray('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2').forEach(elem => {
-                gsap.fromTo(elem, { transform: "translateY(100%)" }, { scrollTrigger: { trigger: elem.parentElement, start: "top 90%" }, transform: "translateY(0%)", duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2', function (elem) { return elem.parentElement; }, { transform: "translateY(100%)" }, { transform: "translateY(0%)", duration: 0.8, ease: "power3.out" }, 0.90);
         }
 
         // -----------------------------------------------------------------
@@ -739,10 +743,7 @@
                 scrollTrigger: { trigger: "#hero-section", start: "top top", end: "bottom top", scrub: true }
             });
 
-            gsap.fromTo(".gs-hero-text", 
-                { opacity: 0, scale: 0.9, y: 50 },
-                { opacity: 1, scale: 1, y: 0, duration: 1.5, ease: "expo.out", delay: 0.2 }
-            );
+            // Hero heading: shown immediately (no fade-in), so it is visible on first paint.
 
             gsap.fromTo(".gs-hero-fade",
                 { opacity: 0, y: 20 },
@@ -750,12 +751,7 @@
             );
 
             // B. Standard Reveal Up
-            gsap.utils.toArray('.gs-reveal').forEach(elem => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 40 },
-                    { scrollTrigger: { trigger: elem, start: "top 85%" }, opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-                );
-            });
+            fdReveal('.gs-reveal', null, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0.85);
             
             // C. Deployments Sticky Stack Animation - THEATRE
             const theatreCards = gsap.utils.toArray('.deploy-card-theatre');
@@ -825,11 +821,11 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />
 </noscript>
-</body>
+<?= fdc_preview_banner() ?></body>
 
 </html>

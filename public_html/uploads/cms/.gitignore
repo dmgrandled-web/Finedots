@@ -1,0 +1,4 @@
+# Uploaded CMS media lives only on the server; never commit or overwrite it.
+*
+!.gitignore
+!.htaccess

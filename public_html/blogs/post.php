@@ -1,22 +1,17 @@
+<?php require_once __DIR__ . '/../includes/cms.php'; ?>
 <?php
-require_once __DIR__ . '/../includes/zoho-blogs.php';
-
-$slug = trim((string) ($_GET['slug'] ?? ''));
-$post = $slug !== '' ? findZohoBlogPost($slug) : null;
-
-if (!$post) {
-    header('Location: ../blogs.php', true, 302);
-    exit();
-}
-
-$authorDetails = getZohoBlogAuthorDetails($post);
-$post['author'] = $authorDetails['name'];
-$post['author_image'] = $authorDetails['image'];
+// The article: from the FineDots CMS (native blogs), or the Zoho Sites feed while the blog source
+// is still 'zoho' (see includes/blog-native.php). Sends 301/404/410 for moved or removed articles.
+require_once __DIR__ . '/../includes/blog-native.php';
+$post = fdb_article_for_request($GLOBALS['FDB_DISPATCHED'] ?? null);
 $blogAuthorName = $post['author'];
 $blogAuthorImage = $post['author_image'];
+$blogAuthorDesignation = $post['author_designation'] ?? '';
+$blogAuthorBio = $post['author_bio'] ?? '';
 $displayAuthorName = $post['author'] !== '' ? $post['author'] : 'Author information unavailable';
 $heroImage = $post['image'] !== '' ? $post['image'] : '../blogs/images/banner/blog-1-banner.webp';
-$pageDescription = $post['excerpt'] !== '' ? $post['excerpt'] : ($post['title'] . ' by FineDots Visual Technology.');
+$pageDescription = isset($post['cms']) ? fdb_description($post) : ($post['excerpt'] !== '' ? $post['excerpt'] : ($post['title'] . ' by FineDots Visual Technology.'));
+$pageTitle = isset($post['cms']) ? fdb_title($post) : $post['title'] . ' | FineDots Blog';
 $blogCommentArticleSlug = $post['slug'];
 ?>
 <!DOCTYPE html>
@@ -37,9 +32,9 @@ $blogCommentArticleSlug = $post['slug'];
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -51,14 +46,14 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
-    <title><?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?> | FineDots Blog</title>
+    <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logos/FineDots-Logo.ico">
 
     <!-- Google Fonts -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     <link rel="stylesheet" href="/assets/css/blog-comments.css?v=1">
 
     <!-- Tailwind CSS -->
@@ -74,7 +69,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -82,7 +77,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -148,6 +143,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* Initial Hide for GSAP Reveal */
         .reveal-up { opacity: 0; transform: translateY(30px); }
     </style>
+    <link rel="stylesheet" href="/assets/css/blog-content.css?v=1">
+<?= fdb_head($post) ?>
 </head>
 <body class="selection:bg-brand-red selection:text-white relative bg-white flex flex-col min-h-screen">
 
@@ -161,7 +158,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             <div class="absolute inset-0 z-0 bg-brand-dark">
                 <img
                     src="<?php echo htmlspecialchars($heroImage, ENT_QUOTES, 'UTF-8'); ?>"
-                    alt="<?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>"
+                    alt="<?php echo htmlspecialchars($post['image_alt'] ?? $post['title'], ENT_QUOTES, 'UTF-8'); ?>"
                     class="w-full h-full object-cover opacity-50 parallax"
                     data-speed="0.2"
                     onerror="this.src='../blogs/images/banner/blog-1-banner.webp'"
@@ -173,11 +170,11 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
                 <!-- Breadcrumb -->
                 <div class="flex items-center gap-3 mb-6 reveal-up">
-                    <a href="../index.php" class="text-white/60 hover:text-white font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center gap-2">
+                    <a href="/" class="text-white/60 hover:text-white font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center gap-2">
                         <i class="ph-bold ph-arrow-left"></i> Home
                     </a>
                     <span class="text-white/30">•</span>
-                    <a href="../blogs.php" class="bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full hover:opacity-90 transition-opacity">Blogs</a>
+                    <a href="/blogs" class="bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full hover:opacity-90 transition-opacity">Blogs</a>
                 </div>
 
                 <h1 class="text-4xl md:text-5xl lg:text-[4.5rem] font-black text-white font-heading tracking-tighter leading-[1.05] mb-6 max-w-5xl reveal-up" style="transition-delay: 0.1s;">
@@ -208,7 +205,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     <!-- Left: Main Article Content -->
                     <div class="w-full lg:w-[65%] editorial-content">
                         <div class="reveal-up">
-                            <?php echo $post['content_html']; ?>
+                            <?php echo fdb_render_content($post); ?>
                         </div>
 
                         <?php include __DIR__ . '/../includes/blog-author.php'; ?>
@@ -244,18 +241,18 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <div>
                                         <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Explore</p>
                                         <div class="flex flex-wrap gap-2 mt-2">
-                                            <a href="../products/indoor-video-walls.php" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Indoor Walls</a>
-                                            <a href="../products/outdoor-video-walls.php" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Outdoor Walls</a>
-                                            <a href="../products/3d-video-walls.php" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">3D Video Walls</a>
+                                            <a href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Indoor Walls</a>
+                                            <a href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Outdoor Walls</a>
+                                            <a href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">3D Video Walls</a>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="mt-10 space-y-3">
-                                    <a href="../contact.php" class="w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
+                                    <a href="/contact" class="w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
                                         Get a Custom Quote <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                                     </a>
-                                    <a href="../blogs.php" class="w-full bg-white border border-brand-light/50 text-brand-dark py-3.5 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:border-brand-dark flex items-center justify-center gap-2">
+                                    <a href="/blogs" class="w-full bg-white border border-brand-light/50 text-brand-dark py-3.5 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:border-brand-dark flex items-center justify-center gap-2">
                                         <i class="ph-bold ph-arrow-left"></i> All Blogs
                                     </a>
                                 </div>
@@ -283,7 +280,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     Our engineering team specializes in custom LED architecture. Let us build a bespoke visual experience tailored exactly to your environment.
                 </p>
 
-                <a href="../contact.php" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Start Custom Project <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -295,7 +292,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <!-- GSAP Scripts -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -402,21 +399,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             });
 
             // 4. GSAP Reveal Animations
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem,
-                    { opacity: 0, y: 30 },
-                    {
-                        scrollTrigger: {
-                            trigger: elem,
-                            start: "top 90%"
-                        },
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.8,
-                        ease: "power3.out"
-                    }
-                );
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.90);
         });
     </script>
 <?php include __DIR__ . '/../includes/floating-contact.php'; ?>

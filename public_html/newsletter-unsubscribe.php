@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/perf.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
     <title>Unsubscribe | FineDots Visual Technology</title>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
 </head>
 <body class="bg-white text-brand-dark">
     <?php include __DIR__ . '/includes/navbar.php'; ?>
@@ -27,7 +28,7 @@
     </main>
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
-    <script src="/assets/js/vendor.min.js" defer></script>
-    <script src="/assets/js/newsletter.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
+    <script src="/assets/js/newsletter.js?v=20261210" defer></script>
 </body>
 </html>
