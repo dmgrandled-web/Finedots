@@ -20,7 +20,7 @@ $repo = dirname(__DIR__);
 chdir($repo);
 
 $git = static function (string $args) {
-    $res = shell_exec('git ' . $args . ' 2>/dev/null');
+    $res = shell_exec('git ' . $args . (PHP_OS_FAMILY === 'Windows' ? ' 2>NUL' : ' 2>/dev/null'));
     return $res === null ? '' : $res;
 };
 $head = trim($git('rev-parse --short HEAD'));
