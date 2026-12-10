@@ -17,9 +17,9 @@
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -38,7 +38,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- Google Fonts -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- Tailwind CSS -->
 
@@ -53,7 +53,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -62,7 +62,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ExtraBlack Font for the Action Word */
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -285,7 +285,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="<?= fdc_href('product', 'indoor-video-walls', 'products/indoor-video-walls.php') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -372,7 +372,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="<?= fdc_href('product', 'outdoor-video-walls', 'products/outdoor-video-walls.php') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -458,7 +458,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="<?= fdc_href('product', 'industrial-displays', 'products/industrial-displays.php') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-dark shadow-glow hover:shadow-lg group">
+                        <a href="<?= fdc_href('product', 'industrial-displays', '/products/industrial-displays') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-dark shadow-glow hover:shadow-lg group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -543,7 +543,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="<?= fdc_href('product', '3d-video-walls', 'products/3d-video-walls.php') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -629,7 +629,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="<?= fdc_href('product', 'vehicle-advertising-displays', 'products/vehicle-advertising-displays.php') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'vehicle-advertising-displays', '/products/vehicle-advertising-displays') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -715,7 +715,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <?php endif; ?>                            </ul>
                         </div>
 
-                        <a href="<?= fdc_href('product', 'creative-displays', 'products/creative-displays.php') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
+                        <a href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>" class="cursor-hover inline-flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg hover:shadow-glow group">
                             Explore Series <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -1068,7 +1068,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     Our technical engineers are ready to analyze your space, ambient light conditions, and structural requirements to recommend the perfect LED solution.
                 </p>
                 
-                <a href="contact.php" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Schedule Consultation <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -1079,7 +1079,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
     <!-- GSAP Scripts -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -1144,21 +1144,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
             // 4. GSAP Reveal Animations
             // Standard reveals for Hero & Contact
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 30 }, 
-                    { 
-                        scrollTrigger: { 
-                            trigger: elem, 
-                            start: "top 90%" 
-                        }, 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.8, 
-                        ease: "power3.out" 
-                    }
-                );
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.90);
 
             // Advanced Staggered Scrolling for Product Sections
             gsap.utils.toArray('.product-section').forEach(section => {
@@ -1228,7 +1214,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

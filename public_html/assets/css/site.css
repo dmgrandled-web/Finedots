@@ -12,14 +12,13 @@
 @source "../../includes/footer.php";
 @source "../../products/**/*.php";
 @source "../../solutions/**/*.php";
-@source "../../php/**/*.php";
 
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
   font-weight: 300 900;
   font-display: swap;
-  src: url("../fonts/PlusJakartaSans-Latin.woff2?v=20261207") format("woff2");
+  src: url("/assets/fonts/PlusJakartaSans-Latin.woff2") format("woff2");
 }
 
 #dots-grid .hero-dots-svg {
@@ -154,7 +153,7 @@
 
 @font-face {
   font-family: "Zoho Puvi";
-  src: url("../zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf") format("truetype");
+  src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;

@@ -22,7 +22,7 @@
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- ================= TAILWIND CSS ================= -->
 
@@ -38,7 +38,7 @@
         /* Typography */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -47,7 +47,7 @@
         /* ExtraBlack Font for the Action Word */
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -229,7 +229,7 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 lg:h-[50vh]">
                         <div class="relative rounded-3xl overflow-hidden group cursor-hover md:col-span-2 h-[400px] lg:h-full shadow-premium">
-                            <img src="../assets/images/solutions-images/outdoor-colleges/14.webp" alt="Outdoor College Video Wall" class="absolute inset-0 w-full h-full object-cover img-zoom opacity-90 group-hover:opacity-100 transition-opacity">
+                            <img loading="lazy" decoding="async" src="../assets/images/solutions-images/outdoor-colleges/14.webp" alt="Outdoor College Video Wall" class="absolute inset-0 w-full h-full object-cover img-zoom opacity-90 group-hover:opacity-100 transition-opacity">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
                             <div class="absolute bottom-6 md:bottom-10 left-6 md:left-10 z-10 pr-6">
                                 <div class="w-12 h-12 rounded-full bg-brand-red/20 backdrop-blur-md flex items-center justify-center text-white mb-4 border border-brand-red/50">
@@ -312,6 +312,7 @@
 <div class="deploy-card-lshape sticky top-[18vh] w-full h-[60vh] md:h-[75vh] rounded-[2rem] md:rounded-[3rem] overflow-hidden group shadow-premium border border-brand-dark/10 bg-black origin-top">
 
     <iframe
+        loading="lazy"
         id="lshape-iframe"
         class="absolute inset-0 w-full h-full z-10"
         src="https://www.youtube.com/embed/qflXJ0O3pe8?rel=0"
@@ -549,7 +550,7 @@
                     Partner with India's leading visual technology experts. Let's modernize your institution together.
                 </p>
                 
-                <a href="../contact.php" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 relative z-20">
+                <a href="/contact" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 relative z-20">
                     Get Best Quote <i class="ph-bold ph-arrow-right text-lg lg:text-xl"></i>
                 </a>
             </div>
@@ -560,7 +561,7 @@
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <!-- ================= GSAP & Scripts ================= -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -590,13 +591,9 @@
         // Safe Custom Text Splitter & Reveal Engine
         // -----------------------------------------------------------------
         function initTextReveal() {
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, { opacity: 0, y: 30 }, { scrollTrigger: { trigger: elem, start: "top 95%" }, opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.95);
             // Safe heading reveal
-            gsap.utils.toArray('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2').forEach(elem => {
-                gsap.fromTo(elem, { transform: "translateY(100%)" }, { scrollTrigger: { trigger: elem.parentElement, start: "top 90%" }, transform: "translateY(0%)", duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2', function (elem) { return elem.parentElement; }, { transform: "translateY(100%)" }, { transform: "translateY(0%)", duration: 0.8, ease: "power3.out" }, 0.90);
         }
 
         // -----------------------------------------------------------------
@@ -672,12 +669,7 @@
             );
 
             // B. Standard Reveal Up
-            gsap.utils.toArray('.gs-reveal').forEach(elem => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 40 },
-                    { scrollTrigger: { trigger: elem, start: "top 85%" }, opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-                );
-            });
+            fdReveal('.gs-reveal', null, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0.85);
             
             // C. How To Use - Steps Stagger
             gsap.utils.toArray('.gs-step').forEach((step, i) => {
@@ -763,7 +755,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

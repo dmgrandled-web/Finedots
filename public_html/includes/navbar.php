@@ -109,25 +109,25 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
     <header class="fixed w-full top-0 z-[60] transition-all duration-500 pt-4 px-4" id="header">
     <nav class="max-w-7xl mx-auto nav-glass rounded-full px-5 py-3 shadow-glass transition-all duration-500 flex justify-between items-center" id="navbar">
             
-            <a href="<?php echo $path_prefix; ?>index.php" class="flex items-center gap-2 z-50 group shrink-0 hover:opacity-80 transition-opacity">
+            <a href="/" class="flex items-center gap-2 z-50 group shrink-0 hover:opacity-80 transition-opacity">
                 <img src="<?php echo $path_prefix; ?>assets/images/Logos/FineDots Logo.png" alt="FineDots Logo" class="h-6 w-auto object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'">
                 <span class="text-xl md:text-2xl font-black tracking-tight text-brand-dark leading-none pt-0.5 transition-colors" id="nav-brand-text">FineDots</span>
             </a>
 
             <!-- Desktop Links with Dropdowns -->
             <div class="hidden lg:flex items-center space-x-5 xl:space-x-7 flex-grow justify-center">
-                <a href="<?php echo $path_prefix; ?>index.php" class="<?php echo getNavLinkClasses('index.php'); ?>">
+                <a href="/" class="<?php echo getNavLinkClasses('index.php'); ?>">
                     Home
                     <?php echo getNavIndicator('index.php'); ?>
                 </a>
-                <a href="<?php echo $path_prefix; ?>about.php" class="<?php echo getNavLinkClasses('about.php'); ?>">
+                <a href="/about" class="<?php echo getNavLinkClasses('about.php'); ?>">
                     About
                     <?php echo getNavIndicator('about.php'); ?>
                 </a>
                 
                 <!-- Products Dropdown -->
                 <div class="nav-dropdown-group pb-4 -mb-4">
-                    <a href="<?php echo $path_prefix; ?>products.php" class="<?php echo getNavLinkClasses('products.php', 'products'); ?> flex items-center gap-1">
+                    <a href="/products" class="<?php echo getNavLinkClasses('products.php', 'products'); ?> flex items-center gap-1">
                         Products <i class="ph-bold ph-caret-down"></i>
                         <?php echo getNavIndicator('products.php', 'products'); ?>
                     </a>
@@ -136,13 +136,13 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                         <a href="<?php echo $fdcHref; ?>" class="<?php echo getDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
 <?php endforeach; ?>
                         <div class="border-t border-brand-light/20 my-1"></div>
-                        <a href="<?php echo $path_prefix; ?>products.php" class="nav-dropdown-item text-brand-red flex items-center gap-1">View All Products <i class="ph-bold ph-arrow-right"></i></a>
+                        <a href="/products" class="nav-dropdown-item text-brand-red flex items-center gap-1">View All Products <i class="ph-bold ph-arrow-right"></i></a>
                     </div>
                 </div>
 
                 <!-- Solutions Dropdown -->
                 <div class="nav-dropdown-group pb-4 -mb-4">
-                    <a href="<?php echo $path_prefix; ?>solutions.php" class="<?php echo getNavLinkClasses('solutions.php', 'solutions'); ?> flex items-center gap-1">
+                    <a href="/solutions" class="<?php echo getNavLinkClasses('solutions.php', 'solutions'); ?> flex items-center gap-1">
                         Solutions <i class="ph-bold ph-caret-down"></i>
                         <?php echo getNavIndicator('solutions.php', 'solutions'); ?>
                     </a>
@@ -151,26 +151,26 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                         <a href="<?php echo $fdcHref; ?>" class="<?php echo getDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
 <?php endforeach; ?>
                         <div class="border-t border-brand-light/20 my-1"></div>
-                        <a href="<?php echo $path_prefix; ?>solutions.php" class="nav-dropdown-item text-brand-red flex items-center gap-1">View All Solutions <i class="ph-bold ph-arrow-right"></i></a>
+                        <a href="/solutions" class="nav-dropdown-item text-brand-red flex items-center gap-1">View All Solutions <i class="ph-bold ph-arrow-right"></i></a>
                     </div>
                 </div>
 
 
-                <a href="<?php echo $path_prefix; ?>blogs.php" class="<?php echo getNavLinkClasses('blogs.php', 'blogs'); ?>">
+                <a href="/blogs" class="<?php echo getNavLinkClasses('blogs.php', 'blogs'); ?>">
                     Blogs
                     <?php echo getNavIndicator('blogs.php', 'blogs'); ?>
                 </a>
-                <a href="<?php echo $path_prefix; ?>downloads.php" class="<?php echo getNavLinkClasses('downloads.php'); ?>">
+                <a href="/downloads" class="<?php echo getNavLinkClasses('downloads.php'); ?>">
                     Downloads
                     <?php echo getNavIndicator('downloads.php'); ?>
                 </a>
             </div>
 
             <div class="hidden lg:flex items-center space-x-4 shrink-0">
-                <a href="<?php echo $path_prefix; ?>join.php" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Join Us</a>
-                <a href="<?php echo $path_prefix; ?>signin.php" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Sign In</a>
+                <a href="/join" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Join Us</a>
+                <a href="/signin" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Sign In</a>
                 <a href="https://cpq.finedots.in" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Price</a>
-                <a href="<?php echo $path_prefix; ?>contact.php" class="bg-brand-dark text-white px-5 py-2.5 rounded-full font-bold text-[11px] tracking-widest uppercase transition-all duration-300 hover:bg-brand-red hover:shadow-glow border border-brand-dark hover:border-brand-red">
+                <a href="/contact" class="bg-brand-dark text-white px-5 py-2.5 rounded-full font-bold text-[11px] tracking-widest uppercase transition-all duration-300 hover:bg-brand-red hover:shadow-glow border border-brand-dark hover:border-brand-red">
                     <?php echo $action_btn_text; ?>
                 </a>
             </div>
@@ -184,8 +184,8 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu" class="fixed inset-0 bg-gradient-to-br from-white/80 via-white/95 to-white/70 backdrop-blur-xl shadow-[inset_0_0_100px_rgba(255,255,255,0.5)] z-[55] flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto py-10 pt-20">
         <div class="flex flex-col items-center space-y-5 text-center my-auto w-full px-6 relative z-10">
-            <a href="<?php echo $path_prefix; ?>index.php" class="<?php echo getMobileNavLinkClasses('index.php'); ?>">Home</a>
-            <a href="<?php echo $path_prefix; ?>about.php" class="<?php echo getMobileNavLinkClasses('about.php'); ?>">About Us</a>
+            <a href="/" class="<?php echo getMobileNavLinkClasses('index.php'); ?>">Home</a>
+            <a href="/about" class="<?php echo getMobileNavLinkClasses('about.php'); ?>">About Us</a>
             
             <!-- Mobile Products Accordion -->
             <div class="w-full border-b border-brand-light/20 pb-3 flex flex-col">
@@ -197,7 +197,7 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                     <a href="<?php echo $fdcHref; ?>" class="<?php echo getMobileDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
 <?php endforeach; ?>
                     <div class="border-t border-brand-light/20 w-1/2 my-1"></div>
-                    <a href="<?php echo $path_prefix; ?>products.php" class="mobile-link text-base font-bold text-brand-red flex items-center justify-center gap-1">View All Products <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="/products" class="mobile-link text-base font-bold text-brand-red flex items-center justify-center gap-1">View All Products <i class="ph-bold ph-arrow-right"></i></a>
                 </div>
             </div>
 
@@ -211,17 +211,17 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
                     <a href="<?php echo $fdcHref; ?>" class="<?php echo getMobileDropdownItemClasses(basename($fdcHref, '.php') . '.php'); ?>"><?php echo $fdcLabel; ?></a>
 <?php endforeach; ?>
                     <div class="border-t border-brand-light/20 w-1/2 my-1"></div>
-                    <a href="<?php echo $path_prefix; ?>solutions.php" class="mobile-link text-base font-bold text-brand-red flex items-center justify-center gap-1">View All Solutions <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="/solutions" class="mobile-link text-base font-bold text-brand-red flex items-center justify-center gap-1">View All Solutions <i class="ph-bold ph-arrow-right"></i></a>
                 </div>
             </div>
 
-            <a href="<?php echo $path_prefix; ?>blogs.php" class="<?php echo getMobileNavLinkClasses('blogs.php', 'blogs'); ?>">Blogs</a>
-            <a href="<?php echo $path_prefix; ?>downloads.php" class="<?php echo getMobileNavLinkClasses('downloads.php'); ?>">Downloads</a>
+            <a href="/blogs" class="<?php echo getMobileNavLinkClasses('blogs.php', 'blogs'); ?>">Blogs</a>
+            <a href="/downloads" class="<?php echo getMobileNavLinkClasses('downloads.php'); ?>">Downloads</a>
             <div class="flex flex-col gap-3 pt-4 w-full max-w-sm mx-auto">
-                <a href="<?php echo $path_prefix; ?>join.php" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Join Us</a>
-                <a href="<?php echo $path_prefix; ?>signin.php" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Sign In</a>
+                <a href="/join" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Join Us</a>
+                <a href="/signin" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Sign In</a>
                 <a href="https://cpq.finedots.in" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Price</a>          
                 </div>
-            <a href="<?php echo $path_prefix; ?>contact.php" class="mobile-link mt-4 bg-brand-red text-white px-10 py-4 rounded-full font-black text-sm tracking-widest uppercase shadow-glow w-full max-w-sm"><?php echo $action_btn_text; ?></a>
+            <a href="/contact" class="mobile-link mt-4 bg-brand-red text-white px-10 py-4 rounded-full font-black text-sm tracking-widest uppercase shadow-glow w-full max-w-sm"><?php echo $action_btn_text; ?></a>
         </div>
     </div>

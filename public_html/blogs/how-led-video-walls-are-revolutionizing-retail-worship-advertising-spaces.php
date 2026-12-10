@@ -18,7 +18,7 @@ $blogAuthorImage = '';
     
     <!-- Google Fonts -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     <link rel="stylesheet" href="/assets/css/blog-comments.css?v=1">
     
     <!-- Tailwind CSS -->
@@ -34,7 +34,7 @@ $blogAuthorImage = '';
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -42,7 +42,7 @@ $blogAuthorImage = '';
 
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('../assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -121,7 +121,7 @@ $blogAuthorImage = '';
         <section class="relative pt-40 pb-20 md:pt-48 md:pb-24 overflow-hidden min-h-[60vh] flex items-end">
             <!-- Background Image with Parallax -->
             <div class="absolute inset-0 z-0 bg-brand-dark">
-                <img 
+                <img loading="lazy" decoding="async" 
                     src="<?= fdc_src($cms, 'featured_image', '../blogs/images/banner/blog-2-banner.webp') ?>" 
                     alt="<?= fdc_t($cms, 'title', 'Digital LED Billboard display abstract') ?>" 
                     class="w-full h-full object-cover opacity-60 parallax"
@@ -135,11 +135,11 @@ $blogAuthorImage = '';
             <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
                 <!-- Breadcrumb -->
                 <div class="flex items-center gap-3 mb-6 reveal-up">
-                    <a href="../index.php" class="cursor-hover text-white/60 hover:text-white font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center gap-2">
+                    <a href="/" class="cursor-hover text-white/60 hover:text-white font-bold text-[10px] uppercase tracking-widest transition-colors flex items-center gap-2">
                         <i class="ph-bold ph-arrow-left"></i> Home
                     </a>
                     <span class="text-white/30">•</span>
-                    <a href="../blogs.php" class="bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full hover:opacity-90 transition-opacity">Blogs</a>
+                    <a href="/blogs" class="bg-brand-red text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full hover:opacity-90 transition-opacity">Blogs</a>
                 </div>
                 
                 <h1 class="text-4xl md:text-5xl lg:text-[4.5rem] font-black text-white font-heading tracking-tighter leading-[1.05] mb-6 max-w-5xl reveal-up" style="transition-delay: 0.1s;">
@@ -221,7 +221,7 @@ $blogAuthorImage = '';
 
                         <!-- Inline Image Break -->
                         <div class="my-12 rounded-[2rem] overflow-hidden border border-brand-light/30 shadow-glass group cursor-hover reveal-up">
-                            <img src="../blogs/images/inside-image/blog-2-inside.webp" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" alt="Large Event Display Setup">
+                            <img loading="lazy" decoding="async" src="../blogs/images/inside-image/blog-2-inside.webp" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" alt="Large Event Display Setup">
                         </div>
 
                         <div class="reveal-up">
@@ -321,7 +321,7 @@ $blogAuthorImage = '';
                                 </div>
 
                                 <div class="mt-10">
-                                    <a href="../contact.php" class="cursor-hover w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
+                                    <a href="/contact" class="cursor-hover w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
                                         Get a Custom Quote <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                                     </a>
                                 </div>
@@ -350,7 +350,7 @@ $blogAuthorImage = '';
                     Our engineering team specializes in custom LED architecture. Let us build a bespoke visual experience tailored exactly to your environment.
                 </p>
                 
-                <a href="../contact.php" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Start Custom Project <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -361,7 +361,7 @@ $blogAuthorImage = '';
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <!-- GSAP Scripts -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -445,21 +445,7 @@ $blogAuthorImage = '';
             });
 
             // 5. GSAP Reveal Animations
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 30 }, 
-                    { 
-                        scrollTrigger: { 
-                            trigger: elem, 
-                            start: "top 90%" 
-                        }, 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.8, 
-                        ease: "power3.out" 
-                    }
-                );
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.90);
 
         });
     </script>
