@@ -20,7 +20,7 @@ if (PHP_SAPI !== 'cli') {
 $opts = getopt('', ['out:']);
 $out = rtrim($opts['out'] ?? sys_get_temp_dir(), '/');
 chdir(dirname(__DIR__));
-$git = static fn(string $args): string => (string) shell_exec('git ' . $args . ' 2>/dev/null');
+$git = static fn(string $args): string => (string) shell_exec('git ' . $args .  (PHP_OS_FAMILY === 'Windows' ? ' 2>NUL' : ' 2>/dev/null'));
 $head = trim($git('rev-parse --short HEAD'));
 if ($head === '') {
     fwrite(STDERR, "Not a Git checkout.\n");
