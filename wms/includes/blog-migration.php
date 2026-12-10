@@ -13,7 +13,7 @@
  * the CMS since they were migrated.
  */
 
-require_once dirname(CMS_ROOT) . '/includes/zoho-blogs.php';
+require_once PUBLIC_SITE_ROOT_PATH . '/includes/zoho-blogs.php';
 
 const BLOG_MIGRATION_IMAGE_HOSTS = ['zohosites.in', 'zohosites.com', 'zohostatic.com', 'zohostatic.in', 'zohocdn.com', 'zohopublic.com', 'zohopublic.in', 'zohowebstatic.com', 'zoho.com', 'zoho.in', 'finedots.in'];
 const BLOG_MIGRATION_MAX_IMAGE = 15 * 1024 * 1024;
@@ -200,7 +200,7 @@ function blog_migration_image(string $url, string $alt, bool $dry, array $extraH
     $base = slugify(pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_FILENAME), 50) ?: 'image';
     $key = substr(hash('sha256', $url), 0, 12);
     $existing = db_one("SELECT path FROM cms_media WHERE path LIKE ? AND original_name = ? LIMIT 1", [CMS_UPLOAD_DIR . '/zoho/%', mb_substr($url, 0, 255)]);
-    if ($existing && is_file(dirname(CMS_ROOT) . '/' . $existing['path'])) {
+    if ($existing && is_file(PUBLIC_SITE_ROOT_PATH . '/' . $existing['path'])) {
         return ['ok' => true, 'path' => $existing['path'], 'error' => '', 'reused' => true];
     }
     if ($dry) {

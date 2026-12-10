@@ -1,0 +1,25 @@
+# Secrets and private configuration: never commit these.
+# Real credentials live in the private/ folders outside the document roots
+# (domains/finedots.in/private and domains/wms.finedots.in/private on Hostinger,
+# <project>/private locally).
+.env
+.env.*
+!.env.example
+private/
+private-config/
+**/finedots-cms.php
+**/finedots-secrets.php
+**/google-places.php
+**/gbp-oauth.json
+**/ga4-service-account*.json
+*.pem
+*.key
+
+# Backups, local data, logs and build output
+backups/
+*.log
+*.sql.gz
+*.db
+*.sqlite
+node_modules/
+.DS_Store

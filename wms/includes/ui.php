@@ -98,7 +98,7 @@ function post_attr(array $fields, string $confirm = '', string $title = '', stri
     return $a;
 }
 
-/** Absolute (http) URLs stay as they are; site paths are resolved against the site root. */
+/** Absolute (http) URLs stay as they are; site paths become absolute URLs on the public website. */
 function media_src(string $path): string
 {
     return preg_match('#^https?://#i', $path) ? $path : site_url(ltrim($path, '/'));
@@ -452,7 +452,7 @@ function rich_editor(string $name, string $html): string
         . $b('createLink', 'Insert link', icon('link')) . $b('insertImage', 'Insert image', icon('image')) . $b('insertVideo', 'Embed video', icon('video')) . $b('insertTable', 'Insert table', icon('table'))
         . '</div>';
     $err = form_errors()[$name] ?? '';
-    return '<div class="rte' . ($err !== '' ? ' is-invalid' : '') . '">' . $tb . '<div class="rte-body" contenteditable="true" data-rte-name="' . e($name) . '">' . $html . '</div></div><textarea name="' . e($name) . '" hidden data-rte-store>' . e($html) . '</textarea>'
+    return '<div class="rte' . ($err !== '' ? ' is-invalid' : '') . '">' . $tb . '<div class="rte-body" contenteditable="true" data-rte-name="' . e($name) . '">' . wms_html_for_editor($html) . '</div></div><textarea name="' . e($name) . '" hidden data-rte-store>' . e($html) . '</textarea>'
         . ($err !== '' ? '<small class="field-error">' . e($err) . '</small>' : '') . '<small class="help">Content is sanitised on the server: scripts, styles and unsafe links are removed.</small>';
 }
 

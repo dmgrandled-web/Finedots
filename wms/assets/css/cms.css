@@ -1,12 +1,12 @@
 /* ==========================================================================
    FineDots CMS — management portal design system
-   Scoped to /website-manager only. Never loaded by the public website.
+   Loaded only by the WMS portal (wms.finedots.in). Never loaded by the public website.
    Edit this file, then run: php tools/build-assets.php  (writes cms.min.css)
    ========================================================================== */
 
 @font-face {
   font-family: "Plus Jakarta Sans";
-  src: url("../../../assets/fonts/PlusJakartaSans-Latin.woff2") format("woff2");
+  src: url("../fonts/PlusJakartaSans-Latin.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
 }

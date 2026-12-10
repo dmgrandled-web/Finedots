@@ -624,7 +624,7 @@ function blog_rich_editor(string $name, string $html, bool $invalid = false): st
         . $b('row-del', 'Delete row', '<span class="bte-txt">− Row</span>') . $b('col-del', 'Delete column', '<span class="bte-txt">− Column</span>') . $b('table-del', 'Delete table', icon('trash')) . '</div>';
     $status = '<div class="bte-status"><span data-bte-words>0 words</span><span data-bte-read>0 min read</span><span class="grow"></span><span data-bte-dirty class="bte-dirty" hidden>Unsaved changes</span></div>';
     return '<div class="rte bte' . ($invalid ? ' is-invalid' : '') . '" data-bte>' . $tb . $ctx
-        . '<div class="rte-body bte-body editorial-preview" contenteditable="true" spellcheck="true" dir="auto" data-rte-name="' . e($name) . '" aria-label="Article content" aria-multiline="true" role="textbox">' . $html . '</div>' . $status . '</div>'
+        . '<div class="rte-body bte-body editorial-preview" contenteditable="true" spellcheck="true" dir="auto" data-rte-name="' . e($name) . '" aria-label="Article content" aria-multiline="true" role="textbox">' . wms_html_for_editor($html) . '</div>' . $status . '</div>'
         . '<textarea name="' . e($name) . '" hidden data-rte-store>' . e($html) . '</textarea>'
         . ($invalid ? '<small class="field-error">' . e(form_errors()[$name] ?? 'Article content is required before publishing.') . '</small>' : '')
         . '<small class="help">Tip: paste directly from ChatGPT, Word or Google Docs. Headings, lists, tables and links are kept; fonts, colours from other apps and unsafe code are removed, and everything is checked again on the server.</small>';

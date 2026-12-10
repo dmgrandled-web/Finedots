@@ -1,7 +1,7 @@
 # Native blog management
 
 Marketing staff write, preview and publish FineDots blog articles in the CMS
-(`/website-manager/blogs`). Published articles appear on finedots.in straight from the CMS
+(`https://wms.finedots.in/blogs/index.php`). Published articles appear on finedots.in straight from the CMS
 database: no Zoho Sites, GitHub push or file upload is needed. The existing Blogs page and
 article layouts are kept; only where their data comes from changes.
 
@@ -10,12 +10,12 @@ article layouts are kept; only where their data comes from changes.
 | Part | Files |
 | --- | --- |
 | Database (adds two tables, one setting) | `migrations/cms/20261210_01_blog_native.mysql.sql` (`cms_blog_authors`, `cms_blog_tags`, setting `blog_source`) |
-| Blog logic (authors, tags, categories, autosave, dashboard queries) | `website-manager/includes/blogs.php` |
-| Dashboard | `website-manager/blogs/index.php` |
-| Editor | `website-manager/blogs/edit.php`, `website-manager/assets/js/blog-editor.js`, JSON endpoint `website-manager/blogs/api.php` |
-| Authors / categories and tags | `website-manager/blogs/authors.php`, `website-manager/blogs/taxonomy.php` |
-| Comment moderation (existing table `blog_comments`) | `website-manager/blogs/comments.php` |
-| Zoho migration | `website-manager/includes/blog-migration.php`, screen `website-manager/blogs/migration.php`, CLI `tools/cms-migrate-zoho-blogs.php` |
+| Blog logic (authors, tags, categories, autosave, dashboard queries) | `wms/includes/blogs.php` |
+| Dashboard | `wms/blogs/index.php` |
+| Editor | `wms/blogs/edit.php`, `wms/assets/js/blog-editor.js`, JSON endpoint `wms/blogs/api.php` |
+| Authors / categories and tags | `wms/blogs/authors.php`, `wms/blogs/taxonomy.php` |
+| Comment moderation (existing table `blog_comments`) | `wms/blogs/comments.php` |
+| Zoho migration | `wms/includes/blog-migration.php`, screen `wms/blogs/migration.php`, CLI `tools/cms-migrate-zoho-blogs.php` |
 | Public website | `includes/blog-native.php`, `blogs.php`, `blogs/post.php`, `cms-page.php`, `sitemap.php`, `includes/blog-author.php`, `assets/css/blog-content.css` |
 
 Articles are rows of the existing `cms_blogs` table and follow the CMS lifecycle already used by

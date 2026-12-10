@@ -12,7 +12,7 @@
  *     recent failure is remembered for a short time so a Google outage cannot slow every page.
  */
 
-require_once dirname(CMS_ROOT) . '/includes/zoho-blogs.php'; // feed URL and parser shared with the Blogs page
+require_once PUBLIC_SITE_ROOT_PATH . '/includes/zoho-blogs.php'; // feed URL and parser shared with the Blogs page
 
 const CMS_INT_TIMEOUT = 10;
 const CMS_INT_FAIL_BACKOFF = 120;  // seconds to wait before retrying after a failure
@@ -182,16 +182,21 @@ function cms_int_chip(string $service, string $problem): array
 
 /* ----------------------------------------------------- Google sign-in -- */
 
-/** A path from the private config must exist and must not be inside public_html. */
+/** A path from the private config must exist and must not be inside either document root. */
 function cms_int_private_file(string $path): ?string
 {
     if ($path === '' || !is_file($path) || !is_readable($path)) {
         return null;
     }
     $real = realpath($path);
-    $docRoot = realpath(dirname(CMS_ROOT));
-    if ($real === false || ($docRoot !== false && str_starts_with($real, $docRoot . DIRECTORY_SEPARATOR))) {
+    if ($real === false) {
         return null;
+    }
+    foreach ([PUBLIC_SITE_ROOT_PATH, CMS_ROOT] as $root) {
+        $docRoot = realpath($root);
+        if ($docRoot !== false && str_starts_with($real, $docRoot . DIRECTORY_SEPARATOR)) {
+            return null;
+        }
     }
     return $real;
 }
@@ -465,9 +470,7 @@ function cms_gbp_redirect_uri(): string
     if (!empty($c['gbp_redirect_uri'])) {
         return (string) $c['gbp_redirect_uri'];
     }
-    $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-    $host = preg_replace('/[^a-z0-9.:\-]/i', '', (string) ($_SERVER['HTTP_HOST'] ?? 'finedots.in'));
-    return ($https ? 'https' : 'http') . '://' . $host . url('settings/google-auth');
+    return cms_absolute_url(url('settings/google-auth'));
 }
 
 /** Why reviews cannot be read yet ('' when everything needed is in place). */

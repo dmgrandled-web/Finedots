@@ -16,11 +16,11 @@ if (defined('CMS_BOOTSTRAPPED')) {
     return;
 }
 define('CMS_BOOTSTRAPPED', true);
-define('CMS_ROOT', dirname(__DIR__));
+define('CMS_ROOT', dirname(__DIR__)); // the WMS application folder (wms/ locally, the subdomain's public_html on the server)
+define('WMS_ROOT_PATH', CMS_ROOT);
 define('CMS_PHASE', 5);
 define('CMS_NAME', 'FineDots CMS');
 define('CMS_COMPANY', 'FineDots Visual Technology Private Limited');
-define('CMS_LIVE_SITE', 'https://finedots.in');
 define('CMS_GA4_MEASUREMENT_ID', 'G-T6S8KZQ256'); // existing public tag in index.php (not a secret)
 
 date_default_timezone_set('Asia/Kolkata');
@@ -66,15 +66,18 @@ function cms_private_config(): array
     return $config;
 }
 
-/** The private folder next to public_html (same convention as the employee portal). */
+/**
+ * The WMS private folder, next to the WMS document root:
+ *   server: domains/wms.finedots.in/private   (WMS root = domains/wms.finedots.in/public_html)
+ *   local:  <project>/private                  (WMS root = <project>/wms)
+ */
 function cms_private_dir(): string
 {
     $dir = getenv('FD_PRIVATE_DIR');
     if ($dir !== false && trim($dir) !== '') {
         return rtrim($dir, DIRECTORY_SEPARATOR);
     }
-    $docRoot = dirname(CMS_ROOT); // public_html
-    return dirname($docRoot) . DIRECTORY_SEPARATOR . 'private';
+    return dirname(CMS_ROOT) . DIRECTORY_SEPARATOR . 'private';
 }
 
 function cms_enabled(): bool
@@ -90,6 +93,81 @@ function cms_enabled(): bool
 }
 
 /* ---------------------------------------------------------------------------
+ * Central URL and path configuration. Each value comes from, in order:
+ * an environment variable, the private config (finedots-cms.php), then a default.
+ *
+ *   WMS_BASE_URL           wms_base_url       FD_WMS_BASE_URL        https://wms.finedots.in
+ *   PUBLIC_SITE_URL        public_site_url    FD_PUBLIC_SITE_URL     https://www.finedots.in
+ *   WMS_ROOT_PATH          (this application's folder)
+ *   PUBLIC_SITE_ROOT_PATH  public_site_root   FD_PUBLIC_SITE_ROOT    found automatically, see below
+ *   MEDIA_STORAGE_PATH     PUBLIC_SITE_ROOT_PATH/uploads/cms
+ *   PUBLIC_MEDIA_URL       PUBLIC_SITE_URL/uploads/cms
+ *
+ * Media paths are stored in the database relative to the public site root (for example
+ * "uploads/cms/2026/12/x.webp"), so the media storage folder and URL follow the public site
+ * and existing public media URLs never change.
+ * ------------------------------------------------------------------------- */
+function wms_conf(string $key, string $env, string $default = ''): string
+{
+    $v = getenv($env);
+    if ($v !== false && trim($v) !== '') {
+        return trim($v);
+    }
+    $c = cms_private_config();
+    if (isset($c[$key]) && is_scalar($c[$key]) && trim((string) $c[$key]) !== '') {
+        return trim((string) $c[$key]);
+    }
+    return $default;
+}
+
+/** scheme://host[:port] of a URL, for the Content-Security-Policy. */
+function wms_origin(string $url): string
+{
+    $p = parse_url($url);
+    if (!$p || empty($p['scheme']) || empty($p['host'])) {
+        return '';
+    }
+    return strtolower($p['scheme']) . '://' . strtolower($p['host']) . (isset($p['port']) ? ':' . $p['port'] : '');
+}
+
+(function (): void {
+    $dev = PHP_SAPI === 'cli-server';
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+    $devHost = preg_match('/^[A-Za-z0-9.\-]+(:\d+)?$/', $host) ? $host : '127.0.0.1:8001';
+    $wms = rtrim(wms_conf('wms_base_url', 'FD_WMS_BASE_URL', $dev ? 'http://' . $devHost : 'https://wms.finedots.in'), '/');
+    $site = rtrim(wms_conf('public_site_url', 'FD_PUBLIC_SITE_URL', $dev ? 'http://127.0.0.1:8000' : 'https://www.finedots.in'), '/');
+    if (!preg_match('#^https?://[A-Za-z0-9.\-]+(:\d+)?(/[A-Za-z0-9._~\-/]*)?$#', $wms)) {
+        $wms = 'https://wms.finedots.in';
+    }
+    if (!preg_match('#^https?://[A-Za-z0-9.\-]+(:\d+)?$#', $site)) {
+        $site = 'https://www.finedots.in';
+    }
+
+    // The public website's folder: configured, else the "public_html" next to wms/ (local
+    // project layout), else Hostinger's domains/finedots.in/public_html next to this site's folder.
+    $root = wms_conf('public_site_root', 'FD_PUBLIC_SITE_ROOT');
+    if ($root === '') {
+        foreach ([dirname(CMS_ROOT) . '/public_html', dirname(CMS_ROOT, 2) . '/finedots.in/public_html'] as $try) {
+            if (is_file($try . '/includes/cms.php') && realpath($try) !== realpath(CMS_ROOT)) {
+                $root = $try;
+                break;
+            }
+        }
+    }
+    $real = $root !== '' ? realpath($root) : false;
+
+    define('WMS_BASE_URL', $wms);
+    define('PUBLIC_SITE_URL', $site);
+    define('PUBLIC_SITE_ROOT_PATH', $real !== false ? $real : '');
+    define('MEDIA_STORAGE_PATH', PUBLIC_SITE_ROOT_PATH !== '' ? PUBLIC_SITE_ROOT_PATH . '/uploads/cms' : '');
+    define('PUBLIC_MEDIA_URL', PUBLIC_SITE_URL . '/uploads/cms');
+    define('CMS_LIVE_SITE', PUBLIC_SITE_URL); // "View live website" links
+    // URL path of the portal on its host ('' when it is the root of wms.finedots.in).
+    define('CMS_BASE', rtrim((string) parse_url(WMS_BASE_URL, PHP_URL_PATH), '/'));
+    define('SITE_BASE', PUBLIC_SITE_URL);
+})();
+
+/* ---------------------------------------------------------------------------
  * Security headers (management portal only; never sent by the public site)
  * ------------------------------------------------------------------------- */
 header('X-Robots-Tag: noindex, nofollow, noarchive', true);
@@ -97,7 +175,12 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: same-origin');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://finedots.in https://www.finedots.in https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self' https://accounts.google.com; base-uri 'self'; frame-ancestors 'self'");
+$siteOrigin = wms_origin(PUBLIC_SITE_URL);
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https: " . $siteOrigin . "; media-src 'self' https: " . $siteOrigin . "; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' " . $siteOrigin . " https://finedots.in https://www.finedots.in https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self' https://accounts.google.com; base-uri 'self'; frame-ancestors 'self'; object-src 'none'");
+unset($siteOrigin);
+if (PHP_SAPI !== 'cli' && PHP_SAPI !== 'cli-server' && str_starts_with(WMS_BASE_URL, 'https://')) {
+    header('Strict-Transport-Security: max-age=31536000');
+}
 header('Cache-Control: no-store, private');
 
 if (PHP_SAPI !== 'cli' && !cms_enabled()) {
@@ -108,17 +191,24 @@ if (PHP_SAPI !== 'cli' && !cms_enabled()) {
 }
 
 /* ---------------------------------------------------------------------------
- * URL helpers. The portal can live at /website-manager on the live site or in
- * a sub-path during local development; we derive the base from SCRIPT_NAME.
+ * The public website folder must be reachable: the WMS stores media there and
+ * clears the website's content cache after every change.
  * ------------------------------------------------------------------------- */
-(function (): void {
-    $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/website-manager/index.php');
-    $pos = strpos($script, '/website-manager/');
-    $base = $pos === false ? '/website-manager' : substr($script, 0, $pos) . '/website-manager';
-    define('CMS_BASE', $base);
-    define('SITE_BASE', substr($base, 0, -strlen('/website-manager')));
-})();
+if (PUBLIC_SITE_ROOT_PATH === '' || !is_file(PUBLIC_SITE_ROOT_PATH . '/includes/cms.php')) {
+    error_log('FineDots WMS: public website folder not found; set public_site_root in the private config');
+    if (PHP_SAPI === 'cli') {
+        fwrite(STDERR, "Public website folder not found. Set 'public_site_root' in private/finedots-cms.php or FD_PUBLIC_SITE_ROOT.\n");
+        exit(1);
+    }
+    http_response_code(503);
+    echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Configuration needed</title><p style="font-family:sans-serif;padding:2rem">The management portal cannot find the public website folder. Set <code>public_site_root</code> in the private configuration (see docs/cms/WMS-DEPLOYMENT.md).</p>';
+    exit;
+}
 
+/* ---------------------------------------------------------------------------
+ * URL helpers. Portal links are root-relative to the WMS host; public website
+ * links and media are absolute URLs on PUBLIC_SITE_URL.
+ * ------------------------------------------------------------------------- */
 function url(string $path = '', array $query = []): string
 {
     $path = ltrim($path, '/');
@@ -155,8 +245,11 @@ function q(string $key, string $default = ''): string
 /* ---------------------------------------------------------------------------
  * Session (separate cookie from the employee portal and public site)
  * ------------------------------------------------------------------------- */
+// Host-only cookie (no Domain attribute), so it is sent to wms.finedots.in only and never to
+// www.finedots.in or other subdomains. Over HTTPS the __Host- prefix makes the browser enforce
+// Secure, Path=/ and no Domain.
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
-session_name('FDCMSSESSID');
+session_name($https && CMS_BASE === '' ? '__Host-FDWMS' : 'FDWMSSESSID');
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => CMS_BASE . '/',
@@ -193,7 +286,7 @@ function csrf_valid(): bool
 /** Only allow redirects back into the portal. */
 function cms_safe_next(string $next): string
 {
-    if ($next !== '' && str_starts_with($next, CMS_BASE . '/') && !str_contains($next, '\\') &&!preg_match('/[\r\n]/', $next)) {
+    if ($next !== '' && str_starts_with($next, CMS_BASE . '/') && !str_starts_with($next, '//') && !str_contains($next, '\\') && !preg_match('/[\r\n]/', $next)) {
         return $next;
     }
     return url('dashboard');
@@ -230,7 +323,8 @@ function redirect(string $to): void
     exit;
 }
 
-require dirname(__DIR__, 2) . '/includes/cms.php'; // public site reader: cache flush, shared helpers
+require PUBLIC_SITE_ROOT_PATH . '/includes/cms.php'; // public site reader: cache flush, shared helpers
+require __DIR__ . '/public-site.php';
 require __DIR__ . '/db.php';
 require __DIR__ . '/icons.php';
 require __DIR__ . '/auth.php';

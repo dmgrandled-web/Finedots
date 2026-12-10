@@ -11,7 +11,8 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
-require dirname(__DIR__) . '/public_html/website-manager/includes/bootstrap.php';
+// Local project: wms/ next to tools/. Server: tools/ next to the WMS document root (public_html/).
+require is_file(dirname(__DIR__) . '/wms/includes/bootstrap.php') ? dirname(__DIR__) . '/wms/includes/bootstrap.php' : dirname(__DIR__) . '/public_html/includes/bootstrap.php';
 
 [$script, $name, $email] = array_pad($argv, 3, '');
 $name = trim((string) $name);
@@ -57,4 +58,4 @@ db_exec("INSERT INTO cms_users (name, email, password_hash, role_id, status, pas
     [$name, $email, cms_hash_password($pw), CMS_SUPER_ADMIN_ROLE]);
 $id = (int) cms_db()->lastInsertId();
 activity_log('user', 'user', $id, 'Created Super Admin from the command line', $id, $name);
-fwrite(STDOUT, "Super Admin created for {$email}. Sign in at /website-manager/.\n");
+fwrite(STDOUT, "Super Admin created for {$email}. Sign in at " . WMS_BASE_URL . "/login.php.\n");

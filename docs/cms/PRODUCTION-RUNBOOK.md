@@ -1,5 +1,8 @@
 # FineDots CMS: production runbook (Phase 6)
 
+> **Superseded for the portal location:** the CMS now runs at https://wms.finedots.in/ from
+> `wms/`. Use [WMS-DEPLOYMENT.md](WMS-DEPLOYMENT.md). This runbook is kept for history.
+
 The exact order for putting the CMS on finedots.in (Hostinger). Each stage can be stopped and
 undone on its own, and the public website looks the same until stage C. Plan about an hour.
 `DEPLOYMENT.md` has the background for each step.

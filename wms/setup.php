@@ -63,7 +63,7 @@ auth_shell_open('First-time setup');
 ?>
   <form class="auth-card" method="post" action="<?= e(url('setup')) ?>" autocomplete="off">
     <?= csrf_field() ?>
-    <img src="<?= e(site_url('assets/images/Logos/FineDots Logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
+    <img src="<?= e(asset('images/finedots-logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
     <div><h1>Create the first Super Admin</h1></div>
     <p>This page works once, only while no CMS users exist. You need the setup token from the private server configuration.</p>
     <?php if ($error): ?><div class="alert alert-error" role="alert"><?= icon('alert') ?><span><?= e($error) ?></span></div><?php endif; ?>

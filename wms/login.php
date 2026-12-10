@@ -41,7 +41,7 @@ if (is_post()) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Sign in · <?= e(CMS_NAME) ?></title>
-<link rel="icon" href="<?= e(site_url('assets/images/Logos/FineDots-Logo.ico')) ?>">
+<link rel="icon" href="<?= e(asset('images/favicon.ico')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/cms.min.css')) ?>">
 <script src="<?= e(asset('js/cms.js')) ?>" defer></script>
 </head>
@@ -49,7 +49,7 @@ if (is_post()) {
 <?= icon_sprite() ?>
 <div class="auth">
   <section class="auth-side" aria-hidden="true">
-    <div class="sb-logo"><img src="<?= e(site_url('assets/images/Logos/FineDots-white-logo.png')) ?>" alt="" width="44" height="34"><span class="sb-word">FineDots <small>CMS</small></span></div>
+    <div class="sb-logo"><img src="<?= e(asset('images/finedots-white-logo.png')) ?>" alt="" width="44" height="34"><span class="sb-word">FineDots <small>CMS</small></span></div>
     <div>
       <h2>Website Management Portal</h2>
       <p>Manage products, solutions, blogs, downloads and testimonials on finedots.in without editing code.</p>

@@ -1,5 +1,10 @@
 # Deploying the FineDots CMS
 
+> **The portal has moved to https://wms.finedots.in/** (source in `wms/`). For its deployment
+> follow [WMS-DEPLOYMENT.md](WMS-DEPLOYMENT.md). This file remains the background for the
+> database, import and integrations; where it says `public_html/website-manager/` or
+> `finedots.in/website-manager`, use the WMS site instead.
+
 Steps 1–7 install the CMS (Phase 2–3), step 8 connects the public website (Phase 4) and step 9
 connects Google Analytics, Google Business Profile and the Zoho feed (Phase 5). The public website
 keeps working exactly as before until step 8.

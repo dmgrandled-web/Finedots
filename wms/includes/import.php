@@ -17,7 +17,15 @@ const CMS_IMPORT_FORMAT = 'finedots-cms-import';
 
 function cms_import_bundle_path(): string
 {
-    return dirname(CMS_ROOT, 2) . '/migrations/cms/content/website-content.json';
+    // Local project: <project>/migrations next to wms/. Server: the migrations/ folder uploaded
+    // next to the WMS (or the website) document root.
+    foreach ([dirname(CMS_ROOT), dirname(PUBLIC_SITE_ROOT_PATH)] as $base) {
+        $f = $base . '/migrations/cms/content/website-content.json';
+        if (is_file($f)) {
+            return $f;
+        }
+    }
+    return dirname(CMS_ROOT) . '/migrations/cms/content/website-content.json';
 }
 
 /** Parse and check an import file. Returns [bundle, error]. */
@@ -107,10 +115,10 @@ function cms_import_normalize(string $type, array $in): array
     return $out;
 }
 
-/** Media path → absolute file inside public_html, or '' when missing or outside it. */
+/** Media path → absolute file inside the public website folder, or '' when missing or outside it. */
 function cms_import_media_file(string $path): string
 {
-    $site = realpath(dirname(CMS_ROOT));
+    $site = realpath(PUBLIC_SITE_ROOT_PATH);
     $file = $site !== false ? realpath($site . '/' . $path) : false;
     if ($file === false || !is_file($file) || !str_starts_with($file, $site . DIRECTORY_SEPARATOR)) {
         return '';

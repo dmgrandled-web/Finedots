@@ -1,9 +1,11 @@
 <?php
 /**
  * Router for the PHP development server that mimics the parts of public_html/.htaccess the
- * CMS relies on (extensionless URLs, /products|solutions|blogs/<slug> fallback, sitemap).
+ * public website relies on (extensionless URLs, /products|solutions|blogs/<slug> fallback,
+ * sitemap, retired /website-manager URLs). The WMS portal runs separately on port 8001 with
+ * tools/dev-router-wms.php.
  *
- *   cd public_html && php -S 127.0.0.1:8000 ../tools/dev-router.php
+ *   php -S 127.0.0.1:8000 -t public_html tools/dev-router.php
  *
  * Development only; production uses the .htaccess rules.
  */
@@ -13,6 +15,11 @@ if (preg_match('#^/(includes|oldcode|php)(/|$)#', $path)) {
     http_response_code(403);
     return true;
 }
+if (preg_match('#^/website-manager(/|$)#', $path)) {
+    http_response_code(410); // the CMS moved to its own site (wms.finedots.in, port 8001 locally)
+    echo 'Gone';
+    return true;
+}
 if ($path === '/sitemap.xml') {
     $_SERVER['SCRIPT_NAME'] = '/sitemap.php';
     require $root . '/sitemap.php';
@@ -20,9 +27,6 @@ if ($path === '/sitemap.xml') {
 }
 if ($path !== '/' && is_file($root . $path)) {
     return false; // static file or a .php file requested directly
-}
-if (str_starts_with($path, '/website-manager')) {
-    return false;
 }
 $php = rtrim($path, '/') === '' ? '/index.php' : rtrim($path, '/') . '.php';
 if (is_file($root . $php)) {

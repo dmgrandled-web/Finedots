@@ -47,8 +47,8 @@ function cms_header(array $page): void
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> · <?= e(CMS_NAME) ?></title>
-<link rel="icon" href="<?= e(site_url('assets/images/Logos/FineDots-Logo.ico')) ?>">
-<link rel="preload" href="<?= e(site_url('assets/fonts/PlusJakartaSans-Latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="<?= e(asset('images/favicon.ico')) ?>">
+<link rel="preload" href="<?= e(CMS_BASE . '/assets/fonts/PlusJakartaSans-Latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/cms.min.css')) ?>">
 <script src="<?= e(asset('js/cms.js')) ?>" defer></script>
 <?php foreach ((array) ($page['scripts'] ?? []) as $script): ?><script src="<?= e(asset($script)) ?>" defer></script>
@@ -61,7 +61,7 @@ function cms_header(array $page): void
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sb-brand">
       <a href="<?= e(url('dashboard')) ?>" class="sb-logo" aria-label="FineDots CMS dashboard">
-        <img src="<?= e(site_url('assets/images/Logos/FineDots-white-logo.png')) ?>" alt="" width="36" height="28">
+        <img src="<?= e(asset('images/finedots-white-logo.png')) ?>" alt="" width="36" height="28">
         <span class="sb-word">FineDots <small>CMS</small></span>
       </a>
       <button type="button" class="sb-collapse" data-sidebar-collapse aria-label="Collapse sidebar" title="Collapse sidebar"><?= icon('collapse') ?></button>
@@ -225,7 +225,7 @@ function auth_shell_open(string $title): void
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title><?= e($title) ?> · <?= e(CMS_NAME) ?></title>
-<link rel="icon" href="<?= e(site_url('assets/images/Logos/FineDots-Logo.ico')) ?>">
+<link rel="icon" href="<?= e(asset('images/favicon.ico')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/cms.min.css')) ?>">
 <script src="<?= e(asset('js/cms.js')) ?>" defer></script>
 </head>

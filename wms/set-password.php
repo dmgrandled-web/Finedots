@@ -44,7 +44,7 @@ if ($t && is_post()) {
 auth_shell_open($t && $t['purpose'] === 'invite' ? 'Set up your account' : 'Choose a new password');
 ?>
   <form class="auth-card" method="post" action="<?= e(url('set-password')) ?>" autocomplete="off">
-    <img src="<?= e(site_url('assets/images/Logos/FineDots Logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
+    <img src="<?= e(asset('images/finedots-logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
     <?php if (!$t): ?>
       <div><h1>This link is not valid</h1></div>
       <p>It may have expired or already been used. Ask a Super Admin for a new link, or request a password reset.</p>

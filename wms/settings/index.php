@@ -42,7 +42,7 @@ $dis = $canEdit ? '' : ' disabled';
       <?= csrf_field() ?><input type="hidden" name="section" value="website">
       <header class="card-h"><h2>Website settings</h2></header>
       <fieldset class="card-b form-grid plain"<?= $dis ?>>
-        <?= field('Official website URL', 'site_url', $s('site_url', CMS_LIVE_SITE), ['type' => 'url', 'required' => true, 'help' => 'Used in invitation and password reset links.']) ?>
+        <?= field('Official website URL', 'site_url', $s('site_url', CMS_LIVE_SITE), ['type' => 'url', 'required' => true, 'help' => 'Reference only. Invitation and password reset links use the portal address (WMS_BASE_URL in the private configuration).']) ?>
         <?= field('Management portal name', 'portal_name', $s('portal_name', CMS_NAME), ['required' => true, 'max' => 80]) ?>
         <?= field('Company name', 'company_name', $s('company_name', CMS_COMPANY), ['wide' => true, 'max' => 160]) ?>
         <?= media_field('Company logo', 'company_logo', $s('company_logo', 'assets/images/Logos/FineDots Logo.png'), 'Used by website templates from Phase 4.', 'image/*', 'General') ?>

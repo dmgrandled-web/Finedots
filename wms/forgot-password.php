@@ -32,7 +32,7 @@ auth_shell_open('Reset password');
 ?>
   <form class="auth-card" method="post" action="<?= e(url('forgot-password')) ?>">
     <?= csrf_field() ?>
-    <img src="<?= e(site_url('assets/images/Logos/FineDots Logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
+    <img src="<?= e(asset('images/finedots-logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
     <div><h1>Reset your password</h1></div>
     <p>Enter the email address on your CMS account. If it matches an active account, a reset link that expires in 60 minutes is sent to it.</p>
     <?php if ($error): ?><div class="alert alert-error" role="alert"><?= icon('alert') ?><span><?= e($error) ?></span></div><?php endif; ?>

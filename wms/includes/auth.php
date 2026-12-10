@@ -238,13 +238,11 @@ function cms_find_token(string $token): ?array
 
 function cms_absolute_url(string $path): string
 {
-    // Links in emails use the configured site URL, never the request's Host header.
-    $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
-    if (PHP_SAPI === 'cli-server' || preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $host)) {
-        return 'http://' . $host . $path;
-    }
-    $site = rtrim(cms_setting('site_url', CMS_LIVE_SITE), '/');
-    return (preg_match('#^https://[a-z0-9.\-]+$#i', $site) ? $site : CMS_LIVE_SITE) . $path;
+    // Links in emails (invitations, password resets) point to the portal at WMS_BASE_URL, which
+    // comes from the configuration, never from the request's Host header. $path comes from url(),
+    // so it already includes the portal's base path.
+    $p = parse_url(WMS_BASE_URL);
+    return $p['scheme'] . '://' . $p['host'] . (isset($p['port']) ? ':' . $p['port'] : '') . $path;
 }
 
 /** Sends mail only when the private config enables it. Returns whether a mail was handed to the mailer. */

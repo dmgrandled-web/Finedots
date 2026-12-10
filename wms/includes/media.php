@@ -1,7 +1,9 @@
 <?php
 /**
- * Media uploads. Files are stored in public_html/uploads/cms/YYYY/MM/ with random,
- * safe names. That folder's .htaccess stops anything in it from running as code.
+ * Media uploads. Files are stored in the public website's uploads/cms/YYYY/MM/ folder
+ * (MEDIA_STORAGE_PATH, served at PUBLIC_MEDIA_URL) with random, safe names, so they appear
+ * on www.finedots.in at once and keep their existing URLs. That folder's .htaccess stops
+ * anything in it from running as code. It is not part of any code deployment.
  */
 
 const CMS_UPLOAD_DIR = 'uploads/cms';
@@ -20,7 +22,7 @@ const CMS_MEDIA_CATEGORIES = ['Products', 'Solutions', 'Blogs', 'Downloads', 'Br
 
 function media_root(): string
 {
-    return dirname(CMS_ROOT) . '/' . CMS_UPLOAD_DIR;
+    return MEDIA_STORAGE_PATH;
 }
 
 function media_max_bytes(): int
@@ -185,7 +187,7 @@ function media_replace(int $id, array $file): array
     }
     $current = strtolower(pathinfo($m['path'], PATHINFO_EXTENSION));
     $new = $v['ext'] === 'jpeg' ? 'jpg' : $v['ext'];
-    $target = dirname(CMS_ROOT) . '/' . $m['path'];
+    $target = PUBLIC_SITE_ROOT_PATH . '/' . $m['path'];
     $root = realpath(media_root());
     $dirReal = realpath(dirname($target));
     if (!$root || !$dirReal || !str_starts_with($dirReal . '/', $root . '/')) {
@@ -261,7 +263,7 @@ function media_delete(int $id): array
     }
     // Only files the CMS uploaded are removed from disk; existing website assets are left in place.
     if (str_starts_with($m['path'], CMS_UPLOAD_DIR . '/')) {
-        $file = realpath(dirname(CMS_ROOT) . '/' . $m['path']);
+        $file = realpath(PUBLIC_SITE_ROOT_PATH . '/' . $m['path']);
         $root = realpath(media_root());
         if ($file && $root && str_starts_with($file, $root . DIRECTORY_SEPARATOR) && is_file($file)) {
             foreach (media_variant_paths($file) as $variant) {

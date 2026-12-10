@@ -16,6 +16,7 @@ function activity_log(string $action, ?string $type, ?int $id, string $summary, 
     // where the public website's cache is cleared and the change shows on the site at once.
     if (!in_array($action, ['login', 'login_failed', 'logout', 'password', 'user', 'permissions', 'submitted', 'comment'], true)) {
         fdc_cache_flush();
+        wms_purge_public_site();
     }
 }
 

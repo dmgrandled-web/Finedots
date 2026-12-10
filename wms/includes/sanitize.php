@@ -170,7 +170,7 @@ function cms_sanitize_node(DOMNode $node): void
             }
         }
         if ($tag === 'img') {
-            $src = clean_url($child->getAttribute('src'));
+            $src = clean_url(wms_site_relative($child->getAttribute('src')));
             if ($src === '') {
                 $node->removeChild($child);
                 continue;
