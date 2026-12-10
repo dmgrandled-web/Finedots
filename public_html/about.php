@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/perf.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -17,9 +18,9 @@
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -38,7 +39,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- ================= TAILWIND CSS ================= -->
 
@@ -53,7 +54,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <style>
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -61,7 +62,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -493,7 +494,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
          onclick="openTeamModal('Prabhakaran', 'Technical Head & Director', 'assets/images/about/prabhakaran img.jpg.jpeg')">
 
         <div class="w-full h-[320px] bg-brand-light/20 overflow-hidden relative pointer-events-none">
-            <img src="assets/images/about/prabhakaran img.jpg.jpeg"
+            <img loading="lazy" decoding="async" src="assets/images/about/prabhakaran img.jpg.jpeg"
                  alt="Prabhakaran"
                  class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105">
         </div>
@@ -529,7 +530,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full reveal-up">
                     <!-- Big Image (Spans all 3 columns) -->
                     <div class="col-span-3 aspect-[16/9] md:aspect-[21/7] bg-brand-surface rounded-2xl overflow-hidden group cursor-pointer shadow-sm relative" onclick="openLightbox(0)">
-                        <img src="assets/images/about/1.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Workspace 1" onerror="this.src='https://placehold.co/1200x400/f0f0f0/c2c2c2?text=Workspace+1'">
+                        <img loading="lazy" decoding="async" src="assets/images/about/1.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Workspace 1" onerror="this.src='https://placehold.co/1200x400/f0f0f0/c2c2c2?text=Workspace+1'">
                         <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center"><i class="ph-bold ph-arrows-out text-white opacity-0 group-hover:opacity-100 text-3xl drop-shadow-md transition-opacity"></i></div>
                     </div>
                     
@@ -891,7 +892,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <p class="text-sm md:text-base lg:text-xl text-white/80 mb-6 lg:mb-8 font-medium max-w-xl leading-relaxed reveal-up drop-shadow-md">
                     Partner with India's leading visual technology experts. Let's build something extraordinary together.
                 </p>
-                <a href="contact.php" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 reveal-up relative z-20">
+                <a href="/contact" class="bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-[10px] lg:text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3 reveal-up relative z-20">
                     Initiate Project <i class="ph-bold ph-arrow-right text-lg lg:text-xl"></i>
                 </a>
             </div>
@@ -952,7 +953,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <!-- =========================================================================
          SCRIPT SECTION: GSAP Engine, Logic, Gestures
          ========================================================================= -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -1370,9 +1371,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         // Start Scripts Post DOM Load
         document.addEventListener('DOMContentLoaded', () => {
             gsap.to("#header", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.2 });
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, { opacity: 0, y: 30 }, { scrollTrigger: { trigger: elem, start: "top 95%" }, opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.95);
             initAboutAnimations(); 
             if (window.matchMedia('(min-width: 768px)').matches) {
                 initParticles();
@@ -1487,7 +1486,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

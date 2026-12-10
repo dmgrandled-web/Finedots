@@ -18,6 +18,7 @@ if (defined('FDC_LOADED')) {
     return;
 }
 define('FDC_LOADED', true);
+require_once __DIR__ . '/perf.php';
 const FDC_TYPES = [
     'product' => ['table' => 'cms_products', 'dir' => 'products', 'cat' => 'cms_product_categories'],
     'solution' => ['table' => 'cms_solutions', 'dir' => 'solutions', 'cat' => 'cms_solution_categories'],
@@ -25,7 +26,7 @@ const FDC_TYPES = [
     'download' => ['table' => 'cms_downloads', 'dir' => '', 'cat' => 'cms_download_categories'],
     'review' => ['table' => 'cms_reviews', 'dir' => '', 'cat' => null],
 ];
-const FDC_CACHE_TTL = 300; // seconds; publishing in the CMS clears the cache straight away
+const FDC_CACHE_TTL = 3600; // seconds; publishing in the CMS clears the cache straight away
 
 /* ------------------------------------------------------------- Configuration -- */
 
@@ -124,6 +125,15 @@ function fdc_db(): ?PDO
 
 function fdc_cache_dir(): string
 {
+    static $resolved = null;
+    if ($resolved !== null) {
+        return $resolved;
+    }
+    return $resolved = fdc_cache_dir_resolve();
+}
+
+function fdc_cache_dir_resolve(): string
+{
     $dir = fdc_private_dir() . DIRECTORY_SEPARATOR . 'cms-cache';
     if (!is_dir($dir)) {
         @mkdir($dir, 0700, true);
@@ -144,6 +154,10 @@ function fdc_cache_flush(): void
     foreach (glob(fdc_cache_dir() . DIRECTORY_SEPARATOR . 'fdc-*.json') ?: [] as $f) {
         @unlink($f);
     }
+    // Also empty the LiteSpeed page cache (.htaccess section 8) so published changes show at once.
+    if (!headers_sent()) {
+        header('X-LiteSpeed-Purge: *', false);
+    }
 }
 
 function fdc_cached(string $key, callable $build)
@@ -161,9 +175,14 @@ function fdc_cached(string $key, callable $build)
     }
     $v = $build();
     if ($v !== null) {
-        $tmp = $file . '.' . bin2hex(random_bytes(4));
-        if (@file_put_contents($tmp, json_encode(['v' => $v], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !== false) {
-            @rename($tmp, $file);
+        $json = json_encode(['v' => $v], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if (is_string($json) && is_file($file) && (string) @file_get_contents($file) === $json) {
+            @touch($file); // unchanged: renew the timestamp instead of rewriting the file
+        } elseif (is_string($json)) {
+            $tmp = $file . '.' . bin2hex(random_bytes(4));
+            if (@file_put_contents($tmp, $json) !== false) {
+                @rename($tmp, $file);
+            }
         }
     }
     return $mem[$key] = $v;
@@ -572,10 +591,11 @@ function fdc_nav(string $type, array $written, string $prefix = ''): array
         }
         $url = fdc_url($type, $slug, '');
         $item = fdc_enabled() ? fdc_by_import_key($type, 'site:' . FDC_TYPES[$type]['dir'] . '/' . $slug) : null;
-        $out[] = [$prefix . ($url === FDC_TYPES[$type]['dir'] . '/' . $slug ? $url . '.php' : $url), fdc_t($item, 'title', $label)];
+        // Root-relative clean URL: a "page.php" link would cost visitors a 301 redirect per click.
+        $out[] = ['/' . $url, fdc_t($item, 'title', $label)];
     }
     foreach (fdc_cms_only($type) as $i) {
-        $out[] = [$prefix . FDC_TYPES[$type]['dir'] . '/' . $i['slug'], fdc_e($i['data']['title'] ?? $i['title'])];
+        $out[] = ['/' . FDC_TYPES[$type]['dir'] . '/' . $i['slug'], fdc_e($i['data']['title'] ?? $i['title'])];
     }
     return $out;
 }

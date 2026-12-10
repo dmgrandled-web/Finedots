@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="same-origin">
     <title>Newsletter Subscribers | FineDots Administration</title>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
 </head>
 <body class="bg-brand-dark text-white">
     <?php include __DIR__ . '/includes/navbar.php'; ?>
@@ -46,7 +46,7 @@
     </main>
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
-    <script src="/assets/js/vendor.min.js" defer></script>
-    <script src="/assets/js/newsletter-admin.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
+    <script src="/assets/js/newsletter-admin.js?v=20261210" defer></script>
 </body>
 </html>

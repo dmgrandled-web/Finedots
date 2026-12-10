@@ -17,9 +17,9 @@
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
+n.queue=[];(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+s.parentNode.insertBefore(t,s)})}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1675621163514282');
 fbq('track', 'PageView');
@@ -38,7 +38,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- Google Fonts -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
     
     <!-- Tailwind CSS -->
 
@@ -53,7 +53,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Typography ---------------- */
         @font-face {
             font-family: 'Zoho Puvi';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Semibold.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Semibold.woff2') format('woff2');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
@@ -62,7 +62,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ExtraBlack Font for the Action Word */
         @font-face {
             font-family: 'Zoho Puvi Extrablack';
-            src: url('assets/zoho%20puvi%20fonts/Zoho%20Puvi%20Extrablack.ttf') format('truetype');
+            src: url('/assets/fonts/ZohoPuvi-Extrablack.woff2') format('woff2');
             font-weight: 900;
             font-style: normal;
             font-display: swap;
@@ -300,7 +300,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 reveal-up" id="solutions-grid" style="transition-delay: 0.1s;">
                     
-                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', 'solutions/educational-institution.php#outdoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
+                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', '/solutions/educational-institution#outdoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-student text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -323,7 +323,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', 'solutions/educational-institution.php#indoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#indoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
+                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', '/solutions/educational-institution#indoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#indoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-student text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -346,7 +346,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', 'solutions/educational-institution.php#indoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#indoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
+                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', '/solutions/educational-institution#indoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#indoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-books text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -369,7 +369,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', 'solutions/educational-institution.php#outdoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
+                    <?php if (fdc_visible('solution', 'educational-institution')): ?><a href="<?= fdc_href('solution', 'educational-institution', '/solutions/educational-institution#outdoor') . (fdc_written('solution', 'educational-institution') && fdc_written('solution', 'educational-institution')['slug'] !== 'educational-institution' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="education">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-books text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -392,7 +392,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', 'solutions/retail-solutions.php#indoormalls') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#indoormalls' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
+                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', '/solutions/retail-solutions#indoormalls') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#indoormalls' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-storefront text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -415,7 +415,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', 'solutions/retail-solutions.php#jewellery') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#jewellery' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
+                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', '/solutions/retail-solutions#jewellery') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#jewellery' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-diamond text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -438,7 +438,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'highways-traffic')): ?><a href="<?= fdc_href('solution', 'highways-traffic', 'solutions/highways-traffic.php') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="Highways">
+                    <?php if (fdc_visible('solution', 'highways-traffic')): ?><a href="<?= fdc_href('solution', 'highways-traffic', '/solutions/highways-traffic') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="Highways">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-corners-out text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -461,7 +461,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'advertising-solutions')): ?><a href="<?= fdc_href('solution', 'advertising-solutions', 'solutions/advertising-solutions.php#outdoor') . (fdc_written('solution', 'advertising-solutions') && fdc_written('solution', 'advertising-solutions')['slug'] !== 'advertising-solutions' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
+                    <?php if (fdc_visible('solution', 'advertising-solutions')): ?><a href="<?= fdc_href('solution', 'advertising-solutions', '/solutions/advertising-solutions#outdoor') . (fdc_written('solution', 'advertising-solutions') && fdc_written('solution', 'advertising-solutions')['slug'] !== 'advertising-solutions' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-door text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -484,7 +484,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'restaurants-pubs')): ?><a href="<?= fdc_href('solution', 'restaurants-pubs', 'solutions/restaurants-pubs.php') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
+                    <?php if (fdc_visible('solution', 'restaurants-pubs')): ?><a href="<?= fdc_href('solution', 'restaurants-pubs', '/solutions/restaurants-pubs') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-door text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -508,7 +508,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
 
 
-                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', 'solutions/retail-solutions.php#salon') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#salon' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
+                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', '/solutions/retail-solutions#salon') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#salon' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-scissors text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -531,7 +531,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'advertising-solutions')): ?><a href="<?= fdc_href('solution', 'advertising-solutions', 'solutions/advertising-solutions.php#cloud') . (fdc_written('solution', 'advertising-solutions') && fdc_written('solution', 'advertising-solutions')['slug'] !== 'advertising-solutions' ? '#cloud' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
+                    <?php if (fdc_visible('solution', 'advertising-solutions')): ?><a href="<?= fdc_href('solution', 'advertising-solutions', '/solutions/advertising-solutions#cloud') . (fdc_written('solution', 'advertising-solutions') && fdc_written('solution', 'advertising-solutions')['slug'] !== 'advertising-solutions' ? '#cloud' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-cloud-arrow-up text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -554,7 +554,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'bus-solutions')): ?><a href="<?= fdc_href('solution', 'bus-solutions', 'solutions/bus-solutions.php') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="transit">
+                    <?php if (fdc_visible('solution', 'bus-solutions')): ?><a href="<?= fdc_href('solution', 'bus-solutions', '/solutions/bus-solutions') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="transit">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-bus text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -577,7 +577,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'media-entertainment')): ?><a href="<?= fdc_href('solution', 'media-entertainment', 'solutions/media-entertainment.php') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="entertainment">
+                    <?php if (fdc_visible('solution', 'media-entertainment')): ?><a href="<?= fdc_href('solution', 'media-entertainment', '/solutions/media-entertainment') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="entertainment">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-film-strip text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -600,7 +600,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'hospitals-video-walls')): ?><a href="<?= fdc_href('solution', 'hospitals-video-walls', 'solutions/hospitals-video-walls.php#resort') . (fdc_written('solution', 'hospitals-video-walls') && fdc_written('solution', 'hospitals-video-walls')['slug'] !== 'hospitals-video-walls' ? '#resort' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
+                    <?php if (fdc_visible('solution', 'hospitals-video-walls')): ?><a href="<?= fdc_href('solution', 'hospitals-video-walls', '/solutions/hospitals-video-walls#resort') . (fdc_written('solution', 'hospitals-video-walls') && fdc_written('solution', 'hospitals-video-walls')['slug'] !== 'hospitals-video-walls' ? '#resort' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="advertising">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-film-strip text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -623,7 +623,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'hospitals-video-walls')): ?><a href="<?= fdc_href('solution', 'hospitals-video-walls', 'solutions/hospitals-video-walls.php#outdoor') . (fdc_written('solution', 'hospitals-video-walls') && fdc_written('solution', 'hospitals-video-walls')['slug'] !== 'hospitals-video-walls' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="healthcare">
+                    <?php if (fdc_visible('solution', 'hospitals-video-walls')): ?><a href="<?= fdc_href('solution', 'hospitals-video-walls', '/solutions/hospitals-video-walls#outdoor') . (fdc_written('solution', 'hospitals-video-walls') && fdc_written('solution', 'hospitals-video-walls')['slug'] !== 'hospitals-video-walls' ? '#outdoor' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="healthcare">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-film-strip text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -646,7 +646,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', 'solutions/retail-solutions.php#mobile-showroom') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#mobile-showroom' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
+                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', '/solutions/retail-solutions#mobile-showroom') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#mobile-showroom' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-device-mobile text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -669,7 +669,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </a><?php endif; ?>
 
 
-                    <?php if (fdc_visible('solution', 'worship-solutions')): ?><a href="<?= fdc_href('solution', 'worship-solutions', 'solutions/worship-solutions.php#temple') . (fdc_written('solution', 'worship-solutions') && fdc_written('solution', 'worship-solutions')['slug'] !== 'worship-solutions' ? '#temple' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="worship">
+                    <?php if (fdc_visible('solution', 'worship-solutions')): ?><a href="<?= fdc_href('solution', 'worship-solutions', '/solutions/worship-solutions#temple') . (fdc_written('solution', 'worship-solutions') && fdc_written('solution', 'worship-solutions')['slug'] !== 'worship-solutions' ? '#temple' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="worship">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-hands-praying text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -717,7 +717,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 <?php endforeach; ?>
 
 
-                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', 'solutions/retail-solutions.php#textile') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#textile' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
+                    <?php if (fdc_visible('solution', 'retail-solutions')): ?><a href="<?= fdc_href('solution', 'retail-solutions', '/solutions/retail-solutions#textile') . (fdc_written('solution', 'retail-solutions') && fdc_written('solution', 'retail-solutions')['slug'] !== 'retail-solutions' ? '#textile' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="retail">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-t-shirt text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -741,7 +741,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                     
 
-                    <?php if (fdc_visible('solution', 'worship-solutions')): ?><a href="<?= fdc_href('solution', 'worship-solutions', 'solutions/worship-solutions.php#church') . (fdc_written('solution', 'worship-solutions') && fdc_written('solution', 'worship-solutions')['slug'] !== 'worship-solutions' ? '#church' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="worship">
+                    <?php if (fdc_visible('solution', 'worship-solutions')): ?><a href="<?= fdc_href('solution', 'worship-solutions', '/solutions/worship-solutions#church') . (fdc_written('solution', 'worship-solutions') && fdc_written('solution', 'worship-solutions')['slug'] !== 'worship-solutions' ? '#church' : '') ?>" class="solution-card group portfolio-card relative h-[400px] md:h-[450px] rounded-[2rem] overflow-hidden bg-brand-dark border border-white/10 flex flex-col justify-end p-8" data-category="worship">
                         <div class="absolute inset-0 portfolio-bg-pattern opacity-20 z-0"></div>
                         <div class="absolute inset-0 flex items-center justify-center z-0 transition-transform duration-700 group-hover:scale-125 group-hover:-translate-y-6">
                             <i class="ph-duotone ph-church text-[12rem] text-white/5 group-hover:text-brand-red/10 transition-colors duration-700"></i>
@@ -807,7 +807,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     Our engineering team specializes in custom LED architecture. Let us build a bespoke visual experience tailored exactly to your environment.
                 </p>
                 
-                <a href="contact.php" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
+                <a href="/contact" class="cursor-hover bg-brand-red text-white px-8 py-4 lg:px-10 lg:py-5 rounded-full font-black tracking-widest uppercase text-sm transition-all duration-300 hover:scale-105 shadow-[0_0_30px_rgba(190,5,9,0.4)] flex items-center gap-3">
                     Start Custom Project <i class="ph-bold ph-arrow-right text-lg"></i>
                 </a>
             </div>
@@ -818,7 +818,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
     <!-- GSAP Scripts -->
-    <script src="/assets/js/vendor.min.js" defer></script>
+    <script src="/assets/js/vendor.min.js?v=20261210" defer></script>
 
 
     <script>
@@ -884,21 +884,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             });
 
             // 4. GSAP Reveal Animations
-            gsap.utils.toArray('.reveal-up').forEach(elem => {
-                gsap.fromTo(elem, 
-                    { opacity: 0, y: 30 }, 
-                    { 
-                        scrollTrigger: { 
-                            trigger: elem, 
-                            start: "top 90%" 
-                        }, 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.8, 
-                        ease: "power3.out" 
-                    }
-                );
-            });
+            fdReveal('.reveal-up', null, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.90);
 
             // ================= FILTER LOGIC =================
             const filterBtns = document.querySelectorAll('.filter-btn');
@@ -955,7 +941,7 @@ var s = document.getElementsByTagName("script")[0];
 var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
+(window.fdDefer=window.fdDefer||function(f){var d=0,r=function(){if(!d){d=1;f();}},g=function(){setTimeout(function(){'requestIdleCallback' in window?requestIdleCallback(r,{timeout:3000}):r();},0);};document.readyState==='complete'?g():addEventListener('load',g,{once:true});['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,r,{once:true,passive:true});});})(function(){s.parentNode.insertBefore(b, s);});})(window.lintrk);
 </script>
 <noscript>
 <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9920844&fmt=gif" />

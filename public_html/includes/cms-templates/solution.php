@@ -29,12 +29,12 @@ include __DIR__ . '/_top.php';
                 <?php endif; ?>
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-black/60 z-10"></div>
-            <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start gs-hero-fade">
+            <div class="absolute bottom-12 md:bottom-20 left-6 md:left-12 z-30 flex flex-col gap-4 items-start">
                 <h1 class="text-4xl md:text-5xl lg:text-[5rem] font-black font-heading tracking-tighter leading-[0.9] text-white uppercase opacity-90 drop-shadow-xl">
                     <?php if ($headFirst !== ''): ?><?= fdc_e($headFirst) ?><br><?php endif; ?>
                     <span class="text-brand-red italic underline decoration-white/20 underline-offset-8 font-action block mt-2"><?= fdc_e($headLast) ?></span>
                 </h1>
-                <div class="flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
+                <div class="gs-hero-fade flex flex-col md:flex-row gap-4 md:gap-6 items-start md:items-center mt-2">
                     <?php if ($v('subheading') !== ''): ?>
                     <div class="inline-flex items-center gap-3 px-5 py-2 bg-black/40 backdrop-blur-md border border-white/10 rounded-full">
                         <div class="w-2 h-2 bg-brand-red rounded-full animate-pulse shadow-glow"></div>

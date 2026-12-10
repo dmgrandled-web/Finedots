@@ -1,0 +1,1569 @@
+{
+ "assets/images/Logos/FineDots Logo.jpg": {
+  "m": 200,
+  "t": 200,
+  "d": 200
+ },
+ "assets/images/Logos/FineDots Logo.png": {
+  "m": 64,
+  "t": 80,
+  "d": 96
+ },
+ "assets/images/Logos/FineDots-white-logo.png": {
+  "m": 42,
+  "t": 42,
+  "d": 42
+ },
+ "assets/images/Logos/GL LOGO cropped (3) (8).png": {
+  "m": 228,
+  "t": 286,
+  "d": 286
+ },
+ "assets/images/Logos/lumin led logo.png": {
+  "m": 378,
+  "t": 474,
+  "d": 474
+ },
+ "assets/images/about/1.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/about/11.webp": {
+  "m": 348,
+  "t": 448,
+  "d": 448
+ },
+ "assets/images/about/12.webp": {
+  "m": 348,
+  "t": 448,
+  "d": 448
+ },
+ "assets/images/about/13.webp": {
+  "m": 348,
+  "t": 448,
+  "d": 448
+ },
+ "assets/images/about/14.webp": {
+  "m": 348,
+  "t": 448,
+  "d": 448
+ },
+ "assets/images/about/2.webp": {
+  "m": 162,
+  "t": 247,
+  "d": 395
+ },
+ "assets/images/about/3.webp": {
+  "m": 162,
+  "t": 247,
+  "d": 395
+ },
+ "assets/images/about/4.webp": {
+  "m": 162,
+  "t": 247,
+  "d": 395
+ },
+ "assets/images/about/5.webp": {
+  "m": 348,
+  "t": 448,
+  "d": 448
+ },
+ "assets/images/about/6.webp": {
+  "m": 348,
+  "d": 448
+ },
+ "assets/images/about/prabhakaran img.jpg.jpeg": {
+  "m": 303,
+  "t": 303,
+  "d": 303
+ },
+ "assets/images/brand-deals/1.webp": {
+  "m": 135,
+  "t": 215,
+  "d": 269
+ },
+ "assets/images/brand-deals/2.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/brand-deals/4.webp": {
+  "m": 218,
+  "t": 348,
+  "d": 435
+ },
+ "assets/images/brand-deals/5.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/1.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/10.webp": {
+  "m": 68,
+  "t": 109,
+  "d": 136
+ },
+ "assets/images/client-deals/11.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/12.webp": {
+  "m": 52,
+  "t": 83,
+  "d": 104
+ },
+ "assets/images/client-deals/13.webp": {
+  "m": 59,
+  "t": 95,
+  "d": 119
+ },
+ "assets/images/client-deals/14.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/15.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/16.webp": {
+  "m": 84,
+  "t": 135,
+  "d": 168
+ },
+ "assets/images/client-deals/17.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/2.webp": {
+  "m": 53,
+  "t": 85,
+  "d": 107
+ },
+ "assets/images/client-deals/3.webp": {
+  "m": 48,
+  "t": 77,
+  "d": 96
+ },
+ "assets/images/client-deals/4.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/5.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/6.webp": {
+  "m": 47,
+  "t": 75,
+  "d": 93
+ },
+ "assets/images/client-deals/7.webp": {
+  "m": 40,
+  "t": 64,
+  "d": 80
+ },
+ "assets/images/client-deals/8.webp": {
+  "m": 100,
+  "t": 160,
+  "d": 200
+ },
+ "assets/images/client-deals/9.webp": {
+  "m": 79,
+  "t": 127,
+  "d": 158
+ },
+ "assets/images/products-images/3d-walls/15.webp": {
+  "m": 510,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/products-images/3d-walls/20.webp": {
+  "m": 411,
+  "t": 737,
+  "d": 623
+ },
+ "assets/images/products-images/3d-walls/21.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/products-images/3d-walls/26.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 611
+ },
+ "assets/images/products-images/3d-walls/28.webp": {
+  "m": 549,
+  "t": 944,
+  "d": 1286
+ },
+ "assets/images/products-images/3d-walls/29.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/3d-walls/30.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/3d-walls/Grandled_275633.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/3d-walls/Grandled_277324.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/3d-walls/g4.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 900
+ },
+ "assets/images/products-images/3d-walls/hero1.webp": {
+  "m": 1131,
+  "t": 1402,
+  "d": 1350
+ },
+ "assets/images/products-images/creative-displays/11.webp": {
+  "m": 1073,
+  "t": 1853,
+  "d": 1534
+ },
+ "assets/images/products-images/creative-displays/13.webp": {
+  "m": 380,
+  "t": 241,
+  "d": 413
+ },
+ "assets/images/products-images/creative-displays/14.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/products-images/creative-displays/15.webp": {
+  "m": 380,
+  "t": 334,
+  "d": 413
+ },
+ "assets/images/products-images/creative-displays/16.webp": {
+  "m": 1093,
+  "t": 1963,
+  "d": 1563
+ },
+ "assets/images/products-images/creative-displays/17.webp": {
+  "m": 1091,
+  "t": 1958,
+  "d": 1559
+ },
+ "assets/images/products-images/creative-displays/18.webp": {
+  "m": 1107,
+  "t": 1983,
+  "d": 1582
+ },
+ "assets/images/products-images/creative-displays/19.webp": {
+  "m": 1145,
+  "t": 1913,
+  "d": 1636
+ },
+ "assets/images/products-images/creative-displays/23.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/products-images/creative-displays/25.webp": {
+  "m": 884,
+  "t": 1588,
+  "d": 1284
+ },
+ "assets/images/products-images/creative-displays/26.webp": {
+  "m": 663,
+  "t": 1191,
+  "d": 1156
+ },
+ "assets/images/products-images/creative-displays/6.webp": {
+  "m": 380,
+  "t": 251,
+  "d": 413
+ },
+ "assets/images/products-images/creative-displays/8.webp": {
+  "m": 701,
+  "t": 701,
+  "d": 849
+ },
+ "assets/images/products-images/creative-displays/9.webp": {
+  "m": 380,
+  "t": 241,
+  "d": 413
+ },
+ "assets/images/products-images/creative-displays/hero1.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/products-images/indoor/15.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/indoor/16.webp": {
+  "m": 266,
+  "t": 399,
+  "d": 399
+ },
+ "assets/images/products-images/indoor/17.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 276
+ },
+ "assets/images/products-images/indoor/19.webp": {
+  "m": 510,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/products-images/indoor/2.iweph.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/indoor/20.webp": {
+  "m": 380,
+  "t": 590,
+  "d": 623
+ },
+ "assets/images/products-images/indoor/21.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/products-images/indoor/24.webp": {
+  "m": 340,
+  "t": 693,
+  "d": 1054
+ },
+ "assets/images/products-images/indoor/25.webp": {
+  "m": 340,
+  "t": 693,
+  "d": 1054
+ },
+ "assets/images/products-images/indoor/26.webp": {
+  "m": 553,
+  "t": 993,
+  "d": 1156
+ },
+ "assets/images/products-images/indoor/28.webp": {
+  "m": 656,
+  "t": 1177,
+  "d": 1284
+ },
+ "assets/images/products-images/indoor/29.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/products-images/indoor/6.webp": {
+  "m": 412,
+  "t": 772,
+  "d": 1024
+ },
+ "assets/images/products-images/indoor/Grand_LED_indoor_12159.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1000
+ },
+ "assets/images/products-images/indoor/Grandled_046135.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/indoor/Grandled_070144.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/indoor/Grandled_109 (2)219.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/products-images/indoor/Indoor features and cap.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 611
+ },
+ "assets/images/products-images/indoor/hero.webp": {
+  "t": 525,
+  "d": 402
+ },
+ "assets/images/products-images/indoor/hero1.webp": {
+  "m": 905,
+  "t": 1254,
+  "d": 1254
+ },
+ "assets/images/products-images/industrial-displays/15.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/industrial-displays/16.webp": {
+  "m": 510,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/products-images/industrial-displays/24.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/industrial-displays/26.webp": {
+  "m": 549,
+  "t": 787,
+  "d": 877
+ },
+ "assets/images/products-images/industrial-displays/27.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/products-images/industrial-displays/29.webp": {
+  "m": 663,
+  "t": 1191,
+  "d": 1156
+ },
+ "assets/images/products-images/industrial-displays/31.webp": {
+  "m": 737,
+  "t": 1324,
+  "d": 1284
+ },
+ "assets/images/products-images/industrial-displays/ChatGPT Image Jun 20, 2026, 02_37_54 PM.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/products-images/industrial-displays/Grand_LED_40123.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1000
+ },
+ "assets/images/products-images/industrial-displays/Grandled_144192.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/industrial-displays/Grandled_229277.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/15.webp": {
+  "m": 617,
+  "t": 1062,
+  "d": 1286
+ },
+ "assets/images/products-images/vehicles/16.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/products-images/vehicles/17.webp": {
+  "m": 577,
+  "t": 1035,
+  "d": 824
+ },
+ "assets/images/products-images/vehicles/18.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 611
+ },
+ "assets/images/products-images/vehicles/26.webp": {
+  "m": 267,
+  "t": 400,
+  "d": 400
+ },
+ "assets/images/products-images/vehicles/27.webp": {
+  "m": 234,
+  "t": 378,
+  "d": 367
+ },
+ "assets/images/products-images/vehicles/30.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 849
+ },
+ "assets/images/products-images/vehicles/31.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/vehicles/32.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/vehicles/33.webp": {
+  "m": 738,
+  "t": 1325,
+  "d": 1284
+ },
+ "assets/images/products-images/vehicles/34.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/products-images/vehicles/35.webp": {
+  "m": 663,
+  "t": 1191,
+  "d": 1156
+ },
+ "assets/images/products-images/vehicles/Grand_LED_42125.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/Grandled_043193.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/products-images/vehicles/Grandled_122227.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/Grandled_242153.webp": {
+  "m": 458,
+  "t": 929,
+  "d": 1250
+ },
+ "assets/images/products-images/vehicles/hero1.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/products-images/vehicles/outdoor/14.webp": {
+  "m": 380,
+  "t": 590,
+  "d": 623
+ },
+ "assets/images/products-images/vehicles/outdoor/21.webp": {
+  "m": 553,
+  "t": 993,
+  "d": 1156
+ },
+ "assets/images/products-images/vehicles/outdoor/22.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/products-images/vehicles/outdoor/23.webp": {
+  "m": 738,
+  "t": 1325,
+  "d": 1284
+ },
+ "assets/images/products-images/vehicles/outdoor/24.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/products-images/vehicles/outdoor/27.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/products-images/vehicles/outdoor/29.webp": {
+  "m": 234,
+  "t": 378,
+  "d": 367
+ },
+ "assets/images/products-images/vehicles/outdoor/30.webp": {
+  "m": 266,
+  "t": 399,
+  "d": 399
+ },
+ "assets/images/products-images/vehicles/outdoor/31.webp": {
+  "m": 617,
+  "t": 885,
+  "d": 987
+ },
+ "assets/images/products-images/vehicles/outdoor/32.webp": {
+  "m": 906,
+  "t": 1558,
+  "d": 1286
+ },
+ "assets/images/products-images/vehicles/outdoor/33.webp": {
+  "m": 905,
+  "t": 1254,
+  "d": 1254
+ },
+ "assets/images/products-images/vehicles/outdoor/34.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/vehicles/outdoor/35.webp": {
+  "m": 350,
+  "t": 492,
+  "d": 413
+ },
+ "assets/images/products-images/vehicles/outdoor/36.webp": {
+  "m": 477,
+  "t": 561,
+  "d": 849
+ },
+ "assets/images/products-images/vehicles/outdoor/Grand_LED_9130.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1000
+ },
+ "assets/images/products-images/vehicles/outdoor/Grandled_059138.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/outdoor/Grandled_142236.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/outdoor/Grandled_190259.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/products-images/vehicles/outdoor/oweph.webp": {
+  "m": 573,
+  "t": 1028,
+  "d": 819
+ },
+ "assets/images/products-images/vehicles/solutions-images/church/Grandled_158246.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/10.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1000
+ },
+ "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/11.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/products-images/vehicles/solutions-images/outdoor-hospital/12.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grand_LED_1 wp100101.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grand_LED_indoor_2161.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grandled_053101.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grandled_110158.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grandled_145193.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grandled_265313.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grandled_313670.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/Grandled_315362.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/products-images/vehicles/solutions-images/textile/led-video-wall-for-jewellery-showroom-1000x1000 (1).webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/bus-route/11.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/bus-route/12.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/bus-route/13.webp": {
+  "m": 384,
+  "t": 376,
+  "d": 446
+ },
+ "assets/images/solutions-images/bus-route/15.webp": {
+  "m": 340,
+  "t": 693,
+  "d": 1156
+ },
+ "assets/images/solutions-images/bus-route/16.webp": {
+  "m": 864,
+  "t": 1239,
+  "d": 1350
+ },
+ "assets/images/solutions-images/bus-route/17.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/bus-route/18.webp": {
+  "m": 823,
+  "t": 1475,
+  "d": 1175
+ },
+ "assets/images/solutions-images/bus-route/19.webp": {
+  "m": 996,
+  "t": 1788,
+  "d": 1424
+ },
+ "assets/images/solutions-images/bus-route/Grandled_115 (2)220.webp": {
+  "m": 302,
+  "t": 643,
+  "d": 1090
+ },
+ "assets/images/solutions-images/bus-route/Grandled_116 (2)222.webp": {
+  "m": 278,
+  "t": 593,
+  "d": 1004
+ },
+ "assets/images/solutions-images/church/11.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/church/12.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/church/13.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/church/15.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/church/16.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/church/19.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/church/20.webp": {
+  "m": 480,
+  "t": 470,
+  "d": 558
+ },
+ "assets/images/solutions-images/church/21.webp": {
+  "m": 576,
+  "t": 1033,
+  "d": 823
+ },
+ "assets/images/solutions-images/church/22.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/church/23.webp": {
+  "m": 658,
+  "t": 1180,
+  "d": 940
+ },
+ "assets/images/solutions-images/church/24.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/church/25.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/church/26.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/church/27.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/church/29.webp": {
+  "m": 712,
+  "t": 712,
+  "d": 849
+ },
+ "assets/images/solutions-images/church/30.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/church/31.webp": {
+  "m": 495,
+  "t": 886,
+  "d": 706
+ },
+ "assets/images/solutions-images/church/32.webp": {
+  "m": 226,
+  "t": 470,
+  "d": 618
+ },
+ "assets/images/solutions-images/church/33.webp": {
+  "m": 1357,
+  "t": 1535,
+  "d": 1535
+ },
+ "assets/images/solutions-images/church/Grandled_109 (2)219.webp": {
+  "m": 193,
+  "t": 401,
+  "d": 637
+ },
+ "assets/images/solutions-images/church/Grandled_132231.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/solutions-images/cloud-advertising/10.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/cloud-advertising/14.webp": {
+  "m": 952,
+  "t": 952,
+  "d": 1119
+ },
+ "assets/images/solutions-images/cloud-advertising/17.webp": {
+  "m": 664,
+  "t": 1192,
+  "d": 1156
+ },
+ "assets/images/solutions-images/cloud-advertising/18.webp": {
+  "m": 716,
+  "t": 1286,
+  "d": 1156
+ },
+ "assets/images/solutions-images/cloud-advertising/20.webp": {
+  "m": 711,
+  "t": 711,
+  "d": 849
+ },
+ "assets/images/solutions-images/cloud-advertising/22.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/cloud-advertising/24.webp": {
+  "m": 380,
+  "t": 334,
+  "d": 413
+ },
+ "assets/images/solutions-images/cloud-advertising/25.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/cloud-advertising/26.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/cloud-advertising/27.webp": {
+  "m": 625,
+  "t": 1121,
+  "d": 893
+ },
+ "assets/images/solutions-images/cloud-advertising/28.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/solutions-images/cloud-advertising/Grandled_067202.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/cloud-advertising/Grandled_142236.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/solutions-images/cloud-advertising/Grandled_210275.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/solutions-images/cloud-advertising/Grandled_327684.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/highways/10.webp": {
+  "m": 1357,
+  "t": 1535,
+  "d": 1535
+ },
+ "assets/images/solutions-images/highways/1ht.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/highways/2ht.webp": {
+  "m": 380,
+  "t": 507,
+  "d": 849
+ },
+ "assets/images/solutions-images/highways/3ht.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/highways/4ht.webp": {
+  "m": 380,
+  "t": 590,
+  "d": 623
+ },
+ "assets/images/solutions-images/highways/5ht.webp": {
+  "m": 380,
+  "t": 590,
+  "d": 623
+ },
+ "assets/images/solutions-images/highways/6ht.webp": {
+  "m": 380,
+  "t": 590,
+  "d": 623
+ },
+ "assets/images/solutions-images/highways/8ht.webp": {
+  "m": 380,
+  "t": 334,
+  "d": 413
+ },
+ "assets/images/solutions-images/highways/Grandled_331688.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/solutions-images/highways/og1.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/highways/og4.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/indoor-colleges/11.webp": {
+  "m": 380,
+  "t": 590,
+  "d": 623
+ },
+ "assets/images/solutions-images/indoor-colleges/12.webp": {
+  "m": 630,
+  "t": 1130,
+  "d": 900
+ },
+ "assets/images/solutions-images/indoor-colleges/13.webp": {
+  "m": 380,
+  "t": 241,
+  "d": 413
+ },
+ "assets/images/solutions-images/indoor-colleges/14.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/indoor-colleges/15.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/indoor-colleges/Grand_LED_14106.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/indoor-colleges/Grandled_060139.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/solutions-images/indoor-colleges/Grandled_109 (2)219.webp": {
+  "m": 193,
+  "t": 401,
+  "d": 637
+ },
+ "assets/images/solutions-images/indoor-colleges/Grandled_132231.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/solutions-images/indoor-colleges/hero1.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/solutions-images/indoor-malls/11.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/indoor-malls/12.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/solutions-images/indoor-malls/13.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/indoor-malls/14.webp": {
+  "m": 386,
+  "t": 378,
+  "d": 448
+ },
+ "assets/images/solutions-images/indoor-malls/15.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/indoor-malls/16.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/indoor-malls/17.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/indoor-malls/18.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/jewellery-showroom/11.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/jewellery-showroom/13.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/jewellery-showroom/14.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/jewellery-showroom/16.webp": {
+  "m": 439,
+  "t": 787,
+  "d": 627
+ },
+ "assets/images/solutions-images/jewellery-showroom/17.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/jewellery-showroom/18.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/jewellery-showroom/19.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/led-salon-walls/11.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/led-salon-walls/16.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/led-salon-walls/17.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/led-salon-walls/22.webp": {
+  "m": 711,
+  "t": 711,
+  "d": 849
+ },
+ "assets/images/solutions-images/led-salon-walls/23.webp": {
+  "m": 439,
+  "t": 787,
+  "d": 627
+ },
+ "assets/images/solutions-images/led-salon-walls/24.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/mobile-showroom/10.webp": {
+  "m": 380,
+  "t": 334,
+  "d": 413
+ },
+ "assets/images/solutions-images/mobile-showroom/11.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/mobile-showroom/12.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/mobile-showroom/13.webp": {
+  "m": 533,
+  "t": 533,
+  "d": 849
+ },
+ "assets/images/solutions-images/mobile-showroom/14.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/mobile-showroom/15.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/mobile-showroom/16.webp": {
+  "m": 439,
+  "t": 787,
+  "d": 627
+ },
+ "assets/images/solutions-images/outdoor-colleges/11.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/outdoor-colleges/12.webp": {
+  "m": 439,
+  "t": 787,
+  "d": 627
+ },
+ "assets/images/solutions-images/outdoor-colleges/14.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/outdoor-colleges/16.webp": {
+  "m": 439,
+  "t": 787,
+  "d": 627
+ },
+ "assets/images/solutions-images/outdoor-colleges/17.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/outdoor-hospital/11.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/outdoor-hospital/12.webp": {
+  "m": 411,
+  "t": 737,
+  "d": 623
+ },
+ "assets/images/solutions-images/outdoor-hospital/14.webp": {
+  "m": 380,
+  "t": 374,
+  "d": 623
+ },
+ "assets/images/solutions-images/outdoor-hospital/15.webp": {
+  "m": 380,
+  "t": 241,
+  "d": 413
+ },
+ "assets/images/solutions-images/outdoor-hospital/16.webp": {
+  "m": 500,
+  "t": 507,
+  "d": 849
+ },
+ "assets/images/solutions-images/outdoor-hospital/17.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/outdoor-hospital/18.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/outdoor-hospital/19.webp": {
+  "m": 380,
+  "t": 241,
+  "d": 413
+ },
+ "assets/images/solutions-images/outdoor-hospital/20.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/outdoor-hospital/21.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/outdoor-hospital/22.webp": {
+  "m": 380,
+  "t": 241,
+  "d": 413
+ },
+ "assets/images/solutions-images/outdoor-hospital/28.webp": {
+  "m": 738,
+  "t": 1325,
+  "d": 1284
+ },
+ "assets/images/solutions-images/outdoor-hospital/29.webp": {
+  "m": 663,
+  "t": 1191,
+  "d": 1156
+ },
+ "assets/images/solutions-images/outdoor-hospital/30.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/outdoor-hospital/31.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/outdoor-hospital/ChatGPT Image Jun 20, 2026, 02_37_28 PM.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/solutions-images/schools/indoor/10.webp": {
+  "m": 500,
+  "t": 507,
+  "d": 849
+ },
+ "assets/images/solutions-images/schools/indoor/12.webp": {
+  "m": 494,
+  "t": 936,
+  "d": 936
+ },
+ "assets/images/solutions-images/schools/indoor/13.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/schools/indoor/14.webp": {
+  "m": 381,
+  "t": 684,
+  "d": 623
+ },
+ "assets/images/solutions-images/schools/indoor/16.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/schools/indoor/17.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/schools/indoor/21.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/schools/indoor/22.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/schools/indoor/23.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/schools/indoor/24.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_11158.webp": {
+  "m": 182,
+  "t": 247,
+  "d": 389
+ },
+ "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_12159.webp": {
+  "m": 182,
+  "t": 247,
+  "d": 389
+ },
+ "assets/images/solutions-images/schools/indoor/Grand_LED_indoor_13160.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1000
+ },
+ "assets/images/solutions-images/schools/indoor/Grandled_100 (2)211.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "assets/images/solutions-images/schools/indoor/Grandled_219267.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/schools/indoor/Grandled_259307.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/temple/Grandled_201249.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/temple/og1.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/textile/10.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/textile/11.webp": {
+  "m": 380,
+  "t": 251,
+  "d": 413
+ },
+ "assets/images/solutions-images/textile/12.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/textile/13.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/textile/14.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/textile/16.webp": {
+  "m": 741,
+  "t": 1328,
+  "d": 1058
+ },
+ "assets/images/solutions-images/textile/17.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/theatre/11.webp": {
+  "m": 384,
+  "t": 376,
+  "d": 446
+ },
+ "assets/images/solutions-images/theatre/12.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/theatre/13.webp": {
+  "m": 593,
+  "t": 1063,
+  "d": 847
+ },
+ "assets/images/solutions-images/theatre/15.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/theatre/16.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/theatre/17.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/theatre/19.webp": {
+  "m": 380,
+  "t": 359,
+  "d": 426
+ },
+ "assets/images/solutions-images/theatre/21.webp": {
+  "m": 755,
+  "t": 1353,
+  "d": 1078
+ },
+ "assets/images/solutions-images/theatre/22.webp": {
+  "m": 380,
+  "t": 251,
+  "d": 413
+ },
+ "assets/images/solutions-images/theatre/23.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/theatre/25.webp": {
+  "m": 411,
+  "t": 737,
+  "d": 623
+ },
+ "assets/images/solutions-images/theatre/26.webp": {
+  "m": 585,
+  "t": 1048,
+  "d": 835
+ },
+ "assets/images/solutions-images/theatre/28.webp": {
+  "m": 380,
+  "t": 282,
+  "d": 413
+ },
+ "assets/images/solutions-images/theatre/29.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/theatre/30.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/theatre/31.webp": {
+  "m": 493,
+  "t": 884,
+  "d": 705
+ },
+ "assets/images/solutions-images/theatre/32.webp": {
+  "m": 494,
+  "t": 885,
+  "d": 705
+ },
+ "assets/images/solutions-images/theatre/33.webp": {
+  "m": 380,
+  "t": 334,
+  "d": 413
+ },
+ "assets/images/solutions-images/theatre/34.webp": {
+  "m": 617,
+  "t": 1106,
+  "d": 881
+ },
+ "assets/images/solutions-images/theatre/35.webp": {
+  "m": 711,
+  "t": 711,
+  "d": 849
+ },
+ "assets/images/solutions-images/theatre/36.webp": {
+  "m": 600,
+  "t": 600,
+  "d": 849
+ },
+ "assets/images/solutions-images/theatre/ChatGPT Image Jun 20, 2026, 02_37_20 PM.webp": {
+  "m": 1358,
+  "t": 1536,
+  "d": 1536
+ },
+ "assets/images/solutions-images/theatre/Grand_LED_indoor_12159.webp": {
+  "m": 182,
+  "t": 378,
+  "d": 600
+ },
+ "assets/images/solutions-images/theatre/Grand_LED_indoor_4163.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1000
+ },
+ "assets/images/solutions-images/theatre/Grandled_082205.webp": {
+  "m": 380,
+  "t": 772,
+  "d": 1216
+ },
+ "blogs/images/banner/blog-1-banner.webp": {
+  "m": 494,
+  "t": 820,
+  "d": 1350
+ },
+ "blogs/images/banner/blog-2-banner.webp": {
+  "m": 494,
+  "t": 820,
+  "d": 1024
+ },
+ "blogs/images/banner/blog3.webp": {
+  "t": 484,
+  "d": 371
+ },
+ "blogs/images/inside-image/blog-1-inside.webp": {
+  "m": 362,
+  "t": 770,
+  "d": 726
+ },
+ "blogs/images/inside-image/blog-2-inside.webp": {
+  "m": 362,
+  "t": 770,
+  "d": 726
+ }
+}

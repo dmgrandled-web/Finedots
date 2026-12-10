@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/perf.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -7,8 +8,8 @@
     <title>Privacy Policy | FineDots Visual Technology Pvt Ltd</title>
     <link rel="canonical" href="https://finedots.in/privacy-policy">
     <link rel="icon" type="image/x-icon" href="/assets/images/Logos/FineDots-Logo.ico">
-    <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2?v=20261207" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=privacy-policy-20261207">
+    <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
 </head>
 <body class="privacy-policy-page selection:bg-brand-red selection:text-white">
     <?php include __DIR__ . '/includes/navbar.php'; ?>
@@ -28,13 +29,13 @@
         <div class="privacy-content">
             <article class="privacy-document">
                 <h2>Privacy Policy of Finedots Visual Technology Private Limited (finedots.in)</h2>
-                <p>Finedots Visual Technology Private Limited operates the <a href="http://www.finedots.in">www.finedots.in</a> website, which provides the SERVICE.</p>
+                <p>Finedots Visual Technology Private Limited operates the <a href="https://www.finedots.in">www.finedots.in</a> website, which provides the SERVICE.</p>
 
-                <p>This page is used to inform website visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service, the <a href="http://www.finedots.in">www.finedots.in</a> website.</p>
+                <p>This page is used to inform website visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service, the <a href="https://www.finedots.in">www.finedots.in</a> website.</p>
 
                 <p>If you choose to use our Service, then you agree to the collection and use of information in relation with this policy. The Personal Information that we collect are used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.</p>
 
-                <p>The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at <a href="http://www.finedots.in">www.finedots.in</a>, unless otherwise defined in this Privacy Policy.</p>
+                <p>The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at <a href="https://www.finedots.in">www.finedots.in</a>, unless otherwise defined in this Privacy Policy.</p>
 
                 <h2>Information Collection and Use</h2>
                 <p>For a better experience while using our Service, we may require you to provide us with certain personally identifiable information, including but not limited to your name, phone number, and postal address. The information that we collect will be used to contact or identify you.</p>
@@ -78,6 +79,6 @@
     </main>
 
     <?php include __DIR__ . '/includes/footer.php'; ?>
-    <script src="/assets/js/site-navigation.js?v=privacy-policy-20261207" defer></script>
+    <script src="/assets/js/site-navigation.js?v=20261210" defer></script>
 </body>
 </html>

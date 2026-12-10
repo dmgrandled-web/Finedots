@@ -7,8 +7,10 @@
 
 const ZOHO_BLOG_FEED_URL = 'https://finedots.zohosites.in/blogs/feed';
 const ZOHO_BLOG_BASE_URL = 'https://finedots.zohosites.in';
-const ZOHO_BLOG_CACHE_TTL = 60; // seconds
-const ZOHO_BLOG_AUTHOR_CACHE_TTL = 300; // seconds
+const ZOHO_BLOG_CACHE_TTL = 900; // seconds; a fresh copy is fetched at most every 15 minutes
+const ZOHO_BLOG_AUTHOR_CACHE_TTL = 86400; // seconds; author name/photo rarely change
+const ZOHO_BLOG_RETRY_AFTER = 300; // seconds to wait before retrying Zoho after a failed fetch
+const ZOHO_BLOG_FORCE_REFRESH_MIN = 60; // ?refresh=1 fetches again at most once a minute
 
 /**
  * Fetch a raw response from a URL using cURL, PHP streams, or Windows TLS fallback.
@@ -20,8 +22,8 @@ function fetchZohoUrl(string $url): ?string
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_TIMEOUT => 8,
-            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 5,
+            CURLOPT_CONNECTTIMEOUT => 3,
             CURLOPT_USERAGENT => 'FineDots-BlogSync/1.0',
         ]);
         $body = curl_exec($ch);
@@ -36,7 +38,7 @@ function fetchZohoUrl(string $url): ?string
         $ctx = stream_context_create([
             'http' => [
                 'method' => 'GET',
-                'timeout' => 8,
+                'timeout' => 5,
                 'header' => "User-Agent: FineDots-BlogSync/1.0\r\n",
             ],
         ]);
@@ -382,7 +384,18 @@ function getZohoBlogAuthorDetails(array $post): array
     $html = fetchZohoUrl($postUrl);
     if ($html === null) {
         error_log('FineDots blog author lookup failed for slug ' . ($post['slug'] ?? 'unknown'));
-        return ['name' => $fallbackName, 'image' => $fallbackImage];
+        $fallback = ['name' => $fallbackName, 'image' => $fallbackImage];
+        // Remember the failure briefly so each visitor does not wait on Zoho's timeout again.
+        if (!is_file($cacheFile) && @file_put_contents($cacheFile, json_encode($fallback, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) !== false) {
+            @touch($cacheFile, time() - ZOHO_BLOG_AUTHOR_CACHE_TTL + ZOHO_BLOG_RETRY_AFTER);
+        } elseif (is_file($cacheFile)) {
+            @touch($cacheFile, time() - ZOHO_BLOG_AUTHOR_CACHE_TTL + ZOHO_BLOG_RETRY_AFTER);
+            $cached = json_decode((string) @file_get_contents($cacheFile), true);
+            if (is_array($cached) && !empty($cached['name'])) {
+                return ['name' => (string) $cached['name'], 'image' => normalizeZohoAuthorImage((string) ($cached['image'] ?? ''))];
+            }
+        }
+        return $fallback;
     }
 
     $metadata = parseZohoArticleAuthor($html);
@@ -415,33 +428,63 @@ function getZohoBlogAuthorDetails(array $post): array
  */
 function getZohoBlogPosts(bool $forceRefresh = false): array
 {
+    static $memo = null;
+    if ($memo !== null && !$forceRefresh) {
+        return $memo;
+    }
     $cacheFile = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'finedots_zoho_blogs_cache_v2.json';
-
-    if (!$forceRefresh && is_file($cacheFile) && (time() - filemtime($cacheFile)) < ZOHO_BLOG_CACHE_TTL) {
+    $age = is_file($cacheFile) ? time() - (int) filemtime($cacheFile) : PHP_INT_MAX;
+    $readCache = static function () use ($cacheFile): ?array {
         $cached = json_decode((string) @file_get_contents($cacheFile), true);
-        if (is_array($cached)) {
-            return ['posts' => $cached, 'error' => false];
-        }
+        return is_array($cached) ? $cached : null;
+    };
+
+    // ?refresh=1 cannot be used to hammer Zoho: it only fetches when the copy is over a minute old.
+    $fresh = $age < ($forceRefresh ? ZOHO_BLOG_FORCE_REFRESH_MIN : ZOHO_BLOG_CACHE_TTL);
+    if ($fresh && ($cached = $readCache()) !== null) {
+        return $memo = ['posts' => $cached, 'error' => false];
     }
 
-    $xmlString = fetchZohoUrl(ZOHO_BLOG_FEED_URL);
-    if ($xmlString !== null) {
-        $posts = parseZohoFeedXml($xmlString);
-        if ($posts !== [] || stripos($xmlString, '<channel>') !== false) {
-            @file_put_contents($cacheFile, json_encode($posts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-            return ['posts' => $posts, 'error' => false];
+    // One request refreshes the feed; others arriving meanwhile serve the last good copy
+    // instead of all waiting on Zoho at once.
+    $lock = @fopen($cacheFile . '.lock', 'c');
+    $haveLock = $lock && flock($lock, LOCK_EX | LOCK_NB);
+    if (!$haveLock && $age !== PHP_INT_MAX && ($cached = $readCache()) !== null) {
+        if ($lock) {
+            fclose($lock);
         }
+        return $memo = ['posts' => $cached, 'error' => false];
     }
 
-    // Fallback to last known good cache if Zoho is temporarily unreachable
-    if (is_file($cacheFile)) {
-        $cached = json_decode((string) @file_get_contents($cacheFile), true);
-        if (is_array($cached)) {
-            return ['posts' => $cached, 'error' => false];
+    try {
+        $xmlString = fetchZohoUrl(ZOHO_BLOG_FEED_URL);
+        if ($xmlString !== null) {
+            $posts = parseZohoFeedXml($xmlString);
+            if ($posts !== [] || stripos($xmlString, '<channel>') !== false) {
+                $json = json_encode($posts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                // Unchanged feed: only bump the timestamp instead of rewriting the file.
+                if (is_string($json) && ($age === PHP_INT_MAX || (string) @file_get_contents($cacheFile) !== $json)) {
+                    @file_put_contents($cacheFile . '.tmp', $json) !== false && @rename($cacheFile . '.tmp', $cacheFile);
+                } else {
+                    @touch($cacheFile);
+                }
+                return $memo = ['posts' => $posts, 'error' => false];
+            }
+        }
+
+        // Zoho unreachable: keep serving the last good copy and retry in a few minutes,
+        // so visitors do not each wait on the timeout.
+        if (($cached = $age !== PHP_INT_MAX ? $readCache() : null) !== null) {
+            @touch($cacheFile, time() - ZOHO_BLOG_CACHE_TTL + ZOHO_BLOG_RETRY_AFTER);
+            return $memo = ['posts' => $cached, 'error' => false];
+        }
+        return $memo = ['posts' => [], 'error' => true];
+    } finally {
+        if ($lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
         }
     }
-
-    return ['posts' => [], 'error' => true];
 }
 
 /**
