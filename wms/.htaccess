@@ -1,0 +1,43 @@
+# FineDots WMS (Website Management System), served at https://wms.finedots.in/
+# This folder is the document root of wms.finedots.in. It is a separate website from
+# www.finedots.in: it shares only the database and the website's uploads/cms media folder.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+    Header always unset Access-Control-Allow-Origin
+    <If "%{HTTPS} == 'on'">
+        Header always set Strict-Transport-Security "max-age=31536000"
+    </If>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # HTTPS only
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Internal code, data and private files are never served directly
+    RewriteRule ^(includes|storage|tools|private|migrations|docs)(/|$) - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|md|log|bak|ini|json|lock|dist|example|zip|gz)$ - [F,L,NC]
+
+    # Clean URLs: /products/edit -> products/edit.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L]
+</IfModule>
+
+# Defence in depth: nothing under assets/ may run as code.
+<FilesMatch "\.(phar|phtml|php[0-9]?|pl|py|cgi|sh)$">
+    <If "%{REQUEST_URI} =~ m#^/assets/#">
+        Require all denied
+    </If>
+</FilesMatch>

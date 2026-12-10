@@ -1,9 +1,17 @@
-# FineDots CMS (website manager)
+# FineDots CMS (WMS, Website Management System)
 
-Management portal for finedots.in, served from `public_html/website-manager/`
-and reached at `https://finedots.in/website-manager`.
+Management portal for finedots.in. The source is in `wms/` at the project root (outside the
+website's `public_html/`), and it is served as its own website at `https://wms.finedots.in/`.
+It shares the central database and the website's `uploads/cms/` media folder with
+www.finedots.in. Moving it from `public_html/website-manager/` and deploying it are described in
+[WMS-DEPLOYMENT.md](WMS-DEPLOYMENT.md). Where older sections below say `website-manager/`, read `wms/`.
 
 ## Status: Phase 5 — Google Analytics, Zoho blogs and Google reviews
+
+**Native blog management.** Blogs are now written, previewed and published in the CMS, with
+authors, categories and tags, a rich editor, autosave, revisions, comment moderation and a
+repeatable Zoho Sites migration. The website switches from the Zoho feed to the CMS with a
+Super Admin setting that also serves as the rollback. See [BLOGS.md](BLOGS.md).
 
 **Phase 5 (integrations).** Nothing is shown as connected until a real request has succeeded,
 and no number is ever estimated: without a working connection the screens say why.
@@ -14,8 +22,8 @@ and no number is ever estimated: without a working connection the screens say wh
   conversion events GA4 actually recorded. Reports are cached for 15 minutes; the dashboard shows
   real 30-day visitors. The website itself currently sends only GA4's automatic events, so the
   quote/contact/newsletter conversions show "Not recorded" until the site sends such events.
-* **Zoho Sites posts** are listed read-only under Blogs, straight from the same public RSS feed
-  the Blogs page uses (cached 10 minutes; a failure shows the reason and the last good list).
+* **Zoho Sites posts** are no longer listed under Blogs: they are migrated into the CMS instead
+  (Blogs → Zoho migration, see [BLOGS.md](BLOGS.md)).
 * **Google Business Profile**: once a Super Admin authorises with the profile owner's Google
   account, the Reviews screen shows the real reviews, lets editors post, edit or remove the
   owner reply, and copies a review into website testimonials as a draft to check and publish.
@@ -136,23 +144,24 @@ Nothing from the portal is loaded by the public website.
 
 ## Run locally with a development database
 
-Needs PHP 8.1+ with `pdo_mysql` and GD, and a local MySQL/MariaDB. Never point this at production.
+Two separate PHP development servers, exactly like production: the website on port 8000 and the
+WMS on port 8001. Both read `<project>/private/finedots-cms.php` (git-ignored). Never point this
+at the production database. Windows/PowerShell commands are in
+[WMS-DEPLOYMENT.md](WMS-DEPLOYMENT.md#10-localhost-startup-commands).
 
 ```bash
 mysql -u root -e "CREATE DATABASE fd_cms_dev CHARACTER SET utf8mb4"
 mysql -u root fd_cms_dev < migrations/cms/20261209_01_cms_schema.mysql.sql
+mysql -u root fd_cms_dev < migrations/cms/20261210_01_blog_native.mysql.sql
+# private/finedots-cms.php: db_* keys for fd_cms_dev, 'enabled' => true, 'public_enabled' => true
 
-export FD_DB_HOST=127.0.0.1 FD_DB_NAME=fd_cms_dev FD_DB_USER=root FD_DB_PASS=''
-# Optional sample content + one user per role (super, marketing, editor, viewer):
-FD_CMS_ENV=development FD_SEED_PASSWORD='choose-a-local-password' php tools/cms-dev-seed.php
-
-cd public_html && php -S 127.0.0.1:8000 ../tools/dev-router.php
+php -S 127.0.0.1:8000 -t public_html tools/dev-router.php      # website
+php -S 127.0.0.1:8001 -t wms tools/dev-router-wms.php          # WMS (second terminal)
 ```
 
-Open http://127.0.0.1:8000/website-manager/login.php. Without the seed, create an admin with
+Open http://127.0.0.1:8001/login.php. Without existing users, create an admin with
 `php tools/cms-create-admin.php "Your Name" you@example.com`, then import the real content with
-`php tools/cms-import-content.php`. (The sample seed uses the same slugs as the real products, so
-on a seeded database the import skips those items and says so.)
+`php tools/cms-import-content.php`. Sample data: `FD_CMS_ENV=development FD_SEED_PASSWORD=... php tools/cms-dev-seed.php`.
 
 ## Findings from the repository inspection
 

@@ -23,7 +23,8 @@ if (strlen($seedPw) < 12) {
     fwrite(STDERR, "Set FD_SEED_PASSWORD (at least 12 characters) for the sample users.\n");
     exit(1);
 }
-require dirname(__DIR__) . '/public_html/website-manager/includes/bootstrap.php';
+// Local project: wms/ next to tools/. Server: tools/ next to the WMS document root (public_html/).
+require is_file(dirname(__DIR__) . '/wms/includes/bootstrap.php') ? dirname(__DIR__) . '/wms/includes/bootstrap.php' : dirname(__DIR__) . '/public_html/includes/bootstrap.php';
 if (!cms_schema_ready()) {
     fwrite(STDERR, "Run the migration on the development database first.\n");
     exit(1);

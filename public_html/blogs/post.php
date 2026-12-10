@@ -1,23 +1,17 @@
 <?php require_once __DIR__ . '/../includes/cms.php'; ?>
 <?php
-require_once __DIR__ . '/../includes/zoho-blogs.php';
-
-$slug = trim((string) ($_GET['slug'] ?? ''));
-$post = $slug !== '' ? findZohoBlogPost($slug) : null;
-
-if (!$post) {
-    header('Location: ../blogs.php', true, 302);
-    exit();
-}
-
-$authorDetails = getZohoBlogAuthorDetails($post);
-$post['author'] = $authorDetails['name'];
-$post['author_image'] = $authorDetails['image'];
+// The article: from the FineDots CMS (native blogs), or the Zoho Sites feed while the blog source
+// is still 'zoho' (see includes/blog-native.php). Sends 301/404/410 for moved or removed articles.
+require_once __DIR__ . '/../includes/blog-native.php';
+$post = fdb_article_for_request($GLOBALS['FDB_DISPATCHED'] ?? null);
 $blogAuthorName = $post['author'];
 $blogAuthorImage = $post['author_image'];
+$blogAuthorDesignation = $post['author_designation'] ?? '';
+$blogAuthorBio = $post['author_bio'] ?? '';
 $displayAuthorName = $post['author'] !== '' ? $post['author'] : 'Author information unavailable';
 $heroImage = $post['image'] !== '' ? $post['image'] : '../blogs/images/banner/blog-1-banner.webp';
-$pageDescription = $post['excerpt'] !== '' ? $post['excerpt'] : ($post['title'] . ' by FineDots Visual Technology.');
+$pageDescription = isset($post['cms']) ? fdb_description($post) : ($post['excerpt'] !== '' ? $post['excerpt'] : ($post['title'] . ' by FineDots Visual Technology.'));
+$pageTitle = isset($post['cms']) ? fdb_title($post) : $post['title'] . ' | FineDots Blog';
 $blogCommentArticleSlug = $post['slug'];
 ?>
 <!DOCTYPE html>
@@ -52,7 +46,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
-    <title><?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?> | FineDots Blog</title>
+    <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="../assets/images/Logos/FineDots-Logo.ico">
@@ -149,6 +143,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* Initial Hide for GSAP Reveal */
         .reveal-up { opacity: 0; transform: translateY(30px); }
     </style>
+    <link rel="stylesheet" href="/assets/css/blog-content.css?v=1">
+<?= fdb_head($post) ?>
 </head>
 <body class="selection:bg-brand-red selection:text-white relative bg-white flex flex-col min-h-screen">
 
@@ -162,7 +158,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             <div class="absolute inset-0 z-0 bg-brand-dark">
                 <img
                     src="<?php echo htmlspecialchars($heroImage, ENT_QUOTES, 'UTF-8'); ?>"
-                    alt="<?php echo htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8'); ?>"
+                    alt="<?php echo htmlspecialchars($post['image_alt'] ?? $post['title'], ENT_QUOTES, 'UTF-8'); ?>"
                     class="w-full h-full object-cover opacity-50 parallax"
                     data-speed="0.2"
                     onerror="this.src='../blogs/images/banner/blog-1-banner.webp'"
@@ -209,7 +205,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     <!-- Left: Main Article Content -->
                     <div class="w-full lg:w-[65%] editorial-content">
                         <div class="reveal-up">
-                            <?php echo $post['content_html']; ?>
+                            <?php echo fdb_render_content($post); ?>
                         </div>
 
                         <?php include __DIR__ . '/../includes/blog-author.php'; ?>

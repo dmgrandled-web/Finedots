@@ -47,6 +47,17 @@ if (preg_match('#^site:' . $dir . '/([a-z0-9-]+)$#', (string) $item['import_key'
     require __DIR__ . '/' . $dir . '/' . $m[1] . '.php';
     exit;
 }
+// Blog articles written in the CMS use the existing FineDots article layout (blogs/post.php).
+if ($type === 'blog') {
+    if (str_starts_with((string) $item['import_key'], 'zoho:') && empty($item['preview'])) {
+        require_once __DIR__ . '/includes/blog-native.php';
+        fdb_redirect($item); // migrated article: keep its original address
+    }
+    $GLOBALS['FDB_DISPATCHED'] = $item;
+    chdir(__DIR__ . '/blogs');
+    require __DIR__ . '/blogs/post.php';
+    exit;
+}
 // Otherwise the shared template for the type.
 $GLOBALS['FDC_ITEM'] = $item;
 chdir(__DIR__ . '/' . $dir);

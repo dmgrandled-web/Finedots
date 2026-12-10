@@ -12,6 +12,15 @@ RewriteEngine On
 #     This MUST be the first rule after RewriteEngine On.
 # ----------------------------------------------------------------------
 RewriteRule ^quote(/.*)?$ - [END]
+
+# ----------------------------------------------------------------------
+# 0a. Retired CMS location. The management portal moved to
+#     https://wms.finedots.in/ — every old /website-manager URL (login,
+#     admin pages, API endpoints, assets) answers 410 Gone, even if old
+#     files are still on the server. Upload this only after the new portal
+#     has been verified (docs/cms/WMS-DEPLOYMENT.md, step 7).
+# ----------------------------------------------------------------------
+RewriteRule ^website-manager(/.*)?$ - [G,L]
  # Employee Portal — exclude /portal from main website redirects
 RewriteCond %{HTTPS} !=on
 RewriteRule ^portal(?:/.*)?$ https://finedots.in%{REQUEST_URI} [R=302,L]

@@ -46,7 +46,8 @@ foreach ($types as $type => [$priority, $freq]) {
     $listed = [];
     foreach ($cms[$type] as $i) {
         $listed[$i['slug']] = true;
-        $urls[] = ['loc' => $base . '/' . $dir . '/' . $i['slug'], 'lastmod' => substr($i['updated'], 0, 10), 'changefreq' => $freq, 'priority' => $priority];
+        $path = $type === 'blog' && str_starts_with((string) $i['import_key'], 'zoho:') ? '/blogs/post?slug=' . rawurlencode($i['slug']) : '/' . $dir . '/' . $i['slug'];
+        $urls[] = ['loc' => $base . $path, 'lastmod' => substr($i['updated'], 0, 10), 'changefreq' => $freq, 'priority' => $priority];
     }
     // Written pages that are not in the CMS (not imported) and not removed.
     foreach (glob(__DIR__ . '/' . $dir . '/*.php') ?: [] as $f) {

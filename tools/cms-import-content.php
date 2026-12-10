@@ -14,7 +14,8 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
-require dirname(__DIR__) . '/public_html/website-manager/includes/bootstrap.php';
+// Local project: wms/ next to tools/. Server: tools/ next to the WMS document root (public_html/).
+require is_file(dirname(__DIR__) . '/wms/includes/bootstrap.php') ? dirname(__DIR__) . '/wms/includes/bootstrap.php' : dirname(__DIR__) . '/public_html/includes/bootstrap.php';
 
 $opts = getopt('', ['dry-run', 'file:', 'help']);
 if (isset($opts['help'])) {
