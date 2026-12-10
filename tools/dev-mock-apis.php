@@ -7,7 +7,7 @@
  *   FD_API_MOCK_BASE=http://127.0.0.1:8091 php -S 127.0.0.1:8090 ../tools/dev-router.php   (from public_html)
  *
  * The portal only honours FD_API_MOCK_BASE under the CLI / built-in server, never on the live site.
- * MOCK_STATE_DIR (default: system temp) holds mode.txt ("ok", "ga4-denied", "gbp-denied", "zoho-down"),
+ * MOCK_STATE_DIR (default: system temp) holds mode.txt ("ok", "ga4-denied", "gbp-denied", "zoho-down", "zoho-migration"),
  * sa-public.pem (to verify the service-account JWT) and the stored review replies.
  */
 
@@ -156,6 +156,74 @@ if (preg_match('#^/mybusiness\.googleapis\.com/v4/accounts/111/locations/222/rev
         file_put_contents($repliesFile, json_encode($replies));
         $json([]);
     }
+}
+
+// ---- Zoho Sites blog migration fixture (mode "zoho-migration"): a richer feed, article pages,
+// listing pages and real images, to test tools/cms-migrate-zoho-blogs.php without reaching Zoho.
+if ($mode === 'zoho-migration' && str_starts_with($path, '/finedots.zohosites.in/')) {
+    $z = 'https://finedots.zohosites.in';
+    $posts = [
+        'led-walls-for-retail' => ['LED walls for retail', 'Mon, 01 Dec 2026 10:00:00 +0530', 'Priya Raman', ['Retail', 'Indoor LED'],
+            'How retail brands use LED walls to draw shoppers in.',
+            '<p>Retail brands use <strong>LED video walls</strong> to <em>draw shoppers</em> into the store.</p><h2>Why LED</h2><p>Brightness and seamless joins.</p>'
+            . '<p><img src="' . $z . '/images/retail-wall.jpg" alt="LED wall in a mall"></p><ul><li>High brightness</li><li>Long life</li></ul>'
+            . '<p>Read also <a href="' . $z . '/blogs/post/choosing-pixel-pitch">choosing pixel pitch</a>.</p><table><tr><td>Pitch</td><td>2.5 mm</td></tr></table>'],
+        'choosing-pixel-pitch' => ['Choosing pixel pitch', 'Fri, 14 Nov 2026 10:00:00 +0530', 'FineDots Team', ['Guides'],
+            'A short guide to pixel pitch.',
+            '<p>Pixel pitch is the distance between LEDs. Smaller pitch means closer viewing.</p><p><img src="' . $z . '/images/pitch.png"></p><blockquote>Rule of thumb: 1 mm per metre.</blockquote>'],
+        'led-tamil-guide' => ['எல்இடி திரை வழிகாட்டி', 'Mon, 03 Nov 2026 09:30:00 +0530', 'Priya Raman', ['Guides'],
+            'எல்இடி திரைகள் பற்றிய சுருக்கமான வழிகாட்டி.',
+            '<p>எல்இடி திரைகள் கடைகளிலும் அரங்குகளிலும் பயன்படுத்தப்படுகின்றன.</p><h2>நன்மைகள்</h2><p>அதிக ஒளிர்வு மற்றும் நீண்ட ஆயுள்.</p>'],
+    ];
+    if ($path === '/finedots.zohosites.in/blogs/feed') {
+        header('Content-Type: application/rss+xml; charset=UTF-8');
+        echo '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>FineDots</title>';
+        foreach ($posts as $slug => [$title, $date, $author, $cats, $desc, $html]) {
+            echo '<item><title>' . htmlspecialchars($title) . '</title><link>' . $z . '/blogs/post/' . $slug . '</link><guid>' . $z . '/blogs/post/' . $slug . '</guid><pubDate>' . $date . '</pubDate><dc:creator>' . htmlspecialchars($author) . '</dc:creator>';
+            foreach ($cats as $c) {
+                echo '<category>' . htmlspecialchars($c) . '</category>';
+            }
+            echo '<description>' . htmlspecialchars($desc) . '</description><content:encoded><![CDATA[' . $html . ']]></content:encoded></item>';
+        }
+        echo '</channel></rss>';
+        exit;
+    }
+    if ($path === '/finedots.zohosites.in/blogs') {
+        $page = (int) ($_GET['page'] ?? 1);
+        header('Content-Type: text/html; charset=UTF-8');
+        echo $page === 1 ? '<a href="/blogs/post/led-walls-for-retail">1</a><a href="/blogs/post/choosing-pixel-pitch">2</a>'
+            : ($page === 2 ? '<a href="/blogs/post/led-tamil-guide">3</a><a href="/blogs/post/old-summary-only-post">4</a>' : '');
+        exit;
+    }
+    if (preg_match('#^/finedots\.zohosites\.in/blogs/post/([a-z0-9-]+)$#', $path, $m)) {
+        header('Content-Type: text/html; charset=UTF-8');
+        $p = $posts[$m[1]] ?? ($m[1] === 'old-summary-only-post' ? ['An older article', 'Mon, 02 Jun 2025 10:00:00 +0530', 'FineDots Team', [], 'Only a summary is public.', ''] : null);
+        if (!$p) {
+            http_response_code(404);
+            exit;
+        }
+        $img = $m[1] === 'led-walls-for-retail' ? $z . '/images/retail-cover.png' : '';
+        echo '<html><head><title>' . htmlspecialchars($p[0]) . ($m[1] === 'led-walls-for-retail' ? ' | LED Walls for Retail Stores' : ' | FineDots Blog') . '</title>'
+            . '<meta name="description" content="' . htmlspecialchars($p[4] . ' (meta)') . '">'
+            . ($img ? '<meta property="og:image" content="' . $img . '">' : '')
+            . '<meta property="article:published_time" content="' . date('c', strtotime($p[1])) . '"><meta property="article:modified_time" content="' . date('c', strtotime($p[1]) + 86400) . '">'
+            . '<script type="application/ld+json">' . json_encode(['@type' => 'BlogPosting', 'headline' => $p[0], 'author' => ['@type' => 'Person', 'name' => $p[2], 'image' => $z . '/images/author-' . substr(md5($p[2]), 0, 8) . '.png'], 'keywords' => 'led display, signage', 'articleBody' => strip_tags($p[5])], JSON_UNESCAPED_UNICODE) . '</script>'
+            . '</head><body><p>' . htmlspecialchars($p[4]) . '</p></body></html>';
+        exit;
+    }
+    if (preg_match('#^/finedots\.zohosites\.in/images/([a-z0-9-]+)\.(png|jpg)$#', $path, $m)) {
+        $w = str_starts_with($m[1], 'author') ? 200 : 1600;
+        $h = str_starts_with($m[1], 'author') ? 200 : 900;
+        $im = imagecreatetruecolor($w, $h);
+        $c = hexdec(substr(md5($m[1]), 0, 6));
+        imagefilledrectangle($im, 0, 0, $w, $h, imagecolorallocate($im, ($c >> 16) & 255, ($c >> 8) & 255, $c & 255));
+        imagefilledellipse($im, intdiv($w, 2), intdiv($h, 2), intdiv($h, 2), intdiv($h, 2), imagecolorallocate($im, 255, 255, 255));
+        header('Content-Type: image/' . ($m[2] === 'jpg' ? 'jpeg' : 'png'));
+        $m[2] === 'jpg' ? imagejpeg($im, null, 85) : imagepng($im);
+        exit;
+    }
+    http_response_code(404);
+    exit;
 }
 
 // ---- Zoho Sites feed

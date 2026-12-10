@@ -67,7 +67,7 @@ function content_listing(string $type, array $extra = [], bool $showCategory = t
           <?php foreach ($rows as $r):
               $d = content_working_data($r);
               $edit = url($m . '/edit', ['id' => $r['id']]);
-              $public = content_public_url($type, (string) $r['slug']);
+              $public = content_public_url($type, (string) $r['slug'], $r['import_key'] ?? null);
               $img = (string) ($d[CMS_LIST_THUMB[$type]] ?? '');
               ?>
             <tr data-id="<?= (int) $r['id'] ?>">

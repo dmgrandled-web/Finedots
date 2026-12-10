@@ -58,8 +58,9 @@ function content_types(): array
             'required' => ['title' => 'Blog title', 'content' => 'Article content', 'author_name' => 'Author name'],
             'fields' => [
                 'title' => ['text', 250], 'excerpt' => ['textarea', 600], 'content' => ['html'], 'featured_image' => ['media'],
-                'author_name' => ['text', 120], 'author_image' => ['media'], 'category_id' => ['category'], 'tags' => ['text', 300],
-                'publish_date' => ['date'],
+                'featured_alt' => ['text', 250], 'featured_caption' => ['text', 300], 'author_id' => ['int', 0, 2147483647],
+                'author_name' => ['text', 120], 'author_image' => ['media'], 'category_id' => ['category'], 'tags' => ['text', 600],
+                'publish_date' => ['date'], 'focus_keyword' => ['text', 100],
             ] + CMS_SEO_FIELDS,
             'appears' => ['Blogs page', 'Article page', 'XML sitemap'],
         ],
@@ -162,7 +163,7 @@ function content_list(string $type, string $status = '', string $sort = 'order')
     $catJoin = $t['cat_table'] ? "LEFT JOIN {$t['cat_table']} cat ON cat.id = c.category_id" : '';
     $catCol = $t['cat_table'] ? 'cat.name AS category_name' : "'' AS category_name";
     $order = $sort === 'updated' ? 'c.updated_at DESC' : 'c.display_order ASC, c.id ASC';
-    return db_all("SELECT c.id, c.title, c.slug, c.category_id, c.status, c.display_order, c.updated_at, c.published_at, c.version,
+    return db_all("SELECT c.id, c.title, c.slug, c.import_key, c.category_id, c.status, c.display_order, c.updated_at, c.published_at, c.version,
                           c.draft_data IS NOT NULL AS has_changes, c.live_data IS NOT NULL AS was_published,
                           c.draft_data, c.live_data, uu.name AS updated_by_name, {$catCol}
                    FROM {$t['table']} c {$catJoin} LEFT JOIN cms_users uu ON uu.id = c.updated_by
@@ -195,9 +196,12 @@ function content_revisions(string $type, int $id, int $limit = 50): array
                    WHERE r.content_type = ? AND r.content_id = ? ORDER BY r.version DESC LIMIT ' . (int) $limit, [$type, $id]);
 }
 
-function content_public_url(string $type, string $slug): string
+function content_public_url(string $type, string $slug, ?string $importKey = null): string
 {
     $t = content_type($type);
+    if ($type === 'blog') {
+        return blog_public_path($slug, $importKey); // migrated Zoho articles keep /blogs/post?slug=
+    }
     return $t['prefix'] !== '' && $slug !== '' ? $t['prefix'] . $slug : '';
 }
 
@@ -448,6 +452,13 @@ function content_restore(string $type, int $id): bool
 function content_dependencies(string $type, int $id): array
 {
     $deps = [];
+    if ($type === 'blog' && cms_table_exists('blog_comments')) {
+        $slug = (string) db_val('SELECT slug FROM cms_blogs WHERE id = ?', [$id]);
+        $n = (int) db_val('SELECT COUNT(*) FROM blog_comments WHERE article_slug = ?', [$slug]);
+        if ($n > 0) {
+            $deps[] = $n . ' visitor comment' . ($n === 1 ? '' : 's') . ' and replies belong to this article. Delete them under Blogs → Comments first, or keep the article in the Recycle Bin';
+        }
+    }
     if ($type === 'product') {
         foreach (db_all("SELECT id, title, live_data, draft_data FROM cms_solutions WHERE status <> 'deleted'") as $s) {
             foreach (['live_data', 'draft_data'] as $col) {
@@ -490,6 +501,7 @@ function content_duplicate(string $type, int $id): int
     $row = content_get($type, $id);
     $data = content_working_data($row);
     $data['title'] = 'Copy of ' . $data['title'];
+    unset($data['legacy']); // the copy is a new article, not the migrated original
     $base = slugify($data['slug'] . '-copy');
     $slug = $base;
     for ($i = 2; db_val("SELECT id FROM {$t['table']} WHERE slug = ?", [$slug]); $i++) {

@@ -51,6 +51,9 @@ switch ($do) {
             redirect(url('trash/index'));
         }
         $data = content_parse_post($type, $_POST);
+        if ($type === 'blog') {
+            $data = blog_after_parse($data, $row); // slug fallback, author profile, tags, kept keys
+        }
 
         // Downloads: a file chosen in the form is uploaded and becomes the download file.
         if ($type === 'download' && !empty($_FILES['upload']['name']) && can('media', 'create')) {
@@ -87,11 +90,18 @@ switch ($do) {
             flash('The changes could not be saved. Please try again.', 'error');
             redirect(editor_url($m, $id));
         }
+        if ($type === 'blog') {
+            blog_tags_sync(blog_tag_names((string) ($data['tags'] ?? '')));
+        }
         if ($do === 'publish') {
+            $wasLive = $row && $row['status'] === 'published';
             $pubErrors = content_publish($type, $id);
             if ($pubErrors) {
                 $_SESSION['cms_form_errors'] = $pubErrors;
                 flash("Saved as a draft, but not published yet:\n• " . implode("\n• ", $pubErrors), 'error');
+            } elseif ($type === 'blog') {
+                // The editor shows the confirmation with a “View Live Article” button.
+                redirect(url('blogs/edit', ['id' => $id, 'published' => 1] + ($wasLive ? ['updated' => 1] : [])));
             } else {
                 flash(ucfirst($label) . ' published.');
             }
@@ -109,7 +119,7 @@ switch ($do) {
         require_can($m, 'publish');
         existing_or_fail($type, $id, $back);
         if ($do === 'hide') {
-            content_set_hidden($type, $id) ? flash(ucfirst($label) . ' hidden from the website.') : flash('Nothing changed.', 'info');
+            content_set_hidden($type, $id) ? flash(ucfirst($label) . ($type === 'blog' ? ' unpublished. It is no longer on the website; publish it again at any time.' : ' hidden from the website.')) : flash('Nothing changed.', 'info');
         } else {
             $errs = content_publish($type, $id);
             $errs ? flash("Not published:\n• " . implode("\n• ", $errs), 'error') : flash(ucfirst($label) . ' published.');

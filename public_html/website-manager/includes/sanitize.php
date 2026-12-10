@@ -7,8 +7,19 @@ const CMS_RTE_TAGS = [
     'img' => ['src', 'alt', 'width', 'height', 'loading'], 'table' => [], 'thead' => [], 'tbody' => [], 'tr' => [],
     'th' => ['colspan', 'rowspan'], 'td' => ['colspan', 'rowspan'], 'figure' => [], 'figcaption' => [], 'span' => [], 'div' => [],
     'iframe' => ['src', 'width', 'height', 'title', 'allowfullscreen', 'loading'],
+    'hr' => [], 's' => [], 'del' => [], 'sub' => [], 'sup' => [], 'caption' => [],
 ];
-const CMS_RTE_ALIGN_TAGS = ['p', 'h2', 'h3', 'h4', 'div', 'td', 'th', 'li', 'blockquote'];
+const CMS_RTE_ALIGN_TAGS = ['p', 'h2', 'h3', 'h4', 'div', 'td', 'th', 'li', 'blockquote', 'figcaption'];
+/** Indentation (margin-left in em steps) is kept on these block tags. */
+const CMS_RTE_INDENT_TAGS = ['p', 'h2', 'h3', 'h4', 'blockquote', 'div'];
+/** The only class names kept, per tag (blog editor layout helpers styled by the website). */
+const CMS_RTE_CLASSES = [
+    'a' => ['fd-cta'],
+    'p' => ['fd-cta-wrap'],
+    'figure' => ['fd-figure', 'fd-align-left', 'fd-align-right', 'fd-align-center', 'fd-align-full'],
+    'div' => ['fd-embed'],
+    'table' => ['fd-table'],
+];
 
 function clean_text($v, int $max = 500): string
 {
@@ -108,6 +119,19 @@ function cms_sanitize_node(DOMNode $node): void
             $node->removeChild($child);
             continue;
         }
+        if ($tag === 'strike' || $tag === 'font') {
+            // Browser editors write <strike> and <font color>: keep them as <s> and a coloured <span>.
+            $repl = $child->ownerDocument->createElement($tag === 'strike' ? 's' : 'span');
+            if ($tag === 'font' && preg_match('/^#[0-9a-f]{3,8}$/i', $child->getAttribute('color'))) {
+                $repl->setAttribute('style', 'color:' . $child->getAttribute('color'));
+            }
+            while ($child->firstChild) {
+                $repl->appendChild($child->firstChild);
+            }
+            $node->replaceChild($repl, $child);
+            $child = $repl;
+            $tag = strtolower($repl->tagName);
+        }
         if (!array_key_exists($tag, CMS_RTE_TAGS)) {
             // Unknown wrapper: keep its children, drop the element.
             cms_sanitize_node($child);
@@ -118,18 +142,19 @@ function cms_sanitize_node(DOMNode $node): void
             continue;
         }
         $allowed = CMS_RTE_TAGS[$tag];
-        $align = null;
-        if (in_array($tag, CMS_RTE_ALIGN_TAGS, true) && $child->hasAttribute('style') && preg_match('/text-align\s*:\s*(left|center|right|justify)/i', $child->getAttribute('style'), $m)) {
-            $align = strtolower($m[1]);
-        }
+        $style = cms_rte_style($tag, $child->getAttribute('style'));
+        $classes = array_values(array_intersect(preg_split('/\s+/', trim($child->getAttribute('class'))) ?: [], CMS_RTE_CLASSES[$tag] ?? []));
         foreach (iterator_to_array($child->attributes) as $attr) {
             $name = strtolower($attr->name);
             if (!in_array($name, $allowed, true)) {
                 $child->removeAttribute($attr->name);
             }
         }
-        if ($align) {
-            $child->setAttribute('style', 'text-align:' . $align);
+        if ($style !== '') {
+            $child->setAttribute('style', $style);
+        }
+        if ($classes) {
+            $child->setAttribute('class', implode(' ', $classes));
         }
         if ($tag === 'a') {
             $href = clean_url($child->getAttribute('href'), true);
@@ -162,6 +187,34 @@ function cms_sanitize_node(DOMNode $node): void
         }
         cms_sanitize_node($child);
     }
+}
+
+/**
+ * The inline styles kept for a tag, from a strict allowlist: text alignment, indentation in em
+ * steps, text colour (hex or rgb) on spans, and a percentage width on figures/images.
+ */
+function cms_rte_style(string $tag, string $style): string
+{
+    if ($style === '') {
+        return '';
+    }
+    $keep = [];
+    if (in_array($tag, CMS_RTE_ALIGN_TAGS, true) && preg_match('/(?:^|;)\s*text-align\s*:\s*(left|center|right|justify)\b/i', $style, $m)) {
+        $keep[] = 'text-align:' . strtolower($m[1]);
+    }
+    if (in_array($tag, CMS_RTE_INDENT_TAGS, true) && preg_match('/(?:^|;)\s*margin-left\s*:\s*(\d{1,2})(?:\.\d+)?(em|px)\b/i', $style, $m)) {
+        $em = strtolower($m[2]) === 'px' ? (int) round((int) $m[1] / 20) * 2 : (int) $m[1];
+        if ($em > 0) {
+            $keep[] = 'margin-left:' . min(16, $em) . 'em';
+        }
+    }
+    if (in_array($tag, ['span', 'strong', 'b', 'em', 'i', 'u'], true) && preg_match('/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))\s*(?:;|$)/i', $style, $m)) {
+        $keep[] = 'color:' . strtolower(preg_replace('/\s+/', '', $m[1]));
+    }
+    if (in_array($tag, ['figure', 'img'], true) && preg_match('/(?:^|;)\s*width\s*:\s*(\d{1,3})%/i', $style, $m)) {
+        $keep[] = 'width:' . max(10, min(100, (int) $m[1])) . '%';
+    }
+    return implode(';', $keep);
 }
 
 /** Convert a YouTube/Vimeo page URL to an embeddable iframe URL, or ''. */

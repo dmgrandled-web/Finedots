@@ -30,7 +30,7 @@ function cms_nav(): array
 }
 
 /**
- * $page: title, section, crumbs (list of [label, url|null]), body_class
+ * $page: title, section, crumbs (list of [label, url|null]), body_class, scripts (extra JS files under assets/)
  */
 function cms_header(array $page): void
 {
@@ -51,6 +51,8 @@ function cms_header(array $page): void
 <link rel="preload" href="<?= e(site_url('assets/fonts/PlusJakartaSans-Latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/cms.min.css')) ?>">
 <script src="<?= e(asset('js/cms.js')) ?>" defer></script>
+<?php foreach ((array) ($page['scripts'] ?? []) as $script): ?><script src="<?= e(asset($script)) ?>" defer></script>
+<?php endforeach; ?>
 </head>
 <body class="<?= e($page['body_class'] ?? '') ?>" data-site-base="<?= e(SITE_BASE) ?>" data-upload-url="<?= e(url('api/media-upload')) ?>">
 <?= icon_sprite() ?>

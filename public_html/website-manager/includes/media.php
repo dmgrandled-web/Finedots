@@ -159,8 +159,11 @@ function media_store_upload(array $file, string $category = 'General', string $t
     db_exec('INSERT INTO cms_media (path, path_hash, original_name, title, mime, size_bytes, width, height, category, uploaded_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         [$path, hash('sha256', $path), $original, $title !== '' ? $title : pathinfo($original, PATHINFO_FILENAME), $mime, $size, $v['width'], $v['height'], $category, $u['id'] ?? null]);
     $id = (int) cms_db()->lastInsertId();
+    if ($category === 'Blogs' && $v['kind'] === 'image') {
+        media_make_variants($target); // smaller WebP copies for responsive article images
+    }
     activity_log('uploaded', 'media', $id, 'Uploaded ' . $original . ($converted ? ' (converted to WebP)' : ''));
-    return ['ok' => true, 'path' => $path, 'id' => $id, 'mime' => $mime, 'size' => $size];
+    return ['ok' => true, 'path' => $path, 'id' => $id, 'mime' => $mime, 'size' => $size, 'width' => $v['width'], 'height' => $v['height']];
 }
 
 /**
@@ -203,6 +206,9 @@ function media_replace(int $id, array $file): array
     }
     clearstatcache();
     $dim = $v['kind'] === 'image' ? @getimagesize($target) : false;
+    if ($dim && media_variant_paths($target) !== []) {
+        media_make_variants($target); // keep the responsive copies in step with the new file
+    }
     db_exec('UPDATE cms_media SET mime = ?, size_bytes = ?, width = ?, height = ?, original_name = ? WHERE id = ?',
         [$mime, (int) filesize($target), $dim[0] ?? null, $dim[1] ?? null, $v['original'], $id]);
     activity_log('replaced', 'media', $id, 'Replaced media file ' . $m['path'] . ' with ' . $v['original']);
@@ -258,12 +264,68 @@ function media_delete(int $id): array
         $file = realpath(dirname(CMS_ROOT) . '/' . $m['path']);
         $root = realpath(media_root());
         if ($file && $root && str_starts_with($file, $root . DIRECTORY_SEPARATOR) && is_file($file)) {
+            foreach (media_variant_paths($file) as $variant) {
+                @unlink($variant);
+            }
             unlink($file);
         }
     }
     db_exec('DELETE FROM cms_media WHERE id = ?', [$id]);
     activity_log('deleted', 'media', $id, 'Deleted media file ' . $m['original_name']);
     return ['ok' => true];
+}
+
+const CMS_IMAGE_VARIANT_WIDTHS = [480, 800, 1200];
+
+/** Existing responsive copies of an image file: name-480w.webp, name-800w.webp, name-1200w.webp. */
+function media_variant_paths(string $absPath): array
+{
+    $base = preg_replace('/\.[a-z0-9]+$/i', '', $absPath);
+    return array_values(array_filter(array_map(static fn($w) => $base . '-' . $w . 'w.webp', CMS_IMAGE_VARIANT_WIDTHS), 'is_file'));
+}
+
+/**
+ * Write smaller WebP copies of an uploaded image (only widths below the original). The website
+ * lists them in srcset so phones download a small file. Quality 85 keeps photos sharp.
+ */
+function media_make_variants(string $absPath): int
+{
+    if (!function_exists('imagewebp') || !is_file($absPath)) {
+        return 0;
+    }
+    $info = @getimagesize($absPath);
+    if (!$info || $info[0] <= CMS_IMAGE_VARIANT_WIDTHS[0]) {
+        return 0;
+    }
+    $src = match ($info[2]) {
+        IMAGETYPE_JPEG => @imagecreatefromjpeg($absPath),
+        IMAGETYPE_PNG => @imagecreatefrompng($absPath),
+        IMAGETYPE_WEBP => @imagecreatefromwebp($absPath),
+        IMAGETYPE_GIF => @imagecreatefromgif($absPath),
+        default => false,
+    };
+    if (!$src) {
+        return 0;
+    }
+    $base = preg_replace('/\.[a-z0-9]+$/i', '', $absPath);
+    $n = 0;
+    foreach (CMS_IMAGE_VARIANT_WIDTHS as $w) {
+        if ($w >= $info[0]) {
+            break;
+        }
+        $h = (int) max(1, round($info[1] * $w / $info[0]));
+        $dst = imagecreatetruecolor($w, $h);
+        imagealphablending($dst, false);
+        imagesavealpha($dst, true);
+        imagecopyresampled($dst, $src, 0, 0, 0, 0, $w, $h, $info[0], $info[1]);
+        if (imagewebp($dst, $base . '-' . $w . 'w.webp', 85)) {
+            @chmod($base . '-' . $w . 'w.webp', 0644);
+            $n++;
+        }
+        imagedestroy($dst);
+    }
+    imagedestroy($src);
+    return $n;
 }
 
 function media_list(): array

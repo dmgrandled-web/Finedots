@@ -52,4 +52,9 @@ return [
     // 'gbp_redirect_uri' => 'https://finedots.in/website-manager/settings/google-auth.php',
 
     // The Zoho Sites blog feed needs no settings: it is the public RSS feed the Blogs page already reads.
+
+    // Native blog management: normally switched in Blogs -> Zoho migration (Super Admin).
+    // Set this only to force the website blog source regardless of the CMS setting, e.g. as an
+    // emergency rollback without logging in: 'zoho' (previous behaviour) or 'cms'.
+    // 'blog_source' => 'zoho',
 ];

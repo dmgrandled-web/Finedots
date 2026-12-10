@@ -70,6 +70,8 @@
     if (f) f.focus();
   };
   const closeModal = (m) => { m.hidden = true; if (lastFocus) lastFocus.focus(); };
+  window.cmsOpenModal = openModal;
+  window.cmsCloseModal = (id) => { const m = document.getElementById(id); if (m) closeModal(m); };
   document.addEventListener('click', (e) => {
     const o = e.target.closest('[data-modal-open]');
     if (o) { e.preventDefault(); openModal(o.dataset.modalOpen); return; }
@@ -118,6 +120,21 @@
     if (t.dataset.post) { postAction(JSON.parse(t.dataset.post)); return; }
     if (t.dataset.userDo) { const f = $('#user-form'); f.elements.do.value = t.dataset.userDo; f.elements.id.value = t.dataset.id; f.submit(); return; }
     if (t.dataset.comment) { const f = $('#comment-form'); f.elements.do.value = t.dataset.comment; f.elements.id.value = t.dataset.id; f.submit(); return; }
+    if (t.dataset.formPost) {
+      // Generic: fill a hidden form on the page (do, id and any data-field-* values) and submit it.
+      const f = document.getElementById(t.dataset.formPost);
+      if (!f) return;
+      Object.entries(t.dataset).forEach(([k, v]) => {
+        if (k === 'do' || k === 'id' || k.startsWith('field')) {
+          const name = k.startsWith('field') ? k.slice(5).replace(/^./, (c) => c.toLowerCase()) : k;
+          let i = f.elements[name];
+          if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = name; f.appendChild(i); }
+          i.value = v;
+        }
+      });
+      f.submit();
+      return;
+    }
     if (t.dataset.mediaDelete) { const f = $('#media-delete-form'); f.elements.id.value = t.dataset.mediaDelete; f.submit(); return; }
     if (t.dataset.bulk) { postAction({ do: 'bulk', bulk: t.dataset.bulk, type: t.dataset.bulkType, ids: selectedIds(t.dataset.bulkType) }); return; }
     if (t.form) {
@@ -167,7 +184,7 @@
     });
   }
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-post], [data-bulk], [data-comment], [data-user-do]');
+    const t = e.target.closest('[data-post], [data-bulk], [data-comment], [data-user-do], [data-form-post]');
     if (!t || t.dataset.confirm) return;
     e.preventDefault();
     if (t.dataset.bulk && !selectedIds(t.dataset.bulkType).length) { toast('Select at least one item.', 'error'); return; }
@@ -512,6 +529,8 @@
     gal.insertBefore(fig, $('[data-gallery-add]', gal));
     markDirty();
   };
+  // Shared with page scripts (the blog editor uses the same picker, upload and media fields).
+  window.cmsMedia = { pick: (multi, done) => openPicker(multi, done), upload: (file, category) => uploadFile(file, category), setField: (wrap, it) => setMediaField(wrap, it), reload: () => { pickerLoaded = false; } };
   const videoEmbed = (u) => {
     let m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
     if (m) return 'https://www.youtube.com/embed/' + m[1];

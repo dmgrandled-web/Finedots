@@ -16,9 +16,10 @@ if ($type !== '' && isset(content_types()[$type])) {
     db_exec('DELETE FROM cms_preview_tokens WHERE expires_at < NOW()');
     db_exec('INSERT INTO cms_preview_tokens (token_hash, content_type, content_id, created_by, expires_at) VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))',
         [hash('sha256', $token), $type, (int) $row['id'], cms_user()['id'] ?? null]);
-    $page = $t['prefix'] !== '' ? $t['prefix'] . $row['slug'] : ($type === 'download' ? '/downloads' : '/');
+    $page = $type === 'blog' ? blog_public_path((string) $row['slug'], $row['import_key'])
+        : ($t['prefix'] !== '' ? $t['prefix'] . $row['slug'] : ($type === 'download' ? '/downloads' : '/'));
     $title = (string) (content_working_data($row)['title'] ?? 'Page');
-    $src = site_url(ltrim($page, '/')) . '?cms_preview=' . $token;
+    $src = site_url(ltrim($page, '/')) . (str_contains($page, '?') ? '&' : '?') . 'cms_preview=' . $token;
     $note = 'Shows the latest saved version, including changes that are not published yet. Save your draft first to see your newest edits. The preview link works for 30 minutes and is never shown to search engines.';
 } else {
     $page = q('page', '/');
@@ -29,7 +30,8 @@ if ($type !== '' && isset(content_types()[$type])) {
     $title = q('title', 'Page');
     $src = site_url(ltrim($page, '/'));
 }
-cms_header(['title' => 'Preview', 'section' => '', 'crumbs' => [['Preview', null], [$title, null]]]);
+$editUrl = ($type !== '' && isset($t) && !empty($row)) ? url($t['module'] . '/edit', ['id' => (int) $row['id']]) : '';
+cms_header(['title' => 'Preview', 'section' => $type === 'blog' ? 'blogs' : '', 'crumbs' => [['Preview', null], [$title, null]]]);
 ?>
 <div class="preview-bar">
   <span class="draft-flag"><?= icon('eye') ?>Page preview · not visible to the public</span>
@@ -40,7 +42,8 @@ cms_header(['title' => 'Preview', 'section' => '', 'crumbs' => [['Preview', null
     <button type="button" data-device="tablet"><?= icon('tablet') ?>Tablet</button>
     <button type="button" data-device="mobile"><?= icon('phone') ?>Mobile</button>
   </div>
-  <?= btn('View published page', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $page, 'external' => true]) ?>
+  <?php if ($editUrl !== ''): ?><?= btn('Back to editor', ['icon' => 'edit', 'href' => $editUrl]) ?><?php endif; ?>
+  <?php if (empty($row) || $row['status'] === 'published'): ?><?= btn('View published page', ['icon' => 'external', 'href' => CMS_LIVE_SITE . $page, 'external' => true]) ?><?php endif; ?>
 </div>
 <?= note_box($note) ?>
 <div class="preview-stage" data-device="desktop">

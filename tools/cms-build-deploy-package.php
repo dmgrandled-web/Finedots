@@ -34,7 +34,7 @@ if (trim($git('status --porcelain --untracked-files=no')) !== '') {
     exit(1);
 }
 
-$serverTools = ['tools/cms-create-admin.php', 'tools/cms-import-content.php', 'tools/cms-deploy-check.php'];
+$serverTools = ['tools/cms-create-admin.php', 'tools/cms-import-content.php', 'tools/cms-deploy-check.php', 'tools/cms-migrate-zoho-blogs.php'];
 $deployable = static function (string $p) use ($serverTools): bool {
     if (in_array($p, $serverTools, true) || str_starts_with($p, 'migrations/cms/')) {
         return true;

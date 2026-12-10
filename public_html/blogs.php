@@ -1,10 +1,8 @@
 <?php
-require_once __DIR__ . '/includes/zoho-blogs.php';
+// Articles from the FineDots CMS, or (blog source 'zoho') the Zoho Sites feed plus CMS posts.
+require_once __DIR__ . '/includes/blog-native.php';
 $forceBlogRefresh = filter_var($_GET['refresh'] ?? false, FILTER_VALIDATE_BOOLEAN);
-$blogFeed = getZohoBlogPosts($forceBlogRefresh);
-$blogPosts = $blogFeed['posts'];
-require_once __DIR__ . '/includes/cms.php';
-$blogPosts = fdc_merge_blog_posts($blogPosts); // adds posts created in the CMS
+$blogPosts = fdb_listing_posts($forceBlogRefresh);
 $featuredPost = $blogPosts[0] ?? null;
 $recentPosts = count($blogPosts) > 1 ? array_slice($blogPosts, 1) : [];
 ?>

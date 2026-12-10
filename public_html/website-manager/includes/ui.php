@@ -201,7 +201,7 @@ function content_row_menu(string $type, array $row): string
     $items = [];
     $edit = url($m . '/edit', ['id' => $id]);
     $items[] = [can($m, 'edit') ? 'Edit' : 'View', can($m, 'edit') ? 'edit' : 'eye', 'href="' . e($edit) . '"'];
-    $public = content_public_url($type, (string) $row['slug']);
+    $public = content_public_url($type, (string) $row['slug'], $row['import_key'] ?? null);
     if ($public !== '' && $row['status'] === 'published') {
         $items[] = ['View on website', 'external', 'href="' . e(CMS_LIVE_SITE . $public) . '" target="_blank" rel="noopener"'];
     }
@@ -355,7 +355,7 @@ function editor_sidebar(string $type, ?array $row): string
     $isNew = $row === null;
     $status = $row['status'] ?? 'draft';
     $hasChanges = !$isNew && $row['draft_data'] !== null && $row['live_data'] !== null;
-    $public = $isNew ? '' : content_public_url($type, (string) $row['slug']);
+    $public = $isNew ? '' : content_public_url($type, (string) $row['slug'], $row['import_key'] ?? null);
     $out = '<aside class="editor-aside"><div class="card"><div class="card-h"><h2>Publish</h2></div><div class="card-b stack">';
     $out .= '<div class="kv"><span>Status</span><span>' . status_badge($status) . '</span></div>';
     if ($hasChanges) {

@@ -97,7 +97,7 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: same-origin');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://finedots.in https://www.finedots.in https://www.youtube.com https://player.vimeo.com; form-action 'self' https://accounts.google.com; base-uri 'self'; frame-ancestors 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://finedots.in https://www.finedots.in https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self' https://accounts.google.com; base-uri 'self'; frame-ancestors 'self'");
 header('Cache-Control: no-store, private');
 
 if (PHP_SAPI !== 'cli' && !cms_enabled()) {
@@ -244,3 +244,4 @@ require __DIR__ . '/listing.php';
 require __DIR__ . '/editor.php';
 require __DIR__ . '/import.php';
 require __DIR__ . '/integrations.php';
+require __DIR__ . '/blogs.php';

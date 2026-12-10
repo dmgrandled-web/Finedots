@@ -5,6 +5,11 @@ and reached at `https://finedots.in/website-manager`.
 
 ## Status: Phase 5 — Google Analytics, Zoho blogs and Google reviews
 
+**Native blog management.** Blogs are now written, previewed and published in the CMS, with
+authors, categories and tags, a rich editor, autosave, revisions, comment moderation and a
+repeatable Zoho Sites migration. The website switches from the Zoho feed to the CMS with a
+Super Admin setting that also serves as the rollback. See [BLOGS.md](BLOGS.md).
+
 **Phase 5 (integrations).** Nothing is shown as connected until a real request has succeeded,
 and no number is ever estimated: without a working connection the screens say why.
 
@@ -14,8 +19,8 @@ and no number is ever estimated: without a working connection the screens say wh
   conversion events GA4 actually recorded. Reports are cached for 15 minutes; the dashboard shows
   real 30-day visitors. The website itself currently sends only GA4's automatic events, so the
   quote/contact/newsletter conversions show "Not recorded" until the site sends such events.
-* **Zoho Sites posts** are listed read-only under Blogs, straight from the same public RSS feed
-  the Blogs page uses (cached 10 minutes; a failure shows the reason and the last good list).
+* **Zoho Sites posts** are no longer listed under Blogs: they are migrated into the CMS instead
+  (Blogs → Zoho migration, see [BLOGS.md](BLOGS.md)).
 * **Google Business Profile**: once a Super Admin authorises with the profile owner's Google
   account, the Reviews screen shows the real reviews, lets editors post, edit or remove the
   owner reply, and copies a review into website testimonials as a draft to check and publish.

@@ -42,4 +42,6 @@ echo json_encode([
     'title' => pathinfo($r['path'], PATHINFO_FILENAME),
     'image' => media_kind($r['mime']) === 'image',
     'size' => human_size((int) $r['size']),
+    'width' => $r['width'] ?? null,
+    'height' => $r['height'] ?? null,
 ], JSON_UNESCAPED_SLASHES);
