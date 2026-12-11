@@ -1,5 +1,9 @@
 # FineDots WMS: deploy to wms.finedots.in on Hostinger
 
+> For a complete redeployment of the website **and** the WMS in one package, use
+> [HOSTINGER-REDEPLOY.md](HOSTINGER-REDEPLOY.md) and `php tools/build-deploy-package.php`.
+> This page stays as the reference for the WMS-only package and the hosting structure.
+
 The management portal (WMS) runs at **https://wms.finedots.in/** and the official website stays
 at **https://www.finedots.in/**. Both use the central MySQL database `u809267209_FineDots`, and
 media stays in the website's `uploads/cms/` folder, so every existing image and document URL is
