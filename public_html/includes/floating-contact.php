@@ -1,15 +1,22 @@
 <!-- ================= FLOATING CONTACT BUTTONS ================= -->
 <style>
+    /* Fixed to the viewport and anchored by bottom/right only, so the browser keeps it glued to
+       the bottom corner while the mobile address bar collapses or expands (exactly like the
+       SalesIQ launcher, which is anchored the same way). No top offsets, no transforms, no
+       transitions on position, and no scroll-driven updates. */
     #floating-contact-container {
+        position: fixed;
+        top: auto;
+        left: auto;
         right: max(1.5rem, env(safe-area-inset-right, 0px));
         bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+        transform: none;
+        transition: none;
     }
 
     #floating-contact-container.is-salesiq-aligned {
-        right: auto;
-        bottom: auto;
-        left: var(--salesiq-left);
-        top: var(--salesiq-top);
+        right: var(--salesiq-right);
+        bottom: var(--salesiq-bottom);
         width: var(--salesiq-width);
         height: var(--salesiq-height);
         gap: 0;
@@ -66,6 +73,12 @@
         if(fContainer && fToggle && fMenu && fText) {
             let fOpen = false;
 
+            // position: fixed is only relative to the viewport when no ancestor has a transform,
+            // filter, perspective, contain or will-change. Keep the button a direct child of <body>.
+            if (fContainer.parentElement !== document.body) {
+                document.body.appendChild(fContainer);
+            }
+
             const setMenuOpen = (open) => {
                 fOpen = open;
                 if(fOpen) {
@@ -86,8 +99,8 @@
 
             const clearSalesIqPosition = () => {
                 fContainer.classList.remove('is-salesiq-aligned', 'is-chat-open');
-                fContainer.style.removeProperty('--salesiq-left');
-                fContainer.style.removeProperty('--salesiq-top');
+                fContainer.style.removeProperty('--salesiq-right');
+                fContainer.style.removeProperty('--salesiq-bottom');
                 fContainer.style.removeProperty('--salesiq-width');
                 fContainer.style.removeProperty('--salesiq-height');
                 fContainer.removeAttribute('aria-hidden');
@@ -100,6 +113,30 @@
 
                 const style = window.getComputedStyle(element);
                 return style.display !== 'none' && style.visibility !== 'hidden';
+            };
+
+            // Gap between the top of the SalesIQ launcher and the bottom of the Contact button.
+            const SALESIQ_GAP = 14;
+            let lastAlignment = '';
+
+            // Distance of the launcher from the bottom/right edges of the viewport. Read from the
+            // launcher's own fixed-position CSS when possible: that value never changes while the
+            // page scrolls or the address bar moves, so there is nothing to recalculate. Falls back
+            // to its on-screen box (measured only when the launcher itself changes, never on scroll).
+            const readLauncherOffsets = (launcher, rect) => {
+                const style = window.getComputedStyle(launcher);
+                const bottom = parseFloat(style.bottom);
+                const right = parseFloat(style.right);
+                const hasTransform = style.transform && style.transform !== 'none';
+                if (style.position === 'fixed' && !hasTransform
+                    && Number.isFinite(bottom) && Number.isFinite(right)
+                    && style.marginBottom === '0px' && style.marginRight === '0px') {
+                    return { bottom, right };
+                }
+                return {
+                    bottom: window.innerHeight - rect.bottom,
+                    right: document.documentElement.clientWidth - rect.right
+                };
             };
 
             const updateSalesIqPosition = () => {
@@ -125,18 +162,25 @@
                 fContainer.removeAttribute('aria-hidden');
 
                 if (!isVisible(launcher, launcherRect)) {
+                    lastAlignment = '';
                     clearSalesIqPosition();
                     return;
                 }
 
-                const gap = 14;
-                fContainer.style.setProperty('--salesiq-left', `${launcherRect.left}px`);
-                fContainer.style.setProperty(
-                    '--salesiq-top',
-                    `${Math.max(0, launcherRect.top - launcherRect.height - gap)}px`
-                );
-                fContainer.style.setProperty('--salesiq-width', `${launcherRect.width}px`);
-                fContainer.style.setProperty('--salesiq-height', `${launcherRect.height}px`);
+                const offsets = readLauncherOffsets(launcher, launcherRect);
+                const width = Math.round(launcherRect.width);
+                const height = Math.round(launcherRect.height);
+                const right = Math.max(0, Math.round(offsets.right));
+                const bottom = Math.max(0, Math.round(offsets.bottom + height + SALESIQ_GAP));
+                const alignment = `${right}|${bottom}|${width}|${height}`;
+                if (alignment === lastAlignment) {
+                    return; // Nothing moved: leave the styles alone (no style writes, no relayout).
+                }
+                lastAlignment = alignment;
+                fContainer.style.setProperty('--salesiq-right', `${right}px`);
+                fContainer.style.setProperty('--salesiq-bottom', `${bottom}px`);
+                fContainer.style.setProperty('--salesiq-width', `${width}px`);
+                fContainer.style.setProperty('--salesiq-height', `${height}px`);
                 fContainer.classList.add('is-salesiq-aligned');
             };
 
@@ -183,12 +227,9 @@
 
             widgetMutationObserver.observe(document.body, { childList: true, subtree: true });
             observeSalesIqElements();
+            // Only real layout changes (rotation, window resize) are listened for. Scrolling and the
+            // mobile address bar are handled by the browser itself through bottom/right anchoring.
             window.addEventListener('resize', scheduleUpdate, { passive: true });
-            window.addEventListener('scroll', scheduleUpdate, { passive: true });
-            if (window.visualViewport) {
-                window.visualViewport.addEventListener('resize', scheduleUpdate, { passive: true });
-                window.visualViewport.addEventListener('scroll', scheduleUpdate, { passive: true });
-            }
         }
     });
 </script>
