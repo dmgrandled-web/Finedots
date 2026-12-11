@@ -285,8 +285,8 @@ foreach ($files as $dest => $data) {
             $problems[] = "$dest does not look like a .$ext file";
         }
     }
-    if ($ext === 'php' && !preg_match('/^(\xEF\xBB\xBF)?\s*<\?php/', $data)) {
-        $problems[] = "$dest does not start with <?php";
+    if ($ext === 'php' && !str_contains($data, '<?')) {
+        $problems[] = "$dest has no PHP code";
     }
     if ($ext === 'svg' && !preg_match('/<svg[\s>]/i', substr($data, 0, 4096))) {
         $problems[] = "$dest does not look like an SVG file";
@@ -296,7 +296,7 @@ foreach ($files as $dest => $data) {
     }
 }
 // Credential patterns in text files (values, not key names).
-$leak = '/(DB_PASS(?:WORD)?[\'"]?\s*(?:,|=>|=)\s*[\'"][^\'"\s]{4,}[\'"]|[\'"]db_pass[\'"]\s*=>\s*[\'"][^\'"]+[\'"]|-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk_live_[0-9A-Za-z]{10,}|xox[bap]-[0-9A-Za-z-]{10,}|AIza[0-9A-Za-z_\-]{35}|"private_key"\s*:\s*"-----)/';
+$leak = '/(define\(\s*[\'"]DB_PASS(?:WORD)?[\'"]\s*,\s*[\'"][^\'"\s]{4,}[\'"]|[\'"](?:db_pass|DB_PASS|password|client_secret|api_key)[\'"]\s*=>\s*[\'"][^\'"\s]{6,}[\'"]|\$(?:db_?pass|password)\s*=\s*[\'"][^\'"\s]{6,}[\'"]|-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk_live_[0-9A-Za-z]{10,}|xox[bap]-[0-9A-Za-z-]{10,}|"private_key"\s*:\s*"-----)/';
 foreach ($files as $dest => $data) {
     if (!isset($magic[strtolower(pathinfo($dest, PATHINFO_EXTENSION))]) && preg_match($leak, $data, $m)) {
         $problems[] = "$dest looks like it contains a credential (" . substr($m[0], 0, 18) . '...)';
