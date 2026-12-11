@@ -60,7 +60,7 @@ if ($ht !== '') {
 }
 is_file("$app/.htaccess") ? $say('PASS', '.htaccess present (HTTPS, blocked folders, clean URLs)') : $say('FAIL', '.htaccess missing in the WMS document root: hidden files are often skipped by uploads');
 is_file("$app/robots.txt") ? $say('PASS', 'robots.txt present (Disallow: /)') : $say('WARN', 'robots.txt missing');
-is_dir($priv) ? $say('PASS', 'private folder found next to the document root') : $say('FAIL', "private folder not found: create $priv");
+is_dir($priv) ? $say('PASS', 'private folder found outside public_html') : $say('FAIL', "private folder not found: create $priv");
 foreach (['finedots-cms.php', 'finedots-secrets.php', 'ga4-service-account.json', 'gbp-oauth.json'] as $f) {
     foreach (array_unique([$app, "$root/public_html"]) as $docRoot) {
         if (is_file("$docRoot/$f")) {
@@ -148,7 +148,7 @@ if ($siteReal === false) {
         $say('WARN', "website private config $sitePriv/finedots-cms.php not readable from here");
     }
     if (is_dir("$siteReal/website-manager")) {
-        $say('WARN', 'old public_html/website-manager/ still exists: back it up and remove it after verifying the WMS (docs/cms/WMS-DEPLOYMENT.md step 7)');
+        $say('WARN', 'old public_html/website-manager/ still exists: back it up and remove it once the WMS is verified (DEPLOYMENT.md, step 8)');
     } else {
         $say('PASS', 'old public_html/website-manager/ removed');
     }

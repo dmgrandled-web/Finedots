@@ -359,6 +359,12 @@ function redirect(string $to): void
 }
 
 require PUBLIC_SITE_ROOT_PATH . '/includes/cms.php'; // public site reader: cache flush, shared helpers
+// The website's includes/perf.php (loaded by cms.php) adds responsive srcset URLs to every <img>
+// in its pages. Those root-relative /assets/r/ paths exist only on www.finedots.in, so the
+// filter is switched off for portal pages (it recognised only the old /website-manager path).
+while (in_array('fdp_filter', ob_list_handlers(), true)) {
+    ob_end_clean();
+}
 require __DIR__ . '/public-site.php';
 require __DIR__ . '/db.php';
 require __DIR__ . '/icons.php';

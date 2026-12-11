@@ -1,7 +1,8 @@
 # FineDots CMS (WMS, Website Management System)
 
 Management portal for finedots.in. The source is in `wms/` at the project root (outside the
-website's `public_html/`), and it is served as its own website at `https://wms.finedots.in/`.
+website's `public_html/`). On Hostinger it is uploaded to `public_html/wms/`, the document root of
+the subdomain, and answers only at `https://wms.finedots.in/`.
 It shares the central database and the website's `uploads/cms/` media folder with
 www.finedots.in. Moving it from `public_html/website-manager/` and deploying it are described in
 [WMS-DEPLOYMENT.md](WMS-DEPLOYMENT.md). Where older sections below say `website-manager/`, read `wms/`.
