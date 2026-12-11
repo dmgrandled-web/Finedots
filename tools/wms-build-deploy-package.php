@@ -29,10 +29,35 @@ if (!class_exists('ZipArchive')) {
     exit(1);
 }
 $opts = getopt('', ['out:']);
-$out = rtrim($opts['out'] ?? sys_get_temp_dir(), '/');
-chdir(dirname(__DIR__));
-$git = static fn(string $args): string => (string) shell_exec('git ' . $args . ' 2>/dev/null');
-$head = trim($git('rev-parse --short HEAD'));
+$repo = dirname(__DIR__);
+$out = rtrim(str_replace('\\', '/', $opts['out'] ?? $repo), '/');
+chdir($repo);
+
+$git = static function (array $args) use ($repo): ?string {
+    $gitExe = PHP_OS_FAMILY === 'Windows'
+        ? 'C:/Program Files/Git/cmd/git.exe'
+        : 'git';
+
+    $p = proc_open(
+        array_merge([$gitExe], $args),
+        [1 => ['pipe', 'wb'], 2 => ['pipe', 'wb']],
+        $pipes,
+        $repo
+    );
+
+    if (!is_resource($p)) {
+        return null;
+    }
+
+    $data = stream_get_contents($pipes[1]);
+    stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+
+    return proc_close($p) === 0 ? (string) $data : null;
+};
+
+$head = trim((string) $git(['rev-parse', '--short', 'HEAD']));
 if ($head === '') {
     fwrite(STDERR, "Not a Git checkout, or git is not on PATH.\n");
     exit(1);
