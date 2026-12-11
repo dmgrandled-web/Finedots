@@ -53,7 +53,7 @@ extension_loaded('zip') ? null : $say('WARN', 'extension zip missing (only neede
 
 /* ------------------------------------------------------------- Folders -- */
 $section('WMS folders');
-is_file("$app/includes/bootstrap.php") ? $say('PASS', "WMS application found in $app") : $say('FAIL', "WMS files not found in $app (upload the package's finedots.in/public_html/wms/ there)");
+is_file("$app/includes/bootstrap.php") ? $say('PASS', "WMS application found in $app") : $say('FAIL', "WMS files not found in $app (extract the package in the domain folder)");
 $ht = (string) @file_get_contents("$app/.htaccess");
 if ($ht !== '') {
     str_contains($ht, '!^wms\\.finedots\\.in') ? $say('PASS', 'WMS .htaccess allows only the wms.finedots.in host') : $say('FAIL', 'WMS .htaccess has no host lock: upload the version from the package');
@@ -148,13 +148,13 @@ if ($siteReal === false) {
         $say('WARN', "website private config $sitePriv/finedots-cms.php not readable from here");
     }
     if (is_dir("$siteReal/website-manager")) {
-        $say('WARN', 'old public_html/website-manager/ still exists: back it up and remove it once the WMS is verified (DEPLOYMENT.md, step 8)');
+        $say('WARN', 'old public_html/website-manager/ still exists: back it up and remove it once the WMS is verified (README-FIRST.md, step 9)');
     } else {
         $say('PASS', 'old public_html/website-manager/ removed');
     }
     $ht = (string) @file_get_contents("$siteReal/.htaccess");
-    str_contains($ht, 'RewriteRule ^wms(/.*)?$ - [R=404') ? $say('PASS', 'website .htaccess answers 404 for /wms on www.finedots.in and finedots.in') : $say($layout === 'hostinger' ? 'FAIL' : 'WARN', 'website .htaccess lacks the 0c WMS host rules (finedots.in/htaccess-additions.txt, part 1)');
-    str_contains($ht, 'website-manager(/.*)?$ - [G') ? $say('PASS', 'website .htaccess retires /website-manager (410)') : $say('WARN', 'website .htaccess does not retire /website-manager yet (part 2, only after the WMS is verified)');
+    str_contains($ht, 'RewriteRule ^wms(/.*)?$ - [R=404') ? $say('PASS', 'website .htaccess answers 404 for /wms on www.finedots.in and finedots.in') : $say($layout === 'hostinger' ? 'FAIL' : 'WARN', 'website .htaccess lacks the 0c WMS host rules (upload public_html/.htaccess from the package)');
+    str_contains($ht, 'website-manager(/.*)?$ - [G') ? $say('PASS', 'website .htaccess retires /website-manager (410)') : $say('WARN', 'website .htaccess does not retire /website-manager yet (_deploy/htaccess-retire-website-manager.txt, only after the WMS is verified)');
 }
 
 /* ------------------------------------------------------------ Database -- */
@@ -168,8 +168,36 @@ try {
         $db('db_user', 'FD_DB_USER'), $db('db_pass', 'FD_DB_PASS'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 5]);
     $say('PASS', 'connected to database ' . $pdo->query('SELECT DATABASE()')->fetchColumn());
     $tables = $pdo->query('SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE()')->fetchAll(PDO::FETCH_COLUMN);
-    foreach (['cms_users', 'cms_products', 'cms_solutions', 'cms_blogs', 'cms_downloads', 'cms_reviews', 'cms_media', 'cms_blog_authors'] as $t) {
-        in_array($t, $tables, true) ? null : $say('FAIL', "table $t missing (run the migrations in migrations/cms/)");
+    // Migration status: every table (and column) the migration files create must exist.
+    $migFiles = array_merge(glob("$root/migrations/*/*.sql") ?: [], glob("$root/public_html/portal/api/migrations/*.sql") ?: []);
+    $missingBy = [];
+    foreach ($migFiles as $mf) {
+        $sql = (string) file_get_contents($mf);
+        $relMf = ltrim(str_replace($root, '', $mf), '/');
+        preg_match_all('/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s*\((.*?)\)\s*ENGINE/is', $sql, $mm, PREG_SET_ORDER);
+        foreach ($mm as [, $t, $body]) {
+            if (!in_array($t, $tables, true)) {
+                $missingBy[$relMf][] = $t;
+                continue;
+            }
+            preg_match_all('/^\s*`?([a-z_][a-z0-9_]*)`?\s+(?:INT|BIGINT|TINYINT|SMALLINT|MEDIUMINT|VARCHAR|CHAR|TEXT|MEDIUMTEXT|LONGTEXT|DATETIME|DATE|TIMESTAMP|ENUM|JSON|DECIMAL|BOOLEAN|BOOL|BLOB|LONGBLOB|DOUBLE|FLOAT|VARBINARY|BINARY)\b/im', $body, $cols);
+            $have = $pdo->prepare('SELECT column_name FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ?');
+            $have->execute([$t]);
+            $have = array_map('strtolower', $have->fetchAll(PDO::FETCH_COLUMN));
+            $lack = array_diff(array_map('strtolower', $cols[1]), $have);
+            if ($lack) {
+                $say('WARN', "table $t exists but lacks column(s) " . implode(', ', $lack) . " defined in $relMf (do not drop the table; ask for an ALTER migration)");
+            }
+        }
+    }
+    if (!$migFiles) {
+        $say('WARN', "no migration files found in $root/migrations/");
+    } elseif (!$missingBy) {
+        $say('PASS', count($migFiles) . ' migration file(s): every table already exists, nothing to run');
+    } else {
+        foreach ($missingBy as $mf => $ts) {
+            $say('FAIL', "run $mf (non-destructive) — missing table(s): " . implode(', ', $ts));
+        }
     }
     if (in_array('cms_users', $tables, true)) {
         $n = (int) $pdo->query("SELECT COUNT(*) FROM cms_users WHERE status = 'active'")->fetchColumn();

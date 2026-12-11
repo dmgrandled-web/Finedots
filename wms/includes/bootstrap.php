@@ -219,6 +219,11 @@ if (PHP_SAPI !== 'cli' && PHP_SAPI !== 'cli-server' && str_starts_with(WMS_BASE_
 header('Cache-Control: no-store, private');
 
 if (PHP_SAPI !== 'cli' && !cms_enabled()) {
+    // Tell the administrator why (server error log only; the page itself stays generic).
+    $cfgPath = getenv('FD_CMS_PRIVATE_CONFIG') ?: cms_private_dir() . DIRECTORY_SEPARATOR . 'finedots-cms.php';
+    error_log(is_readable($cfgPath)
+        ? "FineDots WMS: portal closed because 'enabled' => true is not set in $cfgPath"
+        : "FineDots WMS: portal closed because the private configuration was not found at $cfgPath");
     http_response_code(503);
     header('Retry-After: 86400');
     echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Unavailable</title><p style="font-family:sans-serif;padding:2rem">The FineDots management portal is not available yet.</p>';
