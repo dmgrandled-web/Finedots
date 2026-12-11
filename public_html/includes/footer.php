@@ -317,6 +317,19 @@ if (file_exists('index.php')) {
         if (!$salesIqIsExcludedPage && !defined('FINEDOTS_SALESIQ_EMBEDDED')) {
             define('FINEDOTS_SALESIQ_EMBEDDED', true);
         ?>
+            <style>
+                /* SalesIQ launcher greeting bubble only; the launcher button is not targeted. */
+                .fd-siq-greeting-fade #zsiq_float .zsiq_cnt,
+                .fd-siq-greeting-fade #zsiq_float #titlediv {
+                    opacity: 0 !important;
+                    transition: opacity 300ms ease !important;
+                    pointer-events: none !important;
+                }
+                .fd-siq-greeting-off #zsiq_float .zsiq_cnt,
+                .fd-siq-greeting-off #zsiq_float #titlediv {
+                    display: none !important;
+                }
+            </style>
             <script>
                 (function () {
                     var pageBody = document.body;
@@ -329,6 +342,43 @@ if (file_exists('index.php')) {
 
                     window.$zoho = window.$zoho || {};
                     window.$zoho.salesiq = window.$zoho.salesiq || { ready: function () {} };
+
+                    // Launcher greeting ("Hey there!" / "How can we help you?"): shown once per
+                    // browser session, then faded out 5 seconds after the widget is ready. Only the
+                    // greeting is hidden, using Zoho's official floatbutton.coin.hidetooltip() API;
+                    // the launcher itself and the chat are untouched. The fade only styles the
+                    // greeting's own element in this page (never the chat iframe).
+                    var greetingKey = 'fdSiqGreetingShown';
+                    var rootClasses = document.documentElement.classList;
+                    var greetingSeen = false;
+                    try { greetingSeen = sessionStorage.getItem(greetingKey) === '1'; } catch (e) {}
+                    if (greetingSeen) {
+                        rootClasses.add('fd-siq-greeting-off');
+                    }
+                    var hideGreeting = function () {
+                        var api = window.$zoho.salesiq;
+                        try {
+                            if (api.floatbutton && api.floatbutton.coin && api.floatbutton.coin.hidetooltip) {
+                                api.floatbutton.coin.hidetooltip();
+                            }
+                        } catch (e) {}
+                        rootClasses.add('fd-siq-greeting-off');
+                    };
+                    var siteReady = window.$zoho.salesiq.ready;
+                    window.$zoho.salesiq.ready = function () {
+                        if (typeof siteReady === 'function') {
+                            try { siteReady.apply(this, arguments); } catch (e) {}
+                        }
+                        if (greetingSeen) {
+                            hideGreeting();
+                            return;
+                        }
+                        try { sessionStorage.setItem(greetingKey, '1'); } catch (e) {}
+                        setTimeout(function () {
+                            rootClasses.add('fd-siq-greeting-fade');
+                            setTimeout(hideGreeting, 300);
+                        }, 5000);
+                    };
 
                     var salesIqScript = document.createElement('script');
                     salesIqScript.id = 'zsiqscript';
