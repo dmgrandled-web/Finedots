@@ -8,15 +8,12 @@
  *     /home/<account>/domains/finedots.in/private/finedots-cms.php
  * Permissions 600 (owner read/write only).
  *
- * The management portal (WMS) has its own private file on its own site:
- *     /home/<account>/domains/wms.finedots.in/private/finedots-cms.php
- * see docs/cms/wms-private-config.example.php.
- *
- * Locally both applications read <project>/private/finedots-cms.php, so one local file can
- * hold the keys of both templates.
+ * The management portal (WMS, public_html/wms/ served as wms.finedots.in) reads this same
+ * file; the extra WMS keys are in docs/cms/wms-private-config.example.php.
+ * Locally both applications read <project>/private/finedots-cms.php.
  */
 return [
-    // Only read by the old /website-manager copy. The WMS has its own 'enabled' switch.
+    // The portal (WMS, and the old /website-manager until it is removed) answers 503 until true.
     'enabled' => false,
 
     // Phase 4: the public website shows published CMS content only when this is true.
