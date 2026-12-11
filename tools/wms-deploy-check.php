@@ -169,7 +169,10 @@ try {
     $say('PASS', 'connected to database ' . $pdo->query('SELECT DATABASE()')->fetchColumn());
     $tables = $pdo->query('SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE()')->fetchAll(PDO::FETCH_COLUMN);
     // Migration status: every table (and column) the migration files create must exist.
-    $migFiles = array_merge(glob("$root/migrations/*/*.sql") ?: [], glob("$root/public_html/portal/api/migrations/*.sql") ?: []);
+    $migFiles = [];
+    foreach (array_merge(glob("$root/migrations/*/*.sql") ?: [], glob("$root/public_html/portal/api/migrations/*.sql") ?: []) as $mf) {
+        $migFiles[basename($mf)] ??= $mf; // the copy in migrations/ wins over an old one in public_html
+    }
     $missingBy = [];
     foreach ($migFiles as $mf) {
         $sql = preg_replace(['#/\*.*?\*/#s', '/^\s*--.*$/m'], '', (string) file_get_contents($mf));

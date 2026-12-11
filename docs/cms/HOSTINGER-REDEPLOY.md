@@ -30,7 +30,8 @@ git pull
 php tools/build-deploy-package.php
 ```
 
-It prints each check and ends with `Package: ...\finedots-deploy-<commit>.zip` and its SHA-256.
+It needs PHP's zip extension: if PHP says it is missing, enable the line `extension=zip` in `php.ini`
+(`php --ini` shows where that file is) and run it again. It prints each check and ends with `Package: ...\finedots-deploy-<commit>.zip` and its SHA-256.
 If your upload limit is smaller than the zip, use `php tools/build-deploy-package.php --split-mb=200`:
 it also writes `...-part1of3.zip` and so on, which are uploaded and extracted the same way, one after the other.
 The zip is ignored by Git and is never committed.
@@ -62,6 +63,8 @@ php _staging/tools/deploy-compare.php --package=_staging --live=.
 ```
 
 It lists changed, new and identical files and any `.htaccess` rule that exists only on the live server.
+Most of those are older versions of rules the package has updated (for example caching or compression lines);
+only a rule you do not recognise at all, such as one added by Hostinger support, needs copying.
 If it shows a live-only rule you still need (for example one added by Hostinger support), add that line to
 `_staging/public_html/.htaccess` and use `_staging` for step 4 instead of the zip. Remove `_staging` afterwards.
 Without SSH, open the downloaded live `.htaccess` and the package's `public_html/.htaccess` side by side

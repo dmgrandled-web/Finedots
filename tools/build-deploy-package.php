@@ -126,7 +126,7 @@ foreach ($tree as $p => $info) {
         continue;
     }
     if (preg_match($secret, $p)) {
-        $excluded[$p] = 'secret, database, archive, installer or log';
+        $excluded[$p] = preg_match('/\\.(sql|exe|msi|zip|7z|rar|tar|gz|log)$/i', $p) ? 'SQL file, installer, archive or log' : 'secret or credential file';
         continue;
     }
     if (str_starts_with($p, 'public_html/')) {
@@ -358,7 +358,7 @@ sort($topFiles);
 $excludedSummary = [];
 foreach ($excluded as $p => $why) {
     $key = (preg_match('#^public_html/([^/]+/)#', $p, $m) ? 'public_html/' . $m[1] : $p) . "\0" . $why;
-    $excludedSummary[$key] ??= [$why, 0];
+    $excludedSummary[$key] ??= [$why, 0, $p];
     $excludedSummary[$key][1]++;
 }
 ksort($excludedSummary);
@@ -377,8 +377,8 @@ $topDirsTxt = implode(', ', array_map(static fn($f) => "`$f/`", $topDirs));
 $hiddenTxt = implode("\n", array_map(static fn($h) => "- `$h`", $hidden));
 $lintTxt = $linted ? "$linted PHP files pass `php -l`" : 'PHP lint skipped';
 $exLines = '';
-foreach ($excludedSummary as $k => [$why, $n]) {
-    $exLines .= '| `' . strstr($k, "\0", true) . "` | $n | $why |\n";
+foreach ($excludedSummary as $k => [$why, $n, $first]) {
+    $exLines .= '| `' . ($n === 1 ? $first : strstr($k, "\0", true)) . "` | $n | $why |\n";
 }
 
 $manifest = <<<MD
