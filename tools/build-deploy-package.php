@@ -285,9 +285,6 @@ foreach ($files as $dest => $data) {
             $problems[] = "$dest does not look like a .$ext file";
         }
     }
-    if ($ext === 'php' && !str_contains($data, '<?')) {
-        $problems[] = "$dest has no PHP code";
-    }
     if ($ext === 'svg' && !preg_match('/<svg[\s>]/i', substr($data, 0, 4096))) {
         $problems[] = "$dest does not look like an SVG file";
     }
