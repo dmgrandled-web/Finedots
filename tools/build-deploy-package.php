@@ -176,17 +176,49 @@ foreach (['public_html/.htaccess', 'public_html/index.php', 'public_html/include
 $step(sprintf('%d files selected from %s (%s), %d left out', count($map), $head, $branch, count($excluded)));
 
 /* --------------------------------------------------------------- Read -- */
-$files = [];
+// Files are staged on disk (not kept in memory), so the default PHP memory_limit is enough.
+$stage = rtrim(str_replace('\\', '/', sys_get_temp_dir()), '/') . '/fd-deploy-' . $head . '-' . bin2hex(random_bytes(4));
+$rmTree = static function (string $dir) use (&$rmTree): void {
+    foreach (is_dir($dir) ? (scandir($dir) ?: []) : [] as $e) {
+        if ($e !== '.' && $e !== '..') {
+            is_dir("$dir/$e") ? $rmTree("$dir/$e") : @unlink("$dir/$e");
+        }
+    }
+    @rmdir($dir);
+};
+register_shutdown_function(static fn() => $rmTree($stage));
+$files = []; // zip path => staged file
+$put = static function (string $dest, string $data) use (&$files, $stage, $fail): void {
+    $path = "$stage/$dest";
+    if (!is_dir(dirname($path)) && !mkdir(dirname($path), 0775, true) || file_put_contents($path, $data) !== strlen($data)) {
+        $fail("Cannot write the staging file $path");
+    }
+    $files[$dest] = $path;
+};
+$get = static function (string $dest) use (&$files): string {
+    return (string) file_get_contents($files[$dest]);
+};
 foreach ($map as $dest => $src) {
-    $data = $git(['cat-file', 'blob', 'HEAD:' . $src]);
-    if ($data === null || strlen($data) !== $tree[$src]['size']) {
+    $path = "$stage/$dest";
+    if (!is_dir(dirname($path)) && !mkdir(dirname($path), 0775, true)) {
+        $fail("Cannot create the staging folder for $dest");
+    }
+    $p = proc_open(['git', 'cat-file', 'blob', 'HEAD:' . $src], [1 => ['file', $path, 'wb'], 2 => ['pipe', 'wb']], $pipes, $repo);
+    $ok = is_resource($p);
+    if ($ok) {
+        stream_get_contents($pipes[2]);
+        fclose($pipes[2]);
+        $ok = proc_close($p) === 0;
+    }
+    clearstatcache(true, $path);
+    if (!$ok || !is_file($path) || filesize($path) !== $tree[$src]['size']) {
         $fail("Cannot read $src from Git (or its size differs from the commit).");
     }
-    $files[$dest] = $data;
+    $files[$dest] = $path;
 }
 
 /* ------------------------------------------- Website .htaccess for now -- */
-$ht = $files['public_html/.htaccess'];
+$ht = $get('public_html/.htaccess');
 $retireRe = '/# -{20,}\r?\n# 0a\. Retired CMS location\..*?RewriteRule \^website-manager\(\/\.\*\)\?\$ - \[G,L\]\r?\n/s';
 if (preg_match($retireRe, $ht, $m)) {
     $note = "# ----------------------------------------------------------------------\n"
@@ -202,12 +234,12 @@ if (str_contains($ht, 'website-manager(/.*)?$ - [G')) {
 foreach (['RewriteRule ^quote(/.*)?$ - [END]' => '0b /quote rule', 'RewriteCond %{HTTP_HOST} !^wms\.finedots\.in(:443)?$ [NC]' => '0c WMS host rule', 'RewriteRule ^wms(/.*)?$ - [R=404,L]' => '0c /wms 404 rule', 'RewriteRule ^portal(?:/.*)?$ - [END]' => 'employee portal rule'] as $needle => $what) {
     str_contains($ht, $needle) || $fail("public_html/.htaccess lacks the $what.");
 }
-$files['public_html/.htaccess'] = $ht;
-$wmsHt = $files['public_html/wms/.htaccess'];
+$put('public_html/.htaccess', $ht);
+$wmsHt = $get('public_html/wms/.htaccess');
 str_contains($wmsHt, 'RewriteCond %{HTTP_HOST} !^wms\.finedots\.in(:443)?$ [NC]') || $fail('public_html/wms/.htaccess lacks the host lock.');
 $step('website .htaccess: 0b /quote, 0c WMS host lock and portal rules present; /website-manager retirement held back');
 
-$files['_deploy/htaccess-retire-website-manager.txt'] = <<<'TXT'
+$put('_deploy/htaccess-retire-website-manager.txt', <<<'TXT'
 # Add ONLY after https://wms.finedots.in/ has been verified (README-FIRST.md, step 9).
 # File: /home/u809267209/domains/finedots.in/public_html/.htaccess
 # Replace the "0a. (Not active yet.)" comment block with these lines. Every old
@@ -220,12 +252,13 @@ $files['_deploy/htaccess-retire-website-manager.txt'] = <<<'TXT'
 # ----------------------------------------------------------------------
 RewriteRule ^website-manager(/.*)?$ - [G,L]
 
-TXT;
+TXT);
 
 /* ----------------------------------------------------------- Migrations -- */
 $migrations = []; // file => [tables]
-foreach ($files as $dest => $data) {
+foreach ($files as $dest => $path) {
     if (preg_match('#^migrations/.+\.sql$#', $dest)) {
+        $data = $get($dest);
         $code = preg_replace(['#/\*.*?\*/#s', '/^\s*--.*$/m', '/^\s*#.*$/m'], '', $data); // statements only
         preg_match_all('/^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([A-Za-z0-9_]+)`?/im', $code, $mm);
         $migrations[$dest] = array_values(array_unique($mm[1]));
@@ -247,13 +280,13 @@ foreach ($migrations as $f => $tables) {
         $sel[] = sprintf("  SELECT '%s' AS table_name, '%s' AS run_file", $t, $f);
     }
 }
-$files['_deploy/check-migrations.sql'] = "-- FineDots: which migrations still need to run? READ-ONLY (it changes nothing).\n"
+$put('_deploy/check-migrations.sql', "-- FineDots: which migrations still need to run? READ-ONLY (it changes nothing).\n"
     . "-- phpMyAdmin: select the database u809267209_FineDots, open the SQL tab, paste everything\n"
     . "-- below and click Go. Every row returned is a missing table, with the file that creates it.\n"
     . "-- No rows = all migrations are already applied: run nothing.\n\n"
     . "SELECT e.table_name AS missing_table, e.run_file\nFROM (\n" . implode("\n  UNION ALL\n", $sel) . "\n) AS e\n"
     . "LEFT JOIN information_schema.tables t\n  ON t.table_schema = DATABASE() AND t.table_name = e.table_name\n"
-    . "WHERE t.table_name IS NULL\nORDER BY e.run_file, e.table_name;\n";
+    . "WHERE t.table_name IS NULL\nORDER BY e.run_file, e.table_name;\n");
 $step(sprintf('%d migration files checked: all CREATE TABLE IF NOT EXISTS / INSERT IGNORE only', count($migrations)));
 
 /* --------------------------------------------------------- Verification -- */
@@ -264,9 +297,10 @@ $magic = [
 ];
 $problems = [];
 $binary = 0;
-foreach ($files as $dest => $data) {
+foreach ($files as $dest => $path) {
     $name = basename($dest);
     $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+    $data = (string) file_get_contents($path, false, null, 0, 4096); // the start is enough here
     if ($data === '' && !in_array($name, ['.gitkeep', 'index.html'], true)) {
         $problems[] = "$dest is empty";
     }
@@ -295,8 +329,8 @@ foreach ($files as $dest => $data) {
 }
 // Credential patterns in text files (values, not key names).
 $leak = '/(define\(\s*[\'"]DB_PASS(?:WORD)?[\'"]\s*,\s*[\'"][^\'"\s]{4,}[\'"]|[\'"](?:db_pass|DB_PASS|password|client_secret|api_key)[\'"]\s*=>\s*[\'"][^\'"\s]{6,}[\'"]|\$(?:db_?pass|password)\s*=\s*[\'"][^\'"\s]{6,}[\'"]|-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk_live_[0-9A-Za-z]{10,}|xox[bap]-[0-9A-Za-z-]{10,}|"private_key"\s*:\s*"-----)/';
-foreach ($files as $dest => $data) {
-    if (!isset($magic[strtolower(pathinfo($dest, PATHINFO_EXTENSION))]) && preg_match($leak, $data, $m)) {
+foreach ($files as $dest => $path) {
+    if (!isset($magic[strtolower(pathinfo($dest, PATHINFO_EXTENSION))]) && filesize($path) < 8388608 && preg_match($leak, (string) file_get_contents($path), $m)) {
         $problems[] = "$dest looks like it contains a credential (" . substr($m[0], 0, 18) . '...)';
     }
 }
@@ -307,26 +341,22 @@ $step("$binary binary files match their file signatures; no empty files; no cred
 
 $linted = 0;
 if (!isset($opts['no-lint'])) {
-    $tmp = tempnam(sys_get_temp_dir(), 'fdlint');
-    foreach ($files as $dest => $data) {
+    foreach ($files as $dest => $path) {
         if (str_ends_with($dest, '.php')) {
-            file_put_contents($tmp, $data);
-            $r = $run([PHP_BINARY, '-n', '-l', $tmp]);
+            $r = $run([PHP_BINARY, '-n', '-l', $path]);
             if ($r === null) {
-                @unlink($tmp);
                 $fail("PHP syntax error in $dest (run: php -l on the file in the repository)");
             }
             $linted++;
         }
     }
-    @unlink($tmp);
     $step("$linted PHP files pass php -l");
 }
 
 /* ----------------------------------------------------------- Manifests -- */
 $hidden = array_values(array_filter(array_keys($files), static fn($d) => str_starts_with(basename($d), '.')));
 sort($hidden);
-$bytes = array_sum(array_map('strlen', $files));
+$bytes = array_sum(array_map('filesize', $files));
 $group = static function (string $dest): string {
     return match (true) {
         str_starts_with($dest, 'public_html/wms/') => 'WMS (public_html/wms/)',
@@ -338,11 +368,11 @@ $group = static function (string $dest): string {
     };
 };
 $groups = [];
-foreach ($files as $dest => $data) {
+foreach ($files as $dest => $path) {
     $g = $group($dest);
     $groups[$g] ??= [0, 0];
     $groups[$g][0]++;
-    $groups[$g][1] += strlen($data);
+    $groups[$g][1] += filesize($path);
 }
 $mb = static fn(int $b) => number_format($b / 1048576, 1) . ' MB';
 $topDirs = [];
@@ -526,20 +556,22 @@ Full checklist: README-FIRST.md steps 7 and 8.
   (check on Windows: `Get-FileHash -Algorithm SHA256 <file>`; on Linux: `sha256sum -c _deploy/SHA256SUMS.txt`)
 
 MD;
-$files['_deploy/MANIFEST.md'] = $manifest;
+$put('_deploy/MANIFEST.md', $manifest);
 
 ksort($files);
 $sums = '';
 $list = "FineDots production deployment package $head ($headDate)\n"
     . "Extract in /home/u809267209/domains/finedots.in/ as described in _deploy/README-FIRST.md.\n\n";
-foreach ($files as $dest => $data) {
-    if ($dest !== '_deploy/SHA256SUMS.txt' && $dest !== '_deploy/FILES.txt') {
-        $sums .= hash('sha256', $data) . '  ' . $dest . "\n";
-    }
-    $list .= sprintf("%12s  %s\n", number_format(strlen($data)), $dest);
+$sha = [];
+foreach ($files as $dest => $path) {
+    $sha[$dest] = hash_file('sha256', $path);
+    $sums .= $sha[$dest] . '  ' . $dest . "\n";
+    $list .= sprintf("%12s  %s\n", number_format(filesize($path)), $dest);
 }
-$files['_deploy/FILES.txt'] = $list . sprintf("%12s  _deploy/FILES.txt\n%12s  _deploy/SHA256SUMS.txt\n", '-', '-');
-$files['_deploy/SHA256SUMS.txt'] = $sums;
+$put('_deploy/FILES.txt', $list . sprintf("%12s  _deploy/FILES.txt\n%12s  _deploy/SHA256SUMS.txt\n", '-', '-'));
+$put('_deploy/SHA256SUMS.txt', $sums);
+$sha['_deploy/FILES.txt'] = hash_file('sha256', $files['_deploy/FILES.txt']);
+$sha['_deploy/SHA256SUMS.txt'] = hash_file('sha256', $files['_deploy/SHA256SUMS.txt']);
 ksort($files);
 
 /* --------------------------------------------------------------- Write -- */
@@ -547,7 +579,7 @@ if (!is_dir($out) && !mkdir($out, 0775, true)) {
     $fail("Cannot create $out");
 }
 $noCompress = '/\.(png|jpe?g|gif|webp|avif|woff2?|pdf|mp4|webm|zip|gz|ico)$/i';
-$writeZip = static function (string $path, array $entries) use ($files, $noCompress, $fail): void {
+$writeZip = static function (string $path, array $entries) use ($files, $sha, $noCompress, $fail): void {
     if (is_file($path)) {
         unlink($path);
     }
@@ -557,7 +589,7 @@ $writeZip = static function (string $path, array $entries) use ($files, $noCompr
     }
     $time = time();
     foreach ($entries as $dest) {
-        $zip->addFromString($dest, $files[$dest]);
+        $zip->addFile($files[$dest], $dest);
         if (preg_match($noCompress, $dest)) {
             $zip->setCompressionName($dest, ZipArchive::CM_STORE);
         }
@@ -568,15 +600,24 @@ $writeZip = static function (string $path, array $entries) use ($files, $noCompr
     if (!$zip->close()) {
         $fail("Writing $path failed: " . $zip->getStatusString());
     }
-    // Verify: reopen, compare every entry byte for byte and check the stored CRC.
+    // Verify: reopen (with a consistency check) and compare the SHA-256 of every entry with the source.
     $check = new ZipArchive();
     if ($check->open($path, ZipArchive::CHECKCONS) !== true || $check->numFiles !== count($entries)) {
         $fail("Verification failed: $path could not be reopened or has the wrong number of entries.");
     }
     foreach ($entries as $dest) {
         $st = $check->statName($dest);
-        if ($st === false || $st['crc'] !== crc32($files[$dest]) || $check->getFromName($dest) !== $files[$dest]) {
+        $in = $st === false ? false : $check->getStream($dest);
+        if ($in === false || $st['size'] !== filesize($files[$dest])) {
             $fail("Verification failed for $dest in $path");
+        }
+        $h = hash_init('sha256');
+        while (!feof($in)) {
+            hash_update($h, (string) fread($in, 1048576));
+        }
+        fclose($in);
+        if (hash_final($h) !== $sha[$dest]) {
+            $fail("Verification failed for $dest in $path (content differs)");
         }
     }
     $check->close();
@@ -597,7 +638,7 @@ if ($splitMb) {
     // _deploy/ first so part 1 always carries the instructions and checksums.
     usort($order, static fn($a, $b) => [!str_starts_with($a, '_deploy/'), $a] <=> [!str_starts_with($b, '_deploy/'), $b]);
     foreach ($order as $dest) {
-        $len = strlen($files[$dest]);
+        $len = filesize($files[$dest]);
         if ($size > 0 && $size + $len > $limit) {
             $parts[] = [];
             $size = 0;
