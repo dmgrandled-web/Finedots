@@ -318,17 +318,24 @@ if (file_exists('index.php')) {
             define('FINEDOTS_SALESIQ_EMBEDDED', true);
         ?>
             <style>
-                /* SalesIQ launcher greeting bubble only; the launcher button is not targeted. */
-                .fd-siq-greeting-fade #zsiq_float .zsiq_cnt,
-                .fd-siq-greeting-fade #zsiq_float #titlediv {
-                    opacity: 0 !important;
-                    transition: opacity 300ms ease !important;
-                    pointer-events: none !important;
+                /* FineDots greeting bubble beside the SalesIQ launcher (Zoho's own greeting is turned off in SalesIQ). */
+                #fd-siq-greeting {
+                    position: fixed;
+                    z-index: 2147483000;
+                    max-width: min(260px, calc(100vw - 120px));
+                    padding: 10px 14px;
+                    border-radius: 12px;
+                    background: #fff;
+                    color: #1f2937;
+                    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+                    font-size: 14px;
+                    line-height: 1.4;
+                    cursor: pointer;
+                    opacity: 1;
+                    transition: opacity 300ms ease;
                 }
-                .fd-siq-greeting-off #zsiq_float .zsiq_cnt,
-                .fd-siq-greeting-off #zsiq_float #titlediv {
-                    display: none !important;
-                }
+                #fd-siq-greeting strong { display: block; font-weight: 600; color: #111827; }
+                #fd-siq-greeting.is-hiding { opacity: 0; pointer-events: none; }
             </style>
             <script>
                 (function () {
@@ -343,41 +350,89 @@ if (file_exists('index.php')) {
                     window.$zoho = window.$zoho || {};
                     window.$zoho.salesiq = window.$zoho.salesiq || { ready: function () {} };
 
-                    // Launcher greeting ("Hey there!" / "How can we help you?"): shown once per
-                    // browser session, then faded out 5 seconds after the widget is ready. Only the
-                    // greeting is hidden, using Zoho's official floatbutton.coin.hidetooltip() API;
-                    // the launcher itself and the chat are untouched. The fade only styles the
-                    // greeting's own element in this page (never the chat iframe).
+                    // Greeting ("Hey there!" / "How can we help you? 😊") shown beside the native
+                    // launcher once per browser session, faded out (300 ms) after 5 seconds. Zoho's
+                    // own launcher greeting cannot be dismissed on its own by the current widget, so
+                    // it is turned off in SalesIQ and this small bubble replaces it. The launcher,
+                    // its theme and the chat are not touched; the chat iframe is never accessed.
                     var greetingKey = 'fdSiqGreetingShown';
-                    var rootClasses = document.documentElement.classList;
-                    var greetingSeen = false;
-                    try { greetingSeen = sessionStorage.getItem(greetingKey) === '1'; } catch (e) {}
-                    if (greetingSeen) {
-                        rootClasses.add('fd-siq-greeting-off');
-                    }
-                    var hideGreeting = function () {
-                        var api = window.$zoho.salesiq;
-                        try {
-                            if (api.floatbutton && api.floatbutton.coin && api.floatbutton.coin.hidetooltip) {
-                                api.floatbutton.coin.hidetooltip();
+                    var findLauncher = function () {
+                        // The round launcher button: a visible, roughly square SalesIQ element near
+                        // the bottom of the viewport. Read once, no polling.
+                        var known = document.getElementById('zsiq_float');
+                        var candidates = document.querySelectorAll('[id*="zsiq"],[class*="zsiq"]');
+                        var best = null;
+                        for (var i = 0; i < candidates.length; i++) {
+                            if (candidates[i].closest('#floating-contact-container')) { continue; }
+                            var r = candidates[i].getBoundingClientRect();
+                            if (r.width >= 36 && r.width <= 110 && r.height >= 36 && r.height <= 110
+                                && Math.abs(r.width - r.height) <= 12
+                                && r.bottom > window.innerHeight - 220 && r.bottom <= window.innerHeight + 2) {
+                                if (!best || r.width * r.height > best.width * best.height) {
+                                    best = r;
+                                }
                             }
-                        } catch (e) {}
-                        rootClasses.add('fd-siq-greeting-off');
+                        }
+                        if (!best && known) {
+                            var k = known.getBoundingClientRect();
+                            if (k.width > 0 && k.height > 0) { best = k; }
+                        }
+                        return best;
+                    };
+                    var showGreeting = function () {
+                        var seen = false;
+                        try { seen = sessionStorage.getItem(greetingKey) === '1'; } catch (e) {}
+                        if (seen || document.getElementById('fd-siq-greeting')) {
+                            return;
+                        }
+                        try { sessionStorage.setItem(greetingKey, '1'); } catch (e) {}
+
+                        var bubble = document.createElement('div');
+                        bubble.id = 'fd-siq-greeting';
+                        bubble.setAttribute('role', 'status');
+                        bubble.innerHTML = '<strong>Hey there!</strong>How can we help you? 😊';
+
+                        var place = function () {
+                            var r = findLauncher();
+                            var vw = document.documentElement.clientWidth;
+                            if (!r) {
+                                bubble.style.right = '92px';
+                                bubble.style.bottom = '28px';
+                                return;
+                            }
+                            var onRight = r.left + r.width / 2 > vw / 2;
+                            bubble.style.bottom = Math.max(8, window.innerHeight - r.bottom + (r.height - bubble.offsetHeight) / 2) + 'px';
+                            bubble.style.left = onRight ? 'auto' : (r.right + 12) + 'px';
+                            bubble.style.right = onRight ? (vw - r.left + 12) + 'px' : 'auto';
+                        };
+
+                        var removed = false;
+                        var hide = function () {
+                            if (removed) { return; }
+                            removed = true;
+                            window.removeEventListener('resize', place);
+                            bubble.classList.add('is-hiding');
+                            setTimeout(function () {
+                                if (bubble.parentNode) { bubble.parentNode.removeChild(bubble); }
+                            }, 300);
+                        };
+                        bubble.addEventListener('click', function () {
+                            hide();
+                            try { window.$zoho.salesiq.floatwindow.visible('show'); } catch (e) {}
+                        });
+
+                        pageBody.appendChild(bubble);
+                        place();
+                        window.addEventListener('resize', place, { passive: true });
+                        setTimeout(hide, 5000);
                     };
                     var siteReady = window.$zoho.salesiq.ready;
                     window.$zoho.salesiq.ready = function () {
                         if (typeof siteReady === 'function') {
                             try { siteReady.apply(this, arguments); } catch (e) {}
                         }
-                        if (greetingSeen) {
-                            hideGreeting();
-                            return;
-                        }
-                        try { sessionStorage.setItem(greetingKey, '1'); } catch (e) {}
-                        setTimeout(function () {
-                            rootClasses.add('fd-siq-greeting-fade');
-                            setTimeout(hideGreeting, 300);
-                        }, 5000);
+                        // Let the widget draw its launcher first, then place the bubble beside it.
+                        setTimeout(showGreeting, 600);
                     };
 
                     var salesIqScript = document.createElement('script');

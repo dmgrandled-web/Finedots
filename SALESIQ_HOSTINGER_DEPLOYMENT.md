@@ -37,6 +37,11 @@ Do not consider the integration fully verified until the live browser checks and
 
 ## Launcher greeting auto-hide
 
-`public_html/includes/footer.php` shows the native launcher greeting ("Hey there!" / "How can we help you? 😊") once per browser session. Five seconds after the widget is ready, the greeting fades out over 300 ms and is then dismissed with Zoho's official [`$zoho.salesiq.floatbutton.coin.hidetooltip()`](https://www.zoho.com/salesiq/help/developer-section/js-api-floatbutton-coin-hide-tool-tip.html) API. On later pages in the same session the greeting stays hidden. The red launcher, its theme and the chat window are not changed; no extra requests, libraries or polling are added.
+The current SalesIQ widget (the `widget?wc=` embed) does not let the website dismiss its own launcher greeting on its own; the `floatbutton.coin.hidetooltip()` API only applies to the old "coin" widget. So:
 
-Keep the greeting enabled in **Setup Brand → Customize Chat Widget**; the website code handles hiding it. To check: open the site in a new private window, confirm the greeting shows and fades after about 5 seconds, then open another page and confirm it does not come back while the launcher still opens the chat.
+1. **In Zoho SalesIQ, turn off the widget's own launcher greeting** (the "Hey there!" / "How can we help you?" text beside the launcher) in the brand's chat widget/launcher personalization settings, and publish. Leave the launcher itself, its colour, size, position and seasonal theme as they are.
+2. `public_html/includes/footer.php` shows its own small greeting bubble beside the launcher with the same text, once per browser session. It fades out over 300 ms after 5 seconds. Clicking it opens the chat with Zoho's official `$zoho.salesiq.floatwindow.visible('show')`.
+
+No extra requests, libraries or polling are added; the chat iframe is never accessed.
+
+To check after upload: purge the LiteSpeed/Hostinger cache, open the site in a new private window, confirm one greeting shows beside the red launcher and fades after about 5 seconds, then open another page and confirm it does not come back while the launcher still opens the chat.
