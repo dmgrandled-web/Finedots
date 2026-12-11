@@ -9,6 +9,6 @@ this folder except this README.
   Templates: `docs/cms/wms-private-config.example.php` and `docs/cms/finedots-cms.example.php`.
 - `cms-cache/`: the website's content cache (created automatically).
 
-On Hostinger each site has its own private folder outside its document root:
-`domains/finedots.in/private/` and `domains/wms.finedots.in/private/`
+On Hostinger the website and the WMS (public_html/wms/) share
+`/home/u809267209/domains/finedots.in/private/`, outside public_html
 (see `docs/cms/WMS-DEPLOYMENT.md`). Never put real credentials in Git.

@@ -14,8 +14,18 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
-// Local project: wms/ next to tools/. Server: tools/ next to the WMS document root (public_html/).
-require is_file(dirname(__DIR__) . '/wms/includes/bootstrap.php') ? dirname(__DIR__) . '/wms/includes/bootstrap.php' : dirname(__DIR__) . '/public_html/includes/bootstrap.php';
+// Find the WMS: wms/ (local project), public_html/wms/ (Hostinger, tools/ in domains/finedots.in/)
+// or public_html/ (a WMS with its own site folder).
+foreach (['/wms', '/public_html/wms', '/public_html'] as $wmsDir) {
+    if (is_file(dirname(__DIR__) . $wmsDir . '/includes/bootstrap.php')) {
+        require dirname(__DIR__) . $wmsDir . '/includes/bootstrap.php';
+        break;
+    }
+}
+if (!defined('CMS_BOOTSTRAPPED')) {
+    fwrite(STDERR, "WMS not found next to tools/ (looked for wms/, public_html/wms/, public_html/).\n");
+    exit(1);
+}
 
 $opts = getopt('', ['dry-run', 'file:', 'help']);
 if (isset($opts['help'])) {

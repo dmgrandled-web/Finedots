@@ -66,10 +66,18 @@ function cms_private_config(): array
     return $config;
 }
 
+/** True when the WMS folder sits inside the website's document root (Hostinger: public_html/wms). */
+function wms_nested_in_site(): bool
+{
+    return is_file(dirname(CMS_ROOT) . '/includes/cms.php');
+}
+
 /**
- * The WMS private folder, next to the WMS document root:
- *   server: domains/wms.finedots.in/private   (WMS root = domains/wms.finedots.in/public_html)
- *   local:  <project>/private                  (WMS root = <project>/wms)
+ * The private folder, always outside every document root:
+ *   Hostinger: domains/finedots.in/private      (WMS root = domains/finedots.in/public_html/wms;
+ *              the same folder the website and the old CMS use)
+ *   local:     <project>/private                (WMS root = <project>/wms)
+ *   separate:  <site folder>/private            (WMS root = <site folder>/public_html)
  */
 function cms_private_dir(): string
 {
@@ -77,7 +85,7 @@ function cms_private_dir(): string
     if ($dir !== false && trim($dir) !== '') {
         return rtrim($dir, DIRECTORY_SEPARATOR);
     }
-    return dirname(CMS_ROOT) . DIRECTORY_SEPARATOR . 'private';
+    return (wms_nested_in_site() ? dirname(CMS_ROOT, 2) : dirname(CMS_ROOT)) . DIRECTORY_SEPARATOR . 'private';
 }
 
 function cms_enabled(): bool
@@ -144,10 +152,11 @@ function wms_origin(string $url): string
     }
 
     // The public website's folder: configured, else the "public_html" next to wms/ (local
-    // project layout), else Hostinger's domains/finedots.in/public_html next to this site's folder.
+    // project layout), else the folder that contains the WMS (Hostinger: public_html/wms), else
+    // domains/finedots.in/public_html next to a separate WMS site folder.
     $root = wms_conf('public_site_root', 'FD_PUBLIC_SITE_ROOT');
     if ($root === '') {
-        foreach ([dirname(CMS_ROOT) . '/public_html', dirname(CMS_ROOT, 2) . '/finedots.in/public_html'] as $try) {
+        foreach ([dirname(CMS_ROOT) . '/public_html', dirname(CMS_ROOT), dirname(CMS_ROOT, 2) . '/finedots.in/public_html'] as $try) {
             if (is_file($try . '/includes/cms.php') && realpath($try) !== realpath(CMS_ROOT)) {
                 $root = $try;
                 break;
@@ -165,6 +174,32 @@ function wms_origin(string $url): string
     // URL path of the portal on its host ('' when it is the root of wms.finedots.in).
     define('CMS_BASE', rtrim((string) parse_url(WMS_BASE_URL, PHP_URL_PATH), '/'));
     define('SITE_BASE', PUBLIC_SITE_URL);
+})();
+
+/* ---------------------------------------------------------------------------
+ * Host lock. The WMS answers only on the host of WMS_BASE_URL (wms.finedots.in).
+ * On Hostinger the WMS folder is public_html/wms, so the same files are also
+ * reachable as https://www.finedots.in/wms/ and through other host names; those
+ * requests get a plain 404 before any session, cookie or database work. The
+ * .htaccess files block them too; this is the application-level guard.
+ * The PHP development server is exempt unless FD_WMS_ENFORCE_HOST=1.
+ * ------------------------------------------------------------------------- */
+(function (): void {
+    if (PHP_SAPI === 'cli' || (PHP_SAPI === 'cli-server' && getenv('FD_WMS_ENFORCE_HOST') !== '1')) {
+        return;
+    }
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    $host = (string) preg_replace('/:\d+$/', '', rtrim($host, '.'));
+    $allowed = strtolower((string) parse_url(WMS_BASE_URL, PHP_URL_HOST));
+    if ($host !== '' && hash_equals($allowed, $host)) {
+        return;
+    }
+    http_response_code(404);
+    header('Content-Type: text/html; charset=utf-8');
+    header('X-Robots-Tag: noindex, nofollow');
+    header('Cache-Control: no-store');
+    echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Not found</title><p style="font-family:sans-serif;padding:2rem">Not found.</p>';
+    exit;
 })();
 
 /* ---------------------------------------------------------------------------
@@ -324,6 +359,12 @@ function redirect(string $to): void
 }
 
 require PUBLIC_SITE_ROOT_PATH . '/includes/cms.php'; // public site reader: cache flush, shared helpers
+// The website's includes/perf.php (loaded by cms.php) adds responsive srcset URLs to every <img>
+// in its pages. Those root-relative /assets/r/ paths exist only on www.finedots.in, so the
+// filter is switched off for portal pages (it recognised only the old /website-manager path).
+while (in_array('fdp_filter', ob_list_handlers(), true)) {
+    ob_end_clean();
+}
 require __DIR__ . '/public-site.php';
 require __DIR__ . '/db.php';
 require __DIR__ . '/icons.php';

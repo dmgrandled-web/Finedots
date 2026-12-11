@@ -23,8 +23,18 @@ if (strlen($seedPw) < 12) {
     fwrite(STDERR, "Set FD_SEED_PASSWORD (at least 12 characters) for the sample users.\n");
     exit(1);
 }
-// Local project: wms/ next to tools/. Server: tools/ next to the WMS document root (public_html/).
-require is_file(dirname(__DIR__) . '/wms/includes/bootstrap.php') ? dirname(__DIR__) . '/wms/includes/bootstrap.php' : dirname(__DIR__) . '/public_html/includes/bootstrap.php';
+// Find the WMS: wms/ (local project), public_html/wms/ (Hostinger, tools/ in domains/finedots.in/)
+// or public_html/ (a WMS with its own site folder).
+foreach (['/wms', '/public_html/wms', '/public_html'] as $wmsDir) {
+    if (is_file(dirname(__DIR__) . $wmsDir . '/includes/bootstrap.php')) {
+        require dirname(__DIR__) . $wmsDir . '/includes/bootstrap.php';
+        break;
+    }
+}
+if (!defined('CMS_BOOTSTRAPPED')) {
+    fwrite(STDERR, "WMS not found next to tools/ (looked for wms/, public_html/wms/, public_html/).\n");
+    exit(1);
+}
 if (!cms_schema_ready()) {
     fwrite(STDERR, "Run the migration on the development database first.\n");
     exit(1);

@@ -1,32 +1,13 @@
 # Secrets and private configuration: never commit these.
-# Real credentials live outside public_html on the server (e.g. ~/private/finedots-secrets.php)
-.env
-.env.*
-!.env.example
-private/
-private-config/
-**/finedots-secrets.php
-**/google-places.php
-*.pem
-*.key
-
-# Throwaway helper scripts that print or hash credentials
-**/makehash.php
-
-# Local data, logs and dependencies
-*.log
-*.sql
-# Real credentials live in the private/ folders outside the document roots
-# (domains/finedots.in/private and domains/wms.finedots.in/private on Hostinger,
-# <project>/private locally).
+# Real credentials live in private/ folders outside public_html: on Hostinger
+# /home/<account>/domains/finedots.in/private/, locally <project>/private/.
 .env
 .env.*
 !.env.example
 # Everything in private/ stays local except its README (so the folder shows in the project).
 private/*
-!private/README.md
-**/private/*
 !/private/README.md
+**/private/*
 private-config/
 **/finedots-cms.php
 **/finedots-secrets.php
@@ -36,8 +17,12 @@ private-config/
 *.pem
 *.key
 
-# Backups, local data, logs and build output
+# Throwaway helper scripts that print or hash credentials
+**/makehash.php
+
+# Backups, deployment packages, local data, logs and dependencies
 backups/
+finedots-wms-deploy-*.zip
 *.log
 *.sql.gz
 *.db

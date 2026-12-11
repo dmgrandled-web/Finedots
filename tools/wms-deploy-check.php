@@ -1,13 +1,15 @@
 <?php
 /**
  * FineDots WMS deployment check. Read-only: it never writes to the database or changes a file.
- * Run it over SSH on Hostinger from the WMS site folder:
+ * Run it over SSH on Hostinger from the domain folder:
  *
- *   cd ~/domains/wms.finedots.in
+ *   cd ~/domains/finedots.in
  *   php tools/wms-deploy-check.php
  *
- * Options: --root=PATH (WMS site folder containing public_html/ and private/).
- * Locally (project layout wms/ + private/ + public_html/) run:  php tools/wms-deploy-check.php --local
+ * The layout is detected from the folder that contains tools/ (or --root=PATH):
+ *   Hostinger   public_html/wms/ (WMS) + public_html/ (website) + private/
+ *   local       wms/ + public_html/ + private/        (also selected by --local)
+ *   separate    public_html/ (WMS) + private/          (a WMS site with its own folder)
  *
  * It prints only names, states and counts. It never prints a password, secret or key.
  */
@@ -17,10 +19,20 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 $opts = getopt('', ['root:', 'local']);
-$local = isset($opts['local']);
-$root = rtrim($opts['root'] ?? ($local ? dirname(__DIR__) : dirname(__DIR__)), '/');
-$app = $local ? "$root/wms" : "$root/public_html";
+$root = rtrim($opts['root'] ?? dirname(__DIR__), '/');
+if (isset($opts['local']) || is_file("$root/wms/includes/bootstrap.php")) {
+    $layout = 'local';
+    $app = "$root/wms";
+} elseif (is_file("$root/public_html/wms/includes/bootstrap.php")) {
+    $layout = 'hostinger';
+    $app = "$root/public_html/wms";
+} else {
+    $layout = 'separate';
+    $app = "$root/public_html";
+}
+$local = $layout === 'local';
 $priv = "$root/private";
+echo "Layout: $layout (WMS in $app, private folder $priv)\n";
 
 $counts = ['PASS' => 0, 'WARN' => 0, 'FAIL' => 0];
 $say = static function (string $level, string $msg) use (&$counts): void {
@@ -37,17 +49,27 @@ foreach (['pdo_mysql' => 'database', 'mbstring' => 'text', 'fileinfo' => 'upload
 }
 $ob = (string) ini_get('open_basedir');
 $say('PASS', 'open_basedir: ' . ($ob === '' ? 'not set' : $ob));
+extension_loaded('zip') ? null : $say('WARN', 'extension zip missing (only needed to build packages, not on the server)');
 
 /* ------------------------------------------------------------- Folders -- */
 $section('WMS folders');
-is_file("$app/includes/bootstrap.php") ? $say('PASS', 'WMS application found in ' . basename($app) . '/') : $say('FAIL', "WMS files not found in $app (upload the package's wms.finedots.in/public_html/ there)");
+is_file("$app/includes/bootstrap.php") ? $say('PASS', "WMS application found in $app") : $say('FAIL', "WMS files not found in $app (upload the package's finedots.in/public_html/wms/ there)");
+$ht = (string) @file_get_contents("$app/.htaccess");
+if ($ht !== '') {
+    str_contains($ht, '!^wms\\.finedots\\.in') ? $say('PASS', 'WMS .htaccess allows only the wms.finedots.in host') : $say('FAIL', 'WMS .htaccess has no host lock: upload the version from the package');
+}
 is_file("$app/.htaccess") ? $say('PASS', '.htaccess present (HTTPS, blocked folders, clean URLs)') : $say('FAIL', '.htaccess missing in the WMS document root: hidden files are often skipped by uploads');
 is_file("$app/robots.txt") ? $say('PASS', 'robots.txt present (Disallow: /)') : $say('WARN', 'robots.txt missing');
-is_dir($priv) ? $say('PASS', 'private folder found next to the document root') : $say('FAIL', "private folder not found: create $priv");
+is_dir($priv) ? $say('PASS', 'private folder found outside public_html') : $say('FAIL', "private folder not found: create $priv");
 foreach (['finedots-cms.php', 'finedots-secrets.php', 'ga4-service-account.json', 'gbp-oauth.json'] as $f) {
-    if (is_file("$app/$f")) {
-        $say('FAIL', basename($app) . "/$f exists: secrets must not be inside the document root");
+    foreach (array_unique([$app, "$root/public_html"]) as $docRoot) {
+        if (is_file("$docRoot/$f")) {
+            $say('FAIL', "$docRoot/$f exists: secrets must not be inside a document root");
+        }
     }
+}
+if (is_dir("$app/private") || is_dir("$root/public_html/private")) {
+    $say('WARN', 'a private/ folder exists inside public_html: private files belong in ' . $priv);
 }
 
 /* -------------------------------------------------------------- Config -- */
@@ -83,13 +105,13 @@ if (!empty($cfg['setup_token'])) {
 $section('Public website folder (PUBLIC_SITE_ROOT_PATH)');
 $siteRoot = $val('public_site_root', 'FD_PUBLIC_SITE_ROOT');
 if ($siteRoot === '') {
-    foreach ([dirname($app) . '/public_html', dirname($root) . '/finedots.in/public_html'] as $try) {
+    foreach ([dirname($app) . '/public_html', dirname($app), dirname($root) . '/finedots.in/public_html'] as $try) {
         if (is_file("$try/includes/cms.php") && realpath($try) !== realpath($app)) {
             $siteRoot = $try;
             break;
         }
     }
-    $say($siteRoot === '' ? 'FAIL' : 'WARN', $siteRoot === '' ? "public_site_root not set and not found automatically" : "public_site_root not set; found $siteRoot automatically (set it explicitly)");
+    $say($siteRoot === '' ? 'FAIL' : ($layout === 'separate' ? 'WARN' : 'PASS'), $siteRoot === '' ? "public_site_root not set and not found automatically" : "public_site_root not set; using $siteRoot (found automatically)");
 }
 $siteReal = $siteRoot !== '' ? realpath($siteRoot) : false;
 if ($siteReal === false) {
@@ -126,12 +148,13 @@ if ($siteReal === false) {
         $say('WARN', "website private config $sitePriv/finedots-cms.php not readable from here");
     }
     if (is_dir("$siteReal/website-manager")) {
-        $say('WARN', 'old public_html/website-manager/ still exists: back it up and remove it after verifying the WMS (docs/cms/WMS-DEPLOYMENT.md step 7)');
+        $say('WARN', 'old public_html/website-manager/ still exists: back it up and remove it once the WMS is verified (DEPLOYMENT.md, step 8)');
     } else {
         $say('PASS', 'old public_html/website-manager/ removed');
     }
     $ht = (string) @file_get_contents("$siteReal/.htaccess");
-    str_contains($ht, 'website-manager(/.*)?$ - [G') ? $say('PASS', 'website .htaccess retires /website-manager (410)') : $say('WARN', 'website .htaccess does not retire /website-manager yet (step 7)');
+    str_contains($ht, 'RewriteRule ^wms(/.*)?$ - [R=404') ? $say('PASS', 'website .htaccess answers 404 for /wms on www.finedots.in and finedots.in') : $say($layout === 'hostinger' ? 'FAIL' : 'WARN', 'website .htaccess lacks the 0c WMS host rules (finedots.in/htaccess-additions.txt, part 1)');
+    str_contains($ht, 'website-manager(/.*)?$ - [G') ? $say('PASS', 'website .htaccess retires /website-manager (410)') : $say('WARN', 'website .htaccess does not retire /website-manager yet (part 2, only after the WMS is verified)');
 }
 
 /* ------------------------------------------------------------ Database -- */
