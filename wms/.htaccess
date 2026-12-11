@@ -1,9 +1,17 @@
-# FineDots WMS (Website Management System), served at https://wms.finedots.in/
-# This folder is the document root of wms.finedots.in. It is a separate website from
-# www.finedots.in: it shares only the database and the website's uploads/cms media folder.
+# FineDots WMS (Website Management System), served only at https://wms.finedots.in/
+#
+# On Hostinger this folder is /home/u809267209/domains/finedots.in/public_html/wms/, the
+# document root of the wms.finedots.in subdomain. Because it sits inside the website's
+# public_html, the same files could also be requested as https://www.finedots.in/wms/ or
+# through other host names: the first rewrite rule below answers those with 404.
+#
+# The website's public_html/.htaccess is read for this folder too. Its rewrite rules do not
+# apply here (this file has its own RewriteEngine On and does not inherit them), but other
+# settings would, so the ones that matter are reset below.
 
 Options -Indexes -MultiViews
 DirectoryIndex index.php
+DirectorySlash On
 
 <IfModule mod_headers.c>
     Header always set X-Robots-Tag "noindex, nofollow, noarchive"
@@ -19,9 +27,14 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Only the wms.finedots.in host may reach the portal (blocks www.finedots.in/wms/,
+    # finedots.in/wms/, the server IP and any other name pointed at this folder).
+    RewriteCond %{HTTP_HOST} !^wms\.finedots\.in(:443)?$ [NC]
+    RewriteRule ^ - [R=404,L]
+
     # HTTPS only
     RewriteCond %{HTTPS} !=on
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+    RewriteRule ^ https://wms.finedots.in%{REQUEST_URI} [R=301,L]
 
     # Internal code, data and private files are never served directly
     RewriteRule ^(includes|storage|tools|private|migrations|docs)(/|$) - [F,L]
@@ -35,9 +48,15 @@ DirectoryIndex index.php
     RewriteRule ^(.+)$ $1.php [L]
 </IfModule>
 
+# The website's LiteSpeed page cache (CacheLookup on in public_html/.htaccess) is never used
+# for portal pages.
+<IfModule LiteSpeed>
+    CacheLookup off
+</IfModule>
+
 # Defence in depth: nothing under assets/ may run as code.
 <FilesMatch "\.(phar|phtml|php[0-9]?|pl|py|cgi|sh)$">
-    <If "%{REQUEST_URI} =~ m#^/assets/#">
+    <If "%{REQUEST_URI} =~ m#/assets/#">
         Require all denied
     </If>
 </FilesMatch>

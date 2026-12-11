@@ -14,6 +14,19 @@ RewriteEngine On
 RewriteRule ^quote(/.*)?$ - [END]
 
 # ----------------------------------------------------------------------
+# 0c. WMS portal. public_html/wms/ is the document root of the subdomain
+#     wms.finedots.in and is served only there: /wms on any other host
+#     answers 404. Requests to wms.finedots.in never get this site's
+#     redirects (www, trailing slash, .php) — public_html/wms/.htaccess has
+#     its own rules; the second rule is a safety net in case these rules
+#     are ever evaluated for the subdomain.
+# ----------------------------------------------------------------------
+RewriteCond %{HTTP_HOST} !^wms\.finedots\.in(:443)?$ [NC]
+RewriteRule ^wms(/.*)?$ - [R=404,L]
+RewriteCond %{HTTP_HOST} ^wms\.finedots\.in(:443)?$ [NC]
+RewriteRule ^ - [L]
+
+# ----------------------------------------------------------------------
 # 0a. Retired CMS location. The management portal moved to
 #     https://wms.finedots.in/ — every old /website-manager URL (login,
 #     admin pages, API endpoints, assets) answers 410 Gone, even if old
@@ -152,7 +165,7 @@ RewriteRule ^assets\.zip$ - [F,L]
     CacheLookup on
     RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
     RewriteCond %{QUERY_STRING} ^$
-    RewriteCond %{REQUEST_URI} !^/(website-manager|portal|quote|kpi|my-project|signin|newsletter-admin|newsletter-unsubscribe|api)(/|$|\.) [NC]
+    RewriteCond %{REQUEST_URI} !^/(website-manager|wms|portal|quote|kpi|my-project|signin|newsletter-admin|newsletter-unsubscribe|api)(/|$|\.) [NC]
     RewriteCond %{HTTP_COOKIE} !(FDCMSSESSID|fdc_|fdv_session|PHPSESSID) [NC]
     RewriteRule .* - [E=Cache-Control:max-age=600]
 </IfModule>

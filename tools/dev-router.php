@@ -15,6 +15,11 @@ if (preg_match('#^/(includes|oldcode|php)(/|$)#', $path)) {
     http_response_code(403);
     return true;
 }
+if (preg_match('#^/wms(/|$)#', $path)) {
+    http_response_code(404); // the WMS is served only on its own host (wms.finedots.in, port 8001 locally)
+    echo 'Not found';
+    return true;
+}
 if (preg_match('#^/website-manager(/|$)#', $path)) {
     http_response_code(410); // the CMS moved to its own site (wms.finedots.in, port 8001 locally)
     echo 'Gone';
