@@ -226,15 +226,16 @@ TXT;
 $migrations = []; // file => [tables]
 foreach ($files as $dest => $data) {
     if (preg_match('#^migrations/.+\.sql$#', $dest)) {
-        preg_match_all('/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([A-Za-z0-9_]+)`?/i', $data, $mm);
+        $code = preg_replace(['#/\*.*?\*/#s', '/^\s*--.*$/m', '/^\s*#.*$/m'], '', $data); // statements only
+        preg_match_all('/^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([A-Za-z0-9_]+)`?/im', $code, $mm);
         $migrations[$dest] = array_values(array_unique($mm[1]));
-        if (preg_match('/^\s*(DROP|TRUNCATE|DELETE|UPDATE|ALTER|RENAME|REPLACE)\b/im', $data, $bad)) {
+        if (preg_match('/^\s*(DROP|TRUNCATE|DELETE|UPDATE|ALTER|RENAME|REPLACE)\b/im', $code, $bad)) {
             $fail("$dest contains a {$bad[1]} statement: migrations in the package must be non-destructive.");
         }
-        if (preg_match('/^\s*CREATE\s+TABLE\s+(?!IF\s+NOT\s+EXISTS)/im', $data)) {
+        if (preg_match('/^\s*CREATE\s+TABLE\s+(?!IF\s+NOT\s+EXISTS)/im', $code)) {
             $fail("$dest has a CREATE TABLE without IF NOT EXISTS.");
         }
-        if (preg_match('/^\s*INSERT\s+(?!IGNORE)/im', $data)) {
+        if (preg_match('/^\s*INSERT\s+(?!IGNORE)/im', $code)) {
             $fail("$dest has an INSERT that is not INSERT IGNORE.");
         }
     }
@@ -356,10 +357,7 @@ $topFiles = array_values(array_filter(array_map(static fn($d) => preg_match('#^p
 sort($topFiles);
 $excludedSummary = [];
 foreach ($excluded as $p => $why) {
-    $key = preg_match('#^public_html/([^/]+/)#', $p, $m) ? 'public_html/' . $m[1] : $p;
-    if (!str_starts_with($p, 'public_html/')) {
-        $key = explode('/', $p)[0] . (str_contains($p, '/') ? '/' : '');
-    }
+    $key = (preg_match('#^public_html/([^/]+/)#', $p, $m) ? 'public_html/' . $m[1] : $p) . "\0" . $why;
     $excludedSummary[$key] ??= [$why, 0];
     $excludedSummary[$key][1]++;
 }
@@ -372,7 +370,7 @@ $groupLines = '';
 foreach ($groups as $g => [$n, $b]) {
     $groupLines .= '| ' . $g . ' | ' . $n . ' | ' . $mb($b) . " |\n";
 }
-$fileCount = count($files);
+$fileCount = count($files) + 2; // + FILES.txt and SHA256SUMS.txt
 $bytesMb = $mb($bytes);
 $topFilesTxt = implode(', ', array_map(static fn($f) => "`$f`", $topFiles));
 $topDirsTxt = implode(', ', array_map(static fn($f) => "`$f/`", $topDirs));
@@ -380,7 +378,7 @@ $hiddenTxt = implode("\n", array_map(static fn($h) => "- `$h`", $hidden));
 $lintTxt = $linted ? "$linted PHP files pass `php -l`" : 'PHP lint skipped';
 $exLines = '';
 foreach ($excludedSummary as $k => [$why, $n]) {
-    $exLines .= "| `$k` | $n | $why |\n";
+    $exLines .= '| `' . strstr($k, "\0", true) . "` | $n | $why |\n";
 }
 
 $manifest = <<<MD
@@ -398,6 +396,7 @@ The whole zip, extracted in `/home/u809267209/domains/finedots.in/`. Every file 
 | Part | Files | Size |
 |---|---:|---:|
 $groupLines
+
 Website top-level files: $topFilesTxt
 
 Website folders: $topDirsTxt
@@ -430,6 +429,7 @@ Left out of the package on purpose:
 | Repository path | Files | Reason |
 |---|---:|---|
 $exLines
+
 To see exactly which files are new, changed or identical on the server, and which `.htaccess` lines exist only
 on the server, upload the package to a staging folder and run `php tools/deploy-compare.php` over SSH (optional,
 README-FIRST.md step 3).

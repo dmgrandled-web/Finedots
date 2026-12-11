@@ -172,7 +172,7 @@ try {
     $migFiles = array_merge(glob("$root/migrations/*/*.sql") ?: [], glob("$root/public_html/portal/api/migrations/*.sql") ?: []);
     $missingBy = [];
     foreach ($migFiles as $mf) {
-        $sql = (string) file_get_contents($mf);
+        $sql = preg_replace(['#/\*.*?\*/#s', '/^\s*--.*$/m'], '', (string) file_get_contents($mf));
         $relMf = ltrim(str_replace($root, '', $mf), '/');
         preg_match_all('/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s*\((.*?)\)\s*ENGINE/is', $sql, $mm, PREG_SET_ORDER);
         foreach ($mm as [, $t, $body]) {
