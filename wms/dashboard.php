@@ -122,7 +122,7 @@ if ($pendingComments) {
       <div class="status-list">
         <div><span class="row"><?= icon('database') ?>CMS database</span><span class="conn conn-ok">Connected</span></div>
         <div><span class="row"><?= icon('globe') ?>Website reads CMS content</span><?= fdc_enabled() ? '<span class="conn conn-ok">On</span>' : '<span class="conn conn-off">Off</span>' ?></div>
-        <?php foreach ([['chart', 'Google Analytics 4', 'ga4', cms_ga4_problem()], ['star', 'Google Business Profile', 'gbp', cms_gbp_problem()], ['file-text', 'Zoho Sites blog feed', 'zoho', '']] as [$ico, $label, $svc, $prob]): [$cls, $state, $detail] = cms_int_chip($svc, $prob); ?>
+        <?php foreach ([['chart', 'Google Analytics 4', 'ga4', cms_ga4_problem()], ['star', 'Google Business Profile', 'gbp', cms_gbp_problem()], ['file-text', 'Zoho Sites blog feed', 'zoho', '']] as [$ico, $label, $svc, $prob]): [$cls, $state, $detail] = $svc === 'ga4' ? cms_ga4_chip() : cms_int_chip($svc, $prob); ?>
         <div><span class="row"><?= icon($ico) ?><?= e($label) ?></span><span class="conn <?= e($cls) ?>" title="<?= e($detail) ?>"><?= e($state) ?></span></div>
         <?php endforeach; ?>
       </div>

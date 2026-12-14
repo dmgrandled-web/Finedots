@@ -1,7 +1,8 @@
 <?php
 /**
  * Integration actions (Phase 5): refresh cached data, test a connection, connect or disconnect
- * Google Business Profile, reply to a Google review, copy a review into website testimonials.
+ * Google Analytics and Google Business Profile, choose the GA4 property, reply to a Google
+ * review, copy a review into website testimonials.
  * Every action is POST + CSRF and checked against the user's permissions.
  */
 require dirname(__DIR__) . '/includes/bootstrap.php';
@@ -46,6 +47,7 @@ try {
         case 'test':
             require_can('settings', 'edit');
             if ($service === 'ga4') {
+                $superOnly();
                 $msg = cms_ga4_test();
             } elseif ($service === 'zoho') {
                 $r = cms_zoho_feed(true);
@@ -61,6 +63,51 @@ try {
             }
             activity_log('settings', null, null, 'Tested the ' . strtoupper($service) . ' connection (success)');
             flash($msg);
+            redirect($back);
+
+        case 'ga4_connect':
+            // Connect and Reconnect: send the Super Admin to Google's consent screen.
+            $superOnly();
+            if (!cms_ga4_oauth_client()) {
+                $fail('Add ga4_oauth_client_id and ga4_oauth_client_secret to the private configuration first (see Settings → Integrations).');
+            }
+            header('Location: ' . cms_ga4_oauth_begin($back), true, 303);
+            exit;
+
+        case 'ga4_disconnect':
+            $superOnly();
+            cms_ga4_oauth_disconnect();
+            activity_log('settings', null, null, 'Disconnected Google Analytics (Google account)');
+            flash('Google Analytics disconnected. The stored authorisation was revoked at Google and deleted.'
+                . (cms_ga4_auth_mode() === 'service_account' ? ' Reports now use the service account.' : ''));
+            redirect($back);
+
+        case 'ga4_property':
+            $superOnly();
+            $id = trim((string) ($_POST['property_manual'] ?? '')) ?: (string) ($_POST['property'] ?? '');
+            $name = '';
+            try {
+                foreach (cms_ga4_properties() as $p) {
+                    if ($p['id'] === preg_replace('#^properties/#', '', $id)) {
+                        $name = $p['name'];
+                    }
+                }
+            } catch (CmsIntegrationError $e) {
+                // Listing is optional (needs the Admin API); a typed ID is checked by the test below.
+            }
+            cms_ga4_set_property($id, $name);
+            activity_log('settings', null, null, 'Selected GA4 property ' . preg_replace('/\D/', '', $id) . ' for Website Analytics');
+            try {
+                flash('GA4 property saved. ' . cms_ga4_test());
+            } catch (CmsIntegrationError $e) {
+                $fail('GA4 property saved, but it could not be read: ' . $e->getMessage());
+            }
+            redirect($back);
+
+        case 'ga4_properties':
+            $superOnly();
+            $n = count(cms_ga4_properties(true));
+            flash($n . ' GA4 propert' . ($n === 1 ? 'y' : 'ies') . ' found for the connected Google account.');
             redirect($back);
 
         case 'gbp_connect':

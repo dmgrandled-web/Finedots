@@ -60,11 +60,45 @@ $dis = $canEdit ? '' : ' disabled';
           . '<input type="hidden" name="do" value="' . e($do) . '"><input type="hidden" name="service" value="' . e($service) . '"><input type="hidden" name="back" value="' . e(url('settings/index') . '#integrations') . '">'
           . '<button type="submit" class="btn btn-' . $variant . ' btn-sm"' . $extra . '><span>' . e($label) . '</span></button></form>';
       $ga4Problem = cms_ga4_problem();
+      $ga4Mode = cms_ga4_auth_mode();
+      $ga4Rec = $ga4Mode === 'oauth' ? cms_ga4_oauth_current() : [];
+      $ga4Reconnect = !empty(cms_ga4_config()['reconnect']);
+      // GA4 property picker: shown to Super Admins once a Google account is connected.
+      $ga4Picker = '';
+      if (cms_is_super_admin() && $ga4Mode === 'oauth' && cms_ga4_oauth_refresh_token() !== '') {
+          $props = [];
+          $propsError = '';
+          try {
+              $props = cms_ga4_properties();
+          } catch (CmsIntegrationError $e) {
+              $propsError = $e->getMessage();
+          }
+          $current = (string) ($ga4Rec['property'] ?? '');
+          $opts = '<option value="">Choose a property…</option>';
+          foreach ($props as $p) {
+              $opts .= '<option value="' . e($p['id']) . '"' . ($p['id'] === $current ? ' selected' : '') . '>' . e(($p['account'] !== '' ? $p['account'] . ' › ' : '') . $p['name'] . ' (' . $p['id'] . ')') . '</option>';
+          }
+          $ga4Picker = '<form method="post" action="' . e(url('integrations/action')) . '" class="row ga4-picker" style="margin-top:10px">' . csrf_field()
+              . '<input type="hidden" name="do" value="ga4_property"><input type="hidden" name="service" value="ga4"><input type="hidden" name="back" value="' . e(url('settings/index') . '#integrations') . '">'
+              . '<label class="small" for="ga4-property"><strong>GA4 property</strong></label>'
+              . ($props ? '<select class="select select-sm" id="ga4-property" name="property">' . $opts . '</select>' : '')
+              . '<input class="input select-sm" style="width:12em" type="text" inputmode="numeric" pattern="[0-9]{4,20}" name="property_manual" aria-label="GA4 property ID" placeholder="' . ($props ? 'or type the ID' : 'Property ID, e.g. 412345678') . '"' . (!$props && $current !== '' ? ' value="' . e($current) . '"' : '') . '>'
+              . '<button type="submit" class="btn btn-secondary btn-sm"><span>Save property</span></button></form>'
+              . '<small class="muted">' . ($propsError !== '' ? e($propsError) . ' ' : '') . 'The numeric property ID is under GA4 Admin → Property details (not the ' . e(CMS_GA4_MEASUREMENT_ID) . ' measurement ID).</small>'
+              . ($props || $propsError !== '' ? $intForm('ga4_properties', 'ga4', 'Reload property list', 'ghost') : '');
+      }
       $gbpProblem = cms_gbp_problem();
       $rows = [
-          ['GA', 'Google Analytics 4', 'Reports via the official Data API (read-only). Website tag ' . CMS_GA4_MEASUREMENT_ID . ' is already installed on the site.',
-              "Private config: 'ga4_property_id' and 'ga4_service_account_json' (path to the key file in the private folder). Add the service account's email as a Viewer on the GA4 property.",
-              cms_int_chip('ga4', $ga4Problem), $canEdit && $ga4Problem === '' ? $intForm('test', 'ga4', 'Test connection') : ''],
+          ['GA', 'Google Analytics 4', 'Reports via the official Data API (read-only, analytics.readonly). Website tag ' . CMS_GA4_MEASUREMENT_ID . ' is already installed on the site and is not changed.',
+              $ga4Mode === 'oauth'
+                  ? "Signed in with a Google account (OAuth 2.0). Private config: 'ga4_oauth_client_id' and 'ga4_oauth_client_secret' (Google Cloud OAuth web client). Authorised redirect URI: " . cms_ga4_oauth_redirect_uri()
+                  : "Service account (alternative method). Private config: 'ga4_property_id' and 'ga4_service_account_json' (path to the key file in the private folder). To sign in with a Google account instead, add 'ga4_oauth_client_id' and 'ga4_oauth_client_secret' and press Connect Google Analytics.",
+              cms_ga4_chip(),
+              (cms_is_super_admin() && cms_ga4_oauth_client()
+                  ? $intForm('ga4_connect', 'ga4', $ga4Rec === [] ? 'Connect Google Analytics' : 'Reconnect', $ga4Rec === [] || $ga4Reconnect ? 'primary' : 'secondary') : '')
+              . (cms_is_super_admin() && $ga4Problem === '' ? $intForm('test', 'ga4', 'Test connection') : '')
+              . (cms_is_super_admin() && $ga4Rec !== [] ? $intForm('ga4_disconnect', 'ga4', 'Disconnect', 'ghost', ' data-confirm="soft" data-confirm-title="Disconnect Google Analytics?" data-confirm-body="The stored Google authorisation is revoked and deleted. Website Analytics shows no data until it is connected again' . (trim((string) (cms_private_config()['ga4_service_account_json'] ?? '')) !== '' ? ' or the service account takes over' : '') . '. The website tag keeps collecting data." data-confirm-ok="Disconnect"') : ''),
+              $ga4Picker],
           ['G', 'Google Business Profile', 'Read reviews, reply as owner and copy reviews into website testimonials.',
               "Private config: 'gbp_client_id' and 'gbp_client_secret' (Google Cloud OAuth web client with the Business Profile APIs enabled and approved). Authorised redirect URI: " . cms_gbp_redirect_uri(),
               cms_int_chip('gbp', $gbpProblem),
@@ -78,12 +112,13 @@ $dis = $canEdit ? '' : ' disabled';
               "Private config: 'public_enabled' => true.",
               fdc_enabled() ? ['conn-ok', 'On', 'The public website shows published CMS content.'] : ['conn-off', 'Off', 'Every page renders exactly as written.'], ''],
       ];
-      foreach ($rows as [$logo, $name, $desc, $how, [$cls, $state, $detail], $actions]): ?>
+      foreach ($rows as $row): [$logo, $name, $desc, $how, [$cls, $state, $detail], $actions] = $row; $extra = $row[6] ?? ''; ?>
         <div class="integration">
           <span class="logo-tile"><?= e($logo) ?></span>
           <div class="grow"><strong><?= e($name) ?></strong><small><?= e($desc) ?></small><br><small class="muted"><?= icon('lock', 'i-sm') ?> <?= e($how) ?></small>
             <?php if ($detail !== ''): ?><br><small class="<?= $cls === 'conn-warn' ? '' : 'muted' ?>"><?= e($detail) ?></small><?php endif; ?>
             <?php if ($actions !== ''): ?><div class="integration-actions"><?= $actions ?></div><?php endif; ?>
+            <?= $extra ?>
           </div>
           <span class="conn <?= e($cls) ?>"><?= e($state) ?></span>
         </div>

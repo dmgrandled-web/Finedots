@@ -7,7 +7,7 @@
  *   FD_API_MOCK_BASE=http://127.0.0.1:8091 php -S 127.0.0.1:8090 ../tools/dev-router.php   (from public_html)
  *
  * The portal only honours FD_API_MOCK_BASE under the CLI / built-in server, never on the live site.
- * MOCK_STATE_DIR (default: system temp) holds mode.txt ("ok", "ga4-denied", "gbp-denied", "zoho-down", "zoho-migration"),
+ * MOCK_STATE_DIR (default: system temp) holds mode.txt ("ok", "ga4-denied", "ga4-revoked", "ga4-no-admin", "gbp-denied", "zoho-down", "zoho-migration"),
  * sa-public.pem (to verify the service-account JWT) and the stored review replies.
  */
 
@@ -51,11 +51,24 @@ if ($path === '/oauth2.googleapis.com/token' && $method === 'POST') {
         }
         $json(['access_token' => 'ya29.sa-' . md5($claims['scope']), 'expires_in' => 3599, 'token_type' => 'Bearer']);
     }
+    if ($grant === 'authorization_code' && ($f['code'] ?? '') === 'ga4-code') {
+        // GA4 sign-in: PKCE verifier and the registered redirect URI are required.
+        if (strlen((string) ($f['code_verifier'] ?? '')) < 43 || !str_ends_with((string) ($f['redirect_uri'] ?? ''), '/settings/ga4-oauth.php') || ($f['client_secret'] ?? '') === '') {
+            $json(['error' => 'invalid_grant', 'error_description' => 'Bad Request'], 400);
+        }
+        $json(['access_token' => 'ya29.ga4user', 'refresh_token' => '1//ga4-refresh', 'expires_in' => 3599, 'scope' => 'https://www.googleapis.com/auth/analytics.readonly', 'token_type' => 'Bearer']);
+    }
     if ($grant === 'authorization_code') {
         if (($f['code'] ?? '') !== 'good-code' || ($f['client_id'] ?? '') === '' || ($f['client_secret'] ?? '') === '') {
             $json(['error' => 'invalid_grant', 'error_description' => 'Bad Request'], 400);
         }
         $json(['access_token' => 'ya29.user', 'refresh_token' => '1//refresh-test', 'expires_in' => 3599, 'scope' => 'https://www.googleapis.com/auth/business.manage', 'token_type' => 'Bearer']);
+    }
+    if ($grant === 'refresh_token' && ($f['refresh_token'] ?? '') === '1//ga4-refresh') {
+        if ($mode === 'ga4-revoked') {
+            $json(['error' => 'invalid_grant', 'error_description' => 'Token has been expired or revoked.'], 400);
+        }
+        $json(['access_token' => 'ya29.ga4user', 'expires_in' => 3599, 'token_type' => 'Bearer']);
     }
     if ($grant === 'refresh_token') {
         if (($f['refresh_token'] ?? '') !== '1//refresh-test') {
@@ -68,6 +81,20 @@ if ($path === '/oauth2.googleapis.com/token' && $method === 'POST') {
 if ($path === '/oauth2.googleapis.com/revoke') {
     file_put_contents($dir . '/revoked.txt', $body);
     $json([]);
+}
+
+// ---- GA4 Admin API (property list for the connected Google account)
+if ($path === '/analyticsadmin.googleapis.com/v1beta/accountSummaries') {
+    $bearer();
+    if ($mode === 'ga4-no-admin') {
+        $gerr(403, 'PERMISSION_DENIED', 'Google Analytics Admin API has not been used in project 123 before or it is disabled.');
+    }
+    $json(['accountSummaries' => [
+        ['name' => 'accountSummaries/9001', 'account' => 'accounts/9001', 'displayName' => 'FineDots', 'propertySummaries' => [
+            ['property' => 'properties/412345678', 'displayName' => 'finedots.in - GA4', 'propertyType' => 'PROPERTY_TYPE_ORDINARY', 'parent' => 'accounts/9001'],
+            ['property' => 'properties/498765432', 'displayName' => 'Old test site', 'propertyType' => 'PROPERTY_TYPE_ORDINARY', 'parent' => 'accounts/9001'],
+        ]],
+    ]]);
 }
 
 // ---- GA4 Data API

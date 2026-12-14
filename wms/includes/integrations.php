@@ -241,31 +241,399 @@ function cms_google_sa_token(string $keyFile, string $scope): string
 
 /* ------------------------------------------------- Google Analytics 4 -- */
 
-/** ['property' => digits, 'key' => readable key path] or ['problem' => why not]. */
+/*
+ * Two ways to authorise the Data API (read-only, analytics.readonly only):
+ *   - "oauth":           a Super Admin signs in with the Google account that can see the GA4
+ *                        property (Connect Google Analytics). The refresh token is encrypted and
+ *                        kept in private/ga4-oauth.json (0600), outside every document root.
+ *   - "service_account": the original key-file method, kept as an optional alternative.
+ * 'ga4_auth_mode' in the private config picks one ('oauth', 'service_account'); by default
+ * ('auto') a connected Google account wins and the service account is the fallback.
+ */
+const CMS_GA4_ADMIN_API = 'https://analyticsadmin.googleapis.com/v1beta/';
+const CMS_GA4_OAUTH_STATE_TTL = 600; // seconds a "Connect" round trip may take
+
+function cms_ga4_oauth_file(): string
+{
+    return cms_private_dir() . DIRECTORY_SEPARATOR . 'ga4-oauth.json';
+}
+
+/** OAuth web client from the private config (or the server environment), or null. */
+function cms_ga4_oauth_client(): ?array
+{
+    $id = wms_conf('ga4_oauth_client_id', 'FD_GA4_OAUTH_CLIENT_ID');
+    $secret = wms_conf('ga4_oauth_client_secret', 'FD_GA4_OAUTH_CLIENT_SECRET');
+    return $id !== '' && $secret !== '' ? ['id' => $id, 'secret' => $secret] : null;
+}
+
+/** Where Google returns the Super Admin. Register exactly this as an Authorised redirect URI. */
+function cms_ga4_oauth_redirect_uri(): string
+{
+    $c = trim((string) (cms_private_config()['ga4_oauth_redirect_uri'] ?? ''));
+    return $c !== '' ? $c : cms_absolute_url(url('settings/ga4-oauth'));
+}
+
+/**
+ * 32-byte key for encrypting the stored refresh token: derived from the application secret when
+ * one is configured, otherwise a random key created once in private/ga4-oauth.key (0600).
+ */
+function cms_ga4_store_key(): ?string
+{
+    $secret = getenv('FD_APP_SECRET') ?: (string) (cms_private_config()['app_secret'] ?? '');
+    if ($secret === '' && function_exists('cms_portal_private_config')) {
+        $secret = (string) (cms_portal_private_config()['APP_SECRET'] ?? '');
+    }
+    if (strlen($secret) >= 16) {
+        return hash_hmac('sha256', 'finedots-wms/ga4-oauth/v1', $secret, true);
+    }
+    $f = cms_private_dir() . DIRECTORY_SEPARATOR . 'ga4-oauth.key';
+    $k = is_file($f) ? base64_decode(trim((string) @file_get_contents($f)), true) : false;
+    if (is_string($k) && strlen($k) === 32) {
+        return $k;
+    }
+    if (is_file($f) || !is_dir(dirname($f)) || !is_writable(dirname($f))) {
+        return null;
+    }
+    $k = random_bytes(32);
+    if (@file_put_contents($f, base64_encode($k), LOCK_EX) === false) {
+        return null;
+    }
+    @chmod($f, 0600);
+    return $k;
+}
+
+/** Save the authorisation. The refresh token is encrypted; the other fields are not secret. */
+function cms_ga4_oauth_save(array $rec): void
+{
+    $refresh = (string) ($rec['refresh_token'] ?? '');
+    unset($rec['refresh_token'], $rec['unreadable']);
+    $out = $rec;
+    $key = cms_ga4_store_key();
+    if ($refresh !== '') {
+        if ($key === null || !function_exists('openssl_encrypt')) {
+            throw new CmsIntegrationError('The authorisation could not be saved securely: the private folder is not writable or OpenSSL is missing.');
+        }
+        $iv = random_bytes(12);
+        $tag = '';
+        $data = openssl_encrypt(json_encode(['refresh_token' => $refresh]), 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag, 'ga4-oauth');
+        if ($data === false) {
+            throw new CmsIntegrationError('The authorisation could not be encrypted.');
+        }
+        $out += ['enc' => 'aes-256-gcm', 'iv' => base64_encode($iv), 'tag' => base64_encode($tag), 'data' => base64_encode($data)];
+    }
+    $f = cms_ga4_oauth_file();
+    $tmp = $f . '.' . bin2hex(random_bytes(4));
+    if (!is_dir(dirname($f)) || @file_put_contents($tmp, json_encode($out, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), LOCK_EX) === false) {
+        throw new CmsIntegrationError('The authorisation could not be saved: the private folder is not writable.');
+    }
+    @chmod($tmp, 0600);
+    if (!@rename($tmp, $f)) {
+        @unlink($tmp);
+        throw new CmsIntegrationError('The authorisation could not be saved: the private folder is not writable.');
+    }
+    cms_ga4_oauth_current(true);
+}
+
+function cms_ga4_oauth_refresh_token(): string
+{
+    $r = cms_ga4_oauth_current();
+    return empty($r['revoked']) ? (string) ($r['refresh_token'] ?? '') : '';
+}
+
+/**
+ * The stored Google authorisation with the refresh token decrypted, [] when there is none, or
+ * ['unreadable' => true, ...] when it cannot be decrypted. $reload re-reads it after a change.
+ */
+function cms_ga4_oauth_current(bool $reload = false): array
+{
+    static $cache = null;
+    if ($cache === null || $reload) {
+        $cache = cms_ga4_oauth_read();
+    }
+    return $cache;
+}
+
+function cms_ga4_oauth_read(): array
+{
+    $f = cms_ga4_oauth_file();
+    clearstatcache(true, $f);
+    $d = is_file($f) ? json_decode((string) @file_get_contents($f), true) : null;
+    if (!is_array($d)) {
+        return [];
+    }
+    if (($d['enc'] ?? '') === 'aes-256-gcm') {
+        $key = cms_ga4_store_key();
+        $plain = $key === null ? false : openssl_decrypt(
+            (string) base64_decode((string) ($d['data'] ?? '')), 'aes-256-gcm', $key, OPENSSL_RAW_DATA,
+            (string) base64_decode((string) ($d['iv'] ?? '')), (string) base64_decode((string) ($d['tag'] ?? '')), 'ga4-oauth'
+        );
+        $secret = $plain === false ? null : json_decode($plain, true);
+        $meta = array_diff_key($d, array_flip(['enc', 'data', 'iv', 'tag']));
+        return is_array($secret) ? $secret + $meta : ['unreadable' => true] + $meta;
+    }
+    return $d;
+}
+
+/** 'oauth' or 'service_account': which method the reports use now. */
+function cms_ga4_auth_mode(): string
+{
+    $want = strtolower(trim((string) (cms_private_config()['ga4_auth_mode'] ?? 'auto')));
+    if ($want === 'oauth' || $want === 'service_account') {
+        return $want;
+    }
+    // Auto: a stored Google authorisation (even one that needs reconnecting) wins; otherwise a
+    // configured service account; otherwise OAuth, so the page offers "Connect Google Analytics".
+    if (cms_ga4_oauth_current() !== []) {
+        return 'oauth';
+    }
+    $c = cms_private_config();
+    return trim((string) ($c['ga4_service_account_json'] ?? '')) !== '' ? 'service_account' : 'oauth';
+}
+
+/**
+ * ['mode' => 'oauth', 'property' => digits] or ['mode' => 'service_account', 'property' => digits,
+ * 'key' => readable key path] or ['mode' => ..., 'problem' => why not, 'reconnect' => bool].
+ */
 function cms_ga4_config(): array
 {
     $c = cms_private_config();
-    $prop = preg_replace('#^properties/#', '', trim((string) ($c['ga4_property_id'] ?? '')));
+    $cfgProp = preg_replace('#^properties/#', '', trim((string) ($c['ga4_property_id'] ?? '')));
+    $mode = cms_ga4_auth_mode();
+    if ($mode === 'oauth') {
+        if (!cms_ga4_oauth_client()) {
+            return ['mode' => $mode, 'problem' => 'Add ga4_oauth_client_id and ga4_oauth_client_secret (a Google Cloud OAuth web client) to the private configuration, then use Connect Google Analytics.'];
+        }
+        $rec = cms_ga4_oauth_current();
+        if (!empty($rec['unreadable'])) {
+            return ['mode' => $mode, 'reconnect' => true, 'problem' => 'The stored Google authorisation can no longer be read (the application secret changed). A Super Admin needs to reconnect Google Analytics.'];
+        }
+        if (!empty($rec['revoked'])) {
+            return ['mode' => $mode, 'reconnect' => true, 'problem' => 'Google no longer accepts the stored authorisation (it was revoked, expired or the account password changed). A Super Admin needs to reconnect Google Analytics.'];
+        }
+        if (($rec['refresh_token'] ?? '') === '') {
+            return ['mode' => $mode, 'problem' => 'No Google account has been connected yet.'];
+        }
+        $prop = preg_replace('#^properties/#', '', (string) ($rec['property'] ?? '')) ?: $cfgProp;
+        if ($prop === '' || !ctype_digit($prop)) {
+            return ['mode' => $mode, 'problem' => 'Google account connected. Choose the GA4 property in Settings → Integrations.'];
+        }
+        return ['mode' => $mode, 'property' => $prop];
+    }
+    $prop = $cfgProp;
     $keyPath = trim((string) ($c['ga4_service_account_json'] ?? ''));
     if ($prop === '' && $keyPath === '') {
-        return ['problem' => 'Add ga4_property_id and ga4_service_account_json to the private configuration.'];
+        return ['mode' => $mode, 'problem' => 'Add ga4_property_id and ga4_service_account_json to the private configuration.'];
     }
     if (!ctype_digit($prop)) {
-        return ['problem' => 'ga4_property_id must be the numeric GA4 property ID (Admin → Property details), not the G- measurement ID.'];
+        return ['mode' => $mode, 'problem' => 'ga4_property_id must be the numeric GA4 property ID (Admin → Property details), not the G- measurement ID.'];
     }
     if ($keyPath === '') {
-        return ['problem' => 'ga4_service_account_json (path to the service-account key file) is missing.'];
+        return ['mode' => $mode, 'problem' => 'ga4_service_account_json (path to the service-account key file) is missing.'];
     }
     $key = cms_int_private_file($keyPath);
     if ($key === null) {
-        return ['problem' => 'The service-account key file was not found or is not readable, or it is inside public_html (it must be in the private folder).'];
+        return ['mode' => $mode, 'problem' => 'The service-account key file was not found or is not readable, or it is inside public_html (it must be in the private folder).'];
     }
-    return ['property' => $prop, 'key' => $key];
+    return ['mode' => $mode, 'property' => $prop, 'key' => $key];
 }
 
 function cms_ga4_problem(): string
 {
     return cms_ga4_config()['problem'] ?? '';
+}
+
+/** Access token for the Data API with whichever method is active. */
+function cms_ga4_access_token(array $cfg): string
+{
+    return $cfg['mode'] === 'oauth' ? cms_ga4_oauth_access_token() : cms_google_sa_token($cfg['key'], CMS_GA4_SCOPE);
+}
+
+/**
+ * Short-lived access token from the stored refresh token (renewed automatically when it is
+ * about to expire). A revoked or expired authorisation is marked so the UI asks to reconnect.
+ */
+function cms_ga4_oauth_access_token(bool $force = false): string
+{
+    $cached = $force ? null : cms_int_get('token-ga4-oauth', 0);
+    if ($cached && (int) ($cached['expires'] ?? 0) > time() + 60 && ($cached['token'] ?? '') !== '') {
+        return (string) $cached['token'];
+    }
+    $client = cms_ga4_oauth_client();
+    $refresh = cms_ga4_oauth_refresh_token();
+    if (!$client || $refresh === '') {
+        throw new CmsIntegrationError(cms_ga4_problem() ?: 'Google Analytics is not connected.');
+    }
+    [$status, $body] = cms_http('POST', CMS_GOOGLE_TOKEN_URL, ['Content-Type: application/x-www-form-urlencoded', 'Accept: application/json'], http_build_query([
+        'grant_type' => 'refresh_token', 'refresh_token' => $refresh,
+        'client_id' => $client['id'], 'client_secret' => $client['secret'],
+    ]));
+    $res = json_decode($body, true);
+    $res = is_array($res) ? $res : [];
+    if ($status >= 400 || empty($res['access_token'])) {
+        $err = is_string($res['error'] ?? null) ? $res['error'] : '';
+        cms_int_clear('token-ga4-oauth');
+        if ($err === 'invalid_grant') {
+            // Keep who/when and the chosen property, drop the dead token, ask for a reconnect.
+            $rec = cms_ga4_oauth_current();
+            unset($rec['refresh_token']);
+            $rec['revoked'] = true;
+            $rec['revoked_at'] = date('c');
+            cms_ga4_oauth_save($rec);
+            throw new CmsIntegrationError('Google no longer accepts the stored authorisation (it was revoked, expired or the account password changed). A Super Admin needs to reconnect Google Analytics.');
+        }
+        if ($err === 'invalid_client' || $err === 'unauthorized_client') {
+            throw new CmsIntegrationError('Google rejected the OAuth client ID or secret in the private configuration (' . $err . ').');
+        }
+        throw new CmsIntegrationError('Google did not renew the access token (HTTP ' . $status . ($err !== '' ? ', ' . clean_text($err, 60) : '') . '). Try again in a few minutes.');
+    }
+    cms_int_put('token-ga4-oauth', ['token' => (string) $res['access_token'], 'expires' => time() + (int) ($res['expires_in'] ?? 3600)]);
+    return (string) $res['access_token'];
+}
+
+/** Start "Connect Google Analytics": remember a one-time state and PKCE verifier, return Google's URL. */
+function cms_ga4_oauth_begin(string $back): string
+{
+    $client = cms_ga4_oauth_client();
+    if (!$client) {
+        throw new CmsIntegrationError('Add ga4_oauth_client_id and ga4_oauth_client_secret to the private configuration first.');
+    }
+    $b64 = static fn(string $s): string => rtrim(strtr(base64_encode($s), '+/', '-_'), '=');
+    $state = $b64(random_bytes(32));
+    $verifier = $b64(random_bytes(48));
+    $_SESSION['cms_ga4_oauth'] = ['state' => $state, 'verifier' => $verifier, 'uid' => (int) (cms_user()['id'] ?? 0), 'at' => time(), 'back' => $back];
+    $hint = trim((string) (cms_private_config()['ga4_oauth_login_hint'] ?? ''));
+    return CMS_GOOGLE_AUTH_URL . '?' . http_build_query(array_filter([
+        'client_id' => $client['id'], 'redirect_uri' => cms_ga4_oauth_redirect_uri(), 'response_type' => 'code',
+        'scope' => CMS_GA4_SCOPE, 'access_type' => 'offline', 'prompt' => 'consent', 'include_granted_scopes' => 'false',
+        'state' => $state, 'code_challenge' => $b64(hash('sha256', $verifier, true)), 'code_challenge_method' => 'S256',
+        'login_hint' => filter_var($hint, FILTER_VALIDATE_EMAIL) ? $hint : '',
+    ], static fn($v) => $v !== ''), '', '&', PHP_QUERY_RFC3986);
+}
+
+/** Exchange the one-time code, store the refresh token encrypted, keep the chosen property. */
+function cms_ga4_oauth_complete(string $code, string $verifier): void
+{
+    $client = cms_ga4_oauth_client();
+    if (!$client) {
+        throw new CmsIntegrationError('The OAuth client is missing from the private configuration.');
+    }
+    $res = cms_http_json('POST', CMS_GOOGLE_TOKEN_URL, [], null, [
+        'grant_type' => 'authorization_code', 'code' => $code, 'redirect_uri' => cms_ga4_oauth_redirect_uri(),
+        'client_id' => $client['id'], 'client_secret' => $client['secret'], 'code_verifier' => $verifier,
+    ]);
+    if (!str_contains(' ' . (string) ($res['scope'] ?? '') . ' ', ' ' . CMS_GA4_SCOPE . ' ')) {
+        throw new CmsIntegrationError('Read access to Google Analytics was not granted. Tick the Google Analytics permission on the Google consent screen and connect again.');
+    }
+    if (empty($res['refresh_token'])) {
+        throw new CmsIntegrationError('Google did not return a long-lived token. Remove "FineDots WMS" under Google Account → Security → Third-party apps with account access, then connect again.');
+    }
+    $old = cms_ga4_oauth_current();
+    $u = cms_user();
+    cms_ga4_oauth_save([
+        'refresh_token' => (string) $res['refresh_token'],
+        'scope' => CMS_GA4_SCOPE,
+        'connected_at' => date('c'),
+        'connected_by' => (string) ($u['name'] ?? ''),
+        'property' => empty($old['unreadable']) ? (string) ($old['property'] ?? '') : '',
+        'property_name' => empty($old['unreadable']) ? (string) ($old['property_name'] ?? '') : '',
+    ]);
+    cms_int_clear('ga4-');
+    cms_int_clear('status-ga4');
+    cms_int_put('token-ga4-oauth', ['token' => (string) ($res['access_token'] ?? ''), 'expires' => time() + (int) ($res['expires_in'] ?? 0)]);
+}
+
+/** Revoke at Google and delete the stored authorisation. */
+function cms_ga4_oauth_disconnect(): void
+{
+    $rec = cms_ga4_oauth_current();
+    $refresh = (string) ($rec['refresh_token'] ?? '');
+    if ($refresh !== '') {
+        try {
+            cms_http('POST', CMS_GOOGLE_REVOKE_URL, ['Content-Type: application/x-www-form-urlencoded'], http_build_query(['token' => $refresh]));
+        } catch (CmsIntegrationError $e) {
+            // The local copy is removed anyway; access can also be removed in the Google account.
+        }
+    }
+    @unlink(cms_ga4_oauth_file());
+    cms_ga4_oauth_current(true);
+    cms_int_clear('ga4-');
+    cms_int_clear('token-ga4-oauth');
+    cms_int_clear('status-ga4');
+}
+
+/**
+ * GA4 properties the connected account can read (Admin API, analytics.readonly):
+ * [['id' => '123', 'name' => 'finedots.in', 'account' => 'FineDots'], ...]. Cached for an hour.
+ */
+function cms_ga4_properties(bool $refresh = false): array
+{
+    if (!$refresh && ($hit = cms_int_get('ga4-properties', 3600))) {
+        return $hit['list'] ?? [];
+    }
+    $auth = ['Authorization: Bearer ' . cms_ga4_oauth_access_token()];
+    $list = [];
+    $page = '';
+    for ($i = 0; $i < 5; $i++) {
+        try {
+            $res = cms_http_json('GET', CMS_GA4_ADMIN_API . 'accountSummaries?' . http_build_query(['pageSize' => 200] + ($page !== '' ? ['pageToken' => $page] : [])), $auth);
+        } catch (CmsIntegrationError $e) {
+            if ($e->getCode() === 403 && (stripos($e->getMessage(), 'has not been used') !== false || stripos($e->getMessage(), 'disabled') !== false)) {
+                throw new CmsIntegrationError('Enable the "Google Analytics Admin API" in Google Cloud to list properties, or type the property ID below.');
+            }
+            throw $e;
+        }
+        foreach ($res['accountSummaries'] ?? [] as $acc) {
+            foreach ($acc['propertySummaries'] ?? [] as $p) {
+                $id = preg_replace('#^properties/#', '', (string) ($p['property'] ?? ''));
+                if (ctype_digit($id)) {
+                    $list[] = ['id' => $id, 'name' => (string) ($p['displayName'] ?? $id), 'account' => (string) ($acc['displayName'] ?? '')];
+                }
+            }
+        }
+        $page = (string) ($res['nextPageToken'] ?? '');
+        if ($page === '') {
+            break;
+        }
+    }
+    cms_int_put('ga4-properties', ['list' => $list]);
+    return $list;
+}
+
+/** Choose the GA4 property the reports read (OAuth mode). */
+function cms_ga4_set_property(string $id, string $name = ''): void
+{
+    $id = preg_replace('#^properties/#', '', trim($id));
+    if (!ctype_digit($id) || strlen($id) > 20) {
+        throw new CmsIntegrationError('Enter the numeric GA4 property ID (Admin → Property details), not the G- measurement ID.');
+    }
+    $rec = cms_ga4_oauth_current();
+    if (($rec['refresh_token'] ?? '') === '' || !empty($rec['unreadable'])) {
+        throw new CmsIntegrationError('Connect Google Analytics first.');
+    }
+    $rec['property'] = $id;
+    $rec['property_name'] = clean_text($name, 120);
+    cms_ga4_oauth_save($rec);
+    cms_int_clear('ga4-'); // cached reports belong to the previous property
+    cms_int_clear('status-ga4');
+}
+
+/** Status chip for GA4: [css class, label, detail]. Adds which method is in use. */
+function cms_ga4_chip(): array
+{
+    $cfg = cms_ga4_config();
+    if (!empty($cfg['reconnect'])) {
+        return ['conn-warn', 'Reconnect needed', $cfg['problem']];
+    }
+    [$cls, $label, $detail] = cms_int_chip('ga4', $cfg['problem'] ?? '');
+    if (!isset($cfg['problem'])) {
+        $rec = $cfg['mode'] === 'oauth' ? cms_ga4_oauth_current() : [];
+        $how = $cfg['mode'] === 'oauth'
+            ? 'Google account (OAuth)' . (!empty($rec['connected_at']) ? ', connected ' . fmt_date(date('Y-m-d H:i:s', strtotime((string) $rec['connected_at']))) . (!empty($rec['connected_by']) ? ' by ' . $rec['connected_by'] : '') : '')
+            : 'Service account';
+        $prop = 'property ' . $cfg['property'] . (!empty($rec['property_name']) ? ' (' . $rec['property_name'] . ')' : '');
+        $detail = $how . ' · ' . $prop . ($detail !== '' ? ' · ' . preg_replace('/ · property \d+$/', '', $detail) : '');
+    }
+    return [$cls, $label, $detail];
 }
 
 const CMS_GA4_RANGES = ['today' => 'Today', 'yesterday' => 'Yesterday', '7d' => 'Last 7 days', '30d' => 'Last 30 days', 'month' => 'This month', 'last-month' => 'Last month', 'custom' => 'Custom'];
@@ -316,7 +684,7 @@ function cms_ga4_report(string $start, string $end, string $grain = 'daily', boo
         throw new CmsIntegrationError((string) cms_int_status('ga4')['message']);
     }
     try {
-        $token = cms_google_sa_token($cfg['key'], CMS_GA4_SCOPE);
+        $token = cms_ga4_access_token($cfg);
         $dr = [['startDate' => $start, 'endDate' => $end]];
         $m = static fn(array $names): array => array_map(static fn($n) => ['name' => $n], $names);
         $byMetric = static fn(string $metric): array => [['metric' => ['metricName' => $metric], 'desc' => true]];
@@ -334,6 +702,9 @@ function cms_ga4_report(string $start, string $end, string $grain = 'daily', boo
             ['dateRanges' => $dr, 'dimensions' => [['name' => 'eventName']], 'metrics' => $m(['eventCount', 'totalUsers', 'keyEvents']), 'orderBys' => $byMetric('eventCount'), 'limit' => 30],
         ]]);
     } catch (CmsIntegrationError $e) {
+        if ($cfg['mode'] === 'oauth' && $e->getCode() === 401) {
+            cms_int_clear('token-ga4-oauth'); // next attempt renews the access token
+        }
         cms_int_set_status('ga4', false, $e->getMessage());
         throw $e;
     }
@@ -377,7 +748,7 @@ function cms_ga4_report(string $start, string $end, string $grain = 'daily', boo
 function cms_ga4_test(): string
 {
     $r = cms_ga4_report(date('Y-m-d', strtotime('-7 days')), date('Y-m-d'), 'daily', true);
-    return 'GA4 property ' . $r['property'] . ' answered: ' . number_format((int) $r['totals']['activeUsers']) . ' active users in the last 7 days.';
+    return 'GA4 property ' . $r['property'] . ' answered' . (cms_ga4_auth_mode() === 'oauth' ? ' (Google account)' : ' (service account)') . ': ' . number_format((int) $r['totals']['activeUsers']) . ' active users in the last 7 days.';
 }
 
 /** Label for a GA4 time dimension value (20261209, 202649, 202612). */

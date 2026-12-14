@@ -95,7 +95,7 @@ if (!$tree) {
 
 /* ------------------------------------------------------ What goes where -- */
 // Never packaged anywhere: secrets, credentials, databases, archives, installers, logs.
-$secret = '#(^|/)(finedots-cms\.php|finedots-secrets\.php|google-places\.php|gbp-oauth\.json|ga4-service-account[^/]*\.json|[^/]*\.env(\.[^/]*)?|\.env[^/]*|makehash\.php|[^/]*\.(pem|key|p12|pfx|sql|sql\.gz|sqlite|sqlite3|db|bak|zip|7z|rar|tar|gz|exe|msi|log))$#i';
+$secret = '#(^|/)(finedots-cms\.php|finedots-secrets\.php|google-places\.php|gbp-oauth\.json|ga4-oauth\.json|ga4-service-account[^/]*\.json|[^/]*\.env(\.[^/]*)?|\.env[^/]*|makehash\.php|[^/]*\.(pem|key|p12|pfx|sql|sql\.gz|sqlite|sqlite3|db|bak|zip|7z|rar|tar|gz|exe|msi|log))$#i';
 // Not deployed from public_html (development sources, editor settings, notes, old copies).
 // Paths are relative to public_html/; each reason appears in the manifest.
 $siteExclude = [

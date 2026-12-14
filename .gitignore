@@ -13,6 +13,8 @@ private-config/
 **/finedots-secrets.php
 **/google-places.php
 **/gbp-oauth.json
+**/ga4-oauth.json
+**/ga4-oauth.key
 **/ga4-service-account*.json
 *.pem
 *.key
