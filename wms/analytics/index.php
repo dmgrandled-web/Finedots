@@ -5,7 +5,8 @@ require_can('analytics', 'view');
 $range = array_key_exists(q('range'), CMS_GA4_RANGES) ? q('range') : '30d';
 $grain = array_key_exists(q('grain'), CMS_GA4_GRAINS) ? q('grain') : 'daily';
 [$start, $end] = cms_ga4_dates($range, q('from'), q('to'));
-$problem = cms_ga4_problem();
+$ga4Cfg = cms_ga4_config();
+$problem = $ga4Cfg['problem'] ?? '';
 $report = null;
 $error = '';
 if ($problem === '') {
@@ -98,6 +99,16 @@ $lineChart = static function (array $series, string $grain): string {
     return '<div class="chart-wrap" data-line-chart><div class="chart-legend"><span class="lg lg-users">Active users</span><span class="lg lg-sessions">Sessions</span></div>' . $svg . '</svg><div class="chart-tip" hidden></div></div>';
 };
 
+// "Connect Google Analytics" (Super Admin only, POST + CSRF, then Google's consent screen).
+$connectBtn = '';
+if (cms_is_super_admin() && cms_ga4_oauth_client() && ($ga4Cfg['mode'] === 'oauth' || $problem !== '' || $error !== '')) {
+    $label = cms_ga4_oauth_current() === [] ? 'Connect Google Analytics' : 'Reconnect Google Analytics';
+    $connectBtn = '<form method="post" action="' . e(url('integrations/action')) . '" class="inline-form">' . csrf_field()
+        . '<input type="hidden" name="do" value="ga4_connect"><input type="hidden" name="service" value="ga4"><input type="hidden" name="back" value="' . e(url('analytics/index')) . '">'
+        . btn($label, ['variant' => 'primary', 'icon' => 'link', 'type' => 'submit']) . '</form>';
+}
+$needsChoice = $problem !== '' && $ga4Cfg['mode'] === 'oauth' && cms_ga4_oauth_refresh_token() !== '';
+
 cms_header(['title' => 'Website Analytics', 'section' => 'analytics', 'crumbs' => [['Performance', null], ['Website Analytics', null]]]);
 $refresh = $report ? '<form method="post" action="' . e(url('integrations/action')) . '" class="inline-form">' . csrf_field()
     . '<input type="hidden" name="do" value="refresh"><input type="hidden" name="service" value="ga4"><input type="hidden" name="range" value="' . e($range) . '"><input type="hidden" name="grain" value="' . e($grain) . '">'
@@ -110,15 +121,17 @@ echo page_head('Website Analytics', 'Traffic and conversions for finedots.in fro
   <span class="stat-ico"><?= icon('alert') ?></span>
   <div class="grow">
     <strong>Not connected</strong>
-    <p>The website already sends data to GA4 (tag <code><?= e(CMS_GA4_MEASUREMENT_ID) ?></code> in the site header). To show reports here, a Super Admin adds the GA4 property ID and a read-only service account to the private server configuration. <?= e($problem) ?> No numbers are shown until real data is available.</p>
+    <p>The website already sends data to GA4 (tag <code><?= e(CMS_GA4_MEASUREMENT_ID) ?></code> in the site header). To show reports here, a Super Admin connects Google Analytics with a Google account that can view the GA4 property (read-only access)<?= $ga4Cfg['mode'] === 'service_account' ? ', or completes the service-account settings' : '' ?>. <?= e($problem) ?><?= cms_is_super_admin() ? '' : ' Ask a Super Admin to connect it.' ?> No numbers are shown until real data is available.</p>
   </div>
-  <?= btn('Connection settings', ['icon' => 'settings', 'href' => url('settings/index') . '#integrations']) ?>
+  <?= $needsChoice ? '' : $connectBtn ?>
+  <?= cms_is_super_admin() ? btn($needsChoice ? 'Choose GA4 property' : 'Connection settings', ['icon' => 'settings', 'variant' => $needsChoice ? 'primary' : 'secondary', 'href' => url('settings/index') . '#integrations']) : '' ?>
 </div>
 <?php elseif ($error !== ''): ?>
 <div class="not-connected">
   <span class="stat-ico"><?= icon('alert') ?></span>
   <div class="grow"><strong>Google Analytics could not be read</strong><p><?= e($error) ?> No numbers are shown until the connection works again.</p></div>
-  <?= btn('Connection settings', ['icon' => 'settings', 'href' => url('settings/index') . '#integrations']) ?>
+  <?= $connectBtn ?>
+  <?= cms_is_super_admin() ? btn('Connection settings', ['icon' => 'settings', 'href' => url('settings/index') . '#integrations']) : '' ?>
 </div>
 <?php endif; ?>
 

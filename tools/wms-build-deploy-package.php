@@ -70,7 +70,7 @@ $ls = static function (string $dir) use ($git): array {
     return array_values(array_filter(explode("\n", str_replace("\r", '', (string) $git(['ls-tree', '-r', '--name-only', 'HEAD', $dir]))), 'strlen'));
 };
 
-$secret = '#(^|/)(finedots-cms\.php|finedots-secrets\.php|google-places\.php|gbp-oauth\.json|ga4-service-account[^/]*\.json|\.env[^/]*|[^/]*\.(pem|key|sql\.gz|sqlite|db|bak|zip))$#i';
+$secret = '#(^|/)(finedots-cms\.php|finedots-secrets\.php|google-places\.php|gbp-oauth\.json|ga4-oauth\.(json|key)|ga4-service-account[^/]*\.json|\.env[^/]*|[^/]*\.(pem|key|sql\.gz|sqlite|db|bak|zip))$#i';
 $map = [];
 foreach ($ls('wms') as $p) {
     if (!preg_match($secret, $p)) {

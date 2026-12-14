@@ -38,6 +38,25 @@ return [
     // At least 32 random characters:  php -r "echo bin2hex(random_bytes(32));"
     'cache_purge_secret' => '',
 
+    // Google Analytics (Website Analytics), signed in with a Google account (OAuth 2.0, read-only).
+    // From Google Cloud → APIs & Services → Credentials → OAuth client ID (type "Web application")
+    // in project modern-door-516511-p9. Authorised redirect URI, exactly:
+    //     https://wms.finedots.in/settings/ga4-oauth.php
+    // Then a Super Admin presses "Connect Google Analytics" (Settings → Integrations or Website
+    // Analytics). The refresh token is stored encrypted in private/ga4-oauth.json (0600); never
+    // paste a token here. Setup steps: docs/cms/GA4-OAUTH-SETUP.md
+    'ga4_oauth_client_id' => '',      // ends in .apps.googleusercontent.com
+    'ga4_oauth_client_secret' => '',  // starts with GOCSPX-
+    // Optional: pre-select the Google account on the consent screen.
+    // 'ga4_oauth_login_hint' => 'you@gmail.com',
+    // Optional: 'auto' (default: a connected Google account wins, the service account below is
+    // the fallback), 'oauth' or 'service_account'.
+    // 'ga4_auth_mode' => 'auto',
+    // Optional alternative (unchanged): service account. The property ID is also used by OAuth
+    // until a property is chosen on the Settings page.
+    // 'ga4_property_id' => '123456789',
+    // 'ga4_service_account_json' => '/home/u809267209/domains/finedots.in/private/ga4-service-account.json',
+
     // Google Business Profile: register https://wms.finedots.in/settings/google-auth.php as an
     // authorised redirect URI on the OAuth client. Only if a different URI must be used:
     // 'gbp_redirect_uri' => 'https://wms.finedots.in/settings/google-auth.php',
