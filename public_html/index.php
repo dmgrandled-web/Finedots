@@ -452,6 +452,53 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             .product-carousel-controls { display: none; }
             .product-carousel-row { touch-action: pan-y; }
         }
+
+        /* Product Systems: product-specific background, synced with the 3D carousel */
+        .product-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background-color: #111111;
+        }
+        .product-bg-layer {
+            position: absolute;
+            inset: 0;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.7s ease-in-out;
+            -webkit-mask-image: linear-gradient(to right, #000 0%, #000 34%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0.08) 88%, transparent 100%);
+            mask-image: linear-gradient(to right, #000 0%, #000 34%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0.08) 88%, transparent 100%);
+        }
+        .product-bg-layer.is-active { opacity: 0.2; }
+        .product-bg-shade {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, #111111 0%, rgba(17, 17, 17, 0) 22%, rgba(17, 17, 17, 0) 78%, #111111 100%),
+                linear-gradient(to right, rgba(17, 17, 17, 0.1) 0%, rgba(17, 17, 17, 0.25) 45%, rgba(17, 17, 17, 0.7) 100%);
+            background-size: 32px 32px, 100% 100%, 100% 100%;
+        }
+        @media (max-width: 1023px) {
+            .product-bg-layer {
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            .product-bg-layer.is-active { opacity: 0.18; }
+            .product-bg-shade {
+                background-image:
+                    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, #111111 0%, rgba(17, 17, 17, 0.35) 20%, rgba(17, 17, 17, 0.2) 50%, rgba(17, 17, 17, 0.7) 68%, rgba(17, 17, 17, 0.8) 90%, #111111 100%);
+                background-size: 32px 32px, 100% 100%;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .product-bg-layer { transition: none; }
+        }
         
         @media (min-width: 768px) {
             .scene { height: 400px; }
@@ -673,6 +720,16 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
         <!-- ================= 5. PRODUCT SYSTEMS (Dynamic Polygon - Expandable to 6+) ================= -->
         <section id="products" class="bg-brand-dark bg-dots-dark relative overflow-hidden shadow-inner">
+            <!-- Product-specific background (lazy-loaded, crossfades with the active product) -->
+            <div class="product-bg" aria-hidden="true" data-bg-path="/assets/images/products-images/home-bg/" data-bg-names="outdoor,indoor,vehicle,3d,industrial,creative">
+                <div class="product-bg-layer"></div>
+                <div class="product-bg-layer"></div>
+                <div class="product-bg-layer"></div>
+                <div class="product-bg-layer"></div>
+                <div class="product-bg-layer"></div>
+                <div class="product-bg-layer"></div>
+                <div class="product-bg-shade"></div>
+            </div>
             <div id="cube-pin-container" class="pin-container-unified max-w-7xl mx-auto px-6 lg:px-8">
                 
                 <div class="pinned-title-wrapper">
@@ -1738,6 +1795,88 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 let activeIndex = 0;
                 let rotationY = 0;
+
+                // Product-specific section background: loads only when the section approaches
+                // the viewport, preloads only the neighbouring products, and crossfades in sync
+                // with the carousel. Never auto-rotates.
+                const productBg = (function(){
+                    const root = document.querySelector('#products .product-bg');
+                    if(!root) return { show(){} };
+                    const layers = Array.from(root.querySelectorAll('.product-bg-layer'));
+                    const names = (root.dataset.bgNames || '').split(',').map((name) => name.trim()).filter(Boolean);
+                    const basePath = root.dataset.bgPath || '';
+                    const mobileQuery = window.matchMedia('(max-width: 767px)');
+                    let cache = new Map();
+                    let started = false;
+                    let wanted = 0;
+
+                    function urlFor(index){
+                        return basePath + names[index] + (mobileQuery.matches ? '-720.webp' : '-1440.webp');
+                    }
+                    function load(index){
+                        if(index < 0 || index >= names.length || index >= layers.length) return Promise.reject();
+                        const url = urlFor(index);
+                        if(!cache.has(url)){
+                            cache.set(url, new Promise((resolve, reject) => {
+                                const img = new Image();
+                                img.decoding = 'async';
+                                img.onload = () => {
+                                    const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+                                    ready.then(() => resolve(url));
+                                };
+                                img.onerror = () => { cache.delete(url); reject(); };
+                                img.src = url;
+                            }));
+                        }
+                        return cache.get(url);
+                    }
+                    function preloadNeighbours(index){
+                        const count = names.length;
+                        if(count < 2) return;
+                        load((index + 1) % count).catch(() => {});
+                        load((index - 1 + count) % count).catch(() => {});
+                    }
+                    function show(index){
+                        wanted = index;
+                        if(!started) return;
+                        load(index).then((url) => {
+                            if(wanted !== index) return; // user already moved on
+                            const layer = layers[index];
+                            layer.style.backgroundImage = `url("${url}")`;
+                            layers.forEach((other, otherIndex) => {
+                                other.classList.toggle('is-active', otherIndex === index);
+                            });
+                            preloadNeighbours(index);
+                        }).catch(() => {});
+                    }
+                    function start(){
+                        if(started) return;
+                        started = true;
+                        show(wanted);
+                    }
+
+                    if('IntersectionObserver' in window){
+                        const observer = new IntersectionObserver((entries) => {
+                            if(entries.some((entry) => entry.isIntersecting)){
+                                observer.disconnect();
+                                start();
+                            }
+                        }, { rootMargin: '600px 0px' });
+                        observer.observe(root);
+                    }else{
+                        window.addEventListener('load', start);
+                    }
+
+                    const onBreakpointChange = () => {
+                        cache = new Map();
+                        show(wanted);
+                    };
+                    if(mobileQuery.addEventListener) mobileQuery.addEventListener('change', onBreakpointChange);
+                    else if(mobileQuery.addListener) mobileQuery.addListener(onBreakpointChange);
+
+                    return { show };
+                })();
+
                 gsap.set(cubeTexts, { autoAlpha: 0, y: 20 });
                 if(cubeTexts[0]) gsap.set(cubeTexts[0], { autoAlpha: 1, y: 0 });
 
@@ -1747,6 +1886,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     const previousIndex = activeIndex;
                     activeIndex = (activeIndex + direction + totalFaces) % totalFaces;
                     rotationY -= direction * angleStep;
+                    productBg.show(activeIndex);
 
                     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     const duration = prefersReducedMotion ? 0 : 0.75;
