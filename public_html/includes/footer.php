@@ -440,21 +440,34 @@ if (file_exists('index.php')) {
                     salesIqScript.src = 'https://salesiq.zohopublic.in/widget?wc=siqc9c77b5a49e1315dacedd1a0f23ffb0fa0b672d449cd2ad3d666bc7888c439cac5c65c729eaf00fcb9da78c00018f364';
                     salesIqScript.defer = true;
                     salesIqScript.async = true;
-                    // Loaded once the page has finished loading and the browser is idle (or at the
-                    // visitor's first tap/scroll/key press, whichever is sooner), so the chat widget
-                    // does not compete with the page's own content. Chat and visitor tracking work as before.
+                    // The chat widget (several hundred KB of Zoho scripts, styles and an iframe) loads at
+                    // the visitor's first interaction (tap, scroll, mouse move, key press) or, for a
+                    // visitor who does none, 5 seconds after the page has loaded, whichever is sooner.
+                    // It used to load as soon as the page finished loading, where on phones it
+                    // competed with the page's own images and scripts. Chat, the launcher, the greeting
+                    // bubble and visitor tracking work as before once it has loaded.
                     var loadSalesIq = function () {
                         if (!document.getElementById('zsiqscript')) {
                             pageBody.appendChild(salesIqScript);
                         }
                     };
-                    var runWhenIdle = window.fdDefer || function (f) {
-                        var done = 0, run = function () { if (!done) { done = 1; f(); } };
-                        var go = function () { setTimeout(function () { 'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 3000 }) : run(); }, 0); };
-                        document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
-                        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (t) { addEventListener(t, run, { once: true, passive: true }); });
-                    };
-                    runWhenIdle(loadSalesIq);
+                    (function (start) {
+                        var done = false;
+                        var events = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel', 'mousemove'];
+                        var run = function () {
+                            if (done) { return; }
+                            done = true;
+                            events.forEach(function (type) { removeEventListener(type, run, { passive: true }); });
+                            start();
+                        };
+                        events.forEach(function (type) { addEventListener(type, run, { once: true, passive: true }); });
+                        var later = function () {
+                            setTimeout(function () {
+                                'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 2000 }) : run();
+                            }, 5000);
+                        };
+                        document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
+                    })(loadSalesIq);
                 })();
             </script>
         <?php
