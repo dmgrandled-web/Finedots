@@ -3,13 +3,21 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T6S8KZQ256"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
   gtag('config', 'G-T6S8KZQ256');
+  // gtag.js (about 150 KB) is requested once the page's own scripts have run, so on phones it no
+  // longer shares the connection with them. The page view and any events are queued above and sent
+  // as soon as it arrives.
+  document.addEventListener('DOMContentLoaded', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-T6S8KZQ256';
+    document.head.appendChild(s);
+  });
 </script>
     <!-- Meta Pixel Code -->
 <script>
@@ -38,7 +46,11 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
+    <!-- The homepage's own styles are inlined (scripts/build-page-css.mjs: the same Tailwind build as
+         site.min.css, limited to the classes and icons this page uses), so the first paint does not wait
+         for a stylesheet request. site.min.css is prefetched for the next page. -->
+    <style id="fd-page-css"><?php readfile(__DIR__ . '/assets/css/home.min.css'); ?></style>
+    <link rel="prefetch" href="/assets/css/site.min.css?v=20261210" as="style">
     
     <!-- ================= TAILWIND CSS ================= -->
 
@@ -220,10 +232,37 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             font-size: 17px;
             font-weight: 900;
             letter-spacing: .08em;
-            box-shadow: 0 8px 24px rgba(190, 5, 9, .36), 0 0 22px rgba(190, 5, 9, .3), 0 0 42px rgba(190, 5, 9, .14);
-            animation: heroQuoteGlow 2.6s ease-in-out infinite;
             transition: transform .2s ease, box-shadow .2s ease;
         }
+        /* Glow: the same two shadows as before (rest and peak of the 2.6 s pulse) on two layers
+           behind the button whose opacity alternates, so the pulse runs on the compositor instead
+           of repainting the box-shadow on every frame. */
+        .hero-quote-glow-wrap {
+            position: relative;
+            display: inline-flex;
+            max-width: 100%;
+            border-radius: 9999px;
+            transition: transform .2s ease;
+        }
+        .hero-quote-glow-wrap:hover { transform: translateY(-2px); }
+        .hero-quote-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            will-change: opacity;
+        }
+        .hero-quote-glow--rest {
+            box-shadow: 0 8px 24px rgba(190, 5, 9, .36), 0 0 22px rgba(190, 5, 9, .3), 0 0 42px rgba(190, 5, 9, .14);
+            animation: heroQuoteGlowRest 2.6s ease-in-out infinite;
+        }
+        .hero-quote-glow--peak {
+            box-shadow: 0 10px 28px rgba(190, 5, 9, .42), 0 0 30px rgba(190, 5, 9, .4), 0 0 54px rgba(190, 5, 9, .2);
+            opacity: 0;
+            animation: heroQuoteGlowPeak 2.6s ease-in-out infinite;
+        }
+        @keyframes heroQuoteGlowRest { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes heroQuoteGlowPeak { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
         .hero-quote-button::before {
             position: absolute;
             z-index: 0;
@@ -241,10 +280,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             position: relative;
             z-index: 1;
         }
-        .hero-quote-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(190, 5, 9, .42), 0 0 28px rgba(190, 5, 9, .38), 0 0 50px rgba(190, 5, 9, .2);
-        }
+        /* Hover lift now on .hero-quote-glow-wrap so the glow moves with the button. (The hover
+           glow that used to be here never showed: the running glow animation overrode it.) */
         .hero-quote-button:focus-visible {
             outline: 3px solid rgba(190, 5, 9, .4);
             outline-offset: 4px;
@@ -257,19 +294,17 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 white-space: nowrap;
             }
         }
-        @keyframes heroQuoteGlow {
-            0%, 100% { box-shadow: 0 8px 24px rgba(190, 5, 9, .36), 0 0 22px rgba(190, 5, 9, .3), 0 0 42px rgba(190, 5, 9, .14); }
-            50% { box-shadow: 0 10px 28px rgba(190, 5, 9, .42), 0 0 30px rgba(190, 5, 9, .4), 0 0 54px rgba(190, 5, 9, .2); }
-        }
         @keyframes heroQuoteShine {
             from { transform: translate3d(-180%, 0, 0) skewX(-20deg); }
             to { transform: translate3d(340%, 0, 0) skewX(-20deg); }
         }
         @media (prefers-reduced-motion: reduce) {
             .hero-quote-button,
-            .hero-quote-button::before {
+            .hero-quote-button::before,
+            .hero-quote-glow {
                 animation: none;
             }
+            .hero-quote-glow { display: none; }
             .hero-quote-button {
                 background-color: #be0509;
                 box-shadow: 0 8px 24px rgba(190, 5, 9, .38), 0 0 24px rgba(190, 5, 9, .34), 0 0 44px rgba(190, 5, 9, .16);
@@ -348,7 +383,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 font-size: clamp(1.5rem, 6.5vw, 2rem);
             }
             .hero-quote-accent { margin-bottom: .9rem; }
-            .hero-quote-button { width: min(286px, 100%); }
+            .hero-quote-glow-wrap { width: min(286px, 100%); }
+            .hero-quote-button { width: 100%; }
         }
 
         .outline-text { -webkit-text-stroke: 1.5px rgba(194, 194, 194, 0.4); color: transparent; }
@@ -521,6 +557,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
         .animate-float { animation: float 8s ease-in-out infinite; }
         .fade-out { opacity: 0 !important; pointer-events: none !important; }
+        /* Decorative CSS animations (marquees, glows, gradient title, pulses) wait where they are while
+           their section is off screen and continue from the same point when it comes back. */
+        .fd-offscreen, .fd-offscreen *, .fd-offscreen *::before, .fd-offscreen *::after { animation-play-state: paused !important; }
         
         /* FIXED: Responsive layout to prevent overlapping and merging on mobile */
         .pin-container-unified {
@@ -573,18 +612,18 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <div class="flex flex-col z-30" id="hero-left">
                     
                     <!-- 3 Color Parallax Gradient Title -->
-                    <div class="w-full reveal-up" id="parallax-title-wrapper">
+                    <div class="w-full" id="parallax-title-wrapper">
                         <h1 class="font-black font-heading hero-gradient-text inline-block will-change-transform">
                             Way Of<br>Excellence.
                         </h1>
                     </div>
                     
-                    <p class="text-brand-slate font-medium reveal-up">
+                    <p class="text-brand-slate font-medium">
                         We bring your vision to light with cutting-edge LED technologies designed for ultimate impact and durability.
                     </p>
                     
                     <!-- Visible Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center reveal-up w-full sm:w-auto relative z-[60]">
+                    <div class="flex flex-col sm:flex-row items-center w-full sm:w-auto relative z-[60]">
                         <div class="flex flex-col items-center sm:items-start justify-center">
                             <a href="/products" class="flex items-center gap-2 text-brand-red font-bold text-xs md:text-sm tracking-widest uppercase hover:text-brand-dark transition-colors group">
                                 Explore Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
@@ -608,12 +647,39 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                         <!-- Square SMD LED pixel module -->
                         <div id="dots-grid" aria-hidden="true" class="absolute z-10 flex items-center justify-center">
-                            <!-- SVG Grid will be injected via Javascript here -->
+                            <!-- 25 x 25 LED module, drawn before the first paint by the small script below
+                                 instead of after the page scripts. All 625 housings are one path and all
+                                 625 emitters another (2 elements instead of 1,250), same geometry as before:
+                                 12-unit pitch, 9.2 housing with 0.6 corner radius, 6.8 emitter. -->
+                            <svg id="dots-svg" class="hero-dots-svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" focusable="false"><rect class="led-module-bg" width="300" height="300"/><path id="led-housings" class="led-housing"/><path id="led-emitters" class="led-emitter"/></svg>
+                            <script>
+                            (function () {
+                                var columns = 25, pitch = 12, housing = 9.2, emitter = 6.8;
+                                function grid(size, radius) {
+                                    var offset = (pitch - size) / 2, r = Math.min(radius, size / 2), side = (size - 2 * r).toFixed(2), d = '';
+                                    var arc = r > 0 ? function (dx, dy) { return 'a' + r + ' ' + r + ' 0 0 1 ' + dx + ' ' + dy; } : function () { return ''; };
+                                    for (var row = 0; row < columns; row++) {
+                                        for (var column = 0; column < columns; column++) {
+                                            var x = column * pitch + offset, y = row * pitch + offset;
+                                            d += 'M' + (x + r).toFixed(2) + ' ' + y.toFixed(2) + 'h' + side + arc(r, r) + 'v' + side + arc(-r, r) + 'h-' + side + arc(-r, -r) + 'v-' + side + arc(r, -r) + 'z';
+                                        }
+                                    }
+                                    return d;
+                                }
+                                var housings = document.getElementById('led-housings');
+                                window.fdLedGrid = {
+                                    radius: 0.6,
+                                    draw: function () { housings.setAttribute('d', grid(housing, this.radius)); }
+                                };
+                                window.fdLedGrid.draw();
+                                document.getElementById('led-emitters').setAttribute('d', grid(emitter, 0));
+                            })();
+                            </script>
                         </div>
 
                         <!-- Logo Formation Container -->
                         <div id="hero-logo-reveal" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-[0.5] pointer-events-none z-20">
-                            <img src="assets/images/Logos/FineDots Logo.png" alt="FineDots Logo" class="w-32 md:w-40 lg:w-48 object-contain mb-4 drop-shadow-md" onerror="this.style.display='none'">
+                            <img src="assets/images/Logos/FineDots Logo.png" fetchpriority="low" decoding="async" alt="FineDots Logo" class="w-32 md:w-40 lg:w-48 object-contain mb-4 drop-shadow-md" onerror="this.style.display='none'">
                             <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-brand-dark font-heading leading-none">FineDots</h2>
                             <p class="text-brand-red font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mt-3 text-center">Way Of Excellence</p>
                         </div>
@@ -625,9 +691,13 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     <h2 class="font-heading text-brand-dark">
                         Imagine Your Screen <span class="text-[#BE0509]">See What It Costs</span>
                     </h2>
-                    <a href="https://cpq.finedots.in" class="hero-quote-button inline-flex items-center justify-center gap-3 rounded-full bg-[#BE0509] text-white transition-colors">
-                        <span class="hero-quote-button-content">Create Your Screen <i class="ph-bold ph-arrow-right text-base" aria-hidden="true"></i></span>
-                    </a>
+                    <span class="hero-quote-glow-wrap">
+                        <span class="hero-quote-glow hero-quote-glow--rest" aria-hidden="true"></span>
+                        <span class="hero-quote-glow hero-quote-glow--peak" aria-hidden="true"></span>
+                        <a href="https://cpq.finedots.in" class="hero-quote-button inline-flex items-center justify-center gap-3 rounded-full bg-[#BE0509] text-white transition-colors">
+                            <span class="hero-quote-button-content">Create Your Screen <i class="ph-bold ph-arrow-right text-base" aria-hidden="true"></i></span>
+                        </a>
+                    </span>
                 </div>
 
             </div>
@@ -1411,63 +1481,25 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             fdReveal('.reveal-heading h1, .reveal-heading h3, .reveal-heading h2', function (elem) { return elem.parentElement; }, { transform: "translateY(100%)" }, { transform: "translateY(0%)", duration: 0.8, ease: "power3.out" }, 0.90);
         }
 
-        function initHeroDotsGrid() {
-            const grid = document.getElementById('dots-grid');
-            if (!grid) return;
-
-            const svgNamespace = 'http://www.w3.org/2000/svg';
-            const svg = document.createElementNS(svgNamespace, 'svg');
-            const moduleSize = 300;
-            const columns = 25;
-            const pitch = moduleSize / columns;
-            const housingSize = 9.2;
-            const emitterSize = 6.8;
-
-            svg.setAttribute('id', 'dots-svg');
-            svg.setAttribute('viewBox', `0 0 ${moduleSize} ${moduleSize}`);
-            svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-            svg.setAttribute('class', 'hero-dots-svg');
-            svg.setAttribute('focusable', 'false');
-
-            const fragment = document.createDocumentFragment();
-            const background = document.createElementNS(svgNamespace, 'rect');
-            background.setAttribute('class', 'led-module-bg');
-            background.setAttribute('width', moduleSize);
-            background.setAttribute('height', moduleSize);
-            fragment.appendChild(background);
-
-            for (let row = 0; row < columns; row++) {
-                for (let column = 0; column < columns; column++) {
-                    const x = column * pitch + (pitch - housingSize) / 2;
-                    const y = row * pitch + (pitch - housingSize) / 2;
-                    const housing = document.createElementNS(svgNamespace, 'rect');
-                    housing.setAttribute('x', x.toFixed(2));
-                    housing.setAttribute('y', y.toFixed(2));
-                    housing.setAttribute('width', housingSize);
-                    housing.setAttribute('height', housingSize);
-                    housing.setAttribute('rx', '0.6');
-                    housing.setAttribute('ry', '0.6');
-                    housing.setAttribute('class', 'dot-rect led-housing');
-
-                    const emitter = document.createElementNS(svgNamespace, 'rect');
-                    emitter.setAttribute('x', (x + (housingSize - emitterSize) / 2).toFixed(2));
-                    emitter.setAttribute('y', (y + (housingSize - emitterSize) / 2).toFixed(2));
-                    emitter.setAttribute('width', emitterSize);
-                    emitter.setAttribute('height', emitterSize);
-                    emitter.setAttribute('class', 'led-emitter');
-
-                    fragment.append(housing, emitter);
-                }
-            }
-            svg.appendChild(fragment);
-            grid.replaceChildren(svg);
-        }
+        // The LED module (#dots-svg) is part of the HTML now: an SVG pattern draws the same
+        // 25 x 25 housings and emitters, so nothing has to be built here before it shows.
 
         // -----------------------------------------------------------------
         // 2. Progressive page animations
         // -----------------------------------------------------------------
+        function pauseOffscreenAnimations() {
+            if (!('IntersectionObserver' in window)) return;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => entry.target.classList.toggle('fd-offscreen', !entry.isIntersecting));
+            }, { rootMargin: '200px 0px' });
+            ['#hero', '#integrations', '#trust', '#contact'].forEach((selector) => {
+                const section = document.querySelector(selector);
+                if (section) observer.observe(section);
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            initHeroDotsGrid();
+            pauseOffscreenAnimations();
             initTextReveal();
             initScrollAnimations();
 
@@ -1628,10 +1660,11 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             duration: 0.6,
                             ease: 'power2.inOut'
                         })
-                        .to('.dot-rect', {
-                            attr: { rx: 0, ry: 0 },
+                        .to(window.fdLedGrid, {
+                            radius: 0,
                             duration: 0.6,
-                            ease: 'power2.inOut'
+                            ease: 'power2.inOut',
+                            onUpdate: () => window.fdLedGrid.draw()
                         }, '<')
                         .to('#dots-grid', { opacity: 0, duration: 0.6 })
                         .to('#hero-logo-reveal', {
@@ -1686,7 +1719,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             animationState = 'idle';
                             heroTimeline.pause(0);
                             gsap.set('#dots-svg', { attr: { viewBox: '0 0 300 300' } });
-                            gsap.set('.dot-rect', { attr: { rx: 0.6, ry: 0.6 } });
+                            window.fdLedGrid.radius = 0.6; window.fdLedGrid.draw();
                             gsap.set('#dots-grid', { opacity: 1 });
                             gsap.set('#hero-logo-reveal', { opacity: 0, scale: 0.5 });
                         }
