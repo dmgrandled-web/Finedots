@@ -3,14 +3,15 @@
  * Google Business Profile authorisation: Google sends the owner back here with a one-time code.
  * Register this page's full URL as an "Authorised redirect URI" on the OAuth client.
  */
+define('CMS_OAUTH_CALLBACK', true); // never create a session here (see includes/bootstrap.php)
 require dirname(__DIR__) . '/includes/bootstrap.php';
 
 $code = q('code');
 $state = q('state');
 $error = q('error');
 
-// The portal's session cookie is SameSite=Strict, so it is not sent on the first request that
-// comes from accounts.google.com. Reload once from this page so the browser includes it.
+// The session cookie is SameSite=Lax, so it normally arrives with Google's redirect. If a browser
+// omits it, reload once from this page (same-site) so the browser includes it.
 if (cms_user() === null && q('hop') === '') {
     $self = url('settings/google-auth', array_filter(['code' => $code, 'state' => $state, 'error' => $error, 'hop' => '1']));
     echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=' . e($self) . '">'

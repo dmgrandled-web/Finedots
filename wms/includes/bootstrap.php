@@ -288,6 +288,14 @@ function q(string $key, string $default = ''): string
 // Host-only cookie (no Domain attribute), so it is sent to wms.finedots.in only and never to
 // www.finedots.in or other subdomains. Over HTTPS the __Host- prefix makes the browser enforce
 // Secure, Path=/ and no Domain.
+//
+// SameSite=Lax: the cookie is sent on top-level GET navigations from other sites, which is how
+// Google returns to the OAuth redirect URIs (settings/ga4-oauth.php, settings/google-auth.php).
+// With Strict the cookie was missing there, a new empty session replaced the signed-in one and
+// the pending OAuth state was lost. Lax still withholds the cookie from cross-site POSTs, frames,
+// images and fetches, and every state-changing request in the portal is POST + CSRF token.
+const CMS_SESSION_SAMESITE = 'Lax';
+const CMS_SESSION_COOKIE_VERSION = 2; // bump when the cookie attributes change
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
 session_name($https && CMS_BASE === '' ? '__Host-FDWMS' : 'FDWMSSESSID');
 session_set_cookie_params([
@@ -295,12 +303,23 @@ session_set_cookie_params([
     'path' => CMS_BASE . '/',
     'secure' => $https,
     'httponly' => true,
-    'samesite' => 'Strict',
+    'samesite' => CMS_SESSION_SAMESITE,
 ]);
 ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
-if (PHP_SAPI !== 'cli') {
+// OAuth callbacks (they define CMS_OAUTH_CALLBACK) never create a session: if a browser still
+// arrives without the cookie, starting one would send a new cookie that overwrites the signed-in
+// session. They answer with a same-site reload instead, which carries the existing cookie.
+define('CMS_SESSION_COOKIE_SENT', isset($_COOKIE[session_name()]) && is_string($_COOKIE[session_name()]) && $_COOKIE[session_name()] !== '');
+if (PHP_SAPI !== 'cli' && (CMS_SESSION_COOKIE_SENT || !defined('CMS_OAUTH_CALLBACK'))) {
     session_start();
+    // Re-issue the cookie once for sessions created under the old attributes (SameSite=Strict),
+    // so signed-in users get the new attributes without having to sign in again.
+    if (CMS_SESSION_COOKIE_SENT && (int) ($_SESSION['cms_cookie_v'] ?? 0) !== CMS_SESSION_COOKIE_VERSION && !headers_sent()) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), session_id(), ['expires' => 0, 'path' => $p['path'], 'secure' => $p['secure'], 'httponly' => true, 'samesite' => CMS_SESSION_SAMESITE]);
+    }
+    $_SESSION['cms_cookie_v'] = CMS_SESSION_COOKIE_VERSION;
 }
 
 
