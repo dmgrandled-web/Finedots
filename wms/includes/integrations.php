@@ -490,6 +490,33 @@ function cms_ga4_oauth_access_token(bool $force = false): string
     return (string) $res['access_token'];
 }
 
+/**
+ * OAuth diagnostics, written to private/wms-oauth-diagnostics.log (0600, outside public_html,
+ * kept under about 256 KB). Only safe facts: event, reason, user id, ages, yes/no flags and a
+ * one-way fingerprint of the session (never the session ID, code, state, token or secret).
+ */
+function cms_oauth_diag(string $service, string $event, array $fields = []): void
+{
+    $line = date('c') . ' [' . $service . '] ' . $event;
+    foreach ($fields as $k => $v) {
+        $v = is_bool($v) ? ($v ? 'yes' : 'no') : preg_replace('/[^A-Za-z0-9_.:\/ -]/', '', mb_substr((string) $v, 0, 160));
+        $line .= ' ' . $k . '=' . $v;
+    }
+    $f = cms_private_dir() . DIRECTORY_SEPARATOR . 'wms-oauth-diagnostics.log';
+    if (is_file($f) && filesize($f) > 262144) {
+        @rename($f, $f . '.1');
+    }
+    if (@file_put_contents($f, $line . "\n", FILE_APPEND | LOCK_EX) !== false) {
+        @chmod($f, 0600);
+    }
+}
+
+/** One-way, non-reversible fingerprint of the current session, to see if it changed. */
+function cms_session_fp(): string
+{
+    return session_status() === PHP_SESSION_ACTIVE && session_id() !== '' ? substr(hash('sha256', 'fd-oauth-diag|' . session_id()), 0, 10) : 'none';
+}
+
 /** Start "Connect Google Analytics": remember a one-time state and PKCE verifier, return Google's URL. */
 function cms_ga4_oauth_begin(string $back): string
 {
@@ -500,7 +527,8 @@ function cms_ga4_oauth_begin(string $back): string
     $b64 = static fn(string $s): string => rtrim(strtr(base64_encode($s), '+/', '-_'), '=');
     $state = $b64(random_bytes(32));
     $verifier = $b64(random_bytes(48));
-    $_SESSION['cms_ga4_oauth'] = ['state' => $state, 'verifier' => $verifier, 'uid' => (int) (cms_user()['id'] ?? 0), 'at' => time(), 'back' => $back];
+    $_SESSION['cms_ga4_oauth'] = ['state' => $state, 'verifier' => $verifier, 'uid' => (int) (cms_user()['id'] ?? 0), 'at' => time(), 'back' => $back, 'sid' => cms_session_fp()];
+    cms_oauth_diag('ga4', 'connect_started', ['uid' => (int) (cms_user()['id'] ?? 0), 'session' => cms_session_fp(), 'samesite' => CMS_SESSION_SAMESITE, 'redirect_uri' => cms_ga4_oauth_redirect_uri()]);
     $hint = trim((string) (cms_private_config()['ga4_oauth_login_hint'] ?? ''));
     return CMS_GOOGLE_AUTH_URL . '?' . http_build_query(array_filter([
         'client_id' => $client['id'], 'redirect_uri' => cms_ga4_oauth_redirect_uri(), 'response_type' => 'code',

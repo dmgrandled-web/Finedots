@@ -140,3 +140,39 @@ deletes it), Test connection, Save property, Reload property list.
   **Reconnect needed**. Press Reconnect.
 * To remove access from the Google side: Google Account → Security → Your connections to
   third-party apps & services → FineDots WMS → Delete all connections.
+
+## 7. Troubleshooting the callback
+
+**"The Google authorisation could not be verified"** was caused by the WMS session cookie being
+`SameSite=Strict`: the browser left it off Google's redirect back to
+`settings/ga4-oauth.php`, PHP started a new empty session and its cookie replaced the signed-in
+one, so the pending state and PKCE verifier were lost. Since this fix:
+
+* The session cookie is `SameSite=Lax` (still `Secure`, `HttpOnly`, host-only `__Host-FDWMS`,
+  same timeout). Lax sends it on top-level GET navigations such as Google's redirect, and still
+  withholds it from cross-site POSTs, frames and background requests; every state-changing WMS
+  request is POST + CSRF token. Signed-in users get the new cookie automatically on their next page.
+* The OAuth callback pages never create a session. If a browser still omits the cookie, the page
+  reloads itself once (same-site), which carries the existing cookie.
+* The error message now names the reason, for example `(state mismatch)`.
+
+Diagnostics are written to `/home/u809267209/domains/finedots.in/private/wms-oauth-diagnostics.log`
+(permissions 600, outside public_html). Each line has the event and only safe facts, for example:
+
+```
+2026-12-14T12:24:36+05:30 [ga4] connect_started uid=1 session=9ac8dce6c2 samesite=Lax redirect_uri=https://wms.finedots.in/settings/ga4-oauth.php
+2026-12-14T12:24:36+05:30 [ga4] callback_connected uid=1 hop=no session=9ac8dce6c2 session_changed=no age_s=14
+```
+
+`session` is a one-way fingerprint, not the session ID. Codes, states, tokens and secrets are
+never written. Rejection reasons:
+
+| reason | meaning |
+| --- | --- |
+| `pending_state_missing` | no Connect is pending in this session (started in another browser, already used, or the session was replaced) |
+| `state_mismatch` | the state from Google does not match the pending one |
+| `different_user` | another WMS user pressed Connect |
+| `state_expired` | more than 10 minutes between Connect and Google's return |
+| `not_signed_in` | the WMS session timed out while at Google |
+| `no_session_cookie_after_reload` | the browser blocks the WMS cookie (check cookie settings for wms.finedots.in) |
+| `callback_token_exchange_failed` | Google rejected the code exchange (its message is included, e.g. redirect URI mismatch) |
