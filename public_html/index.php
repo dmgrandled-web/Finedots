@@ -316,42 +316,6 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             object-fit: cover;
         }
         .scr-video { display: block; background: #2a0d12; }
-        .scr--outdoor .scr-shade { background: linear-gradient(90deg, rgba(24, 6, 10, .74) 0%, rgba(24, 6, 10, .46) 38%, rgba(24, 6, 10, .08) 70%, rgba(24, 6, 10, 0) 100%); }
-        .scr-shade {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, rgba(14, 10, 30, .86) 0%, rgba(14, 10, 30, .62) 38%, rgba(14, 10, 30, .08) 72%, rgba(14, 10, 30, 0) 100%);
-        }
-        .scr-copy {
-            position: absolute;
-            left: 8%;
-            top: 50%;
-            max-width: 62%;
-            color: #fff;
-            transform: translateY(-50%);
-        }
-        .scr-copy .scr-title { padding-left: 18px; border-left: 6px solid #be0509; }
-        .scr-desc {
-            display: block;
-            margin: 16px 0 24px;
-            font-size: 23px;
-            font-weight: 500;
-            line-height: 1.35;
-            color: rgba(255, 255, 255, .92);
-        }
-        .scr-arrow {
-            display: inline-flex;
-            width: 64px;
-            height: 64px;
-            align-items: center;
-            justify-content: center;
-            border: 3px solid #fff;
-            border-radius: 9999px;
-            font-size: 28px;
-            color: #fff;
-            transition: background-color .25s ease, border-color .25s ease;
-        }
-        .scr-arrow:hover { background: #be0509; border-color: #be0509; }
         /* Outdoor billboard: the overlay covers the whole frame, so it brings its own bezel */
         .scr--outdoor { border: 10px solid #3a3a40; }
         .scr--outdoor::after { inset: -1px; }
@@ -396,26 +360,17 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         }
         .scr.is-active .scr-flow { animation-play-state: running; }
         @keyframes scrFlow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
-        .scr--seamless .scr-shade { background: linear-gradient(90deg, rgba(14, 10, 30, .78) 0%, rgba(14, 10, 30, .45) 45%, rgba(14, 10, 30, 0) 80%); }
         /* Vertical signage: portrait layout, rounded corners */
         .scr--creative { border-radius: 16px; }
         .scr--creative .scr-label { left: 12%; top: 13%; }
         .scr--creative .scr-title { font-size: 46px; }
         .scr--creative .scr-skyline { width: 100%; height: 48%; }
         .scr--creative .scr-halftone { -webkit-mask-image: linear-gradient(165deg, transparent 0%, transparent 72%, #000 84%, transparent 96%); mask-image: linear-gradient(165deg, transparent 0%, transparent 72%, #000 84%, transparent 96%); }
-        .scr--creative .scr-img { height: 58%; }
-        .scr--creative .scr-shade { top: 40%; background: linear-gradient(180deg, rgba(14, 10, 30, 0) 0%, rgba(14, 10, 30, .88) 30%, #120e22 100%); }
-        .scr--creative .scr-copy { left: 10%; right: 8%; top: auto; bottom: 7%; max-width: none; transform: none; }
-        .scr--creative .scr-desc { font-size: 24px; }
         /* Truck: the blue sports car advert is its default content */
         .scr--vehicle { background: #0b1030; }
         .scr--vehicle .scr-default { background: #0b1030; }
         .scr--vehicle .scr-default .scr-img { filter: saturate(1.05); }
         .scr--vehicle .scr-active .scr-img { filter: saturate(1.45) contrast(1.08) brightness(1.06); }
-        .scr--vehicle .scr-copy { max-width: 66%; }
-        .scr--vehicle .scr-title { font-size: 40px; }
-        .scr--vehicle .scr-desc { font-size: 21px; margin: 12px 0 18px; }
-        .scr--vehicle .scr-arrow { width: 54px; height: 54px; font-size: 24px; }
         .scr-sweep {
             position: absolute;
             inset: -20% -60%;
@@ -820,9 +775,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </picture>
                 </div>
                 <div class="city-fg">
-                    <a class="scr scr--outdoor" href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" aria-label="Outdoor Video Walls: High-brightness displays built for outdoor environments." style="width:640px;height:360px;transform:matrix3d(0.852977,0.268218,0,0.000387533,0.00371571,0.671087,0,-3.98236e-06,0,0,1,0,460,43,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Outdoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/dooh-jewellery-poster.webp"><source data-src="/assets/images/hero-city/dooh-jewellery.webm" type="video/webm"><source data-src="/assets/images/hero-city/dooh-jewellery.mp4" type="video/mp4"></video><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Outdoor Video Walls</span><span class="scr-desc">High-brightness displays built for outdoor environments.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
-                    <a class="scr scr--seamless" href="/solutions" aria-label="Seamless Integration: Customised display solutions for unique spaces." style="width:600px;height:320px;transform:matrix3d(0.142359,-0.0693084,0,-0.00030114,0.00623443,0.321458,0,1.14814e-05,0,0,1,0,543,407,0,1);--scr-clip:polygon(-0.00% -0.00%,10.53% -2.61%,20.73% -4.60%,30.62% -6.03%,40.21% -6.90%,49.52% -7.26%,58.55% -7.13%,67.32% -6.54%,75.84% -5.50%,84.12% -4.06%,92.17% -2.22%,100.00% -0.00%,100.00% 100.00%,92.24% 101.89%,84.25% 103.47%,76.01% 104.70%,67.52% 105.58%,58.77% 106.09%,49.74% 106.20%,40.43% 105.90%,30.81% 105.15%,20.87% 103.93%,10.61% 102.23%,-0.00% 100.00%)"><span aria-hidden="true"><span class="scr-clip"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="32 176 128 232 224 176"/><polyline points="32 128 128 184 224 128"/><polygon points="32 80 128 136 224 80 128 24 32 80"/></svg><span class="scr-title">Seamless<br>Integration</span></span></span><span class="scr-layer scr-active"><span class="scr-flow"></span><span class="scr-flow scr-flow--waves"></span><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Seamless Integration</span><span class="scr-desc">Customised display solutions for unique spaces.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></span></a>
-                    <a class="scr scr--3d" href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls') ?>" aria-label="3D Video Walls: Bringing visual experiences to life." style="width:600px;height:380px;transform:matrix3d(0.954261,0.510859,0,0.000680507,0.00706139,0.581279,0,2.33821e-05,0,0,1,0,302,561,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-cube scr-icon"></i><span class="scr-title">3D<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-3d.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">3D Video Walls</span><span class="scr-desc">Bringing visual experiences to life.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                    <a class="scr scr--outdoor" href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" aria-label="Outdoor Video Walls: High-brightness displays built for outdoor environments." style="width:640px;height:360px;transform:matrix3d(0.852977,0.268218,0,0.000387533,0.00371571,0.671087,0,-3.98236e-06,0,0,1,0,460,43,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Outdoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/dooh-jewellery-poster.webp"><source data-src="/assets/images/hero-city/dooh-jewellery.webm" type="video/webm"><source data-src="/assets/images/hero-city/dooh-jewellery.mp4" type="video/mp4"></video></span></span></a>
+                    <a class="scr scr--seamless" href="/solutions" aria-label="Seamless Integration: Customised display solutions for unique spaces." style="width:600px;height:320px;transform:matrix3d(0.142359,-0.0693084,0,-0.00030114,0.00623443,0.321458,0,1.14814e-05,0,0,1,0,543,407,0,1);--scr-clip:polygon(-0.00% -0.00%,10.53% -2.61%,20.73% -4.60%,30.62% -6.03%,40.21% -6.90%,49.52% -7.26%,58.55% -7.13%,67.32% -6.54%,75.84% -5.50%,84.12% -4.06%,92.17% -2.22%,100.00% -0.00%,100.00% 100.00%,92.24% 101.89%,84.25% 103.47%,76.01% 104.70%,67.52% 105.58%,58.77% 106.09%,49.74% 106.20%,40.43% 105.90%,30.81% 105.15%,20.87% 103.93%,10.61% 102.23%,-0.00% 100.00%)"><span aria-hidden="true"><span class="scr-clip"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="32 176 128 232 224 176"/><polyline points="32 128 128 184 224 128"/><polygon points="32 80 128 136 224 80 128 24 32 80"/></svg><span class="scr-title">Seamless<br>Integration</span></span></span><span class="scr-layer scr-active"><span class="scr-flow"></span><span class="scr-flow scr-flow--waves"></span></span></span></span></a>
+                    <a class="scr scr--3d" href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls') ?>" aria-label="3D Video Walls: Bringing visual experiences to life." style="width:600px;height:380px;transform:matrix3d(0.954261,0.510859,0,0.000680507,0.00706139,0.581279,0,2.33821e-05,0,0,1,0,302,561,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-cube scr-icon"></i><span class="scr-title">3D<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-3d.webp" alt="" decoding="async"></span></span></a>
                 </div>
             </div>
 
@@ -837,9 +792,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </picture>
                 </div>
                 <div class="city-fg">
-                    <a class="scr scr--indoor" href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls') ?>" aria-label="Indoor Video Walls: Brilliant visuals for modern indoor spaces." style="width:640px;height:360px;transform:matrix3d(0.381588,-0.242605,0,-0.000352721,0.00604015,0.44634,0,1.7307e-05,0,0,1,0,26,434,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Indoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-indoor.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Indoor Video Walls</span><span class="scr-desc">Brilliant visuals for modern indoor spaces.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
-                    <a class="scr scr--vehicle" href="<?= fdc_href('product', 'vehicle-advertising', '/products/vehicle-advertising') ?>" aria-label="Vehicle Advertising Displays: Take your brand wherever the road leads." style="width:560px;height:300px;transform:matrix3d(0.256138,-0.146575,0,-0.000196246,-0.00163697,0.283656,0,-1.70518e-05,0,0,1,0,96,674,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"></span><span class="scr-layer scr-active"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"><span class="scr-sweep"></span><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Vehicle Advertising Displays</span><span class="scr-desc">Take your brand wherever the road leads.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
-                    <a class="scr scr--creative" href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>" aria-label="Creative Displays: Innovative displays for distinctive spaces." style="width:300px;height:800px;transform:matrix3d(0.247564,-0.179849,0,-0.000250033,0.00162028,0.370621,0,7.94597e-07,0,0,1,0,465,485,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-sparkle scr-icon"></i><span class="scr-title">Creative<br>Displays</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-creative.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Creative Displays</span><span class="scr-desc">Innovative displays for distinctive spaces.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                    <a class="scr scr--indoor" href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls') ?>" aria-label="Indoor Video Walls: Brilliant visuals for modern indoor spaces." style="width:640px;height:360px;transform:matrix3d(0.381588,-0.242605,0,-0.000352721,0.00604015,0.44634,0,1.7307e-05,0,0,1,0,26,434,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Indoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-indoor.webp" alt="" decoding="async"></span></span></a>
+                    <a class="scr scr--vehicle" href="<?= fdc_href('product', 'vehicle-advertising', '/products/vehicle-advertising') ?>" aria-label="Vehicle Advertising Displays: Take your brand wherever the road leads." style="width:560px;height:300px;transform:matrix3d(0.256138,-0.146575,0,-0.000196246,-0.00163697,0.283656,0,-1.70518e-05,0,0,1,0,96,674,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"></span><span class="scr-layer scr-active"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"><span class="scr-sweep"></span></span></span></a>
+                    <a class="scr scr--creative" href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>" aria-label="Creative Displays: Innovative displays for distinctive spaces." style="width:300px;height:800px;transform:matrix3d(0.247564,-0.179849,0,-0.000250033,0.00162028,0.370621,0,7.94597e-07,0,0,1,0,465,485,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-sparkle scr-icon"></i><span class="scr-title">Creative<br>Displays</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-creative.webp" alt="" decoding="async"></span></span></a>
                 </div>
             </div>
 
@@ -1738,7 +1693,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         // -----------------------------------------------------------------
         // City hero: six interactive LED screens
         //    Mouse: hovering a screen lights it up (only that one); click opens its page.
-        //    Touch: the first tap lights the screen up and keeps it lit; tapping its arrow opens
+        //    Touch: the first tap lights the screen up and keeps it lit; tapping it again opens
         //    the page; tapping another screen or anywhere else resets it. A swipe never fires a
         //    click, so scrolling over the city does nothing. Keyboard: focus lights it up, Enter opens.
         // -----------------------------------------------------------------
@@ -1799,7 +1754,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 el.addEventListener('blur', () => { if (active === el) activate(null); });
                 el.addEventListener('click', (e) => {
                     if (lastPointer === 'mouse') return;
-                    if (!el.fdWasActive || !e.target.closest('.scr-arrow')) {
+                    // First tap lights the screen up; a second tap on the lit screen opens its page.
+                    if (!el.fdWasActive) {
                         e.preventDefault();
                         activate(el);
                     }
