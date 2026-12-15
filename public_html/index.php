@@ -315,6 +315,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             height: 100%;
             object-fit: cover;
         }
+        .scr-video { display: block; background: #2a0d12; }
+        .scr--outdoor .scr-shade { background: linear-gradient(90deg, rgba(24, 6, 10, .74) 0%, rgba(24, 6, 10, .46) 38%, rgba(24, 6, 10, .08) 70%, rgba(24, 6, 10, 0) 100%); }
         .scr-shade {
             position: absolute;
             inset: 0;
@@ -818,7 +820,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </picture>
                 </div>
                 <div class="city-fg">
-                    <a class="scr scr--outdoor" href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" aria-label="Outdoor Video Walls: High-brightness displays built for outdoor environments." style="width:640px;height:360px;transform:matrix3d(0.852977,0.268218,0,0.000387533,0.00371571,0.671087,0,-3.98236e-06,0,0,1,0,460,43,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Outdoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-outdoor.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Outdoor Video Walls</span><span class="scr-desc">High-brightness displays built for outdoor environments.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                    <a class="scr scr--outdoor" href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" aria-label="Outdoor Video Walls: High-brightness displays built for outdoor environments." style="width:640px;height:360px;transform:matrix3d(0.852977,0.268218,0,0.000387533,0.00371571,0.671087,0,-3.98236e-06,0,0,1,0,460,43,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Outdoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/dooh-jewellery-poster.webp"><source data-src="/assets/images/hero-city/dooh-jewellery.webm" type="video/webm"><source data-src="/assets/images/hero-city/dooh-jewellery.mp4" type="video/mp4"></video><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Outdoor Video Walls</span><span class="scr-desc">High-brightness displays built for outdoor environments.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
                     <a class="scr scr--seamless" href="/solutions" aria-label="Seamless Integration: Customised display solutions for unique spaces." style="width:600px;height:320px;transform:matrix3d(0.142359,-0.0693084,0,-0.00030114,0.00623443,0.321458,0,1.14814e-05,0,0,1,0,543,407,0,1);--scr-clip:polygon(-0.00% -0.00%,10.53% -2.61%,20.73% -4.60%,30.62% -6.03%,40.21% -6.90%,49.52% -7.26%,58.55% -7.13%,67.32% -6.54%,75.84% -5.50%,84.12% -4.06%,92.17% -2.22%,100.00% -0.00%,100.00% 100.00%,92.24% 101.89%,84.25% 103.47%,76.01% 104.70%,67.52% 105.58%,58.77% 106.09%,49.74% 106.20%,40.43% 105.90%,30.81% 105.15%,20.87% 103.93%,10.61% 102.23%,-0.00% 100.00%)"><span aria-hidden="true"><span class="scr-clip"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="32 176 128 232 224 176"/><polyline points="32 128 128 184 224 128"/><polygon points="32 80 128 136 224 80 128 24 32 80"/></svg><span class="scr-title">Seamless<br>Integration</span></span></span><span class="scr-layer scr-active"><span class="scr-flow"></span><span class="scr-flow scr-flow--waves"></span><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Seamless Integration</span><span class="scr-desc">Customised display solutions for unique spaces.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></span></a>
                     <a class="scr scr--3d" href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls') ?>" aria-label="3D Video Walls: Bringing visual experiences to life." style="width:600px;height:380px;transform:matrix3d(0.954261,0.510859,0,0.000680507,0.00706139,0.581279,0,2.33821e-05,0,0,1,0,302,561,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-cube scr-icon"></i><span class="scr-title">3D<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-3d.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">3D Video Walls</span><span class="scr-desc">Bringing visual experiences to life.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
                 </div>
@@ -1745,12 +1747,45 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             if (!screens.length) return;
             let active = null, lastPointer = 'mouse';
             const loadArt = (el) => el.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+            // Billboard advert video: only the poster and the video's first bytes load when the page is
+            // idle; the clip itself streams when the billboard is activated. It plays (muted, looping)
+            // only while that screen is active and the hero is on screen, and goes back to its first
+            // frame once the screen has faded back to its default design.
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let heroOnScreen = true;
+            const prepVideo = (v, full) => {
+                if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); }
+                const sources = v.querySelectorAll('source[data-src]');
+                if (sources.length) { sources.forEach((s) => { s.src = s.dataset.src; s.removeAttribute('data-src'); }); v.preload = full ? 'auto' : 'metadata'; v.load(); }
+                else if (full && v.preload !== 'auto') v.preload = 'auto';
+            };
+            const playVideo = (el) => {
+                const v = el && el.querySelector('video');
+                if (!v || reduceMotion || !heroOnScreen) return;
+                prepVideo(v, true);
+                const p = v.play(); if (p && p.catch) p.catch(() => {});
+            };
+            const stopVideo = (el) => {
+                const v = el && el.querySelector('video');
+                if (!v) return;
+                v.pause();
+                clearTimeout(v.fdReset);
+                v.fdReset = setTimeout(() => { if (active !== el) { try { v.currentTime = 0; } catch (e) {} } }, 460);
+            };
             const activate = (el) => {
                 if (active === el) return;
-                if (active) active.classList.remove('is-active');
+                if (active) { active.classList.remove('is-active'); stopVideo(active); }
                 active = el;
-                if (el) { loadArt(el); el.classList.add('is-active'); }
+                if (el) { loadArt(el); el.classList.add('is-active'); playVideo(el); }
             };
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver((entries) => {
+                    heroOnScreen = entries[0].isIntersecting;
+                    const v = active && active.querySelector('video');
+                    if (!v) return;
+                    if (heroOnScreen) playVideo(active); else v.pause();
+                }).observe(document.getElementById('hero'));
+            }
             document.addEventListener('pointerdown', (e) => {
                 lastPointer = e.pointerType || 'mouse';
                 if (lastPointer !== 'mouse' && active && !active.contains(e.target)) activate(null);
@@ -1770,9 +1805,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     }
                 });
             });
-            // Hover artwork (about 150 KB in all) is fetched once the page is idle, never before the
+            // Hover artwork (about 150 KB in all, plus the billboard video's poster) is fetched once the page is idle, never before the
             // first render; a screen that is lit up earlier fetches its own image straight away.
-            const preload = () => screens.forEach(loadArt);
+            const preload = () => screens.forEach((el) => { loadArt(el); el.querySelectorAll('video').forEach((v) => prepVideo(v, false)); });
             const idle = () => ('requestIdleCallback' in window) ? requestIdleCallback(preload, { timeout: 4000 }) : setTimeout(preload, 1500);
             if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
         }
