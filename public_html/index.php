@@ -879,6 +879,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     // Same size as in the reference: "Excellence." spans 505 design px.
                     title.style.fontSize = '100px';
                     title.style.fontSize = (100 * 505 * s / Math.max(1, title.scrollWidth)) + 'px';
+                    // Never past the right edge when the sides of the city are cropped (e.g. tablets in landscape).
+                    var over = (x + 1052 * s) + title.scrollWidth - (W - 24);
+                    if (over > 0) title.style.left = (x + 1052 * s - over) + 'px';
                 }
                 layout();
                 window.addEventListener('resize', layout, { passive: true });
