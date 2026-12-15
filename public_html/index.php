@@ -140,56 +140,316 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         }
         @keyframes gradientMove { 0% { background-position: 0% center; } 100% { background-position: -300% center; } }
 
+        /* ---------------- 1. City hero: six interactive LED displays ----------------
+           The scene is drawn in a fixed 1663 x 873 "design" space (the approved reference without
+           its navigation band). It is split into two halves at x = 900 (left: billboard, curved
+           display, 3D wall; right: indoor wall, truck, vertical signage). On wide screens the
+           halves sit side by side and look like one picture; on portrait screens (tablets, phones)
+           they are stacked as two rows so all six displays stay large enough to tap. The small
+           script after the markup scales both halves (and the heading) before the first paint. */
         #hero {
-            display: grid;
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 520px;
+            isolation: isolate;
+        }
+        #particle-canvas {
+            z-index: 2;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 58%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 38%, transparent 58%);
+        }
+        #hero-title {
+            position: absolute;
+            z-index: 4;
+            left: var(--city-title-x, 63%);
+            top: var(--city-title-y, 16%);
+            margin: 0;
+            padding-bottom: .06em;
+            font-size: var(--city-title-size, 7vw);
+            line-height: .96;
+            letter-spacing: -.05em;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .city-row { position: absolute; left: 0; top: 0; }
+        .city-bg, .city-fg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 873px;
+            transform-origin: 0 0;
+        }
+        .city-l .city-bg, .city-l .city-fg { width: 901px; }
+        .city-r .city-bg, .city-r .city-fg { width: 764px; }
+        .city-bg { z-index: 1; pointer-events: none; }
+        .city-fg { z-index: 3; pointer-events: none; }
+        .city-bg img { display: block; width: 100%; height: 100%; }
+        #hero[data-fade="1"] .city-l .city-bg { -webkit-mask-image: linear-gradient(90deg, transparent, #000 90px); mask-image: linear-gradient(90deg, transparent, #000 90px); }
+        #hero[data-fade="1"] .city-r .city-bg { -webkit-mask-image: linear-gradient(270deg, transparent, #000 90px); mask-image: linear-gradient(270deg, transparent, #000 90px); }
+        /* Portrait (tablet / phone) composition */
+        #hero[data-mode="stack"] {
+            height: auto;
+            min-height: 0;
+            padding-top: 6.25rem;
+        }
+        #hero[data-mode="stack"] #hero-title {
+            position: relative;
+            left: auto;
+            top: auto;
+            display: block;
+            width: max-content;
+            margin: 0 auto;
+            font-size: clamp(2.75rem, 12vw, 5.5rem);
+            text-align: center;
+        }
+        #hero[data-mode="stack"] .city-row { overflow: hidden; }
+        #hero[data-mode="stack"] .city-r .city-bg img { height: 643px; margin-top: 230px; }
+        #hero[data-mode="stack"] .city-l::before,
+        #hero[data-mode="stack"] .city-r::before {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 10%;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0), #fff);
+            pointer-events: none;
+        }
+        #hero[data-mode="stack"] .city-l::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 14%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+            pointer-events: none;
+        }
+
+        /* One LED screen: an <a> mapped onto the screen's surface with matrix3d (computed from the
+           four corners of the screen in the reference), so hover and tap only react on the screen. */
+        .scr {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: block;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: #f4f4f5;
+            color: #111;
+            pointer-events: auto;
+            outline: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: filter .45s ease;
+        }
+        .scr::after {
+            content: "";
+            position: absolute;
+            z-index: 6;
+            inset: 0;
+            border: 5px solid #be0509;
+            border-radius: inherit;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .45s ease;
+        }
+        .scr.is-active { filter: drop-shadow(0 0 8px rgba(190, 5, 9, .8)) drop-shadow(0 0 22px rgba(190, 5, 9, .38)); }
+        .scr.is-active::after { opacity: 1; }
+        .scr-layer {
+            position: absolute;
+            inset: 0;
+            transition: opacity .45s ease, transform .45s ease;
+        }
+        .scr-default { background: linear-gradient(135deg, #ffffff 0%, #f6f6f7 55%, #ececee 100%); }
+        .scr-active { opacity: 0; transform: scale(1.05); background: #14121f; }
+        .scr.is-active .scr-default { opacity: 0; }
+        .scr.is-active .scr-active { opacity: 1; transform: none; }
+        .scr-skyline {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 78%;
+            height: 72%;
+            opacity: .9;
+            background: url("/assets/images/hero-city/screen-skyline.webp") no-repeat right bottom / contain;
+            mix-blend-mode: multiply;
+        }
+        .scr-halftone {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, #be0509 0 1.5px, transparent 2px);
+            background-size: 9px 9px;
+            -webkit-mask-image: linear-gradient(160deg, transparent 0%, transparent 62%, rgba(0, 0, 0, .25) 70%, #000 80%, rgba(0, 0, 0, .5) 88%, transparent 96%);
+            mask-image: linear-gradient(160deg, transparent 0%, transparent 62%, rgba(0, 0, 0, .25) 70%, #000 80%, rgba(0, 0, 0, .5) 88%, transparent 96%);
+            opacity: .85;
+        }
+        .scr-label {
+            position: absolute;
+            left: 9%;
+            top: 17%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+        .scr-icon { font-size: 52px; line-height: 1; color: #111; }
+        svg.scr-icon { width: 54px; height: 54px; }
+        .scr-title {
+            display: block;
+            font-family: 'Zoho Puvi', sans-serif;
+            font-size: 50px;
+            font-weight: 600;
+            line-height: 1.04;
+            letter-spacing: -.02em;
+        }
+        .scr-default .scr-title { padding-left: 20px; border-left: 6px solid #be0509; color: #111; }
+        .scr-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .scr-shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(14, 10, 30, .86) 0%, rgba(14, 10, 30, .62) 38%, rgba(14, 10, 30, .08) 72%, rgba(14, 10, 30, 0) 100%);
+        }
+        .scr-copy {
+            position: absolute;
+            left: 8%;
+            top: 50%;
+            max-width: 62%;
+            color: #fff;
+            transform: translateY(-50%);
+        }
+        .scr-copy .scr-title { padding-left: 18px; border-left: 6px solid #be0509; }
+        .scr-desc {
+            display: block;
+            margin: 16px 0 24px;
+            font-size: 23px;
+            font-weight: 500;
+            line-height: 1.35;
+            color: rgba(255, 255, 255, .92);
+        }
+        .scr-arrow {
+            display: inline-flex;
+            width: 64px;
+            height: 64px;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #fff;
+            border-radius: 9999px;
+            font-size: 28px;
+            color: #fff;
+            transition: background-color .25s ease, border-color .25s ease;
+        }
+        .scr-arrow:hover { background: #be0509; border-color: #be0509; }
+        /* Outdoor billboard: the overlay covers the whole frame, so it brings its own bezel */
+        .scr--outdoor { border: 10px solid #3a3a40; }
+        .scr--outdoor::after { inset: -1px; }
+        /* Curved display: the content is clipped to the curved top and bottom edges */
+        .scr--seamless { overflow: visible; background: transparent; }
+        .scr--seamless .scr-clip {
+            position: absolute;
+            inset: 0;
+            overflow: visible;
+            background: #f4f4f5;
+            clip-path: var(--scr-clip);
+        }
+        .scr--seamless .scr-layer { inset: -9% 0; }
+        .scr--seamless .scr-label { top: 22%; }
+        .scr--seamless::after { display: none; }
+        .scr--seamless .scr-clip::after {
+            content: "";
+            position: absolute;
+            inset: -9% 0;
+            box-shadow: inset 0 0 0 5px #be0509;
+            opacity: 0;
+            transition: opacity .45s ease;
+        }
+        .scr--seamless.is-active .scr-clip::after { opacity: 1; }
+        .scr-flow {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            background: repeating-linear-gradient(100deg, #ff1f5a 0%, #ff8a00 8%, #ffe14d 14%, #22e3ff 22%, #4b3bff 32%, #d92cff 42%, #ff1f5a 50%);
+            animation: scrFlow 7s linear infinite;
+            animation-play-state: paused;
+        }
+        .scr-flow--waves {
+            width: 200%;
+            opacity: .55;
+            mix-blend-mode: screen;
+            background: repeating-radial-gradient(ellipse 60% 120% at 30% 120%, rgba(255, 255, 255, .0) 0 18px, rgba(255, 255, 255, .55) 22px, rgba(255, 255, 255, 0) 30px 46px);
+            animation-duration: 5s;
+            animation-direction: reverse;
+        }
+        .scr.is-active .scr-flow { animation-play-state: running; }
+        @keyframes scrFlow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+        .scr--seamless .scr-shade { background: linear-gradient(90deg, rgba(14, 10, 30, .78) 0%, rgba(14, 10, 30, .45) 45%, rgba(14, 10, 30, 0) 80%); }
+        /* Vertical signage: portrait layout, rounded corners */
+        .scr--creative { border-radius: 16px; }
+        .scr--creative .scr-label { left: 12%; top: 13%; }
+        .scr--creative .scr-title { font-size: 46px; }
+        .scr--creative .scr-skyline { width: 100%; height: 48%; }
+        .scr--creative .scr-halftone { -webkit-mask-image: linear-gradient(165deg, transparent 0%, transparent 72%, #000 84%, transparent 96%); mask-image: linear-gradient(165deg, transparent 0%, transparent 72%, #000 84%, transparent 96%); }
+        .scr--creative .scr-img { height: 58%; }
+        .scr--creative .scr-shade { top: 40%; background: linear-gradient(180deg, rgba(14, 10, 30, 0) 0%, rgba(14, 10, 30, .88) 30%, #120e22 100%); }
+        .scr--creative .scr-copy { left: 10%; right: 8%; top: auto; bottom: 7%; max-width: none; transform: none; }
+        .scr--creative .scr-desc { font-size: 24px; }
+        /* Truck: the blue sports car advert is its default content */
+        .scr--vehicle { background: #0b1030; }
+        .scr--vehicle .scr-default { background: #0b1030; }
+        .scr--vehicle .scr-default .scr-img { filter: saturate(1.05); }
+        .scr--vehicle .scr-active .scr-img { filter: saturate(1.45) contrast(1.08) brightness(1.06); }
+        .scr--vehicle .scr-copy { max-width: 66%; }
+        .scr--vehicle .scr-title { font-size: 40px; }
+        .scr--vehicle .scr-desc { font-size: 21px; margin: 12px 0 18px; }
+        .scr--vehicle .scr-arrow { width: 54px; height: 54px; font-size: 24px; }
+        .scr-sweep {
+            position: absolute;
+            inset: -20% -60%;
+            background: linear-gradient(105deg, transparent 38%, rgba(80, 200, 255, .0) 42%, rgba(120, 220, 255, .55) 48%, rgba(255, 70, 200, .45) 52%, transparent 58%);
+            animation: scrSweep 2.8s ease-in-out infinite;
+            animation-play-state: paused;
+            mix-blend-mode: screen;
+        }
+        .scr.is-active .scr-sweep { animation-play-state: running; }
+        @keyframes scrSweep { from { transform: translate3d(-35%, 0, 0); } to { transform: translate3d(35%, 0, 0); } }
+        @media (prefers-reduced-motion: reduce) {
+            .scr, .scr::after, .scr-layer, .scr--seamless .scr-clip::after { transition-duration: .01s; }
+            .scr-active { transform: none; }
+            .scr-flow, .scr-sweep { animation: none; }
+        }
+
+        /* ---------------- 2. LED pixel grid + quote CTA (moved below the city hero) ---------------- */
+        #led-showcase {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(40px, 6vh, 72px);
             min-height: 100vh;
             min-height: 100dvh;
-            padding: 6.5rem 0 2.5rem;
+            padding: 6.5rem clamp(1.25rem, 4vw, 4rem) 4rem;
         }
-        #hero-content-grid {
-            display: grid;
-            width: 100%;
-            max-width: 1536px;
-            min-height: calc(100vh - 144px);
-            min-height: calc(100dvh - 144px);
-            margin: 0 auto;
-            padding: 0 clamp(1.25rem, 4vw, 4rem);
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-            grid-template-rows: auto auto;
-            align-content: center;
-            align-items: center;
-            column-gap: clamp(2rem, 4vw, 5rem);
-            row-gap: clamp(80px, 8vh, 96px);
-        }
-        #hero-left {
-            min-width: 0;
-            align-items: flex-start;
-            text-align: left;
-        }
-        #parallax-title-wrapper { text-align: left; }
-        #parallax-title-wrapper h1 {
-            margin: 0 0 clamp(1rem, 1.5vh, 1.5rem);
-            padding-bottom: .06em;
-            font-size: clamp(4rem, 6.6vw, 7.5rem);
-            line-height: .98;
-            letter-spacing: -.065em;
-        }
-        #hero-left > p {
-            max-width: 38rem;
-            margin: 0 0 clamp(1.25rem, 2.5vh, 2rem);
-            font-size: clamp(1.375rem, 1.45vw, 1.625rem);
-            line-height: 1.6;
-            text-align: left;
-        }
-        #hero-left > div:last-child { gap: clamp(1.25rem, 2.5vw, 2rem); }
-        #hero-left > div:last-child > div { padding-top: .4rem; padding-bottom: .4rem; }
-        #hero-right-container { min-width: 0; margin-top: 0; }
         #hero-right {
-            height: clamp(340px, 34vw, 520px);
+            width: 100%;
+            max-width: 1100px;
+            height: clamp(340px, 52vh, 560px);
             border-radius: 2rem;
         }
         #dots-grid {
-            width: clamp(280px, 32vw, 480px);
+            width: min(clamp(280px, 34vw, 520px), 52vh);
             height: auto;
             aspect-ratio: 1;
         }
@@ -310,71 +570,12 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 box-shadow: 0 8px 24px rgba(190, 5, 9, .38), 0 0 24px rgba(190, 5, 9, .34), 0 0 44px rgba(190, 5, 9, .16);
             }
         }
-        @media (min-width: 1024px) and (max-height: 800px) {
-            #hero { padding-top: 4.5rem; }
-            #hero-content-grid {
-                min-height: calc(100vh - 112px);
-                min-height: calc(100dvh - 112px);
-                row-gap: 78px;
-            }
-        }
-
-        @media (min-width: 768px) and (max-width: 1023px) {
-            #hero {
-                min-height: 100vh;
-                min-height: 100dvh;
-                padding: 6rem 0 2rem;
-            }
-            #hero-content-grid {
-                min-height: calc(100vh - 128px);
-                min-height: calc(100dvh - 128px);
-                padding-inline: clamp(1.5rem, 4vw, 2.5rem);
-                grid-template-columns: minmax(0, 1fr);
-                grid-template-rows: auto auto auto;
-                align-content: center;
-                gap: clamp(48px, 6.25vh, 64px);
-            }
-            #hero-left {
-                align-items: center;
-                text-align: center;
-            }
-            #parallax-title-wrapper { text-align: center; }
-            #parallax-title-wrapper h1 { font-size: clamp(3.5rem, 8vw, 4.5rem); }
-            #hero-left > p { text-align: center; }
-            #hero-left > div:last-child { align-items: center; }
-            #hero-right { height: clamp(320px, 48vw, 380px); }
-            #dots-grid { width: min(42vw, 340px); }
-        }
         @media (max-width: 767px) {
-            #hero {
+            #led-showcase {
                 min-height: 0;
-                padding: 5.5rem 0 2rem;
+                gap: 2rem;
+                padding: 4rem 1.25rem 3.5rem;
             }
-            #hero-content-grid {
-                min-height: 0;
-                padding-inline: 1.25rem;
-                grid-template-columns: minmax(0, 1fr);
-                grid-template-rows: auto auto auto;
-                align-content: start;
-                gap: .75rem;
-            }
-            #hero-left {
-                align-items: center;
-                text-align: center;
-            }
-            #parallax-title-wrapper { text-align: center; }
-            #parallax-title-wrapper h1 {
-                font-size: clamp(3rem, 12.5vw, 3.8rem);
-                line-height: 1;
-                letter-spacing: -.06em;
-            }
-            #hero-left > p {
-                max-width: 34rem;
-                margin-bottom: 1rem;
-                font-size: clamp(1.05rem, 4.5vw, 1.2rem);
-                text-align: center;
-            }
-            #hero-left > div:last-child { align-items: center; }
             #hero-right { height: clamp(280px, 68vw, 360px); }
             #dots-grid { width: clamp(240px, 68vw, 360px); }
             #hero-quote-cta { padding-top: .25rem; }
@@ -601,105 +802,153 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     <!-- MAIN CONTENT WRAPPER -->
     <main class="overflow-hidden bg-brand-bg" id="main-wrapper">
         
-        <!-- ================= 1. HERO SECTION ================= -->
-        <section id="hero" class="relative overflow-hidden bg-white bg-dots">
-            
-            <canvas id="particle-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-60"></canvas>
+        <!-- ================= 1. HERO: LED CITY ================= -->
+        <section id="hero" class="relative overflow-hidden bg-white bg-dots" aria-label="FineDots LED display solutions">
 
-            <div id="hero-content-grid" class="relative z-10">
-                
-                <!-- Left Content -->
-                <div class="flex flex-col z-30" id="hero-left">
-                    
-                    <!-- 3 Color Parallax Gradient Title -->
-                    <div class="w-full" id="parallax-title-wrapper">
-                        <h1 class="font-black font-heading hero-gradient-text inline-block will-change-transform">
-                            Way Of<br>Excellence.
-                        </h1>
-                    </div>
-                    
-                    <p class="text-brand-slate font-medium">
-                        We bring your vision to light with cutting-edge LED technologies designed for ultimate impact and durability.
-                    </p>
-                    
-                    <!-- Visible Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center w-full sm:w-auto relative z-[60]">
-                        <div class="flex flex-col items-center sm:items-start justify-center">
-                            <a href="/products" class="flex items-center gap-2 text-brand-red font-bold text-xs md:text-sm tracking-widest uppercase hover:text-brand-dark transition-colors group">
-                                Explore Products <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
-                            </a>
-                        </div>
-                        
-                        <!-- Separator for larger screens -->
-                        <div class="hidden sm:block w-[2px] h-8 bg-brand-light/40 mt-2.5 rounded-full"></div>
-                        
-                        <div class="flex flex-col items-center sm:items-start justify-center">
-                            <a href="/solutions" class="flex items-center gap-2 text-brand-red font-bold text-xs md:text-sm tracking-widest uppercase hover:text-brand-dark transition-colors group">
-                                View All Solutions <i class="ph-bold ph-arrow-right transition-transform group-hover:translate-x-1"></i>
-                            </a>
-                        </div>
-                    </div>
+            <canvas id="particle-canvas" class="absolute inset-0 pointer-events-none opacity-60"></canvas>
+
+            <h1 id="hero-title" class="font-black font-heading hero-gradient-text">Way Of<br>Excellence.</h1>
+
+            <!-- Left half: outdoor billboard, curved display, 3D wall -->
+            <div class="city-row city-l">
+                <div class="city-bg">
+                    <picture>
+                        <source type="image/avif" srcset="/assets/images/hero-city/city-l-480.avif 480w, /assets/images/hero-city/city-l-760.avif 760w, /assets/images/hero-city/city-l-1080.avif 1080w, /assets/images/hero-city/city-l-1350.avif 1350w, /assets/images/hero-city/city-l-1800.avif 1800w" sizes="(max-aspect-ratio: 6/5) 100vw, 60vw">
+                        <img src="/assets/images/hero-city/city-l-1080.webp" srcset="/assets/images/hero-city/city-l-480.webp 480w, /assets/images/hero-city/city-l-760.webp 760w, /assets/images/hero-city/city-l-1080.webp 1080w, /assets/images/hero-city/city-l-1350.webp 1350w, /assets/images/hero-city/city-l-1800.webp 1800w" sizes="(max-aspect-ratio: 6/5) 100vw, 60vw" width="901" height="873" alt="" fetchpriority="high">
+                    </picture>
                 </div>
+                <div class="city-fg">
+                    <a class="scr scr--outdoor" href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" aria-label="Outdoor Video Walls: High-brightness displays built for outdoor environments." style="width:640px;height:360px;transform:matrix3d(0.852977,0.268218,0,0.000387533,0.00371571,0.671087,0,-3.98236e-06,0,0,1,0,460,43,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Outdoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-outdoor.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Outdoor Video Walls</span><span class="scr-desc">High-brightness displays built for outdoor environments.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                    <a class="scr scr--seamless" href="/solutions" aria-label="Seamless Integration: Customised display solutions for unique spaces." style="width:600px;height:320px;transform:matrix3d(0.142359,-0.0693084,0,-0.00030114,0.00623443,0.321458,0,1.14814e-05,0,0,1,0,543,407,0,1);--scr-clip:polygon(-0.00% -0.00%,10.53% -2.61%,20.73% -4.60%,30.62% -6.03%,40.21% -6.90%,49.52% -7.26%,58.55% -7.13%,67.32% -6.54%,75.84% -5.50%,84.12% -4.06%,92.17% -2.22%,100.00% -0.00%,100.00% 100.00%,92.24% 101.89%,84.25% 103.47%,76.01% 104.70%,67.52% 105.58%,58.77% 106.09%,49.74% 106.20%,40.43% 105.90%,30.81% 105.15%,20.87% 103.93%,10.61% 102.23%,-0.00% 100.00%)"><span aria-hidden="true"><span class="scr-clip"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="32 176 128 232 224 176"/><polyline points="32 128 128 184 224 128"/><polygon points="32 80 128 136 224 80 128 24 32 80"/></svg><span class="scr-title">Seamless<br>Integration</span></span></span><span class="scr-layer scr-active"><span class="scr-flow"></span><span class="scr-flow scr-flow--waves"></span><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Seamless Integration</span><span class="scr-desc">Customised display solutions for unique spaces.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></span></a>
+                    <a class="scr scr--3d" href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls') ?>" aria-label="3D Video Walls: Bringing visual experiences to life." style="width:600px;height:380px;transform:matrix3d(0.954261,0.510859,0,0.000680507,0.00706139,0.581279,0,2.33821e-05,0,0,1,0,302,561,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-cube scr-icon"></i><span class="scr-title">3D<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-3d.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">3D Video Walls</span><span class="scr-desc">Bringing visual experiences to life.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                </div>
+            </div>
 
-                <!-- Right Column: Interactive Dots to Logo Reveal -->
-                <div id="hero-right-container" class="w-full">
-                    <div class="relative w-full flex items-center justify-center z-20 overflow-hidden" id="hero-right">
+            <!-- Right half: indoor wall, advertising truck, vertical signage -->
+            <div class="city-row city-r">
+                <div class="city-bg">
+                    <picture>
+                        <source media="(max-aspect-ratio: 6/5)" type="image/avif" srcset="/assets/images/hero-city/city-r-m-480.avif 480w, /assets/images/hero-city/city-r-m-760.avif 760w, /assets/images/hero-city/city-r-m-1080.avif 1080w" sizes="100vw">
+                        <source media="(max-aspect-ratio: 6/5)" type="image/webp" srcset="/assets/images/hero-city/city-r-m-480.webp 480w, /assets/images/hero-city/city-r-m-760.webp 760w, /assets/images/hero-city/city-r-m-1080.webp 1080w" sizes="100vw">
+                        <source type="image/avif" srcset="/assets/images/hero-city/city-r-760.avif 760w, /assets/images/hero-city/city-r-1150.avif 1150w, /assets/images/hero-city/city-r-1528.avif 1528w" sizes="52vw">
+                        <img src="/assets/images/hero-city/city-r-1150.webp" srcset="/assets/images/hero-city/city-r-760.webp 760w, /assets/images/hero-city/city-r-1150.webp 1150w, /assets/images/hero-city/city-r-1528.webp 1528w" sizes="52vw" width="764" height="873" alt="">
+                    </picture>
+                </div>
+                <div class="city-fg">
+                    <a class="scr scr--indoor" href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls') ?>" aria-label="Indoor Video Walls: Brilliant visuals for modern indoor spaces." style="width:640px;height:360px;transform:matrix3d(0.381588,-0.242605,0,-0.000352721,0.00604015,0.44634,0,1.7307e-05,0,0,1,0,26,434,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Indoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-indoor.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Indoor Video Walls</span><span class="scr-desc">Brilliant visuals for modern indoor spaces.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                    <a class="scr scr--vehicle" href="<?= fdc_href('product', 'vehicle-advertising', '/products/vehicle-advertising') ?>" aria-label="Vehicle Advertising Displays: Take your brand wherever the road leads." style="width:560px;height:300px;transform:matrix3d(0.256138,-0.146575,0,-0.000196246,-0.00163697,0.283656,0,-1.70518e-05,0,0,1,0,96,674,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"></span><span class="scr-layer scr-active"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"><span class="scr-sweep"></span><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Vehicle Advertising Displays</span><span class="scr-desc">Take your brand wherever the road leads.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                    <a class="scr scr--creative" href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>" aria-label="Creative Displays: Innovative displays for distinctive spaces." style="width:300px;height:800px;transform:matrix3d(0.247564,-0.179849,0,-0.000250033,0.00162028,0.370621,0,7.94597e-07,0,0,1,0,465,485,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-sparkle scr-icon"></i><span class="scr-title">Creative<br>Displays</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-creative.webp" alt="" decoding="async"><span class="scr-shade"></span><span class="scr-copy"><span class="scr-title">Creative Displays</span><span class="scr-desc">Innovative displays for distinctive spaces.</span><span class="scr-arrow"><i class="ph-bold ph-arrow-right"></i></span></span></span></span></a>
+                </div>
+            </div>
 
-                        <!-- Square SMD LED pixel module -->
-                        <div id="dots-grid" aria-hidden="true" class="absolute z-10 flex items-center justify-center">
-                            <!-- 25 x 25 LED module, drawn before the first paint by the small script below
-                                 instead of after the page scripts. All 625 housings are one path and all
-                                 625 emitters another (2 elements instead of 1,250), same geometry as before:
-                                 12-unit pitch, 9.2 housing with 0.6 corner radius, 6.8 emitter. -->
-                            <svg id="dots-svg" class="hero-dots-svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" focusable="false"><rect class="led-module-bg" width="300" height="300"/><path id="led-housings" class="led-housing"/><path id="led-emitters" class="led-emitter"/></svg>
-                            <script>
-                            (function () {
-                                var columns = 25, pitch = 12, housing = 9.2, emitter = 6.8;
-                                function grid(size, radius) {
-                                    var offset = (pitch - size) / 2, r = Math.min(radius, size / 2), side = (size - 2 * r).toFixed(2), d = '';
-                                    var arc = r > 0 ? function (dx, dy) { return 'a' + r + ' ' + r + ' 0 0 1 ' + dx + ' ' + dy; } : function () { return ''; };
-                                    for (var row = 0; row < columns; row++) {
-                                        for (var column = 0; column < columns; column++) {
-                                            var x = column * pitch + offset, y = row * pitch + offset;
-                                            d += 'M' + (x + r).toFixed(2) + ' ' + y.toFixed(2) + 'h' + side + arc(r, r) + 'v' + side + arc(-r, r) + 'h-' + side + arc(-r, -r) + 'v-' + side + arc(r, -r) + 'z';
-                                        }
+            <script>
+            (function () {
+                // Scales the city (design size 1663 x 873, split at x = 899/901) to the screen before
+                // the first paint, so nothing moves once the page shows. Wide screens: both halves side
+                // by side, filling the space below the navigation bar. Portrait screens: two rows.
+                var hero = document.getElementById('hero'), title = document.getElementById('hero-title');
+                var rows = [hero.querySelector('.city-l'), hero.querySelector('.city-r')];
+                var stack = window.matchMedia('(max-aspect-ratio: 6/5)');
+                var DW = 1663, DH = 873, RX = 899, RTOP = 230, NAV = 88;
+                function place(row, x, y, w, h, s, dy) {
+                    row.style.left = x + 'px'; row.style.top = y + 'px'; row.style.width = w + 'px'; row.style.height = h + 'px';
+                    var t = 'scale(' + s + ')' + (dy ? ' translateY(' + dy + 'px)' : '');
+                    row.children[0].style.transform = t; row.children[1].style.transform = t;
+                }
+                function layout() {
+                    var W = hero.clientWidth;
+                    if (stack.matches) {
+                        hero.setAttribute('data-mode', 'stack'); hero.removeAttribute('data-fade');
+                        ['left', 'top', 'font-size'].forEach(function (p) { title.style.removeProperty(p); });
+                        var top = title.offsetTop + title.offsetHeight + 8;
+                        var s1 = W / 901, h1 = Math.round(DH * s1), s2 = W / 764, h2 = Math.round((DH - RTOP) * s2);
+                        place(rows[0], 0, top, W, h1, s1, 0);
+                        place(rows[1], 0, top + h1, W, h2, s2, -RTOP);
+                        hero.style.height = (top + h1 + h2) + 'px';
+                        return;
+                    }
+                    hero.setAttribute('data-mode', 'wide'); hero.style.height = '';
+                    var H = hero.clientHeight, AH = H - NAV;
+                    var s = Math.min(Math.max(W / DW, AH / DH), AH / 780, W / 1420);
+                    var sw = DW * s, sh = DH * s, x = (W - sw) / 2, y = NAV + (sh > AH ? (AH - sh) * 0.45 : AH - sh);
+                    place(rows[0], x, y, 901 * s, sh, s, 0);
+                    place(rows[1], x + RX * s, y, 764 * s, sh, s, 0);
+                    if (sw < W - 1) hero.setAttribute('data-fade', '1'); else hero.removeAttribute('data-fade');
+                    title.style.left = (x + 1052 * s) + 'px';
+                    title.style.top = (y + Math.max(52 * s, NAV - y + 12)) + 'px';
+                    // Same size as in the reference: "Excellence." spans 505 design px.
+                    title.style.fontSize = '100px';
+                    title.style.fontSize = (100 * 505 * s / Math.max(1, title.scrollWidth)) + 'px';
+                    // Never past the right edge when the sides of the city are cropped (e.g. tablets in landscape).
+                    var over = (x + 1052 * s) + title.scrollWidth - (W - 24);
+                    if (over > 0) title.style.left = (x + 1052 * s - over) + 'px';
+                }
+                layout();
+                window.addEventListener('resize', layout, { passive: true });
+                if (stack.addEventListener) stack.addEventListener('change', layout);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+            })();
+            </script>
+        </section>
+
+        <!-- ================= 2. LED PIXEL GRID + QUOTE CTA ================= -->
+        <section id="led-showcase" class="relative overflow-hidden bg-white bg-dots" aria-label="FineDots LED pixel module">
+            <div id="hero-right-container" class="w-full flex justify-center">
+                <div class="relative w-full flex items-center justify-center z-20 overflow-hidden" id="hero-right">
+
+                    <!-- Square SMD LED pixel module -->
+                    <div id="dots-grid" aria-hidden="true" class="absolute z-10 flex items-center justify-center">
+                        <!-- 25 x 25 LED module, drawn before the first paint by the small script below
+                             instead of after the page scripts. All 625 housings are one path and all
+                             625 emitters another (2 elements instead of 1,250), same geometry as before:
+                             12-unit pitch, 9.2 housing with 0.6 corner radius, 6.8 emitter. -->
+                        <svg id="dots-svg" class="hero-dots-svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" focusable="false"><rect class="led-module-bg" width="300" height="300"/><path id="led-housings" class="led-housing"/><path id="led-emitters" class="led-emitter"/></svg>
+                        <script>
+                        (function () {
+                            var columns = 25, pitch = 12, housing = 9.2, emitter = 6.8;
+                            function grid(size, radius) {
+                                var offset = (pitch - size) / 2, r = Math.min(radius, size / 2), side = (size - 2 * r).toFixed(2), d = '';
+                                var arc = r > 0 ? function (dx, dy) { return 'a' + r + ' ' + r + ' 0 0 1 ' + dx + ' ' + dy; } : function () { return ''; };
+                                for (var row = 0; row < columns; row++) {
+                                    for (var column = 0; column < columns; column++) {
+                                        var x = column * pitch + offset, y = row * pitch + offset;
+                                        d += 'M' + (x + r).toFixed(2) + ' ' + y.toFixed(2) + 'h' + side + arc(r, r) + 'v' + side + arc(-r, r) + 'h-' + side + arc(-r, -r) + 'v-' + side + arc(r, -r) + 'z';
                                     }
-                                    return d;
                                 }
-                                var housings = document.getElementById('led-housings');
-                                window.fdLedGrid = {
-                                    radius: 0.6,
-                                    draw: function () { housings.setAttribute('d', grid(housing, this.radius)); }
-                                };
-                                window.fdLedGrid.draw();
-                                document.getElementById('led-emitters').setAttribute('d', grid(emitter, 0));
-                            })();
-                            </script>
-                        </div>
+                                return d;
+                            }
+                            var housings = document.getElementById('led-housings');
+                            window.fdLedGrid = {
+                                radius: 0.6,
+                                draw: function () { housings.setAttribute('d', grid(housing, this.radius)); }
+                            };
+                            window.fdLedGrid.draw();
+                            document.getElementById('led-emitters').setAttribute('d', grid(emitter, 0));
+                        })();
+                        </script>
+                    </div>
 
-                        <!-- Logo Formation Container -->
-                        <div id="hero-logo-reveal" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-[0.5] pointer-events-none z-20">
-                            <img src="assets/images/Logos/FineDots Logo.png" fetchpriority="low" decoding="async" alt="FineDots Logo" class="w-32 md:w-40 lg:w-48 object-contain mb-4 drop-shadow-md" onerror="this.style.display='none'">
-                            <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-brand-dark font-heading leading-none">FineDots</h2>
-                            <p class="text-brand-red font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mt-3 text-center">Way Of Excellence</p>
-                        </div>
+                    <!-- Logo Formation Container -->
+                    <div id="hero-logo-reveal" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 scale-[0.5] pointer-events-none z-20">
+                        <img src="assets/images/Logos/FineDots Logo.png" fetchpriority="low" decoding="async" alt="FineDots Logo" class="w-32 md:w-40 lg:w-48 object-contain mb-4 drop-shadow-md" onerror="this.style.display='none'">
+                        <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-brand-dark font-heading leading-none">FineDots</h2>
+                        <p class="text-brand-red font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mt-3 text-center">Way Of Excellence</p>
                     </div>
                 </div>
+            </div>
 
-                <div id="hero-quote-cta" class="relative z-30">
-                    <div class="hero-quote-accent" aria-hidden="true"></div>
-                    <h2 class="font-heading text-brand-dark">
-                        Imagine Your Screen <span class="text-[#BE0509]">See What It Costs</span>
-                    </h2>
-                    <span class="hero-quote-glow-wrap">
-                        <span class="hero-quote-glow hero-quote-glow--rest" aria-hidden="true"></span>
-                        <span class="hero-quote-glow hero-quote-glow--peak" aria-hidden="true"></span>
-                        <a href="https://cpq.finedots.in" class="hero-quote-button inline-flex items-center justify-center gap-3 rounded-full bg-[#BE0509] text-white transition-colors">
-                            <span class="hero-quote-button-content">Create Your Screen <i class="ph-bold ph-arrow-right text-base" aria-hidden="true"></i></span>
-                        </a>
-                    </span>
-                </div>
-
+            <div id="hero-quote-cta" class="relative z-30">
+                <div class="hero-quote-accent" aria-hidden="true"></div>
+                <h2 class="font-heading text-brand-dark">
+                    Imagine Your Screen <span class="text-[#BE0509]">See What It Costs</span>
+                </h2>
+                <span class="hero-quote-glow-wrap">
+                    <span class="hero-quote-glow hero-quote-glow--rest" aria-hidden="true"></span>
+                    <span class="hero-quote-glow hero-quote-glow--peak" aria-hidden="true"></span>
+                    <a href="https://cpq.finedots.in" class="hero-quote-button inline-flex items-center justify-center gap-3 rounded-full bg-[#BE0509] text-white transition-colors">
+                        <span class="hero-quote-button-content">Create Your Screen <i class="ph-bold ph-arrow-right text-base" aria-hidden="true"></i></span>
+                    </a>
+                </span>
             </div>
         </section>
 
@@ -1485,6 +1734,50 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         // 25 x 25 housings and emitters, so nothing has to be built here before it shows.
 
         // -----------------------------------------------------------------
+        // City hero: six interactive LED screens
+        //    Mouse: hovering a screen lights it up (only that one); click opens its page.
+        //    Touch: the first tap lights the screen up and keeps it lit; tapping its arrow opens
+        //    the page; tapping another screen or anywhere else resets it. A swipe never fires a
+        //    click, so scrolling over the city does nothing. Keyboard: focus lights it up, Enter opens.
+        // -----------------------------------------------------------------
+        function initCityScreens() {
+            const screens = Array.from(document.querySelectorAll('#hero .scr'));
+            if (!screens.length) return;
+            let active = null, lastPointer = 'mouse';
+            const loadArt = (el) => el.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+            const activate = (el) => {
+                if (active === el) return;
+                if (active) active.classList.remove('is-active');
+                active = el;
+                if (el) { loadArt(el); el.classList.add('is-active'); }
+            };
+            document.addEventListener('pointerdown', (e) => {
+                lastPointer = e.pointerType || 'mouse';
+                if (lastPointer !== 'mouse' && active && !active.contains(e.target)) activate(null);
+            }, { passive: true, capture: true });
+            screens.forEach((el) => {
+                // Whether the screen was already lit before this tap (a tap also focuses it).
+                el.addEventListener('pointerdown', () => { el.fdWasActive = el.classList.contains('is-active'); }, { passive: true });
+                el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') activate(el); });
+                el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && active === el) activate(null); });
+                el.addEventListener('focus', () => activate(el));
+                el.addEventListener('blur', () => { if (active === el) activate(null); });
+                el.addEventListener('click', (e) => {
+                    if (lastPointer === 'mouse') return;
+                    if (!el.fdWasActive || !e.target.closest('.scr-arrow')) {
+                        e.preventDefault();
+                        activate(el);
+                    }
+                });
+            });
+            // Hover artwork (about 150 KB in all) is fetched once the page is idle, never before the
+            // first render; a screen that is lit up earlier fetches its own image straight away.
+            const preload = () => screens.forEach(loadArt);
+            const idle = () => ('requestIdleCallback' in window) ? requestIdleCallback(preload, { timeout: 4000 }) : setTimeout(preload, 1500);
+            if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+        }
+
+        // -----------------------------------------------------------------
         // 2. Progressive page animations
         // -----------------------------------------------------------------
         function pauseOffscreenAnimations() {
@@ -1492,7 +1785,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => entry.target.classList.toggle('fd-offscreen', !entry.isIntersecting));
             }, { rootMargin: '200px 0px' });
-            ['#hero', '#integrations', '#trust', '#contact'].forEach((selector) => {
+            ['#hero', '#led-showcase', '#integrations', '#trust', '#contact'].forEach((selector) => {
                 const section = document.querySelector(selector);
                 if (section) observer.observe(section);
             });
@@ -1500,6 +1793,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
         document.addEventListener('DOMContentLoaded', () => {
             pauseOffscreenAnimations();
+            initCityScreens();
             initTextReveal();
             initScrollAnimations();
 
@@ -1639,11 +1933,15 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 gsap.set('#dots-grid', { opacity: 0 });
                 gsap.set('#hero-logo-reveal', { opacity: 1, scale: 1 });
             } else {
-                const hero = document.getElementById('hero');
+                // The LED module now lives in its own section below the city hero. Same timeline as
+                // before (zoom into the module, square the pixels, reveal the logo); it starts when
+                // the module has scrolled fully into view, holds the page while it plays (as it did
+                // at the top of the page), and resets once the section has left the screen.
+                const section = document.getElementById('led-showcase');
+                const stage = document.getElementById('hero-right');
                 const dotsSvg = document.getElementById('dots-svg');
-                if (hero && dotsSvg) {
+                if (section && stage && dotsSvg) {
                     let animationState = 'idle';
-                    let touchStartY = null;
                     const heroTimeline = gsap.timeline({
                         paused: true,
                         onComplete: () => { animationState = 'complete'; }
@@ -1674,56 +1972,38 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                             ease: 'power2.out'
                         }, '<');
 
-                    function startHeroReveal(event) {
-                        if (animationState !== 'idle') return;
-                        event.preventDefault();
-                        animationState = 'running';
-                        heroTimeline.restart();
+                    function resetReveal() {
+                        animationState = 'idle';
+                        heroTimeline.pause(0);
+                        gsap.set('#dots-svg', { attr: { viewBox: '0 0 300 300' } });
+                        window.fdLedGrid.radius = 0.6; window.fdLedGrid.draw();
+                        gsap.set('#dots-grid', { opacity: 1 });
+                        gsap.set('#hero-logo-reveal', { opacity: 0, scale: 0.5 });
                     }
 
+                    // While the animation runs, scrolling waits (wheel and touch), as before.
                     document.addEventListener('wheel', event => {
-                        if (animationState === 'running') {
-                            event.preventDefault();
-                        } else if (animationState === 'idle' && event.deltaY > 0 && hero.contains(event.target)) {
-                            startHeroReveal(event);
-                        }
+                        if (animationState === 'running') event.preventDefault();
                     }, { passive: false });
-
-                    hero.addEventListener('touchstart', event => {
-                        if (animationState === 'idle' && event.touches.length) {
-                            touchStartY = event.touches[0].clientY;
-                        }
-                    }, { passive: true });
-
                     document.addEventListener('touchmove', event => {
-                        if (animationState === 'running') {
-                            event.preventDefault();
-                            return;
-                        }
-                        if (animationState !== 'idle' || touchStartY === null || !event.touches.length) return;
-
-                        const swipeDistance = touchStartY - event.touches[0].clientY;
-                        if (swipeDistance > 0) {
-                            event.preventDefault();
-                            if (swipeDistance >= 8) {
-                                touchStartY = null;
-                                startHeroReveal(event);
-                            }
-                        }
+                        if (animationState === 'running') event.preventDefault();
                     }, { passive: false });
 
-                    document.addEventListener('touchend', () => { touchStartY = null; }, { passive: true });
-
-                    window.addEventListener('scroll', () => {
-                        if (animationState === 'complete' && window.scrollY <= 0) {
-                            animationState = 'idle';
-                            heroTimeline.pause(0);
-                            gsap.set('#dots-svg', { attr: { viewBox: '0 0 300 300' } });
-                            window.fdLedGrid.radius = 0.6; window.fdLedGrid.draw();
-                            gsap.set('#dots-grid', { opacity: 1 });
-                            gsap.set('#hero-logo-reveal', { opacity: 0, scale: 0.5 });
-                        }
-                    }, { passive: true });
+                    if ('IntersectionObserver' in window) {
+                        new IntersectionObserver((entries) => {
+                            const entry = entries[0];
+                            if (entry.intersectionRatio >= 0.9 && animationState === 'idle') {
+                                animationState = 'running';
+                                heroTimeline.restart();
+                            }
+                        }, { threshold: [0, 0.9] }).observe(stage);
+                        new IntersectionObserver((entries) => {
+                            if (!entries[0].isIntersecting && animationState === 'complete') resetReveal();
+                        }).observe(section);
+                    } else {
+                        gsap.set('#dots-grid', { opacity: 0 });
+                        gsap.set('#hero-logo-reveal', { opacity: 1, scale: 1 });
+                    }
                 }
             }
 
