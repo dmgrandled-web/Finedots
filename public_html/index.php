@@ -319,47 +319,16 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* Outdoor billboard: the overlay covers the whole frame, so it brings its own bezel */
         .scr--outdoor { border: 10px solid #3a3a40; }
         .scr--outdoor::after { inset: -1px; }
-        /* Curved display: the content is clipped to the curved top and bottom edges */
-        .scr--seamless { overflow: visible; background: transparent; }
-        .scr--seamless .scr-clip {
-            position: absolute;
-            inset: 0;
-            overflow: visible;
-            background: #f4f4f5;
-            clip-path: var(--scr-clip);
-        }
-        .scr--seamless .scr-layer { inset: -9% 0; }
-        .scr--seamless .scr-label { top: 22%; }
-        .scr--seamless::after { display: none; }
-        .scr--seamless .scr-clip::after {
-            content: "";
-            position: absolute;
-            inset: -9% 0;
-            box-shadow: inset 0 0 0 5px #be0509;
-            opacity: 0;
-            transition: opacity .45s ease;
-        }
-        .scr--seamless.is-active .scr-clip::after { opacity: 1; }
-        .scr-flow {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 200%;
-            background: repeating-linear-gradient(100deg, #ff1f5a 0%, #ff8a00 8%, #ffe14d 14%, #22e3ff 22%, #4b3bff 32%, #d92cff 42%, #ff1f5a 50%);
-            animation: scrFlow 7s linear infinite;
-            animation-play-state: paused;
-        }
-        .scr-flow--waves {
-            width: 200%;
-            opacity: .55;
-            mix-blend-mode: screen;
-            background: repeating-radial-gradient(ellipse 60% 120% at 30% 120%, rgba(255, 255, 255, .0) 0 18px, rgba(255, 255, 255, .55) 22px, rgba(255, 255, 255, 0) 30px 46px);
-            animation-duration: 5s;
-            animation-direction: reverse;
-        }
-        .scr.is-active .scr-flow { animation-play-state: running; }
-        @keyframes scrFlow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+        /* Curved Display: convex LED wall wrapped round the cylinder; the curve is baked into the artwork and the video, clipped to the curved edges */
+        .scr--curved { overflow: visible; background: transparent; }
+        .scr--curved::after { display: none; }
+        .scr--curved .scr-clip { position: absolute; inset: 0; clip-path: var(--scr-clip); background: #f4f4f5; }
+        .scr--curved .scr-active { transform: none; }
+        .scr--curved .scr-img { width: 100%; height: 100%; object-fit: fill; }
+        .scr-curve { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; clip-path: var(--scr-clip-out); }
+        .scr-curve .scr-bezel { fill: none; stroke: #2b2b30; stroke-width: 2.4; }
+        .scr-curve .scr-ring { fill: none; stroke: #be0509; stroke-width: 3.2; opacity: 0; transition: opacity .45s ease; }
+        .scr--curved.is-active .scr-ring { opacity: 1; }
         /* Vertical signage: portrait layout, rounded corners */
         .scr--creative { border-radius: 16px; }
         .scr--creative .scr-label { left: 12%; top: 13%; }
@@ -370,9 +339,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         .scr--vehicle .scr-label { top: 15%; gap: 14px; }
         .scr--vehicle .scr-title { font-size: 40px; }
         @media (prefers-reduced-motion: reduce) {
-            .scr, .scr::after, .scr-layer, .scr--seamless .scr-clip::after { transition-duration: .01s; }
+            .scr, .scr::after, .scr-layer, .scr-curve .scr-ring { transition-duration: .01s; }
             .scr-active { transform: none; }
-            .scr-flow { animation: none; }
         }
 
         /* ---------------- 2. LED pixel grid + quote CTA (moved below the city hero) ---------------- */
@@ -764,7 +732,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 </div>
                 <div class="city-fg">
                     <a class="scr scr--outdoor" href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" aria-label="Outdoor Video Walls: High-brightness displays built for outdoor environments." style="width:640px;height:360px;transform:matrix3d(0.852977,0.268218,0,0.000387533,0.00371571,0.671087,0,-3.98236e-06,0,0,1,0,460,43,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="48" width="192" height="144" rx="16"/><line x1="160" y1="224" x2="96" y2="224"/></svg><span class="scr-title">Outdoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/dooh-jewellery-poster.webp"><source data-src="/assets/images/hero-city/dooh-jewellery.webm" type="video/webm"><source data-src="/assets/images/hero-city/dooh-jewellery.mp4" type="video/mp4"></video></span></span></a>
-                    <a class="scr scr--seamless" href="/solutions" aria-label="Seamless Integration: Customised display solutions for unique spaces." style="width:600px;height:320px;transform:matrix3d(0.142359,-0.0693084,0,-0.00030114,0.00623443,0.321458,0,1.14814e-05,0,0,1,0,543,407,0,1);--scr-clip:polygon(-0.00% -0.00%,10.53% -2.61%,20.73% -4.60%,30.62% -6.03%,40.21% -6.90%,49.52% -7.26%,58.55% -7.13%,67.32% -6.54%,75.84% -5.50%,84.12% -4.06%,92.17% -2.22%,100.00% -0.00%,100.00% 100.00%,92.24% 101.89%,84.25% 103.47%,76.01% 104.70%,67.52% 105.58%,58.77% 106.09%,49.74% 106.20%,40.43% 105.90%,30.81% 105.15%,20.87% 103.93%,10.61% 102.23%,-0.00% 100.00%)"><span aria-hidden="true"><span class="scr-clip"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><polyline points="32 176 128 232 224 176"/><polyline points="32 128 128 184 224 128"/><polygon points="32 80 128 136 224 80 128 24 32 80"/></svg><span class="scr-title">Seamless<br>Integration</span></span></span><span class="scr-layer scr-active"><span class="scr-flow"></span><span class="scr-flow scr-flow--waves"></span></span></span></span></a>
+                    <a class="scr scr--curved" href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>#flexible" aria-label="Curved Display: Flexible LED displays that wrap around curved architecture." style="width:392.87px;height:185px;transform:translate(407.79px,399.98px);--scr-clip:polygon(0.00% 12.37%,1.97% 10.78%,4.30% 9.27%,7.00% 7.84%,10.02% 6.50%,13.35% 5.27%,16.96% 4.14%,20.83% 3.14%,24.93% 2.27%,29.22% 1.53%,33.67% 0.93%,38.24% 0.48%,42.91% 0.17%,47.63% 0.02%,52.37% 0.02%,57.09% 0.17%,61.76% 0.48%,66.33% 0.93%,70.78% 1.53%,75.07% 2.27%,79.17% 3.14%,83.04% 4.14%,86.65% 5.27%,89.98% 6.50%,93.00% 7.84%,95.70% 9.27%,98.03% 10.78%,100.00% 12.37%,100.00% 84.95%,98.03% 86.87%,95.70% 88.71%,93.00% 90.45%,89.98% 92.00%,86.65% 90.01%,83.04% 87.86%,79.17% 85.55%,75.07% 83.11%,70.78% 80.56%,66.33% 77.91%,61.76% 75.18%,57.09% 72.40%,52.37% 69.59%,47.63% 66.77%,42.91% 63.96%,38.24% 61.18%,33.67% 58.45%,29.22% 55.80%,24.93% 53.25%,20.83% 50.81%,16.96% 48.50%,13.35% 46.35%,10.02% 44.36%,7.00% 42.56%,4.30% 40.96%,1.97% 39.57%,0.00% 38.40%);--scr-clip-out:polygon(-2% -6%,102% -6%,102% 99.16%,-2% 37.2%)"><span aria-hidden="true"><span class="scr-clip"><span class="scr-layer scr-default"><img class="scr-img" src="/assets/images/hero-city/curved-default.webp" width="786" height="370" alt="" decoding="async"></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/curved-showcase-poster.webp"><source data-src="/assets/images/hero-city/curved-showcase.webm" type="video/webm"><source data-src="/assets/images/hero-city/curved-showcase.mp4" type="video/mp4"></video></span></span><svg class="scr-curve" viewBox="0 0 392.87 185" preserveAspectRatio="none"><path class="scr-bezel" d="M0.0 22.9 L5.2 20.8 L11.1 18.9 L17.7 16.9 L24.9 15.1 L32.8 13.3 L41.3 11.7 L50.4 10.1 L60.0 8.6 L70.1 7.2 L80.7 5.9 L91.7 4.8 L103.1 3.7 L114.8 2.8 L126.8 2.0 L139.1 1.4 L151.6 0.8 L164.3 0.4 L177.1 0.2 L190.0 0.0 L202.9 0.0 L215.8 0.2 L228.5 0.4 L241.2 0.8 L253.7 1.4 L266.0 2.0 L278.1 2.8 L289.8 3.7 L301.2 4.8 L312.2 5.9 L322.8 7.2 L332.9 8.6 L342.5 10.1 L351.6 11.7 L360.1 13.3 L368.0 15.1 L375.2 16.9 L381.8 18.9 L387.7 20.8 L392.9 22.9 L392.9 157.1 L387.7 159.6 L381.8 162.0 L375.2 164.4 L368.0 166.6 L360.1 168.8 L351.6 170.8 L342.5 172.7 L332.9 174.5 L322.8 176.2 L312.2 177.8 L301.2 179.2 L289.8 180.4 L278.1 181.6 L266.0 182.5 L253.7 183.3 L241.2 184.0 L228.5 184.5 L215.8 184.8 L202.9 185.0 L190.0 185.0 L177.1 184.8 L164.3 184.5 L151.6 184.0 L139.1 183.3 L126.8 182.5 L114.8 181.6 L103.1 180.4 L91.7 179.2 L80.7 177.8 L70.1 176.2 L60.0 174.5 L50.4 172.7 L41.3 170.8 L32.8 168.8 L24.9 166.6 L17.7 164.4 L11.1 162.0 L5.2 159.6 L0.0 157.1 Z"/><path class="scr-ring" d="M0.0 22.9 L5.2 20.8 L11.1 18.9 L17.7 16.9 L24.9 15.1 L32.8 13.3 L41.3 11.7 L50.4 10.1 L60.0 8.6 L70.1 7.2 L80.7 5.9 L91.7 4.8 L103.1 3.7 L114.8 2.8 L126.8 2.0 L139.1 1.4 L151.6 0.8 L164.3 0.4 L177.1 0.2 L190.0 0.0 L202.9 0.0 L215.8 0.2 L228.5 0.4 L241.2 0.8 L253.7 1.4 L266.0 2.0 L278.1 2.8 L289.8 3.7 L301.2 4.8 L312.2 5.9 L322.8 7.2 L332.9 8.6 L342.5 10.1 L351.6 11.7 L360.1 13.3 L368.0 15.1 L375.2 16.9 L381.8 18.9 L387.7 20.8 L392.9 22.9 L392.9 157.1 L387.7 159.6 L381.8 162.0 L375.2 164.4 L368.0 166.6 L360.1 168.8 L351.6 170.8 L342.5 172.7 L332.9 174.5 L322.8 176.2 L312.2 177.8 L301.2 179.2 L289.8 180.4 L278.1 181.6 L266.0 182.5 L253.7 183.3 L241.2 184.0 L228.5 184.5 L215.8 184.8 L202.9 185.0 L190.0 185.0 L177.1 184.8 L164.3 184.5 L151.6 184.0 L139.1 183.3 L126.8 182.5 L114.8 181.6 L103.1 180.4 L91.7 179.2 L80.7 177.8 L70.1 176.2 L60.0 174.5 L50.4 172.7 L41.3 170.8 L32.8 168.8 L24.9 166.6 L17.7 164.4 L11.1 162.0 L5.2 159.6 L0.0 157.1 Z"/></svg></span></a>
                     <a class="scr scr--3d" href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls') ?>" aria-label="Indoor Video Walls: Brilliant visuals for modern indoor spaces." style="width:600px;height:380px;transform:matrix3d(0.954261,0.510859,0,0.000680507,0.00706139,0.581279,0,2.33821e-05,0,0,1,0,302,561,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="40" width="200" height="144" rx="14"/><line x1="128" y1="40" x2="128" y2="184"/><line x1="28" y1="112" x2="228" y2="112"/><line x1="88" y1="224" x2="168" y2="224"/></svg><span class="scr-title">Indoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/indoor-showcase-poster.webp"><source data-src="/assets/images/hero-city/indoor-showcase.webm" type="video/webm"><source data-src="/assets/images/hero-city/indoor-showcase.mp4" type="video/mp4"></video></span></span></a>
                 </div>
             </div>
