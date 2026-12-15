@@ -366,25 +366,13 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         .scr--creative .scr-title { font-size: 46px; }
         .scr--creative .scr-skyline { width: 100%; height: 48%; }
         .scr--creative .scr-halftone { -webkit-mask-image: linear-gradient(165deg, transparent 0%, transparent 72%, #000 84%, transparent 96%); mask-image: linear-gradient(165deg, transparent 0%, transparent 72%, #000 84%, transparent 96%); }
-        /* Truck: the blue sports car advert is its default content */
-        .scr--vehicle { background: #0b1030; }
-        .scr--vehicle .scr-default { background: #0b1030; }
-        .scr--vehicle .scr-default .scr-img { filter: saturate(1.05); }
-        .scr--vehicle .scr-active .scr-img { filter: saturate(1.45) contrast(1.08) brightness(1.06); }
-        .scr-sweep {
-            position: absolute;
-            inset: -20% -60%;
-            background: linear-gradient(105deg, transparent 38%, rgba(80, 200, 255, .0) 42%, rgba(120, 220, 255, .55) 48%, rgba(255, 70, 200, .45) 52%, transparent 58%);
-            animation: scrSweep 2.8s ease-in-out infinite;
-            animation-play-state: paused;
-            mix-blend-mode: screen;
-        }
-        .scr.is-active .scr-sweep { animation-play-state: running; }
-        @keyframes scrSweep { from { transform: translate3d(-35%, 0, 0); } to { transform: translate3d(35%, 0, 0); } }
+        /* Truck: the same white default design as the other screens, sized for its wider panel */
+        .scr--vehicle .scr-label { top: 15%; gap: 14px; }
+        .scr--vehicle .scr-title { font-size: 40px; }
         @media (prefers-reduced-motion: reduce) {
             .scr, .scr::after, .scr-layer, .scr--seamless .scr-clip::after { transition-duration: .01s; }
             .scr-active { transform: none; }
-            .scr-flow, .scr-sweep { animation: none; }
+            .scr-flow { animation: none; }
         }
 
         /* ---------------- 2. LED pixel grid + quote CTA (moved below the city hero) ---------------- */
@@ -793,7 +781,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 </div>
                 <div class="city-fg">
                     <a class="scr scr--indoor" href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls') ?>" aria-label="Outdoor Video Walls: High-brightness displays built for outdoor environments." style="width:640px;height:360px;transform:matrix3d(0.381588,-0.242605,0,-0.000352721,0.00604015,0.44634,0,1.7307e-05,0,0,1,0,26,434,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="36" width="200" height="124" rx="12"/><line x1="88" y1="160" x2="88" y2="226"/><line x1="168" y1="160" x2="168" y2="226"/><line x1="52" y1="226" x2="204" y2="226"/></svg><span class="scr-title">Outdoor<br>Video Walls</span></span></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/outdoor-showcase-poster.webp"><source data-src="/assets/images/hero-city/outdoor-showcase.webm" type="video/webm"><source data-src="/assets/images/hero-city/outdoor-showcase.mp4" type="video/mp4"></video></span></span></a>
-                    <a class="scr scr--vehicle" href="<?= fdc_href('product', 'vehicle-advertising', '/products/vehicle-advertising') ?>" aria-label="Vehicle Advertising Displays: Take your brand wherever the road leads." style="width:560px;height:300px;transform:matrix3d(0.256138,-0.146575,0,-0.000196246,-0.00163697,0.283656,0,-1.70518e-05,0,0,1,0,96,674,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"></span><span class="scr-layer scr-active"><img class="scr-img" src="/assets/images/hero-city/vehicle.webp" width="560" height="300" alt="" decoding="async" fetchpriority="low"><span class="scr-sweep"></span></span></span></a>
+                    <a class="scr scr--vehicle" href="<?= fdc_href('product', 'vehicle-advertising', '/products/vehicle-advertising') ?>" aria-label="Vehicle Advertising Displays: Take your brand wherever the road leads." style="width:560px;height:300px;transform:matrix3d(0.256138,-0.146575,0,-0.000196246,-0.00163697,0.283656,0,-1.70518e-05,0,0,1,0,96,674,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><svg class="scr-icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="56" width="144" height="112" rx="6"/><path d="M160 96h44l36 40v32h-80z"/><circle cx="64" cy="188" r="20"/><circle cx="196" cy="188" r="20"/></svg><span class="scr-title">Vehicle Advertising<br>Displays</span></span></span><span class="scr-layer scr-active"><video class="scr-img scr-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="/assets/images/hero-city/vehicle-showcase-poster.webp"><source data-src="/assets/images/hero-city/vehicle-showcase.webm" type="video/webm"><source data-src="/assets/images/hero-city/vehicle-showcase.mp4" type="video/mp4"></video></span></span></a>
                     <a class="scr scr--creative" href="<?= fdc_href('product', 'creative-displays', '/products/creative-displays') ?>" aria-label="Creative Displays: Innovative displays for distinctive spaces." style="width:300px;height:800px;transform:matrix3d(0.247564,-0.179849,0,-0.000250033,0.00162028,0.370621,0,7.94597e-07,0,0,1,0,465,485,0,1)"><span aria-hidden="true"><span class="scr-layer scr-default"><span class="scr-skyline"></span><span class="scr-halftone"></span><span class="scr-label"><i class="ph-bold ph-sparkle scr-icon"></i><span class="scr-title">Creative<br>Displays</span></span></span><span class="scr-layer scr-active"><img class="scr-img" data-src="/assets/images/hero-city/active-creative.webp" alt="" decoding="async"></span></span></a>
                 </div>
             </div>
