@@ -1671,8 +1671,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 else if (full && v.preload !== 'auto') v.preload = 'auto';
             };
             // Playback speed per screen, keyed by its unique scr--* class (not its title: two screens
-            // are both "Outdoor Video Walls"). scr--indoor (centre-right Outdoor Video Walls) and scr--3d (Indoor Video Walls) play at 1x, as do scr--curved (Curved Display) and scr--vehicle (Vehicle Advertising).
-            const SPEED = { 'scr--outdoor': 2, 'scr--3d': 1, 'scr--vehicle': 1, 'scr--creative': 2, 'scr--curved': 1, 'scr--indoor': 1 };
+            // are both "Outdoor Video Walls"). scr--indoor (centre-right Outdoor Video Walls) and scr--3d (Indoor Video Walls) play at 1x, as do scr--curved (Curved Display), scr--vehicle (Vehicle Advertising) and scr--creative (Creative Displays).
+            const SPEED = { 'scr--outdoor': 2, 'scr--3d': 1, 'scr--vehicle': 1, 'scr--creative': 1, 'scr--curved': 1, 'scr--indoor': 1 };
             const speedOf = (el) => { for (const k in SPEED) if (el.classList.contains(k)) return SPEED[k]; return 1; };
             const setSpeed = (v, r) => {
                 v.defaultPlaybackRate = r; v.playbackRate = r;
