@@ -1670,10 +1670,19 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 if (sources.length) { sources.forEach((s) => { s.src = s.dataset.src; s.removeAttribute('data-src'); }); v.preload = full ? 'auto' : 'metadata'; v.load(); }
                 else if (full && v.preload !== 'auto') v.preload = 'auto';
             };
+            // Playback speed per screen, keyed by its unique scr--* class (not its title: two screens
+            // are both "Outdoor Video Walls"). scr--indoor is the centre-right Outdoor Video Walls (1x).
+            const SPEED = { 'scr--outdoor': 2, 'scr--3d': 2, 'scr--vehicle': 2, 'scr--creative': 2, 'scr--curved': 2, 'scr--indoor': 1 };
+            const speedOf = (el) => { for (const k in SPEED) if (el.classList.contains(k)) return SPEED[k]; return 1; };
+            const setSpeed = (v, r) => {
+                v.defaultPlaybackRate = r; v.playbackRate = r;
+                if (!v.fdRate) { v.fdRate = r; v.addEventListener('loadedmetadata', () => { v.defaultPlaybackRate = v.fdRate; v.playbackRate = v.fdRate; }); }
+            };
             const playVideo = (el) => {
                 const v = el && el.querySelector('video');
                 if (!v || reduceMotion || !heroOnScreen) return;
                 prepVideo(v, true);
+                setSpeed(v, speedOf(el));
                 const p = v.play(); if (p && p.catch) p.catch(() => {});
             };
             const stopVideo = (el) => {
