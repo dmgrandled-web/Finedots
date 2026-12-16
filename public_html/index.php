@@ -787,14 +787,16 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     place(rows[0], x, y, 901 * s, sh, s, 0);
                     place(rows[1], x + RX * s, y, 764 * s, sh, s, 0);
                     if (sw < W - 1) hero.setAttribute('data-fade', '1'); else hero.removeAttribute('data-fade');
-                    title.style.left = (x + 1052 * s) + 'px';
-                    title.style.top = (y + Math.max(52 * s, NAV - y + 12)) + 'px';
-                    // Same size as in the reference: "Excellence." spans 505 design px.
+                    // Heading per the approved reference (Dec 2026): about 27% smaller than before,
+                    // "Excellence." spans 368 design px (was 505), set a little lower and further right.
+                    var TX = 1086, TW = 368;
+                    title.style.left = (x + TX * s) + 'px';
+                    title.style.top = (y + Math.max(75 * s, NAV - y + 24)) + 'px';
                     title.style.fontSize = '100px';
-                    title.style.fontSize = (100 * 505 * s / Math.max(1, title.scrollWidth)) + 'px';
+                    title.style.fontSize = 'clamp(2.25rem, ' + (100 * TW * s / Math.max(1, title.scrollWidth)).toFixed(2) + 'px, 7.5rem)';
                     // Never past the right edge when the sides of the city are cropped (e.g. tablets in landscape).
-                    var over = (x + 1052 * s) + title.scrollWidth - (W - 24);
-                    if (over > 0) title.style.left = (x + 1052 * s - over) + 'px';
+                    var over = (x + TX * s) + title.scrollWidth - (W - 24);
+                    if (over > 0) title.style.left = (x + TX * s - over) + 'px';
                 }
                 layout();
                 window.addEventListener('resize', layout, { passive: true });
