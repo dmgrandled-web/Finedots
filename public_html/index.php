@@ -572,6 +572,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         /* ---------------- Dynamic 3D Polygon Architecture ---------------- */
         .scene { width: 100%; height: 220px; perspective: 1200px; display: flex; align-items: center; justify-content: center; isolation: isolate; }
         .cube { width: 200px; height: 200px; position: relative; transform-style: preserve-3d; }
+        /* Mobile swipe hint: a temporary rotateY offset on this wrapper, separate from the carousel's own rotation */
+        .cube-hint { transform-style: preserve-3d; }
         .cube-face {
             position: absolute; width: 100%; height: 100%;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -1142,6 +1144,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 <!-- Right: Dynamic Future-Proof 3D Polygon -->
                 <div class="w-full lg:w-1/2 flex items-center justify-center pt-0 order-1 lg:order-2 relative z-10">
                     <div class="scene">
+                        <div class="cube-hint">
                         <div class="cube" id="interactive-cube">
                             <!-- JS handles all rotateY and translateZ automatically based on total elements here! -->
                             
@@ -1181,6 +1184,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                 <span class="text-brand-slate text-[8px] lg:text-xs font-bold uppercase tracking-widest mt-1">Custom Shapes</span>
                             </div>
 
+                        </div>
                         </div>
                     </div>
                 </div>
@@ -2483,6 +2487,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                 let activeIndex = 0;
                 let rotationY = 0;
+                let cancelSwipeHint = null;
 
                 // Product-specific section background: loads only when the section approaches
                 // the viewport, preloads only the neighbouring products, and crossfades in sync
@@ -2571,6 +2576,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 function navigateCube(direction) {
                     if(totalFaces < 2 || cubeTexts.length !== totalFaces) return;
 
+                    if(cancelSwipeHint) cancelSwipeHint();
                     const previousIndex = activeIndex;
                     activeIndex = (activeIndex + direction + totalFaces) % totalFaces;
                     rotationY -= direction * angleStep;
@@ -2647,6 +2653,113 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         }
                     }, { passive: true });
                     carouselRow.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
+                }
+
+                // Mobile-only swipe hint: when the carousel first becomes visible, wait ~500ms, then tilt the
+                // whole carousel gently left (towards the next product), through the centre to the right, and
+                // back to rest. Plays once per page visit. It only animates the .cube-hint wrapper, so the
+                // active product, its text, background and CTA never change.
+                const cubeHint = cube.parentElement;
+                const hintScene = cube.closest('.scene');
+                if(cubeHint && cubeHint.classList.contains('cube-hint') && hintScene && carouselRow && cubeHint.animate && 'IntersectionObserver' in window){
+                    const hintMobileQuery = window.matchMedia('(max-width: 767px)');
+                    const hintReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+                    const HINT_ANGLE = 12;
+                    const HINT_EASE = 'cubic-bezier(0.45, 0, 0.55, 1)';
+                    let hintDone = false;
+                    let hintVisible = false;
+                    let hintTouching = false;
+                    let hintTimer = 0;
+                    let hintAnimation = null;
+                    let hintObserver = null;
+
+                    const canHint = () => !hintDone && hintVisible && !hintTouching && hintMobileQuery.matches && !hintReducedMotion.matches && !document.hidden;
+                    const clearHintTimer = () => { clearTimeout(hintTimer); hintTimer = 0; };
+                    const finishHint = () => {
+                        hintAnimation = null;
+                        cubeHint.style.willChange = '';
+                        if(hintDone && hintObserver){ hintObserver.disconnect(); hintObserver = null; }
+                    };
+                    const currentHintAngle = () => {
+                        const transform = getComputedStyle(cubeHint).transform;
+                        if(!transform || transform === 'none' || !window.DOMMatrixReadOnly) return 0;
+                        const matrix = new DOMMatrixReadOnly(transform);
+                        return Math.atan2(matrix.m31, matrix.m11) * 180 / Math.PI;
+                    };
+                    // Ends a running hint. smooth: ease back to rest from wherever it is, so nothing jumps.
+                    const stopHint = (smooth) => {
+                        clearHintTimer();
+                        if(!hintAnimation) return;
+                        const angle = smooth ? currentHintAngle() : 0;
+                        hintAnimation.cancel();
+                        hintAnimation = null;
+                        if(smooth && Math.abs(angle) > 0.2){
+                            hintAnimation = cubeHint.animate(
+                                [{ transform: `rotateY(${angle}deg)` }, { transform: 'rotateY(0deg)' }],
+                                { duration: 240, easing: 'ease-out' }
+                            );
+                            hintAnimation.onfinish = finishHint;
+                            hintAnimation.oncancel = finishHint;
+                        }else{
+                            finishHint();
+                        }
+                    };
+                    const playHint = () => {
+                        hintTimer = 0;
+                        if(!canHint()) return;
+                        hintDone = true;
+                        cubeHint.style.willChange = 'transform';
+                        hintAnimation = cubeHint.animate([
+                            { transform: 'rotateY(0deg)', offset: 0, easing: HINT_EASE },
+                            { transform: `rotateY(${-HINT_ANGLE}deg)`, offset: 0.25, easing: HINT_EASE },
+                            { transform: `rotateY(${HINT_ANGLE}deg)`, offset: 0.75, easing: HINT_EASE },
+                            { transform: 'rotateY(0deg)', offset: 1 }
+                        ], { duration: 2000 });
+                        hintAnimation.onfinish = finishHint;
+                    };
+                    const scheduleHint = () => {
+                        if(!hintTimer && !hintAnimation && canHint()) hintTimer = setTimeout(playHint, 500);
+                    };
+
+                    // A real product change (swipe, key) means the visitor has found the carousel.
+                    cancelSwipeHint = () => {
+                        hintDone = true;
+                        stopHint(true);
+                    };
+
+                    hintObserver = new IntersectionObserver((entries) => {
+                        const entry = entries[entries.length - 1];
+                        hintVisible = entry.isIntersecting && entry.intersectionRatio >= 0.6;
+                        if(hintVisible){
+                            scheduleHint();
+                        }else{
+                            clearHintTimer();
+                            if(hintAnimation) stopHint(false); // off screen: stop instantly, nothing to see
+                        }
+                    }, { threshold: [0, 0.6] });
+                    hintObserver.observe(hintScene);
+
+                    // The visitor's own touch always wins: a touch during the hint eases it back to rest at
+                    // once; a touch before it starts holds it until the finger lifts.
+                    carouselRow.addEventListener('touchstart', () => {
+                        hintTouching = true;
+                        if(hintAnimation){
+                            hintDone = true;
+                            stopHint(true);
+                        }else{
+                            clearHintTimer();
+                        }
+                    }, { passive: true });
+                    const releaseHintTouch = () => {
+                        hintTouching = false;
+                        scheduleHint();
+                    };
+                    carouselRow.addEventListener('touchend', releaseHintTouch, { passive: true });
+                    carouselRow.addEventListener('touchcancel', releaseHintTouch, { passive: true });
+                    document.addEventListener('visibilitychange', () => {
+                        if(document.hidden){ clearHintTimer(); if(hintAnimation) stopHint(false); }
+                        else scheduleHint();
+                    });
                 }
             }
 
