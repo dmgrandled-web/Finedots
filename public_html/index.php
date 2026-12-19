@@ -706,9 +706,24 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             }
         }
 
-        @media (min-width: 1024px) { 
+        @media (min-width: 1024px) {
             .pin-container-unified { overflow: hidden; }
-            .pinned-title-wrapper { margin-bottom: 4rem; } 
+            .pinned-title-wrapper { margin-bottom: 4rem; }
+        }
+
+        /* Who We Are cards: once the reveal-and-lock script is running, a card that is waiting is
+           hidden (visibility only), so the section can let a card rise from the bottom of the screen
+           instead of from the section's own bottom edge. Sideways overflow stays clipped. */
+        @supports (overflow: clip) {
+            #about.fd-stack-ready { overflow: visible; overflow-x: clip; }
+            #about.fd-stack-ready .pin-container-unified { overflow: visible; overflow-x: clip; }
+        }
+        /* While a card is locked on a short screen where the floating Contact / SalesIQ buttons would
+           sit on top of it, they fade out and come back as soon as the section is left. */
+        body.fd-stack-hide-floats #floating-contact-container,
+        body.fd-stack-hide-floats #zsiq_float {
+            opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+            transition: opacity .25s ease, visibility 0s linear .25s !important;
         }
     </style>
 </head>
@@ -1887,6 +1902,330 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         }
 
         // -----------------------------------------------------------------
+        // Who We Are: discrete reveal-and-lock card stack
+        // -----------------------------------------------------------------
+        // One scroll gesture (wheel notch or trackpad swipe, touch swipe, or arrow / Page / Space key)
+        // moves exactly one card. A started card always finishes its move (no scroll scrubbing), and
+        // the next gesture is only taken once it has locked. The page is held at one resting position
+        // while the section is active, worked out from the real viewport, the navbar and the floating
+        // buttons, so the whole active card is always on screen. After the last card (or before the
+        // first) the next gesture scrolls the page as normal, and the scrollbar, links and Home/End
+        // always work, so the page is never trapped.
+        function initWhoWeAreStack() {
+            const section = document.getElementById('about');
+            const wrap = document.getElementById('stack-cards-wrapper');
+            const title = section && section.querySelector('.pinned-title-wrapper');
+            const cards = [1, 2, 3].map(n => document.getElementById('stack-card-' + n)).filter(Boolean);
+            if (!section || !wrap || !title || cards.length !== 3) return;
+
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const DURATION = reduceMotion ? 0.01 : 0.65;          // seconds per card / per snap
+            const EASE = 'power3.out';
+            const LAST = cards.length - 1;
+            // The stacked look of the cards behind the active one, as in the original design.
+            const STACKED = [
+                { scale: 0.9, opacity: 0.5, yPercent: -5 },
+                { scale: 0.95, opacity: 0.5, yPercent: -2 },
+                { scale: 1, opacity: 1, yPercent: 0 }
+            ];
+            const LOCKED = { scale: 1, opacity: 1, yPercent: 0, y: 0 };
+            const header = document.getElementById('header');
+            const html = document.documentElement;
+            const coarse = window.matchMedia('(pointer: coarse)').matches;
+            let baseH = 0, contentMin = 0;  // card height from the design, and what its text needs
+            function measure() {
+                wrap.style.height = '';
+                baseH = wrap.offsetHeight;
+                contentMin = Math.max(...cards.map(c => {
+                    const cs = getComputedStyle(c);
+                    return c.firstElementChild.nextElementSibling.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 8;
+                }));
+            }
+            measure();
+
+            let active = 0;            // index of the card on top
+            let engaged = false;       // page is held at the resting position
+            let animating = false;     // a card (or the snap) is still moving
+            let rest = 0;              // resting scrollY
+            let snapTween = null;
+            let programmaticScroll = false;
+            let lastY = window.scrollY, scrollDir = 0;
+            let lastWheelTime = 0, lastWheelAbs = 0, animEndTime = 0;
+            let lastTouchTime = 0;
+
+            // Cards 2 and 3 start out of view; the classes on them stop a flash before the script runs.
+            cards.forEach((card, i) => {
+                card.style.translate = 'none';
+                if (i === 0) { gsap.set(card, LOCKED); card.dataset.state = 'locked'; }
+                else { gsap.set(card, { ...LOCKED, yPercent: 120, visibility: 'hidden' }); card.dataset.state = 'waiting'; }
+            });
+            section.classList.add('fd-stack-ready');
+
+            const setState = (card, s) => { card.dataset.state = s; };
+
+            // Card positions with no animation (used when the section is off screen or on resize).
+            function applyIndex(index) {
+                gsap.killTweensOf(cards);
+                active = index;
+                cards.forEach((card, i) => {
+                    if (i < index) { gsap.set(card, { ...STACKED[i], y: 0, visibility: 'visible' }); setState(card, 'stacked'); }
+                    else if (i === index) { gsap.set(card, { ...LOCKED, visibility: 'visible' }); setState(card, 'locked'); }
+                    else { gsap.set(card, { ...LOCKED, yPercent: 120, visibility: 'hidden' }); setState(card, 'waiting'); }
+                });
+            }
+
+            // How far below its resting place a card starts, so it rises from the bottom of the screen.
+            function offscreenY() {
+                const r = wrap.getBoundingClientRect();
+                return Math.max(r.height * 1.2, window.innerHeight - r.top + 24);
+            }
+
+            // Floating Contact button and SalesIQ launcher, when they sit over the card column.
+            function floatTop(cardRect) {
+                let top = Infinity;
+                ['floating-toggle', 'zsiq_float'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    const r = el.getBoundingClientRect();
+                    if (!r.width || !r.height) return;
+                    if (r.left < cardRect.right && r.right > cardRect.left) top = Math.min(top, r.top);
+                });
+                return top;
+            }
+
+            // Resting scroll position: the heading and the card together when they fit, otherwise the
+            // whole card between the navbar and the bottom (heading allowed to go above the screen).
+            function computeRest() {
+                const vh = window.innerHeight;
+                const navBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+                const top = navBottom + 12;
+                const cardRect = cards[0].getBoundingClientRect();
+                const fTop = floatTop(cardRect);
+                let bottom = Number.isFinite(fTop) ? Math.min(vh - 16, fTop - 12) : vh - 16;
+                let hideFloats = false;
+                let h = baseH;
+                if (bottom - top < Math.min(h, contentMin)) { bottom = vh - 16; hideFloats = Number.isFinite(fTop); }
+                // Very short screens (phones in landscape): the card gets shorter, never the text.
+                if (h > bottom - top) h = Math.max(contentMin, Math.floor(bottom - top));
+                const want = h === baseH ? '' : h + 'px';
+                if (wrap.style.height !== want) wrap.style.height = want;
+                const y = window.scrollY;
+                const wrapTop = wrap.getBoundingClientRect().top + y;
+                const titleTop = title.getBoundingClientRect().top + y;
+                const block = wrapTop + h - titleTop;
+                let r;
+                if (block <= bottom - top) r = titleTop - top - ((bottom - top) - block) / 2;
+                else { r = wrapTop + h - bottom; if (wrapTop - r < top) r = wrapTop - top; }
+                const max = html.scrollHeight - vh;
+                rest = Math.round(Math.max(0, Math.min(max, r)));
+                return hideFloats;
+            }
+
+            function scrollToRest(instant) {
+                if (snapTween) snapTween.kill();
+                const from = window.scrollY;
+                if (instant || Math.abs(from - rest) < 2) { programmaticScroll = true; window.scrollTo({ top: rest, behavior: 'instant' }); requestAnimationFrame(() => { programmaticScroll = false; }); return Promise.resolve(); }
+                programmaticScroll = true;
+                // On touch screens this also stops any native fling that is still running.
+                if (coarse) html.style.overflow = 'hidden';
+                const proxy = { y: from };
+                return new Promise(resolve => {
+                    snapTween = gsap.to(proxy, {
+                        y: rest, duration: DURATION, ease: EASE,
+                        onUpdate: () => window.scrollTo({ top: proxy.y, behavior: 'instant' }),
+                        onComplete: () => { snapTween = null; if (coarse) html.style.overflow = ''; requestAnimationFrame(() => { programmaticScroll = false; }); resolve(); }
+                    });
+                });
+            }
+
+            function finish() { animating = false; animEndTime = performance.now(); }
+
+            // Enter the section: slide it up (or down) into the resting position and hold it there.
+            function engage() {
+                engaged = true; animating = true;
+                const hide = computeRest();
+                document.body.classList.toggle('fd-stack-hide-floats', hide);
+                cards[active].dataset.state = 'entering';
+                scrollToRest(false).then(() => { setState(cards[active], 'locked'); finish(); });
+            }
+
+            function release() {
+                engaged = false;
+                document.body.classList.remove('fd-stack-hide-floats');
+            }
+
+            // Move one card. dir 1 = next card slides up over the stack; -1 = top card slides back down.
+            function step(dir) {
+                const target = active + dir;
+                if (target < 0 || target > LAST) return;
+                animating = true;
+                if (Math.abs(window.scrollY - rest) > 1) scrollToRest(true);
+                const tl = gsap.timeline({ defaults: { duration: DURATION, ease: EASE, overwrite: 'auto' }, onComplete: () => {
+                    cards.forEach((c, i) => { if (i > target) { gsap.set(c, { visibility: 'hidden', y: 0, yPercent: 120 }); setState(c, 'waiting'); } });
+                    setState(cards[target], 'locked'); if (target > 0) setState(cards[target - 1], 'stacked');
+                    active = target; finish();
+                } });
+                if (dir > 0) {
+                    const card = cards[target], prev = cards[active];
+                    setState(card, 'entering'); setState(prev, 'stacked');
+                    gsap.set(card, { visibility: 'visible', yPercent: 0, y: offscreenY(), scale: 1, opacity: 1 });
+                    tl.to(card, { y: 0 }, 0).to(prev, { ...STACKED[active], y: 0 }, 0);
+                } else {
+                    const card = cards[active], prev = cards[target];
+                    setState(card, 'exiting'); setState(prev, 'entering');
+                    tl.to(card, { y: offscreenY(), yPercent: 0 }, 0).to(prev, LOCKED, 0);
+                }
+            }
+
+            // Where the section is relative to the screen.
+            function zone() {
+                const r = wrap.getBoundingClientRect();
+                const vh = window.innerHeight;
+                const y = window.scrollY;
+                return {
+                    // card top has come into view from below, resting position not yet reached
+                    above: r.top < vh - 40 && r.bottom > 0 && y < rest - 2,
+                    // card bottom is in view again while coming back up from the next section
+                    below: r.bottom > 120 && r.top < vh && y > rest + 2,
+                    offBelow: r.top > vh,
+                    offAbove: r.bottom < 0
+                };
+            }
+
+            // A gesture: returns true when it was taken here (so the page must not scroll natively).
+            function gesture(dir) {
+                if (engaged) {
+                    if (animating) return true;                       // ignore while a card is moving
+                    if ((dir > 0 && active === LAST) || (dir < 0 && active === 0)) { release(); return false; }
+                    step(dir); return true;
+                }
+                if (animating) return true;
+                const r = wrap.getBoundingClientRect();
+                if (r.top > window.innerHeight || r.bottom < 0) return false;
+                computeRest();
+                const z = zone();
+                if (dir > 0 && z.above) { engage(); return true; }
+                if (dir < 0 && z.below) { engage(); return true; }
+                return false;
+            }
+
+            // Wheel and trackpad. A new gesture is a wheel event after a short pause, or a clearly
+            // stronger push during the tail of a trackpad fling; the fling's own tail is ignored.
+            window.addEventListener('wheel', e => {
+                if (e.defaultPrevented || e.ctrlKey) return;
+                if (!e.deltaY || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+                const now = performance.now();
+                const abs = Math.abs(e.deltaY);
+                const fresh = now - lastWheelTime > 200 || (now - animEndTime > 120 && abs > lastWheelAbs * 1.6 && abs > 12);
+                lastWheelTime = now; lastWheelAbs = abs;
+                const dir = e.deltaY > 0 ? 1 : -1;
+                if (engaged) {
+                    if (!fresh || animating) { e.preventDefault(); return; }
+                    if (gesture(dir)) e.preventDefault();
+                    return;
+                }
+                if (gesture(dir)) e.preventDefault();
+            }, { passive: false });
+
+            // Touch: the direction is read from the first move of a swipe. Inside the section the swipe
+            // never scrolls the page; it moves one card once it has travelled 24px.
+            let touch = null;
+            window.addEventListener('touchstart', e => {
+                if (e.touches.length !== 1) { touch = null; return; }
+                touch = { x: e.touches[0].clientX, y: e.touches[0].clientY, decided: false, captured: false, fired: false };
+                lastTouchTime = performance.now();
+            }, { passive: true });
+            window.addEventListener('touchmove', e => {
+                lastTouchTime = performance.now();
+                if (!touch || e.defaultPrevented) return;
+                const dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
+                if (!touch.decided) {
+                    if (Math.abs(dy) < 2 && Math.abs(dx) < 2) { if (engaged) e.preventDefault(); return; }
+                    touch.decided = true;
+                    if (Math.abs(dx) > Math.abs(dy) && !engaged) return;
+                    const dir = dy < 0 ? 1 : -1;
+                    if (engaged) {
+                        if (!animating && ((dir > 0 && active === LAST) || (dir < 0 && active === 0))) { release(); return; }
+                        touch.captured = true;
+                    } else if (!animating) {
+                        computeRest();
+                        const z = zone();
+                        if ((dir > 0 && z.above) || (dir < 0 && z.below)) { touch.captured = true; touch.fired = true; engage(); }
+                    } else touch.captured = true;
+                }
+                if (!touch.captured) return;
+                e.preventDefault();
+                if (!touch.fired && engaged && !animating && Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx)) {
+                    touch.fired = true;
+                    gesture(dy < 0 ? 1 : -1);
+                }
+            }, { passive: false });
+            window.addEventListener('touchend', () => { lastTouchTime = performance.now(); touch = null; }, { passive: true });
+
+            // Keyboard: arrows, Page Up/Down and Space move one card while the section is active.
+            window.addEventListener('keydown', e => {
+                if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+                const t = e.target;
+                if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(t.tagName))) return;
+                let dir = 0;
+                if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) dir = 1;
+                else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) dir = -1;
+                else if (e.key === 'Home' || e.key === 'End') { if (engaged) release(); return; }
+                if (!dir) return;
+                if (gesture(dir)) e.preventDefault();
+            });
+
+            // Scroll: catches a touch fling that reaches the section, lets the scrollbar or a link
+            // take the page away from the section, and resets the cards once they are off screen.
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    ticking = false;
+                    const y = window.scrollY;
+                    if (y !== lastY) scrollDir = y > lastY ? 1 : -1;
+                    lastY = y;
+                    if (programmaticScroll) return;
+                    if (engaged) {
+                        if (!animating && Math.abs(y - rest) > 4) release();
+                        return;
+                    }
+                    const z = zone();
+                    // A touch fling that carries the page into the section (no touch events arrive
+                    // during the fling itself) is caught once the card is well into view.
+                    if (performance.now() - lastTouchTime < 1500 && !animating && !z.offAbove && !z.offBelow) {
+                        computeRest();
+                        const z2 = zone(), r = wrap.getBoundingClientRect();
+                        if ((scrollDir > 0 && z2.above && r.top < window.innerHeight * 0.75) ||
+                            (scrollDir < 0 && z2.below && r.bottom > window.innerHeight * 0.45)) { engage(); return; }
+                    }
+                    if (!animating) {
+                        if (z.offBelow && active !== 0) applyIndex(0);
+                        else if (z.offAbove && active !== LAST) applyIndex(LAST);
+                    }
+                });
+            }, { passive: true });
+
+            // Resize and orientation change: recompute the resting position and keep the card in view.
+            let resizeTimer = 0;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                // The browser may move the page itself while resizing; that must not count as leaving.
+                if (engaged) programmaticScroll = true;
+                resizeTimer = setTimeout(() => {
+                    measure();
+                    const hide = computeRest();
+                    if (engaged) { document.body.classList.toggle('fd-stack-hide-floats', hide); scrollToRest(true); }
+                    else programmaticScroll = false;
+                }, 150);
+            }, { passive: true });
+
+            // Exposed for testing only.
+            window.fdWhoWeAre = { get active() { return active; }, get engaged() { return engaged; }, get animating() { return animating; }, get rest() { return rest; } };
+        }
+
+        // -----------------------------------------------------------------
         // 4. GSAP Main ScrollTrigger Engine & Mobile Interactivity
         // -----------------------------------------------------------------
         function initScrollAnimations() {
@@ -2020,11 +2359,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             }
 
             // Who we are Stack Section
-            let stackTl = gsap.timeline({ scrollTrigger: { trigger: "#stack-pin-container", start: "top 10%", end: "+=150%", pin: true, scrub: 1 } });
-            stackTl.to("#stack-card-1", { scale: 0.9, opacity: 0.5, y: "-5%", duration: 1 }, 0)
-                   .to("#stack-card-2", { y: "0%", duration: 1, ease: "power2.out" }, 0)
-                   .to("#stack-card-2", { scale: 0.95, opacity: 0.5, y: "-2%", duration: 1 }, 1)
-                   .to("#stack-card-3", { y: "0%", duration: 1, ease: "power2.out" }, 1);
+            initWhoWeAreStack();
 
 
             // ---------------------------------------------------------
