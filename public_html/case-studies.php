@@ -41,7 +41,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- Google Fonts -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261219">
     
     <!-- Tailwind CSS -->
 
@@ -630,20 +630,13 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             </div>
             
             <!-- Bottom Footer Strip -->
-            <div class="border-t border-white/10 pt-6 flex flex-col gap-6">
+            <div class="border-t border-white/10 pt-6">
                 <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
                     <p class="text-brand-slate text-[9px] lg:text-[11px] font-bold tracking-wider uppercase">&copy; 2026 FineDots Visual Technology. All rights reserved.</p>
                     
                     <div class="flex items-center gap-2 text-brand-red text-[9px] lg:text-[11px] font-bold tracking-wider uppercase">
                         <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span> Way of Excellence
                     </div>
-                </div>
-
-                <div class="flex justify-center items-center">
-                    <a href="https://www.strixova.com" target="_blank" class="text-brand-slate hover:text-brand-light text-[9px] lg:text-[11px] font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-1 group">
-                        Designed and Developed By <span class="text-white group-hover:text-brand-red transition-colors ml-1">STRIXOVA</span>
-                        <i class="ph-bold ph-arrow-up-right text-brand-red group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform text-xs lg:text-sm"></i>
-                    </a>
                 </div>
             </div>
         </div>

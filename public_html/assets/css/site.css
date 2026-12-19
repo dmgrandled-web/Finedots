@@ -280,3 +280,33 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Navbar: PRICE link (desktop + mobile menu). Red text with a soft pulsing red text glow; black on hover.
+   Only text-shadow and colour change, so the link keeps its size and the navbar its spacing. */
+@keyframes fd-price-glow {
+  0%, 100% {
+    text-shadow: 0 0 2px rgba(190, 5, 9, 0.35), 0 0 5px rgba(190, 5, 9, 0.15);
+  }
+  50% {
+    text-shadow: 0 0 4px rgba(190, 5, 9, 0.8), 0 0 10px rgba(190, 5, 9, 0.55), 0 0 18px rgba(190, 5, 9, 0.3);
+  }
+}
+
+.nav-price {
+  color: #BE0509;
+  animation: fd-price-glow 1.6s ease-in-out infinite;
+  transition: color 250ms ease;
+}
+
+.nav-price:hover {
+  color: #111111;
+  animation: none;
+  text-shadow: 0 0 4px rgba(190, 5, 9, 0.45), 0 0 8px rgba(190, 5, 9, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-price {
+    animation: none;
+    text-shadow: 0 0 4px rgba(190, 5, 9, 0.5), 0 0 8px rgba(190, 5, 9, 0.25);
+  }
+}
