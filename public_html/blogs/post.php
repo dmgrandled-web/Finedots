@@ -221,44 +221,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                         </div>
                     </div>
 
-                    <!-- Right: Sticky Sidebar -->
-                    <div class="w-full lg:w-[35%] relative">
-                        <div class="sticky top-32 reveal-up space-y-6">
-                            <div class="bg-brand-surface border border-brand-light/30 rounded-[2rem] p-8 lg:p-10 shadow-glass">
-                                <h3 class="text-xl font-black text-brand-dark font-heading mb-6 flex items-center gap-3">
-                                    <i class="ph-fill ph-target text-brand-red text-2xl"></i> FineDots LED Solutions
-                                </h3>
-
-                                <div class="space-y-6">
-                                    <div class="pb-6 border-b border-brand-light/30">
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Display Grade</p>
-                                        <p class="text-brand-dark font-black text-lg">Indoor &amp; Outdoor LED Walls</p>
-                                    </div>
-                                    <div class="pb-6 border-b border-brand-light/30">
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Support</p>
-                                        <p class="text-brand-dark font-black text-lg">End-to-End Consultation &amp; Setup</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Explore</p>
-                                        <div class="flex flex-wrap gap-2 mt-2">
-                                            <a href="<?= fdc_href('product', 'indoor-video-walls', '/products/indoor-video-walls', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Indoor Walls</a>
-                                            <a href="<?= fdc_href('product', 'outdoor-video-walls', '/products/outdoor-video-walls', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">Outdoor Walls</a>
-                                            <a href="<?= fdc_href('product', '3d-video-walls', '/products/3d-video-walls', '../') ?>" class="bg-white border border-brand-light/40 text-brand-dark hover:border-brand-red hover:text-brand-red text-[10px] font-bold px-3 py-1 rounded-full transition-colors">3D Video Walls</a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="mt-10 space-y-3">
-                                    <a href="/contact" class="w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
-                                        Get a Custom Quote <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                    <a href="/blogs" class="w-full bg-white border border-brand-light/50 text-brand-dark py-3.5 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:border-brand-dark flex items-center justify-center gap-2">
-                                        <i class="ph-bold ph-arrow-left"></i> All Blogs
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <?php include __DIR__ . '/../includes/blog-sidebar.php'; ?>
 
                 </div>
             </div>

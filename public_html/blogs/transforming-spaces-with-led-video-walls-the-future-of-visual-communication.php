@@ -288,48 +288,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                     </div>
 
-                    <!-- Right: Sticky Sidebar Specs -->
-                    <div class="w-full lg:w-[35%] relative">
-                        <div class="sticky top-32 reveal-up">
-                            
-                            <div class="bg-brand-surface border border-brand-light/30 rounded-[2rem] p-8 lg:p-10 shadow-glass">
-                                <h3 class="text-xl font-black text-brand-dark font-heading mb-6 flex items-center gap-3">
-                                    <i class="ph-fill ph-target text-brand-red text-2xl"></i> Key Highlights
-                                </h3>
-                                
-                                <div class="space-y-6">
-                                    <div class="pb-6 border-b border-brand-light/30">
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Primary Impact</p>
-                                        <p class="text-brand-dark font-black text-lg">Real-Time Engagement</p>
-                                    </div>
-                                    <div class="pb-6 border-b border-brand-light/30">
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Environments</p>
-                                        <p class="text-brand-dark font-black text-lg">Indoor & Outdoor Grade</p>
-                                    </div>
-                                    <div class="pb-6 border-b border-brand-light/30">
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Top Applications</p>
-                                        <p class="text-brand-dark font-black text-lg">Brand Ads & Live Events</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Industries</p>
-                                        <div class="flex flex-wrap gap-2 mt-2">
-                                            <span class="bg-white border border-brand-light/40 text-brand-dark text-[10px] font-bold px-3 py-1 rounded-full">Retail</span>
-                                            <span class="bg-white border border-brand-light/40 text-brand-dark text-[10px] font-bold px-3 py-1 rounded-full">Worship Spaces</span>
-                                            <span class="bg-white border border-brand-light/40 text-brand-dark text-[10px] font-bold px-3 py-1 rounded-full">Showrooms</span>
-                                            <span class="bg-white border border-brand-light/40 text-brand-dark text-[10px] font-bold px-3 py-1 rounded-full">OOH Advertising</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="mt-10">
-                                    <a href="/contact" class="cursor-hover w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
-                                        Get a Custom Quote <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
+                    <?php include __DIR__ . '/../includes/blog-sidebar.php'; ?>
 
                 </div>
             </div>
