@@ -213,43 +213,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                     </div>
 
-                    <!-- Right: Sticky Sidebar Specs -->
-                    <div class="w-full lg:w-[35%] relative">
-                        <div class="sticky top-32 reveal-up">
-                            
-                            <div class="bg-brand-surface border border-brand-light/30 rounded-[2rem] p-8 lg:p-10 shadow-glass">
-                                <h3 class="text-xl font-black text-brand-dark font-heading mb-6 flex items-center gap-3">
-                                    <i class="ph-fill ph-target text-brand-red text-2xl"></i> Article Details
-                                </h3>
-                                
-                                <div class="space-y-6">
-                                    <?php if (($item['category_name'] ?? '') !== ''): ?>
-                                    <div class="pb-6 border-b border-brand-light/30">
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Category</p>
-                                        <p class="text-brand-dark font-black text-lg"><?= fdc_e($item['category_name']) ?></p>
-                                    </div>
-                                    <?php endif; ?>
-                                    <?php if ($tags): ?>
-                                    <div>
-                                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mb-1">Topics</p>
-                                        <div class="flex flex-wrap gap-2 mt-2">
-                                            <?php foreach ($tags as $t): ?>
-                                            <span class="bg-white border border-brand-light/40 text-brand-dark text-[10px] font-bold px-3 py-1 rounded-full"><?= fdc_e($t) ?></span>
-                                            <?php endforeach; ?>
-                                        </div>
-                                    </div>
-                                    <?php endif; ?>
-                                </div>
-
-                                <div class="mt-10">
-                                    <a href="../contact.php" class="cursor-hover w-full bg-brand-dark text-white py-4 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-red shadow-lg flex items-center justify-center gap-2 group">
-                                        Get a Custom Quote <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                    </a>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
+                    <?php include __DIR__ . '/../blog-sidebar.php'; ?>
 
                 </div>
             </div>
