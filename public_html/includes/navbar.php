@@ -169,7 +169,7 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
             <div class="hidden lg:flex items-center space-x-4 shrink-0">
                 <a href="/join" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Join Us</a>
                 <a href="/signin" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Sign In</a>
-                <a href="https://cpq.finedots.in" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Price</a>
+                <a href="https://cpq.finedots.in" class="nav-price font-bold text-[11px] tracking-widest uppercase">Price</a>
                 <a href="/contact" class="bg-brand-dark text-white px-5 py-2.5 rounded-full font-bold text-[11px] tracking-widest uppercase transition-all duration-300 hover:bg-brand-red hover:shadow-glow border border-brand-dark hover:border-brand-red">
                     <?php echo $action_btn_text; ?>
                 </a>
@@ -220,7 +220,7 @@ if ($current_page === 'products.php' || $current_dir === 'products' || $current_
             <div class="flex flex-col gap-3 pt-4 w-full max-w-sm mx-auto">
                 <a href="/join" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Join Us</a>
                 <a href="/signin" class="mobile-link font-bold text-sm uppercase tracking-widest text-brand-dark bg-brand-light/20 py-3 rounded-xl text-center w-full">Sign In</a>
-                <a href="https://cpq.finedots.in" class="text-brand-dark font-bold text-[11px] tracking-widest uppercase hover:text-brand-red transition-colors">Price</a>          
+                <a href="https://cpq.finedots.in" class="nav-price font-bold text-[11px] tracking-widest uppercase">Price</a>
                 </div>
             <a href="/contact" class="mobile-link mt-4 bg-brand-red text-white px-10 py-4 rounded-full font-black text-sm tracking-widest uppercase shadow-glow w-full max-w-sm"><?php echo $action_btn_text; ?></a>
         </div>

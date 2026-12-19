@@ -40,7 +40,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
     
     <!-- ================= GOOGLE FONTS ================= -->
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261210">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261219">
     
     <!-- ================= TAILWIND CSS ================= -->
 
