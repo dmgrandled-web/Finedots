@@ -316,7 +316,10 @@ function fdc_site_setting(string $key, string $default = ''): string
 
 /* ------------------------------------------------------------------- Preview -- */
 
-/** A valid preview request: ['type', 'id'] for the token in ?cms_preview, else null. */
+/**
+ * A valid preview request: ['type', 'id'] for the token in ?wms_preview (sent by the WMS), else null.
+ * ?cms_preview is still accepted, so preview links opened before the WMS rename keep working.
+ */
 function fdc_preview_request(): ?array
 {
     static $p = false;
@@ -324,7 +327,7 @@ function fdc_preview_request(): ?array
         return $p;
     }
     $p = null;
-    $token = (string) ($_GET['cms_preview'] ?? '');
+    $token = (string) ($_GET['wms_preview'] ?? $_GET['cms_preview'] ?? '');
     if (!fdc_enabled() || !preg_match('/^[a-f0-9]{64}$/', $token) || !($pdo = fdc_db())) {
         return null;
     }
@@ -395,7 +398,7 @@ function fdc_stop(int $code): void
 function fdc_redirect_to(string $path): void
 {
     $q = $_GET;
-    unset($q['cms_preview']);
+    unset($q['wms_preview'], $q['cms_preview']);
     header('Location: ' . $path . ($q ? '?' . http_build_query($q) : ''), true, 301);
     exit;
 }

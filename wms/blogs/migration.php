@@ -39,7 +39,7 @@ if (is_post()) {
         if ($to === 'cms') {
             $published = (int) db_val("SELECT COUNT(*) FROM cms_blogs WHERE status = 'published'");
             if ($published === 0) {
-                flash('There are no published articles in the CMS yet. Migrate the Zoho articles first.', 'error');
+                flash('There are no published articles in the WMS yet. Migrate the Zoho articles first.', 'error');
                 redirect(url('blogs/migration'));
             }
             if (($_POST['confirm'] ?? '') !== 'SWITCH') {
@@ -48,10 +48,10 @@ if (is_post()) {
             }
         }
         db_exec('INSERT INTO cms_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)', ['blog_source', $to]);
-        activity_log('edited', 'blog', null, $to === 'cms' ? 'Switched the website blog to the CMS articles' : 'Switched the website blog back to Zoho Sites (rollback)');
+        activity_log('edited', 'blog', null, $to === 'cms' ? 'Switched the website blog to the WMS articles' : 'Switched the website blog back to Zoho Sites (rollback)');
         flash($to === 'cms'
-            ? 'The website blog now shows the CMS articles. Zoho Sites is untouched; switch back here at any time.'
-            : 'The website blog shows the Zoho Sites feed again, as before. CMS articles are kept.');
+            ? 'The website blog now shows the WMS articles. Zoho Sites is untouched; switch back here at any time.'
+            : 'The website blog shows the Zoho Sites feed again, as before. WMS articles are kept.');
         redirect(url('blogs/migration'));
     }
     redirect(url('blogs/migration'));
@@ -64,7 +64,7 @@ $zohoCount = blog_tables_ready() ? (int) db_val("SELECT COUNT(*) FROM cms_blogs 
 $publishedCount = (int) db_val("SELECT COUNT(*) FROM cms_blogs WHERE status = 'published'");
 
 cms_header(['title' => 'Zoho blog migration', 'section' => 'blogs', 'crumbs' => [['Blogs', url('blogs/index')], ['Zoho migration', null]]]);
-echo page_head('Zoho Sites migration', 'Copy the Zoho Sites articles into the CMS, check the report, then switch the website blog to the CMS. Zoho Sites itself is never changed.',
+echo page_head('Zoho Sites migration', 'Copy the Zoho Sites articles into the WMS, check the report, then switch the website blog to the WMS. Zoho Sites itself is never changed.',
     btn('All blogs', ['icon' => 'chevron-left', 'href' => url('blogs/index')]));
 if (!blog_tables_ready()) {
     echo '<div class="alert alert-error" role="alert">' . icon('alert') . '<span>The blog tables are missing. Run <code>migrations/cms/20261210_01_blog_native.mysql.sql</code> first.</span></div>';
@@ -81,12 +81,12 @@ $statusBadge = static fn(string $s): string => '<span class="badge ' . e([
   <form method="post" action="<?= e(url('blogs/migration')) ?>" class="card-b stack">
     <?= csrf_field() ?>
     <label class="check-row"><input type="checkbox" class="check" name="no_images" value="1"> Do not download images (keep Zoho image addresses)</label>
-    <label class="check-row"><input type="checkbox" class="check" name="update" value="1"> Refresh migrated articles that nobody has edited in the CMS</label>
+    <label class="check-row"><input type="checkbox" class="check" name="update" value="1"> Refresh migrated articles that nobody has edited in the WMS</label>
     <label class="check-row"><input type="checkbox" class="check" name="allow_incomplete" value="1"> Also save incomplete articles, as drafts (never published)</label>
-    <p class="muted small">Back up the database before the first real run. <?= $zohoCount ?> migrated article<?= $zohoCount === 1 ? '' : 's' ?> in the CMS now.</p>
+    <p class="muted small">Back up the database before the first real run. <?= $zohoCount ?> migrated article<?= $zohoCount === 1 ? '' : 's' ?> in the WMS now.</p>
     <div class="row" style="gap:8px">
       <?= btn('Dry run', ['icon' => 'search', 'type' => 'submit', 'attrs' => ' name="do" value="dry"']) ?>
-      <?= btn('Migrate now', ['variant' => 'primary', 'icon' => 'download', 'type' => 'submit', 'attrs' => ' name="do" value="run" data-confirm="publish" data-confirm-title="Migrate the Zoho articles?" data-confirm-body="Complete articles are saved as published CMS articles with their Zoho slugs. The website keeps using Zoho until you switch the source." data-confirm-ok="Migrate"']) ?>
+      <?= btn('Migrate now', ['variant' => 'primary', 'icon' => 'download', 'type' => 'submit', 'attrs' => ' name="do" value="run" data-confirm="publish" data-confirm-title="Migrate the Zoho articles?" data-confirm-body="Complete articles are saved as published WMS articles with their Zoho slugs. The website keeps using Zoho until you switch the source." data-confirm-ok="Migrate"']) ?>
     </div>
   </form>
 </section>
@@ -94,18 +94,18 @@ $statusBadge = static fn(string $s): string => '<span class="badge ' . e([
   <header class="card-h"><div><h2>2. Website blog source</h2><p>Now: <strong><?= e(BLOG_SOURCES[$source]) ?></strong><?= $forced ? ' (fixed in the private configuration file)' : '' ?>.</p></div></header>
   <div class="card-b stack">
     <?php if ($source === 'zoho'): ?>
-      <p>After the report shows every article as migrated and you have checked them in Preview, switch the website to the CMS. Old article addresses keep working.</p>
+      <p>After the report shows every article as migrated and you have checked them in Preview, switch the website to the WMS. Old article addresses keep working.</p>
       <form method="post" action="<?= e(url('blogs/migration')) ?>" class="row" style="gap:8px;align-items:flex-end">
         <?= csrf_field() ?><input type="hidden" name="do" value="source"><input type="hidden" name="source" value="cms">
         <label class="field" style="margin:0"><span class="label">Type SWITCH to confirm</span><input class="input" name="confirm" autocomplete="off" pattern="SWITCH" required <?= $forced || !$publishedCount ? 'disabled' : '' ?>></label>
-        <?= btn('Use CMS articles', ['variant' => 'primary', 'icon' => 'check', 'type' => 'submit', 'attrs' => $forced || !$publishedCount ? ' disabled' : '']) ?>
+        <?= btn('Use WMS articles', ['variant' => 'primary', 'icon' => 'check', 'type' => 'submit', 'attrs' => $forced || !$publishedCount ? ' disabled' : '']) ?>
       </form>
-      <?php if (!$publishedCount): ?><p class="muted small">No published CMS articles yet.</p><?php endif; ?>
+      <?php if (!$publishedCount): ?><p class="muted small">No published WMS articles yet.</p><?php endif; ?>
     <?php else: ?>
-      <p>The website shows the CMS articles. Switching back (rollback) shows the Zoho Sites feed again, exactly as before. CMS articles are kept.</p>
+      <p>The website shows the WMS articles. Switching back (rollback) shows the Zoho Sites feed again, exactly as before. WMS articles are kept.</p>
       <form method="post" action="<?= e(url('blogs/migration')) ?>">
         <?= csrf_field() ?><input type="hidden" name="do" value="source"><input type="hidden" name="source" value="zoho">
-        <?= btn('Switch back to Zoho Sites', ['icon' => 'restore', 'type' => 'submit', 'attrs' => ($forced ? ' disabled' : '') . ' data-confirm="hide" data-confirm-title="Switch back to Zoho Sites?" data-confirm-body="The website blog will show the Zoho Sites feed again. Articles written only in the CMS will not be shown." data-confirm-ok="Switch back"']) ?>
+        <?= btn('Switch back to Zoho Sites', ['icon' => 'restore', 'type' => 'submit', 'attrs' => ($forced ? ' disabled' : '') . ' data-confirm="hide" data-confirm-title="Switch back to Zoho Sites?" data-confirm-body="The website blog will show the Zoho Sites feed again. Articles written only in the WMS will not be shown." data-confirm-ok="Switch back"']) ?>
       </form>
     <?php endif; ?>
   </div>
@@ -121,12 +121,12 @@ $statusBadge = static fn(string $s): string => '<span class="badge ' . e([
       Imported <?= (int) $s['imported'] ?>, updated <?= (int) $s['updated'] ?>, skipped <?= (int) $s['skipped'] ?>, incomplete <?= (int) $s['incomplete'] ?>, failed <?= (int) $s['failed'] ?>.
       Images saved locally <?= (int) $s['images_local'] ?>, not saved <?= (int) $s['images_failed'] ?>. Comments <?= (int) $s['comments'] ?>, replies <?= (int) $s['replies'] ?>.</p>
     <?php if (!empty($s['orphan_comment_slugs'])): ?>
-      <div class="alert alert-info" role="alert"><?= icon('alert') ?><span>Comments exist for articles that are not in the CMS: <?= e(implode(', ', array_map(static fn($k, $v) => $k . ' (' . $v . ')', array_keys($s['orphan_comment_slugs']), $s['orphan_comment_slugs']))) ?>. They stay in the database but will not be shown after the switch.</span></div>
+      <div class="alert alert-info" role="alert"><?= icon('alert') ?><span>Comments exist for articles that are not in the WMS: <?= e(implode(', ', array_map(static fn($k, $v) => $k . ' (' . $v . ')', array_keys($s['orphan_comment_slugs']), $s['orphan_comment_slugs']))) ?>. They stay in the database but will not be shown after the switch.</span></div>
     <?php endif; ?>
     <?php foreach ($report['errors'] ?? [] as $err): ?><div class="alert alert-error"><?= icon('alert') ?><span><?= e($err) ?></span></div><?php endforeach; ?>
   </div>
   <div class="table-wrap"><table class="table migr-table">
-    <thead><tr><th>Article</th><th>Status</th><th>Words (Zoho → CMS)</th><th>Images</th><th>Comments</th><th>Missing / notes</th></tr></thead>
+    <thead><tr><th>Article</th><th>Status</th><th>Words (Zoho → WMS)</th><th>Images</th><th>Comments</th><th>Missing / notes</th></tr></thead>
     <tbody>
     <?php foreach ($report['posts'] as $p): $okImgs = count(array_filter($p['images'], static fn($i) => $i['ok'])); ?>
       <tr>

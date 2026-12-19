@@ -21,8 +21,8 @@ if (preg_match('#^/wms(/|$)#', $path)) {
     return true;
 }
 if (preg_match('#^/website-manager(/|$)#', $path)) {
-    http_response_code(410); // the CMS moved to its own site (wms.finedots.in, port 8001 locally)
-    echo 'Gone';
+    // The old CMS location sends visitors to the WMS sign-in page (wms.finedots.in, port 8001 locally).
+    header('Location: http://' . preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? 'localhost') . ':8001/', true, 301);
     return true;
 }
 if ($path === '/sitemap.xml') {

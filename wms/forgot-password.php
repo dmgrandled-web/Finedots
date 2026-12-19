@@ -2,7 +2,7 @@
 require __DIR__ . '/includes/bootstrap.php';
 if (!cms_schema_ready()) {
     cms_db();
-    cms_fatal('Database setup required', 'The CMS tables have not been created yet.');
+    cms_fatal('Database setup required', 'The WMS tables have not been created yet.');
 }
 $sent = false;
 $error = '';
@@ -20,7 +20,7 @@ if (is_post()) {
             if ($u) {
                 $token = cms_create_token((int) $u['id'], 'reset', 60);
                 $link = cms_absolute_url(url('set-password', ['token' => $token]));
-                $mailed = cms_send_mail($u['email'], 'Reset your FineDots CMS password', "Hello {$u['name']},\n\nUse this link within 60 minutes to set a new password for the FineDots website management portal:\n\n{$link}\n\nIf you did not ask for this, you can ignore this email. Your password has not been changed.\n");
+                $mailed = cms_send_mail($u['email'], 'Reset your FineDots WMS password', "Hello {$u['name']},\n\nUse this link within 60 minutes to set a new password for the FineDots Website Management System (WMS):\n\n{$link}\n\nIf you did not ask for this, you can ignore this email. Your password has not been changed.\n");
                 activity_log('password', 'user', (int) $u['id'], $mailed ? 'Password reset email sent' : 'Password reset requested (email not configured, not sent)', (int) $u['id'], $u['name']);
             }
         }
@@ -34,7 +34,7 @@ auth_shell_open('Reset password');
     <?= csrf_field() ?>
     <img src="<?= e(asset('images/finedots-logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
     <div><h1>Reset your password</h1></div>
-    <p>Enter the email address on your CMS account. If it matches an active account, a reset link that expires in 60 minutes is sent to it.</p>
+    <p>Enter the email address on your WMS account. If it matches an active account, a reset link that expires in 60 minutes is sent to it.</p>
     <?php if ($error): ?><div class="alert alert-error" role="alert"><?= icon('alert') ?><span><?= e($error) ?></span></div><?php endif; ?>
     <?php if ($sent): ?>
       <div class="alert alert-ok" role="status"><?= icon('check') ?><span>If that address belongs to an active account, a reset link is on its way. If nothing arrives, ask a Super Admin to create a reset link for you in User Management.</span></div>

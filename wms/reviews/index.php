@@ -46,7 +46,7 @@ $hidden = static fn(string $do, string $review = ''): string => csrf_field() . '
 <?php if (!$gbp): ?>
   <div class="not-connected">
     <span class="stat-ico"><?= icon($gbpError !== '' ? 'alert' : 'star') ?></span>
-    <div class="grow"><strong><?= $gbpError !== '' ? 'Google reviews could not be read' : 'Google Business Profile is not connected' ?></strong><p><?= e($gbpError !== '' ? $gbpError : $gbpProblem) ?> Original customer reviews can never be edited or deleted from the CMS.</p></div>
+    <div class="grow"><strong><?= $gbpError !== '' ? 'Google reviews could not be read' : 'Google Business Profile is not connected' ?></strong><p><?= e($gbpError !== '' ? $gbpError : $gbpProblem) ?> Original customer reviews can never be edited or deleted from the WMS.</p></div>
     <?= btn('Connection settings', ['icon' => 'settings', 'href' => url('settings/index') . '#integrations']) ?>
     <?= btn('Open Google Business Profile', ['variant' => 'primary', 'icon' => 'external', 'href' => 'https://business.google.com/', 'external' => true]) ?>
   </div>

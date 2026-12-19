@@ -20,6 +20,19 @@ function activity_log(string $action, ?string $type, ?int $id, string $summary, 
     }
 }
 
+/**
+ * Activity entries are stored as written. Entries saved before the CMS → WMS rename keep their
+ * original text in the database; these fixed phrases are shown with the WMS name instead.
+ */
+function activity_summary(string $summary): string
+{
+    static $legacy = [
+        'Switched the website blog to the CMS articles' => 'Switched the website blog to the WMS articles',
+        'Exported CMS content (JSON)' => 'Exported WMS content (JSON)',
+    ];
+    return $legacy[$summary] ?? $summary;
+}
+
 const CMS_ACTIVITY_ICONS = [
     'published' => 'send', 'edited' => 'edit', 'created' => 'plus', 'deleted' => 'trash', 'purged' => 'trash',
     'uploaded' => 'upload', 'login' => 'lock', 'login_failed' => 'alert', 'logout' => 'logout', 'hidden' => 'eye-off',

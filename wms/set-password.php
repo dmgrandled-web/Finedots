@@ -4,7 +4,7 @@ require __DIR__ . '/includes/bootstrap.php';
 header('Referrer-Policy: no-referrer');
 if (!cms_schema_ready()) {
     cms_db();
-    cms_fatal('Database setup required', 'The CMS tables have not been created yet.');
+    cms_fatal('Database setup required', 'The WMS tables have not been created yet.');
 }
 $token = (string) ($_POST['token'] ?? q('token'));
 $t = cms_find_token($token);
@@ -53,7 +53,7 @@ auth_shell_open($t && $t['purpose'] === 'invite' ? 'Set up your account' : 'Choo
     <?php else: ?>
       <?= csrf_field() ?><input type="hidden" name="token" value="<?= e($token) ?>">
       <div><h1><?= $t['purpose'] === 'invite' ? 'Welcome, ' . e($t['name']) : 'Choose a new password' ?></h1></div>
-      <p><?= $t['purpose'] === 'invite' ? 'Set a password for your FineDots CMS account (' . e($t['email']) . ').' : 'Set a new password for ' . e($t['email']) . '. You will be signed out everywhere else.' ?></p>
+      <p><?= $t['purpose'] === 'invite' ? 'Set a password for your FineDots WMS account (' . e($t['email']) . ').' : 'Set a new password for ' . e($t['email']) . '. You will be signed out everywhere else.' ?></p>
       <?php if ($error): ?><div class="alert alert-error" role="alert"><?= icon('alert') ?><span><?= e($error) ?></span></div><?php endif; ?>
       <input type="text" name="username" value="<?= e($t['email']) ?>" autocomplete="username" hidden>
       <?= password_input('password', 'New password (at least 12 characters)', 'new-password') ?>

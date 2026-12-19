@@ -57,7 +57,7 @@ echo page_head('Blogs Management', 'Create, manage and publish articles directly
     . ($canCreate ? btn('Create Blog', ['variant' => 'primary', 'icon' => 'plus', 'href' => url('blogs/edit')]) : ''));
 
 if ($source === 'zoho') {
-    echo note_box('The public Blogs page still also lists the posts in the Zoho Sites feed. Articles published here appear on the website straight away. Once the Zoho articles have been migrated and checked, a Super Admin switches the Blogs page to FineDots CMS only under “Zoho migration”.', 'Transition period.');
+    echo note_box('The public Blogs page still also lists the posts in the Zoho Sites feed. Articles published here appear on the website straight away. Once the Zoho articles have been migrated and checked, a Super Admin switches the Blogs page to FineDots WMS only under “Zoho migration”.', 'Transition period.');
 }
 ?>
 <div class="stats blog-stats">

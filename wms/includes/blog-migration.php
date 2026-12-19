@@ -293,7 +293,7 @@ function blog_migration_run(array $o = []): array
             $r['cms_id'] = $existing ? (int) $existing['id'] : null;
             if ($existing && empty($o['update'])) {
                 $r['status'] = 'skipped';
-                $r['notes'][] = 'Already migrated (CMS #' . $existing['id'] . ').';
+                $r['notes'][] = 'Already migrated (WMS #' . $existing['id'] . ').';
                 $migratedSlugs[] = $existing['slug'];
                 blog_migration_count_comments($r, $existing['slug']);
                 $report['summary']['skipped']++;
@@ -304,7 +304,7 @@ function blog_migration_run(array $o = []): array
                 $edited = (int) db_val("SELECT COUNT(*) FROM cms_revisions WHERE content_type = 'blog' AND content_id = ? AND note NOT LIKE ?", [$existing['id'], BLOG_MIGRATION_NOTE . '%']);
                 if ($edited > 0) {
                     $r['status'] = 'skipped';
-                    $r['notes'][] = 'Edited in the CMS after migration; not overwritten.';
+                    $r['notes'][] = 'Edited in the WMS after migration; not overwritten.';
                     $migratedSlugs[] = $existing['slug'];
                     blog_migration_count_comments($r, $existing['slug']);
                     $report['summary']['skipped']++;
@@ -314,7 +314,7 @@ function blog_migration_run(array $o = []): array
             }
             $clash = db_one('SELECT id, title FROM cms_blogs WHERE slug = ? AND (import_key IS NULL OR import_key <> ?)', [$p['slug'], $key]);
             if ($clash) {
-                throw new RuntimeException('The slug is already used by CMS article #' . $clash['id'] . ' “' . $clash['title'] . '”. Rename that article first.');
+                throw new RuntimeException('The slug is already used by WMS article #' . $clash['id'] . ' “' . $clash['title'] . '”. Rename that article first.');
             }
 
             [$st, $page] = blog_migration_get($p['link'] !== '' ? $p['link'] : ZOHO_BLOG_BASE_URL . '/blogs/post/' . $p['slug']);
@@ -429,7 +429,7 @@ function blog_migration_run(array $o = []): array
                 }
                 $categoryId = $catIds[mb_strtolower($first)] ?? null;
             } else {
-                $r['notes'][] = 'No category in Zoho; set one in the CMS if needed.';
+                $r['notes'][] = 'No category in Zoho; set one in the WMS if needed.';
             }
             $tags = blog_tag_names(implode(',', array_merge(array_slice($cats, 1), (array) ($meta['keywords'] ?? []))));
 
@@ -580,7 +580,7 @@ function blog_migration_report_text(array $rep): string
         . ($s['not_in_feed'] ? '; not in the feed: ' . implode(', ', $s['not_in_feed']) : '') . "\n";
     foreach ($rep['posts'] as $p) {
         $ok = count(array_filter($p['images'], static fn($i) => $i['ok']));
-        $out .= sprintf("  [%s] %s (%s) — words %d→%d, images %d/%d, comments %d + %d replies%s\n", strtoupper($p['status']), $p['title'] ?: '(no title)', $p['slug'], $p['words_source'], $p['words_cms'], $ok, count($p['images']), $p['comments'], $p['replies'], $p['cms_id'] ? ', CMS #' . $p['cms_id'] : '');
+        $out .= sprintf("  [%s] %s (%s) — words %d→%d, images %d/%d, comments %d + %d replies%s\n", strtoupper($p['status']), $p['title'] ?: '(no title)', $p['slug'], $p['words_source'], $p['words_cms'], $ok, count($p['images']), $p['comments'], $p['replies'], $p['cms_id'] ? ', WMS #' . $p['cms_id'] : '');
         foreach ($p['missing'] as $m) {
             $out .= "      MISSING: {$m}\n";
         }
@@ -596,7 +596,7 @@ function blog_migration_report_text(array $rep): string
     $out .= sprintf(($rep['dry_run'] ? 'Would import' : 'Imported') . " %d, updated %d, skipped %d, incomplete %d, failed %d. Images local %d, failed %d. Comments %d, replies %d.\n",
         $s['imported'], $s['updated'], $s['skipped'], $s['incomplete'], $s['failed'], $s['images_local'], $s['images_failed'], $s['comments'], $s['replies']);
     if ($s['orphan_comment_slugs']) {
-        $out .= 'Comments on articles that are not in the CMS: ' . json_encode($s['orphan_comment_slugs']) . "\n";
+        $out .= 'Comments on articles that are not in the WMS: ' . json_encode($s['orphan_comment_slugs']) . "\n";
     }
     return $out;
 }

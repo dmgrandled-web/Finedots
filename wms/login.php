@@ -3,7 +3,7 @@ require __DIR__ . '/includes/bootstrap.php';
 
 if (!cms_schema_ready()) {
     cms_db();
-    cms_fatal('Database setup required', 'The CMS tables have not been created yet. See docs/cms/DEPLOYMENT.md.');
+    cms_fatal('Database setup required', 'The WMS tables have not been created yet. See docs/cms/DEPLOYMENT.md.');
 }
 if (cms_user()) {
     redirect(url('dashboard'));
@@ -49,7 +49,7 @@ if (is_post()) {
 <?= icon_sprite() ?>
 <div class="auth">
   <section class="auth-side" aria-hidden="true">
-    <div class="sb-logo"><img src="<?= e(asset('images/finedots-white-logo.png')) ?>" alt="" width="44" height="34"><span class="sb-word">FineDots <small>CMS</small></span></div>
+    <div class="sb-logo"><img src="<?= e(asset('images/finedots-white-logo.png')) ?>" alt="" width="44" height="34"><span class="sb-word">FineDots <small>WMS</small></span></div>
     <div>
       <h2>Website Management Portal</h2>
       <p>Manage products, solutions, blogs, downloads and testimonials on finedots.in without editing code.</p>

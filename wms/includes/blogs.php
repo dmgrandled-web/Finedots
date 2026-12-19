@@ -6,7 +6,7 @@
 
 const BLOG_WORDS_PER_MINUTE = 200;
 const BLOG_RECOMMENDED_IMAGE = '1600 × 900 px (16:9), at least 1200 × 675 px';
-const BLOG_SOURCES = ['zoho' => 'Zoho Sites feed + FineDots CMS', 'cms' => 'FineDots CMS only'];
+const BLOG_SOURCES = ['zoho' => 'Zoho Sites feed + FineDots WMS', 'cms' => 'FineDots WMS only'];
 /** Keys kept from the stored article when the editor form is saved (not edited in the form). */
 const BLOG_PRESERVED_KEYS = ['legacy'];
 
