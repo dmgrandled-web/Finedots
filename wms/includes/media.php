@@ -179,7 +179,7 @@ function media_replace(int $id, array $file): array
         return ['ok' => false, 'error' => 'File not found.'];
     }
     if (!str_starts_with($m['path'], CMS_UPLOAD_DIR . '/')) {
-        return ['ok' => false, 'error' => 'Only files uploaded through the CMS can be replaced here.'];
+        return ['ok' => false, 'error' => 'Only files uploaded through the WMS can be replaced here.'];
     }
     $v = media_validate_upload($file);
     if (!$v['ok']) {

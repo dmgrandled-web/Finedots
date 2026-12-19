@@ -20,9 +20,9 @@ if (q('export') === 'json') {
     $out['media'] = db_all('SELECT id, path, original_name, title, alt_text, mime, size_bytes, width, height, category, created_at FROM cms_media ORDER BY id');
     $out['settings'] = db_all('SELECT setting_key, setting_value FROM cms_settings ORDER BY setting_key');
     $out['redirects'] = db_all('SELECT from_path, to_path, http_code, created_at FROM cms_redirects ORDER BY id');
-    activity_log('settings', null, null, 'Exported CMS content (JSON)');
+    activity_log('settings', null, null, 'Exported WMS content (JSON)');
     header('Content-Type: application/json; charset=utf-8');
-    header('Content-Disposition: attachment; filename="finedots-cms-export-' . date('Ymd-His') . '.json"');
+    header('Content-Disposition: attachment; filename="finedots-wms-export-' . date('Ymd-His') . '.json"');
     header('X-Content-Type-Options: nosniff');
     echo json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
@@ -99,7 +99,7 @@ if ($section === 'website') {
     }
     $values = [
         'site_url' => $site,
-        'portal_name' => clean_text((string) ($_POST['portal_name'] ?? ''), 80) ?: 'FineDots CMS',
+        'portal_name' => clean_text((string) ($_POST['portal_name'] ?? ''), 80) ?: 'FineDots WMS',
         'company_name' => clean_text((string) ($_POST['company_name'] ?? ''), 160),
         'company_logo' => clean_media_path((string) ($_POST['company_logo'] ?? '')),
         'public_phone' => clean_text((string) ($_POST['public_phone'] ?? ''), 40),

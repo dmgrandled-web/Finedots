@@ -84,7 +84,7 @@ function cms_require_login(): array
 {
     if (!cms_schema_ready()) {
         cms_db();
-        cms_fatal('Database setup required', 'The CMS tables have not been created yet. Run the migration in migrations/cms/ (see docs/cms/DEPLOYMENT.md).');
+        cms_fatal('Database setup required', 'The WMS tables have not been created yet. Run the migration in migrations/cms/ (see docs/cms/DEPLOYMENT.md).');
     }
     $user = cms_user();
     if (!$user) {
@@ -252,6 +252,6 @@ function cms_send_mail(string $to, string $subject, string $body): bool
     if ($from === '' || !filter_var($from, FILTER_VALIDATE_EMAIL) || !filter_var($to, FILTER_VALIDATE_EMAIL)) {
         return false;
     }
-    $headers = "From: FineDots CMS <{$from}>\r\nContent-Type: text/plain; charset=UTF-8\r\nX-Auto-Response-Suppress: All";
+    $headers = "From: FineDots WMS <{$from}>\r\nContent-Type: text/plain; charset=UTF-8\r\nX-Auto-Response-Suppress: All";
     return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }

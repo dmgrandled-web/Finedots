@@ -41,10 +41,11 @@ $page = max(1, min($pages, (int) q('page', '1')));
 
 if (q('export') === 'csv' && can('activity', 'view')) {
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="finedots-cms-activity-' . date('Ymd-His') . '.csv"');
+    header('Content-Disposition: attachment; filename="finedots-wms-activity-' . date('Ymd-His') . '.csv"');
     $out = fopen('php://output', 'w');
     fputcsv($out, ['Date', 'User', 'Action', 'Content type', 'Content id', 'Details', 'IP']);
     foreach (db_all('SELECT created_at, user_name, action, content_type, content_id, summary, ip ' . $sql . ' ORDER BY id DESC LIMIT 20000', $params) as $r) {
+        $r['summary'] = activity_summary((string) $r['summary']);
         // Prefix cells that a spreadsheet would treat as a formula.
         fputcsv($out, array_map(static fn($v) => is_string($v) && preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v, array_values($r)));
     }
@@ -57,7 +58,7 @@ $qs = static function (array $over) {
     return '?' . http_build_query(array_filter(array_merge($_GET, $over), static fn($v) => $v !== '' && $v !== null));
 };
 cms_header(['title' => 'Activity Log', 'section' => 'activity', 'crumbs' => [['Administration', null], ['Activity Log', null]]]);
-echo page_head('Activity Log', 'Every change made in the CMS, with who made it and when. Passwords, keys and other secrets are never logged.',
+echo page_head('Activity Log', 'Every change made in the WMS, with who made it and when. Passwords, keys and other secrets are never logged.',
     can('activity', 'view') ? btn('Export CSV', ['icon' => 'download', 'href' => $qs(['export' => 'csv', 'page' => null])]) : '');
 ?>
 <section class="card">
@@ -81,7 +82,7 @@ echo page_head('Activity Log', 'Every change made in the CMS, with who made it a
           <td class="nowrap"><?= e(fmt_date($r['created_at'])) ?></td>
           <td data-label="User" class="nowrap"><?= e($r['user_name']) ?></td>
           <td data-label="Action"><span class="row" style="flex-wrap:nowrap"><span class="act-ico act-<?= e($r['action']) ?>"><?= icon(CMS_ACTIVITY_ICONS[$r['action']] ?? 'activity') ?></span><?= e(ucfirst(str_replace('_', ' ', $r['action']))) ?></span></td>
-          <td data-label="Details"><?= e($r['summary']) ?></td>
+          <td data-label="Details"><?= e(activity_summary((string) $r['summary'])) ?></td>
           <td data-label="IP" class="muted small"><?= e($r['ip'] ?? '') ?></td>
         </tr>
       <?php endforeach; ?>

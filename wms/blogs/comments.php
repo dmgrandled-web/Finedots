@@ -93,7 +93,7 @@ foreach (db_all('SELECT slug, title FROM cms_blogs') as $b) {
 $ms = static fn($v) => $v ? date('Y-m-d H:i', (int) floor(((int) $v) / 1000)) : '';
 
 cms_header(['title' => 'Blog comments', 'section' => 'blogs', 'crumbs' => [['Blogs', url('blogs/index')], ['Comments', null]]]);
-echo page_head('Blog comments', 'Moderate comments on FineDots CMS blog posts. Visitor email addresses are visible to administrators only and never shown publicly.');
+echo page_head('Blog comments', 'Moderate comments on FineDots WMS blog posts. Visitor email addresses are visible to administrators only and never shown publicly.');
 if (!$hasTable) {
     echo note_box('The comments table has not been created on this database yet. It is created by the website the first time a visitor comment is posted.', 'No comments table.');
 }

@@ -18,7 +18,7 @@ $secretSource = static function (string $env, string $cmsKey, string $portalKey)
         return 'Set (server environment)';
     }
     if (!empty(cms_private_config()[$cmsKey])) {
-        return 'Set (private CMS config)';
+        return 'Set (private configuration file)';
     }
     if (!empty(cms_portal_private_config()[$portalKey])) {
         return 'Set (existing private website config)';
@@ -43,7 +43,7 @@ $dis = $canEdit ? '' : ' disabled';
       <header class="card-h"><h2>Website settings</h2></header>
       <fieldset class="card-b form-grid plain"<?= $dis ?>>
         <?= field('Official website URL', 'site_url', $s('site_url', CMS_LIVE_SITE), ['type' => 'url', 'required' => true, 'help' => 'Reference only. Invitation and password reset links use the portal address (WMS_BASE_URL in the private configuration).']) ?>
-        <?= field('Management portal name', 'portal_name', $s('portal_name', CMS_NAME), ['required' => true, 'max' => 80]) ?>
+        <?= field('Management portal name', 'portal_name', ($s('portal_name', CMS_NAME) === 'FineDots CMS' ? CMS_NAME : $s('portal_name', CMS_NAME)), ['required' => true, 'max' => 80]) ?>
         <?= field('Company name', 'company_name', $s('company_name', CMS_COMPANY), ['wide' => true, 'max' => 160]) ?>
         <?= media_field('Company logo', 'company_logo', $s('company_logo', 'assets/images/Logos/FineDots Logo.png'), 'Used by website templates from Phase 4.', 'image/*', 'General') ?>
         <?= field('Public phone', 'public_phone', $s('public_phone'), ['placeholder' => 'Imported from the Contact page in Phase 3', 'max' => 40]) ?>
@@ -104,13 +104,13 @@ $dis = $canEdit ? '' : ' disabled';
               cms_int_chip('gbp', $gbpProblem),
               (cms_is_super_admin() && cms_gbp_client() ? $intForm('gbp_connect', 'gbp', cms_gbp_refresh_token() === '' ? 'Authorise with Google' : 'Authorise again', cms_gbp_refresh_token() === '' ? 'primary' : 'secondary') : '')
               . ($canEdit && $gbpProblem === '' ? $intForm('test', 'gbp', 'Test connection') : '')
-              . (cms_is_super_admin() && cms_gbp_refresh_token() !== '' && empty(cms_private_config()['gbp_refresh_token']) ? $intForm('gbp_disconnect', 'gbp', 'Disconnect', 'ghost', ' data-confirm="soft" data-confirm-title="Disconnect Google Business Profile?" data-confirm-body="The stored authorisation is revoked and deleted. Reviews stay on Google; testimonials already copied stay in the CMS." data-confirm-ok="Disconnect"') : '')],
+              . (cms_is_super_admin() && cms_gbp_refresh_token() !== '' && empty(cms_private_config()['gbp_refresh_token']) ? $intForm('gbp_disconnect', 'gbp', 'Disconnect', 'ghost', ' data-confirm="soft" data-confirm-title="Disconnect Google Business Profile?" data-confirm-body="The stored authorisation is revoked and deleted. Reviews stay on Google; testimonials already copied stay in the WMS." data-confirm-ok="Disconnect"') : '')],
           ['Z', 'Zoho Sites blogs', 'Read-only feed from finedots.zohosites.in, listed under Blogs. Zoho posts are edited in Zoho.',
               'Public RSS feed ' . ZOHO_BLOG_FEED_URL . ', no credentials.',
               cms_int_chip('zoho', ''), $canEdit ? $intForm('test', 'zoho', 'Test connection') : ''],
-          ['FD', 'Website content connection', 'Public pages read published CMS content, with a safe fallback to the written pages.',
+          ['FD', 'Website content connection', 'Public pages read published WMS content, with a safe fallback to the written pages.',
               "Private config: 'public_enabled' => true.",
-              fdc_enabled() ? ['conn-ok', 'On', 'The public website shows published CMS content.'] : ['conn-off', 'Off', 'Every page renders exactly as written.'], ''],
+              fdc_enabled() ? ['conn-ok', 'On', 'The public website shows published WMS content.'] : ['conn-off', 'Off', 'Every page renders exactly as written.'], ''],
       ];
       foreach ($rows as $row): [$logo, $name, $desc, $how, [$cls, $state, $detail], $actions] = $row; $extra = $row[6] ?? ''; ?>
         <div class="integration">
@@ -131,10 +131,10 @@ $dis = $canEdit ? '' : ' disabled';
       <div class="status-list">
         <div><span class="row"><?= icon('database') ?>Database connection</span><span class="conn conn-ok">Connected · <?= e($dbName) ?></span></div>
         <div><span class="row"><?= icon('database') ?>Database server</span><strong><?= e($dbVersion) ?></strong></div>
-        <div><span class="row"><?= icon('layers') ?>CMS tables</span><?= $pending ? '<span class="conn conn-off">Missing: ' . e(implode(', ', $pending)) . '</span>' : '<strong>Installed</strong>' ?></div>
+        <div><span class="row"><?= icon('layers') ?>WMS tables</span><?= $pending ? '<span class="conn conn-off">Missing: ' . e(implode(', ', $pending)) . '</span>' : '<strong>Installed</strong>' ?></div>
         <div><span class="row"><?= icon('zap') ?>PHP version</span><strong><?= e(PHP_VERSION) ?></strong></div>
         <div><span class="row"><?= icon('image') ?>WebP conversion (GD)</span><strong><?= function_exists('imagewebp') ? 'Available' : 'Not available on this server' ?></strong></div>
-        <div><span class="row"><?= icon('globe') ?>Public website reads the CMS</span><strong><?= fdc_enabled() ? 'On' : "Off (set 'public_enabled' => true in the private config)" ?></strong></div>
+        <div><span class="row"><?= icon('globe') ?>Public website reads the WMS</span><strong><?= fdc_enabled() ? 'On' : "Off (set 'public_enabled' => true in the private config)" ?></strong></div>
         <div><span class="row"><?= icon('upload') ?>Upload folder</span><strong><?= is_dir(media_root()) && is_writable(media_root()) ? 'Writable' : 'Not writable' ?></strong></div>
         <div><span class="row"><?= icon('clock') ?>Timezone</span><strong><?= e(date_default_timezone_get()) ?></strong></div>
       </div>
@@ -161,15 +161,15 @@ $dis = $canEdit ? '' : ' disabled';
     </section>
 
     <section class="tab-panel card" id="backup">
-      <header class="card-h"><div><h2>Backup & recovery</h2><p>Exports CMS content, categories, media details, settings and redirects. Full database and file backups stay in Hostinger.</p></div></header>
+      <header class="card-h"><div><h2>Backup & recovery</h2><p>Exports WMS content, categories, media details, settings and redirects. Full database and file backups stay in Hostinger.</p></div></header>
       <div class="card-b stack">
-        <div class="row"><?= btn('Export CMS content (JSON)', ['icon' => 'download', 'href' => url('settings/action', ['export' => 'json'])]) ?></div>
+        <div class="row"><?= btn('Export WMS content (JSON)', ['icon' => 'download', 'href' => url('settings/action', ['export' => 'json'])]) ?></div>
         <p class="muted small">To roll back, restore a Hostinger database backup. Take one before importing content or running migrations.</p>
       </div>
       <?php if (cms_is_super_admin()): ?>
       <div class="card-b stack" id="import">
         <h3>Import existing website content</h3>
-        <p class="muted small">Copies the products, solutions, blogs, downloads and testimonials that are on the website today into the CMS, and registers their images and files in the Media Library without moving them. Items that were already imported are skipped, so edits made in the CMS are never overwritten. The public website does not change.</p>
+        <p class="muted small">Copies the products, solutions, blogs, downloads and testimonials that are on the website today into the WMS, and registers their images and files in the Media Library without moving them. Items that were already imported are skipped, so edits made in the WMS are never overwritten. The public website does not change.</p>
         <?php
         $imported = [];
         foreach (content_types() as $key => $t) {
@@ -189,7 +189,7 @@ $dis = $canEdit ? '' : ' disabled';
           <?php if ($r['dry_run']): ?><br><span class="small">Source: <?= e($pv['source']) ?><?= !empty($pv['generated_at']) ? ', extracted ' . e(substr($pv['generated_at'], 0, 10)) : '' ?>. Nothing has been changed yet.</span><?php endif; ?>
         </div></div>
         <table class="table">
-          <thead><tr><th>Module</th><th><?= $r['dry_run'] ? 'Will be added' : 'Added' ?></th><th>Already in the CMS</th></tr></thead>
+          <thead><tr><th>Module</th><th><?= $r['dry_run'] ? 'Will be added' : 'Added' ?></th><th>Already in the WMS</th></tr></thead>
           <tbody>
           <?php foreach (content_types() as $key => $t): ?>
             <tr><td><?= e($t['plural']) ?></td>

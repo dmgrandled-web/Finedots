@@ -219,7 +219,7 @@ foreach ($map as $dest => $src) {
 
 /* ------------------------------------------- Website .htaccess for now -- */
 $ht = $get('public_html/.htaccess');
-$retireRe = '/# -{20,}\r?\n# 0a\. Retired CMS location\..*?RewriteRule \^website-manager\(\/\.\*\)\?\$ - \[G,L\]\r?\n/s';
+$retireRe = '/# -{20,}\r?\n# 0a\. Retired CMS location\..*?RewriteRule \^website-manager\(\/\.\*\)\?\$ (- \[G,L\]|https:\/\/wms\.finedots\.in\/ \[R=301,L\])\r?\n/s';
 if (preg_match($retireRe, $ht, $m)) {
     $note = "# ----------------------------------------------------------------------\n"
         . "# 0a. (Not active yet.) The old /website-manager keeps working until the\n"
@@ -228,7 +228,7 @@ if (preg_match($retireRe, $ht, $m)) {
         . "# ----------------------------------------------------------------------\n";
     $ht = str_replace($m[0], str_contains($ht, "\r\n") ? str_replace("\n", "\r\n", $note) : $note, $ht);
 }
-if (str_contains($ht, 'website-manager(/.*)?$ - [G')) {
+if (str_contains($ht, 'website-manager(/.*)?$ - [G') || str_contains($ht, 'website-manager(/.*)?$ https://wms.finedots.in/ [R=301')) {
     $fail('Could not take the /website-manager retirement rule out of public_html/.htaccess.');
 }
 foreach (['RewriteRule ^quote(/.*)?$ - [END]' => '0b /quote rule', 'RewriteCond %{HTTP_HOST} !^wms\.finedots\.in(:443)?$ [NC]' => '0c WMS host rule', 'RewriteRule ^wms(/.*)?$ - [R=404,L]' => '0c /wms 404 rule', 'RewriteRule ^portal(?:/.*)?$ - [END]' => 'employee portal rule'] as $needle => $what) {
@@ -243,14 +243,15 @@ $put('_deploy/htaccess-retire-website-manager.txt', <<<'TXT'
 # Add ONLY after https://wms.finedots.in/ has been verified (README-FIRST.md, step 9).
 # File: /home/u809267209/domains/finedots.in/public_html/.htaccess
 # Replace the "0a. (Not active yet.)" comment block with these lines. Every old
-# /website-manager URL then answers 410 Gone, even if old files are still on the server.
+# /website-manager URL is then sent to the WMS sign-in page with a 301, even if old files
+# are still on the server (they are never run or served).
 
 # ----------------------------------------------------------------------
-# 0a. Retired CMS location. The management portal moved to
+# 0a. Retired CMS location. The management portal is now FineDots WMS at
 #     https://wms.finedots.in/ — every old /website-manager URL (login,
-#     admin pages, API endpoints, assets) answers 410 Gone.
+#     admin pages, API endpoints, assets) is sent to the WMS sign-in page.
 # ----------------------------------------------------------------------
-RewriteRule ^website-manager(/.*)?$ - [G,L]
+RewriteRule ^website-manager(/.*)?$ https://wms.finedots.in/ [R=301,L]
 
 TXT);
 
@@ -467,7 +468,7 @@ README-FIRST.md step 3).
 ## 4. Obsolete files that can be removed after verification
 
 Only after the website and the WMS have both been verified (README-FIRST.md step 9), and after a backup:
-- `public_html/website-manager/` (old CMS; first add the 410 rule from `_deploy/htaccess-retire-website-manager.txt`)
+- `public_html/website-manager/` (old CMS; first add the redirect rule from `_deploy/htaccess-retire-website-manager.txt`)
 - Development leftovers, if they are on the server: `public_html/oldcode/`, `public_html/php/`,
   `public_html/public_html/`, `public_html/scripts/`, `public_html/my-project/`, `public_html/.vscode/`,
   `public_html/winstall-PHP_PHP_8_2.exe`, `public_html/package.json`, `public_html/package-lock.json`,

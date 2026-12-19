@@ -60,9 +60,9 @@ function cms_header(array $page): void
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sb-brand">
-      <a href="<?= e(url('dashboard')) ?>" class="sb-logo" aria-label="FineDots CMS dashboard">
+      <a href="<?= e(url('dashboard')) ?>" class="sb-logo" aria-label="FineDots WMS dashboard">
         <img src="<?= e(asset('images/finedots-white-logo.png')) ?>" alt="" width="36" height="28">
-        <span class="sb-word">FineDots <small>CMS</small></span>
+        <span class="sb-word">FineDots <small>WMS</small></span>
       </a>
       <button type="button" class="sb-collapse" data-sidebar-collapse aria-label="Collapse sidebar" title="Collapse sidebar"><?= icon('collapse') ?></button>
     </div>

@@ -918,7 +918,7 @@ function cms_gbp_store_authorisation(string $code): void
         'client_id' => $client['id'], 'client_secret' => $client['secret'],
     ]);
     if (empty($res['refresh_token'])) {
-        throw new CmsIntegrationError('Google did not return a long-lived token. Remove FineDots CMS access in the Google account (Google Account → Security → third-party connections) and authorise again.');
+        throw new CmsIntegrationError('Google did not return a long-lived token. Remove FineDots WMS access in the Google account (Google Account → Security → third-party connections) and authorise again.');
     }
     if (!str_contains(' ' . (string) ($res['scope'] ?? CMS_GBP_SCOPE) . ' ', ' ' . CMS_GBP_SCOPE . ' ')) {
         throw new CmsIntegrationError('Business Profile access was not granted. Tick the Business Profile permission on the Google consent screen.');

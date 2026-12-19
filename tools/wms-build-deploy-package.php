@@ -113,10 +113,11 @@ RewriteRule ^ - [L]
 
 # ---- PART 2: add ONLY after https://wms.finedots.in/ is verified (step 8) -----------
 # ----------------------------------------------------------------------
-# 0a. Retired CMS location. The management portal moved to
-#     https://wms.finedots.in/ — every old /website-manager URL answers 410 Gone.
+# 0a. Retired CMS location. The management portal is now FineDots WMS at
+#     https://wms.finedots.in/ — every old /website-manager URL is sent to the
+#     WMS sign-in page with a 301 (no old file there is ever run or served).
 # ----------------------------------------------------------------------
-RewriteRule ^website-manager(/.*)?$ - [G,L]
+RewriteRule ^website-manager(/.*)?$ https://wms.finedots.in/ [R=301,L]
 
 TXT;
 

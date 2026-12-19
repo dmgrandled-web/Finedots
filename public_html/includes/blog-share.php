@@ -10,7 +10,7 @@
  *   $blogSharePreview true on a WMS draft preview: the buttons are shown but sharing is switched off
  *
  * The shared address is always built on https://www.finedots.in, never on the host the page was
- * requested from, so localhost, staging, WMS and ?cms_preview= addresses are never shared.
+ * requested from, so localhost, staging, WMS and ?wms_preview= addresses are never shared.
  * No SDKs, API keys or tracking: plain share links plus the browser's Web Share API.
  */
 require_once __DIR__ . '/blog-native.php';

@@ -170,7 +170,7 @@ function fdb_article_for_request(?array $dispatched = null): array
 function fdb_redirect(array $item): void
 {
     $q = $_GET;
-    unset($q['slug'], $q['cms_preview']);
+    unset($q['slug'], $q['wms_preview'], $q['cms_preview']);
     $path = fdb_path($item);
     header('Location: ' . $path . ($q ? (str_contains($path, '?') ? '&' : '?') . http_build_query($q) : ''), true, 301);
     exit;

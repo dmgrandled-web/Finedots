@@ -14,10 +14,10 @@ function users_issue_link(array $user, string $purpose): void
     $ttl = $purpose === 'invite' ? 72 * 60 : 60;
     $token = cms_create_token((int) $user['id'], $purpose, $ttl);
     $link = cms_absolute_url(url('set-password', ['token' => $token]));
-    $subject = $purpose === 'invite' ? 'Your FineDots CMS account' : 'Reset your FineDots CMS password';
+    $subject = $purpose === 'invite' ? 'Your FineDots WMS account' : 'Reset your FineDots WMS password';
     $body = ($purpose === 'invite'
-        ? "Hello {$user['name']},\n\nAn account was created for you on the FineDots website management portal. Set your password within 72 hours using this link:\n\n"
-        : "Hello {$user['name']},\n\nUse this link within 60 minutes to set a new password for the FineDots website management portal:\n\n")
+        ? "Hello {$user['name']},\n\nAn account was created for you on the FineDots Website Management System (WMS). Set your password within 72 hours using this link:\n\n"
+        : "Hello {$user['name']},\n\nUse this link within 60 minutes to set a new password for the FineDots Website Management System (WMS):\n\n")
         . $link . "\n\nIf you did not expect this email, you can ignore it.\n";
     $sent = cms_send_mail((string) $user['email'], $subject, $body);
     $_SESSION['cms_token_once'] = ['name' => $user['name'], 'link' => $link, 'sent' => $sent, 'purpose' => $purpose, 'hours' => $ttl / 60];

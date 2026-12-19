@@ -15,7 +15,7 @@ $labels = ['view' => 'View', 'create' => 'Create', 'edit' => 'Edit', 'publish' =
 $moduleNames = ['dashboard' => 'Dashboard', 'products' => 'Products', 'solutions' => 'Solutions', 'blogs' => 'Blogs & comments', 'downloads' => 'Downloads', 'reviews' => 'Reviews', 'media' => 'Media Library', 'analytics' => 'Analytics', 'trash' => 'Recycle Bin', 'activity' => 'Activity Log'];
 
 cms_header(['title' => 'User Management', 'section' => 'users', 'crumbs' => [['Administration', null], ['User Management', null]]]);
-echo page_head('User Management', 'CMS accounts are separate from the employee portal and customer sign-in. There is no public registration.',
+echo page_head('User Management', 'WMS accounts are separate from the employee portal and customer sign-in. There is no public registration.',
     $canEdit ? btn('Invite user', ['variant' => 'primary', 'icon' => 'plus', 'attrs' => 'data-modal-open="modal-user-0"']) : '');
 if ($once): ?>
   <div class="alert alert-info token-box" role="status">

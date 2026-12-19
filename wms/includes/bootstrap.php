@@ -19,7 +19,7 @@ define('CMS_BOOTSTRAPPED', true);
 define('CMS_ROOT', dirname(__DIR__)); // the WMS application folder (wms/ locally, the subdomain's public_html on the server)
 define('WMS_ROOT_PATH', CMS_ROOT);
 define('CMS_PHASE', 5);
-define('CMS_NAME', 'FineDots CMS');
+define('CMS_NAME', 'FineDots WMS'); // shown in tab titles, sidebar, footer and emails (constant name kept for compatibility)
 define('CMS_COMPANY', 'FineDots Visual Technology Private Limited');
 define('CMS_GA4_MEASUREMENT_ID', 'G-T6S8KZQ256'); // existing public tag in index.php (not a secret)
 
@@ -226,7 +226,7 @@ if (PHP_SAPI !== 'cli' && !cms_enabled()) {
         : "FineDots WMS: portal closed because the private configuration was not found at $cfgPath");
     http_response_code(503);
     header('Retry-After: 86400');
-    echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Unavailable</title><p style="font-family:sans-serif;padding:2rem">The FineDots management portal is not available yet.</p>';
+    echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Unavailable · FineDots WMS</title><p style="font-family:sans-serif;padding:2rem">The FineDots WMS (Website Management System) is not available yet.</p>';
     exit;
 }
 

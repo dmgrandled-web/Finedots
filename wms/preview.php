@@ -19,7 +19,7 @@ if ($type !== '' && isset(content_types()[$type])) {
     $page = $type === 'blog' ? blog_public_path((string) $row['slug'], $row['import_key'])
         : ($t['prefix'] !== '' ? $t['prefix'] . $row['slug'] : ($type === 'download' ? '/downloads' : '/'));
     $title = (string) (content_working_data($row)['title'] ?? 'Page');
-    $src = site_url(ltrim($page, '/')) . (str_contains($page, '?') ? '&' : '?') . 'cms_preview=' . $token;
+    $src = site_url(ltrim($page, '/')) . (str_contains($page, '?') ? '&' : '?') . 'wms_preview=' . $token;
     $note = 'Shows the latest saved version, including changes that are not published yet. Save your draft first to see your newest edits. The preview link works for 30 minutes and is never shown to search engines.';
 } else {
     $page = q('page', '/');

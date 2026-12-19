@@ -29,7 +29,7 @@ function source_badge(string $source): string
 {
     return $source === 'zoho'
         ? '<span class="chip chip-ext">Zoho Sites</span>'
-        : '<span class="chip">FineDots CMS</span>';
+        : '<span class="chip">FineDots WMS</span>';
 }
 
 function note_box(string $text, string $strong = ''): string
@@ -390,7 +390,7 @@ function editor_sidebar(string $type, ?array $row): string
     }
     $out .= '</div>';
     if (!$isNew && $status === 'published' && can($m, 'publish')) {
-        $out .= btn('Hide from website', ['variant' => 'ghost', 'icon' => 'eye-off', 'size' => 'sm', 'attrs' => post_attr(['do' => 'hide', 'type' => $type, 'id' => (int) $row['id']], 'delete', 'Hide this from the website?', 'It is removed from all listings, menus and the sitemap but stays in the CMS. You can publish it again at any time.', 'Hide')]);
+        $out .= btn('Hide from website', ['variant' => 'ghost', 'icon' => 'eye-off', 'size' => 'sm', 'attrs' => post_attr(['do' => 'hide', 'type' => $type, 'id' => (int) $row['id']], 'delete', 'Hide this from the website?', 'It is removed from all listings, menus and the sitemap but stays in the WMS. You can publish it again at any time.', 'Hide')]);
     }
     $out .= '</div></div>';
     if (!$isNew) {

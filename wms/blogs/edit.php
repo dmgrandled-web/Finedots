@@ -213,7 +213,7 @@ $errors = form_errors();
         <?php endif; ?>
         <?php if ($isLive): ?><?= btn('View Live Article', ['variant' => 'ghost', 'icon' => 'external', 'href' => CMS_LIVE_SITE . $public, 'external' => true]) ?><?php endif; ?>
         <?php if ($isLive && $canPublish): ?>
-          <?= btn('Unpublish', ['variant' => 'ghost', 'icon' => 'eye-off', 'size' => 'sm', 'attrs' => post_attr(['do' => 'hide', 'type' => 'blog', 'id' => (int) $row['id']], 'delete', 'Unpublish this article?', 'It is removed from the Blogs page, its article URL and the sitemap, but stays in the CMS with its comments. You can publish it again at any time.', 'Unpublish')]) ?>
+          <?= btn('Unpublish', ['variant' => 'ghost', 'icon' => 'eye-off', 'size' => 'sm', 'attrs' => post_attr(['do' => 'hide', 'type' => 'blog', 'id' => (int) $row['id']], 'delete', 'Unpublish this article?', 'It is removed from the Blogs page, its article URL and the sitemap, but stays in the WMS with its comments. You can publish it again at any time.', 'Unpublish')]) ?>
         <?php endif; ?>
       </div>
     </div>

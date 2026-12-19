@@ -120,8 +120,8 @@ if ($pendingComments) {
     <section class="card">
       <header class="card-h"><h2>Connection status</h2></header>
       <div class="status-list">
-        <div><span class="row"><?= icon('database') ?>CMS database</span><span class="conn conn-ok">Connected</span></div>
-        <div><span class="row"><?= icon('globe') ?>Website reads CMS content</span><?= fdc_enabled() ? '<span class="conn conn-ok">On</span>' : '<span class="conn conn-off">Off</span>' ?></div>
+        <div><span class="row"><?= icon('database') ?>WMS database</span><span class="conn conn-ok">Connected</span></div>
+        <div><span class="row"><?= icon('globe') ?>Website reads WMS content</span><?= fdc_enabled() ? '<span class="conn conn-ok">On</span>' : '<span class="conn conn-off">Off</span>' ?></div>
         <?php foreach ([['chart', 'Google Analytics 4', 'ga4', cms_ga4_problem()], ['star', 'Google Business Profile', 'gbp', cms_gbp_problem()], ['file-text', 'Zoho Sites blog feed', 'zoho', '']] as [$ico, $label, $svc, $prob]): [$cls, $state, $detail] = $svc === 'ga4' ? cms_ga4_chip() : cms_int_chip($svc, $prob); ?>
         <div><span class="row"><?= icon($ico) ?><?= e($label) ?></span><span class="conn <?= e($cls) ?>" title="<?= e($detail) ?>"><?= e($state) ?></span></div>
         <?php endforeach; ?>
@@ -144,7 +144,7 @@ if ($pendingComments) {
       <ul class="list">
         <?php if (!$activity): ?><li class="muted small">No activity yet.</li><?php endif; ?>
         <?php foreach ($activity as $a): ?>
-          <li><span class="act-ico act-<?= e($a['action']) ?>"><?= icon(CMS_ACTIVITY_ICONS[$a['action']] ?? 'activity') ?></span><div class="grow"><strong><?= e($a['summary']) ?></strong><small><?= e($a['user_name']) ?> · <?= e(fmt_date($a['created_at'])) ?></small></div></li>
+          <li><span class="act-ico act-<?= e($a['action']) ?>"><?= icon(CMS_ACTIVITY_ICONS[$a['action']] ?? 'activity') ?></span><div class="grow"><strong><?= e(activity_summary((string) $a['summary'])) ?></strong><small><?= e($a['user_name']) ?> · <?= e(fmt_date($a['created_at'])) ?></small></div></li>
         <?php endforeach; ?>
       </ul>
     </section>

@@ -9,7 +9,7 @@ require __DIR__ . '/includes/bootstrap.php';
 header('Referrer-Policy: no-referrer');
 if (!cms_schema_ready()) {
     cms_db();
-    cms_fatal('Database setup required', 'Run the CMS migration first (docs/cms/DEPLOYMENT.md).');
+    cms_fatal('Database setup required', 'Run the WMS migration first (docs/cms/DEPLOYMENT.md).');
 }
 if ((int) db_val('SELECT COUNT(*) FROM cms_users') > 0) {
     http_response_code(404);
@@ -18,7 +18,7 @@ if ((int) db_val('SELECT COUNT(*) FROM cms_users') > 0) {
 $expected = (string) (cms_private_config()['setup_token'] ?? '');
 if (strlen($expected) < 32) {
     http_response_code(404);
-    cms_fatal('Not available', 'Browser setup is switched off. Add a setup_token of at least 32 characters to the private CMS config, or use tools/cms-create-admin.php.', 404);
+    cms_fatal('Not available', 'Browser setup is switched off. Add a setup_token of at least 32 characters to the private configuration file, or use tools/cms-create-admin.php.', 404);
 }
 $error = '';
 if (is_post()) {
@@ -65,7 +65,7 @@ auth_shell_open('First-time setup');
     <?= csrf_field() ?>
     <img src="<?= e(asset('images/finedots-logo.png')) ?>" alt="FineDots" style="height:34px;width:auto">
     <div><h1>Create the first Super Admin</h1></div>
-    <p>This page works once, only while no CMS users exist. You need the setup token from the private server configuration.</p>
+    <p>This page works once, only while no WMS users exist. You need the setup token from the private server configuration.</p>
     <?php if ($error): ?><div class="alert alert-error" role="alert"><?= icon('alert') ?><span><?= e($error) ?></span></div><?php endif; ?>
     <div class="field"><label for="setup_token">Setup token</label><input class="input" id="setup_token" name="setup_token" type="password" autocomplete="off" required></div>
     <div class="field"><label for="name">Your full name</label><input class="input" id="name" name="name" required maxlength="120" value="<?= e((string) ($_POST['name'] ?? '')) ?>"></div>
