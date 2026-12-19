@@ -1,20 +1,25 @@
-/* FineDots CMS — blog editor (Create Blog / Edit Blog). Loaded only on blogs/edit.php.
+/* FineDots CMS — blog editor (Create Blog / Edit Blog), also the Review content editor of
+   website testimonials. Loaded only on blogs/edit.php and reviews/edit.php.
    Dependency-free. Everything it produces is sanitised again on the server. */
 (() => {
   'use strict';
-  const form = document.querySelector('form.blog-form');
+  const anyEditor = document.querySelector('form [data-bte]');
+  const form = document.querySelector('form.blog-form') || (anyEditor && anyEditor.closest('form'));
   if (!form) return;
+  // Blog-only features (autosave, preview, tags, authors, SEO) run only in the blog form.
+  const isBlog = form.classList.contains('blog-form');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const toast = (m, t) => (window.cmsToast ? window.cmsToast(m, t) : alert(m));
   const media = () => window.cmsMedia || null;
-  const readonly = form.hasAttribute('data-readonly');
   const api = form.dataset.api;
   const csrf = () => (form.querySelector('input[name="_csrf"]') || {}).value || '';
   const idInput = $('[data-blog-id]', form);
   const wrap = $('[data-bte]', form);
   const ed = $('.bte-body', form);
   const store = $('[data-rte-store]', form);
+  const readonly = form.hasAttribute('data-readonly') || !!(wrap && wrap.hasAttribute('data-readonly'));
+  const uploadFolder = (wrap && wrap.dataset.uploadFolder) || 'Blogs';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const post = (data) => {
@@ -81,8 +86,10 @@
   const run = (cmd, btn) => {
     switch (cmd) {
       case 'bold': case 'italic': case 'underline': case 'justifyLeft': case 'justifyCenter': case 'justifyRight': case 'justifyFull':
-      case 'insertUnorderedList': case 'insertOrderedList': case 'undo': case 'redo':
+      case 'undo': case 'redo':
         exec(cmd); break;
+      case 'insertUnorderedList': case 'insertOrderedList':
+        exec(cmd); unwrapLists(); break;
       case 'strike':
         restoreSel(); document.execCommand('styleWithCSS', false, false); document.execCommand('strikeThrough'); changed(); break;
       case 'quote': {
@@ -93,11 +100,14 @@
       case 'indent': case 'outdent': indent(cmd === 'indent'); break;
       case 'clear':
         restoreSel(); document.execCommand('removeFormat'); document.execCommand('unlink');
-        { const b = currentBlock(); if (b && /^(H2|H3|H4|BLOCKQUOTE)$/.test(b.tagName)) document.execCommand('formatBlock', false, '<p>'); if (b) { b.style.marginLeft = ''; b.style.textAlign = ''; if (!b.getAttribute('style')) b.removeAttribute('style'); } }
+        { let b = currentBlock(); if (b && /^(H2|H3|H4|BLOCKQUOTE)$/.test(b.tagName)) { document.execCommand('formatBlock', false, '<p>'); saveSel(); b = currentBlock(); } // formatBlock replaces the element
+          if (b) { b.style.marginLeft = ''; b.style.textAlign = ''; if (!b.getAttribute('style')) b.removeAttribute('style'); } }
         changed(); break;
       case 'color-menu': {
         const menu = btn.nextElementSibling; menu.hidden = !menu.hidden;
-        if (!menu.hidden) setTimeout(() => document.addEventListener('click', function close(e) { if (!menu.contains(e.target) && e.target !== btn) { menu.hidden = true; document.removeEventListener('click', close); } }), 0);
+        // Close on an outside click. btn.contains: a click on the button's letter is a click on the button.
+        // A menu already closed by a swatch drops its listener, so it can always be opened again.
+        if (!menu.hidden) setTimeout(() => document.addEventListener('click', function close(e) { if (menu.hidden || (!menu.contains(e.target) && !btn.contains(e.target))) { menu.hidden = true; document.removeEventListener('click', close); } }), 0);
         break;
       }
       case 'link': openLink(); break;
@@ -128,6 +138,18 @@
       case 'row-add': case 'row-del': case 'col-add': case 'col-del': case 'table-del': tableOp(cmd); break;
     }
   };
+  // Chrome puts a new list inside the paragraph it came from (<p><ul>…</ul></p>), which is not valid
+  // HTML and saves as empty paragraphs around the list: lift such lists out of the paragraph.
+  const unwrapLists = () => {
+    let moved = false;
+    $$('p > ul, p > ol', ed).forEach((l) => {
+      const p = l.parentElement;
+      if (!p || !p.parentNode) return;
+      while (p.firstChild) { const n = p.firstChild; if (n.nodeType === 3 && !n.textContent.trim()) n.remove(); else p.before(n); }
+      p.remove(); moved = true;
+    });
+    if (moved) { saveSel(); changed(); }
+  };
   const selectRange = (node) => { const r = document.createRange(); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); savedRange = r.cloneRange(); };
 
   /* Text colour */
@@ -141,6 +163,30 @@
   }));
   const custom = $('[data-color-custom]', wrap);
   if (custom) custom.addEventListener('change', () => { restoreSel(); document.execCommand('styleWithCSS', false, true); document.execCommand('foreColor', false, custom.value); document.execCommand('styleWithCSS', false, false); custom.closest('.bte-pop-menu').hidden = true; changed(); });
+
+  /* Text highlight (only where the editor shows the highlight menu) */
+  const unHilite = () => {
+    // Remove background colours from the elements inside (or around) the selection.
+    const r = savedRange; if (!r) return;
+    const c = r.commonAncestorContainer;
+    const box = c.nodeType === 1 ? c : c.parentElement;
+    const els = $$('[style*="background"]', box).filter((el) => r.intersectsNode(el));
+    for (let up = box; up && up !== ed; up = up.parentElement) if (up.style && up.style.backgroundColor) els.push(up);
+    els.forEach((el) => { el.style.backgroundColor = ''; if (!el.getAttribute('style')) el.removeAttribute('style'); });
+  };
+  const hilite = (color, menu) => {
+    restoreSel();
+    if (color) {
+      document.execCommand('styleWithCSS', false, true);
+      if (!document.execCommand('hiliteColor', false, color)) document.execCommand('backColor', false, color);
+      document.execCommand('styleWithCSS', false, false);
+    } else unHilite();
+    if (menu) menu.hidden = true;
+    changed();
+  };
+  $$('[data-hilite]', wrap).forEach((sw) => sw.addEventListener('click', () => hilite(sw.dataset.hilite, sw.closest('.bte-pop-menu'))));
+  const hcustom = $('[data-hilite-custom]', wrap);
+  if (hcustom) hcustom.addEventListener('change', () => hilite(hcustom.value, hcustom.closest('.bte-pop-menu')));
 
   /* Indentation: nest list items inside lists, otherwise indent the paragraph in 2em steps. */
   const indent = (more) => {
@@ -217,7 +263,7 @@
     saveSel();
     wrap.classList.add('uploading');
     let html = '';
-    list.reduce((p, f) => p.then(() => media().upload(f, 'Blogs').then((j) => {
+    list.reduce((p, f) => p.then(() => media().upload(f, uploadFolder).then((j) => {
       if (j.ok) html += figureHTML({ url: j.url, alt: '', width: j.width, height: j.height });
       else toast(f.name + ': ' + (j.error || 'upload failed'), 'error');
     })), Promise.resolve()).then(() => {
@@ -341,6 +387,17 @@
     if (!label || !okUrl(href)) { toast('Enter the button text and a link (/contact or https://…).', 'error'); return; }
     window.cmsCloseModal('modal-cta');
     insertHTML('<p class="fd-cta-wrap"><a class="fd-cta" href="' + esc(href) + '">' + esc(label) + '</a></p><p><br></p>');
+    // At the end of a line the browser merges the button into that paragraph: give it its own again.
+    $$('a.fd-cta', ed).forEach((a) => {
+      const own = a.parentElement;
+      if (own && own.matches('p.fd-cta-wrap') && own.children.length === 1 && own.textContent.trim() === a.textContent.trim()) return;
+      const blk = a.closest('p, h2, h3, h4, li, blockquote');
+      const w = document.createElement('p'); w.className = 'fd-cta-wrap';
+      if (blk && inEditor(blk) && blk !== ed) blk.after(w); else a.before(w);
+      w.appendChild(a);
+      if (blk && !blk.textContent.trim() && !blk.querySelector('img, br, iframe')) blk.remove();
+      changed();
+    });
   });
 
   /* ---------------------------------------------------------- Paste & drop -- */
@@ -470,7 +527,7 @@
   form.addEventListener('change', () => { markDirty(); refreshFeatured(); seo(); });
 
   const autosave = (force = false) => {
-    if (readonly || saving) return Promise.resolve(false);
+    if (readonly || saving || !isBlog) return Promise.resolve(false);
     if (!dirty && !force) return Promise.resolve(true);
     const title = (form.elements.title.value || '').trim();
     if (!title) { setState('Add a title to start autosaving', 'dirty'); return Promise.resolve(false); }
@@ -501,9 +558,11 @@
   };
   let editCount = 0;
   form.addEventListener('input', () => { editCount++; });
-  if (!readonly) {
+  if (!readonly && isBlog) {
     timer = setInterval(() => { if (dirty) autosave(); }, 30000);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) autosave(); });
+  }
+  if (!readonly) {
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();

@@ -82,7 +82,7 @@ function content_types(): array
             'required' => ['title' => 'Customer name', 'text' => 'Review content', 'rating' => 'Star rating'],
             'fields' => [
                 'title' => ['text', 120], 'subtitle' => ['text', 120], 'company' => ['text', 150], 'designation' => ['text', 120],
-                'profile_image' => ['media'], 'rating' => ['int', 1, 5], 'review_date' => ['date'], 'text' => ['textarea', 3000], 'genuine' => ['bool'],
+                'profile_image' => ['media'], 'rating' => ['int', 1, 5], 'review_date' => ['date'], 'text' => ['html'], 'genuine' => ['bool'],
             ],
             'appears' => ['Homepage · CLIENT TRUST section'],
         ],
@@ -277,6 +277,11 @@ function content_parse_post(string $type, array $post): array
         }
     }
     $data['slug'] = slugify((string) ($post['slug'] ?? '') !== '' ? (string) $post['slug'] : (string) ($data['title'] ?? ''));
+    if ($type === 'review') {
+        // Review content now comes from the rich-text editor (sanitised by clean_rich_html above).
+        // Reviews saved before, or copied from Google, have no text_format and stay plain text.
+        $data['text_format'] = 'html';
+    }
     return $data;
 }
 
@@ -558,4 +563,43 @@ function content_trash(): array
     }
     usort($rows, static fn($a, $b) => strcmp((string) $b['deleted_at'], (string) $a['deleted_at']));
     return $rows;
+}
+
+/* ------------------------------------------------------ Review content -- */
+
+/** True when a review's text was written in the rich-text editor (sanitised HTML). */
+function review_is_html(array $d): bool
+{
+    return ($d['text_format'] ?? '') === 'html';
+}
+
+/**
+ * Review content as editor HTML. Plain-text reviews (saved before the rich-text editor, or
+ * copied from Google) become escaped paragraphs, so their wording is kept exactly.
+ */
+function review_text_html(array $d): string
+{
+    $text = (string) ($d['text'] ?? '');
+    if (review_is_html($d) || $text === '') {
+        return $text;
+    }
+    $paras = preg_split('/\n\s*\n/', str_replace(["\r\n", "\r"], "\n", trim($text))) ?: [];
+    $out = '';
+    foreach ($paras as $p) {
+        if (trim($p) !== '') {
+            $out .= '<p>' . nl2br(e(trim($p)), false) . '</p>';
+        }
+    }
+    return $out;
+}
+
+/** Review content as plain text (for lists and search), whatever its format. */
+function review_text_plain(array $d): string
+{
+    $text = (string) ($d['text'] ?? '');
+    if (!review_is_html($d)) {
+        return $text;
+    }
+    $text = preg_replace('#<(br|/p|/h[2-4]|/li|/blockquote|/tr|hr)\b[^>]*>#i', '$0 ', $text) ?? $text;
+    return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
 }

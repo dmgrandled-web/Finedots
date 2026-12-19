@@ -41,8 +41,8 @@ function clean_url($v, bool $allowMailTel = false): string
     if ($s === '') {
         return '';
     }
-    if (str_starts_with($s, '/') && !str_starts_with($s, '//')) {
-        return $s;
+    if (str_starts_with($s, '/') && !str_starts_with($s, '//') && !str_contains($s, '\\')) {
+        return $s; // (a backslash could make browsers read "/\host" as another website)
     }
     if (preg_match('#^https?://[^\s<>"]+$#i', $s)) {
         return $s;
@@ -191,7 +191,8 @@ function cms_sanitize_node(DOMNode $node): void
 
 /**
  * The inline styles kept for a tag, from a strict allowlist: text alignment, indentation in em
- * steps, text colour (hex or rgb) on spans, and a percentage width on figures/images.
+ * steps, text colour and highlight colour (hex or rgb) on inline text, and a percentage width
+ * on figures/images.
  */
 function cms_rte_style(string $tag, string $style): string
 {
@@ -210,6 +211,10 @@ function cms_rte_style(string $tag, string $style): string
     }
     if (in_array($tag, ['span', 'strong', 'b', 'em', 'i', 'u'], true) && preg_match('/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))\s*(?:;|$)/i', $style, $m)) {
         $keep[] = 'color:' . strtolower(preg_replace('/\s+/', '', $m[1]));
+    }
+    // Text highlight (the Review content editor's highlight menu): a background colour on inline text only.
+    if (in_array($tag, ['span', 'strong', 'b', 'em', 'i', 'u', 's'], true) && preg_match('/(?:^|;)\s*background(?:-color)?\s*:\s*(#[0-9a-f]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))\s*(?:;|$)/i', $style, $m)) {
+        $keep[] = 'background-color:' . strtolower(preg_replace('/\s+/', '', $m[1]));
     }
     if (in_array($tag, ['figure', 'img'], true) && preg_match('/(?:^|;)\s*width\s*:\s*(\d{1,3})%/i', $style, $m)) {
         $keep[] = 'width:' . max(10, min(100, (int) $m[1])) . '%';

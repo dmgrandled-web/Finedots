@@ -1,4 +1,4 @@
-<?php require_once __DIR__ . '/includes/cms.php'; ?>
+<?php require_once __DIR__ . '/includes/cms.php'; require_once __DIR__ . '/includes/review-content.php'; ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1342,7 +1342,13 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                                     <?= str_repeat('<i class="ph-fill ph-star text-lg"></i>', max(1, min(5, (int) ($d['rating'] ?? 5)))) ?>
 
                                 </div>
-                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"<?= fdc_e($d['text'] ?? '') ?>"</p>
+<?php $fdrR = fdr_review($d); if (!$fdrR['rich']): ?>
+                                <p class="text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading">"<?= fdc_e($fdrR['text']) ?>"</p>
+<?php else: ?>
+                                <div class="fd-review-rich text-base lg:text-lg text-brand-dark font-medium leading-relaxed mb-4 font-heading" dir="auto"><?= $fdrR['quote'] ?></div>
+<?php if ($fdrR['long']): ?>
+                                <button type="button" class="fd-review-more" data-fd-review-open="<?= (int) $fdcR['id'] ?>" aria-haspopup="dialog"<?= $fdcClone ? ' tabindex="-1"' : '' ?>>Read full review<?= $fdrR['extra'] !== '' ? ' <span class="fd-review-more-note">· with photos &amp; more</span>' : '' ?><i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></button>
+<?php endif; endif; ?>
                             </div>
                             <div class="flex items-center gap-4 border-t border-brand-light/40 pt-4 shrink-0">
 <?php if (($d['profile_image'] ?? '') !== ''): ?>
@@ -1617,6 +1623,40 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 </button>
             </div>
             </div>
+<?php $fdrHasDetail = false; $fdrAny = false; foreach (($fdcList ?? null) ?: [] as $fdcR): $d = $fdcR['data']; $fdrR = fdr_review($d); $fdrAny = $fdrAny || $fdrR['rich']; if (!$fdrR['rich'] || !$fdrR['long']) { continue; } $fdrHasDetail = true; ?>
+            <template id="fd-review-tpl-<?= (int) $fdcR['id'] ?>">
+                <div class="flex gap-1 text-brand-red mb-4" role="img" aria-label="<?= max(1, min(5, (int) ($d['rating'] ?? 5))) ?> out of 5 stars"><?= str_repeat('<i class="ph-fill ph-star text-lg" aria-hidden="true"></i>', max(1, min(5, (int) ($d['rating'] ?? 5)))) ?></div>
+                <p class="fd-review-label">Customer review</p>
+                <div class="fd-review-rich text-brand-dark font-medium font-heading" dir="auto"><?= $fdrR['quote'] ?></div>
+                <div class="fd-review-person">
+<?php if (($d['profile_image'] ?? '') !== ''): ?>
+                    <img loading="lazy" decoding="async" src="<?= fdc_e(fdc_media_url($d['profile_image'])) ?>" alt="" class="w-12 h-12 rounded-full object-cover">
+<?php else: ?>
+                    <div class="w-12 h-12 bg-brand-dark text-white rounded-full flex items-center justify-center font-black text-base"><?= fdc_e(fdc_initials($d['title'] ?? '')) ?></div>
+<?php endif; ?>
+                    <div>
+                        <h4 class="text-brand-dark font-black text-base"><?= fdc_e($d['title'] ?? '') ?></h4>
+                        <p class="text-brand-slate text-[10px] font-bold uppercase tracking-widest mt-1"><?= fdc_e(fdc_review_subtitle($d)) ?><?php if (preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($d['review_date'] ?? ''))): ?><?= fdc_review_subtitle($d) !== '' ? ' · ' : '' ?><?= fdc_e(date('j M Y', strtotime($d['review_date']))) ?><?php endif; ?></p>
+                    </div>
+                </div>
+<?php if ($fdrR['extra'] !== ''): ?>
+                <section class="fd-review-extra" aria-label="Added by FineDots">
+                    <p class="fd-review-label">Added by FineDots</p>
+                    <p class="fd-review-extra-note">Photos, videos and other material below were added by FineDots. They are not part of the customer&rsquo;s review.</p>
+                    <div><?= $fdrR['extra'] ?></div>
+                </section>
+<?php endif; ?>
+            </template>
+<?php endforeach; if ($fdrHasDetail): ?>
+            <dialog class="fd-review-dialog" id="fd-review-dialog" aria-labelledby="fd-review-dialog-title">
+                <div class="fd-review-dialog-head">
+                    <h3 id="fd-review-dialog-title" class="text-brand-dark font-black text-sm uppercase tracking-widest">Client review</h3>
+                    <form method="dialog"><button type="submit" class="fd-review-dialog-close" aria-label="Close review"><i class="ph-bold ph-x" aria-hidden="true"></i></button></form>
+                </div>
+                <div class="fd-review-dialog-body" data-fd-review-body></div>
+            </dialog>
+<?php endif; ?>
+<?= $fdrAny ? fdr_assets() : '' ?>
         </section>
 
         <!-- ================= 8. OUR BRANDS ================= -->
@@ -1928,7 +1968,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             let pos = 0, speed = 0;          // speed: px per ms at full float
             let anim = null;                  // { from, to, start, dur }
             let drag = null;
-            let hovering = false, focused = false, onScreen = true;
+            let hovering = false, focused = false, onScreen = true, held = false;
             let lastInteraction = -Infinity, resumeAt = 0;
             let rafId = 0, lastTs = 0;
 
@@ -1960,7 +2000,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 track.style.transform = 'translate3d(' + (-mod(pos, loop)).toFixed(2) + 'px,0,0)';
             }
 
-            const autoAllowed = () => !reduceMotionQuery.matches && !hovering && !focused && !drag && !anim;
+            const autoAllowed = () => !reduceMotionQuery.matches && !hovering && !focused && !held && !drag && !anim;
             const idleDone = now => now - lastInteraction >= IDLE_MS;
             const needsFrames = () => onScreen && (anim || (autoAllowed() && !document.hidden));
 
@@ -2032,6 +2072,9 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1); prev && prev.focus(); }
                 else if (e.key === 'ArrowRight') { e.preventDefault(); navigate(1); next && next.focus(); }
             }));
+
+            // ---- Review detail view open: hold the float; resume after the usual idle time ----
+            root.addEventListener('fd-review-hold', e => { held = !!e.detail; if (!held) { touchInteraction(); kick(); } });
 
             // ---- Hover pause (real mouse only, so a tap never leaves a sticky "hover") ----
             root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; resumeAt = 0; } });

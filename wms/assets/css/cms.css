@@ -757,6 +757,7 @@ details.card-b summary { cursor: pointer; color: var(--muted); }
 .swatch { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); cursor: pointer; padding: 0; }
 .swatch-custom { display: grid; place-items: center; background: #fff; font-weight: 700; color: var(--muted); position: relative; overflow: hidden; }
 .swatch-custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.bte-hilite { font-weight: 800; background: #fff3a3; border-radius: 3px; line-height: 1.1; padding: 0 3px; }
 .bte-pop-reset { grid-column: 1 / -1; border: 0; background: var(--line-2); border-radius: 6px; font-size: 12px; padding: 5px; cursor: pointer; }
 .bte-context { position: absolute; z-index: 8; display: flex; align-items: center; gap: 2px; background: var(--ink); color: #fff; border-radius: 9px; padding: 4px; box-shadow: var(--shadow-lg); }
 .bte-context[hidden] { display: none; }
@@ -796,6 +797,10 @@ details.card-b summary { cursor: pointer; color: var(--muted); }
 .bte.is-fullscreen .bte-toolbar { top: 0; }
 .bte.is-fullscreen .bte-body { flex: 1; overflow: auto; padding: 40px max(24px, calc(50vw - 380px)); font-size: 17px; }
 body.bte-fs { overflow: hidden; }
+/* Review content (reviews/edit.php): the same editor, sized for a testimonial */
+.review-content-field > label { margin-bottom: 2px; }
+.bte-review .bte-body { min-height: 240px; }
+.bte-review.is-fullscreen .bte-body { min-height: 0; }
 .tax-row { grid-template-columns: 22px minmax(0, 1fr) auto 32px; }
 .tax-list { padding: 8px 14px; display: flex; flex-direction: column; gap: 6px; }
 .tag-rename { display: flex; gap: 4px; align-items: center; }
