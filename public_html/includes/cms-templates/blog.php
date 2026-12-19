@@ -201,15 +201,13 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                         <?php include __DIR__ . '/../blog-author.php'; ?>
 
-                        <!-- Share Component -->
-                        <div class="mt-16 pt-8 border-t border-brand-light/30 flex items-center justify-between reveal-up">
-                            <span class="text-brand-dark font-bold uppercase tracking-widest text-xs">Share this post</span>
-                            <div class="flex gap-3">
-                                <a href="#" class="cursor-hover w-10 h-10 rounded-full border border-brand-light/60 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all"><i class="ph-fill ph-twitter-logo text-lg"></i></a>
-                                <a href="#" class="cursor-hover w-10 h-10 rounded-full border border-brand-light/60 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all"><i class="ph-fill ph-linkedin-logo text-lg"></i></a>
-                                <a href="#" class="cursor-hover w-10 h-10 rounded-full border border-brand-light/60 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all"><i class="ph-fill ph-link text-lg"></i></a>
-                            </div>
-                        </div>
+<?php
+                        $blogShareTitle = $title;
+                        $blogSharePath = '/blogs/' . $item['slug'];
+                        $blogShareCanonical = $v('canonical');
+                        $blogSharePreview = !empty($item['preview']);
+                        include __DIR__ . '/../blog-share.php';
+                        ?>
 
                     </div>
 
