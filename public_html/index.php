@@ -719,6 +719,45 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
         .marquee-desktop-right .marquee-content { animation: scroll-right 50s linear infinite; }
         .marquee-desktop-left:hover .marquee-content, .marquee-desktop-right:hover .marquee-content { animation-play-state: paused; }
         .swipe-wrapper { overflow: hidden; width: 100%; }
+
+        /* ---------------- Client Trust reviews: auto float + arrows + swipe ----------------
+           Before the script starts, the reviews keep the CSS marquee above. Once it starts
+           (.is-js), one JS position drives the auto float, the arrows and touch drags. */
+        .reviews-carousel { position: relative; }
+        .reviews-carousel.is-js .marquee-content { animation: none; will-change: transform; }
+        /* pan-y on every descendant too: the review text boxes are their own (vertical) scrollers,
+           and touch-action does not reach past a scroller, so a drag that starts on the text
+           would otherwise be taken by the browser as a horizontal pan. */
+        .reviews-carousel.is-js .swipe-wrapper, .reviews-carousel.is-js .swipe-wrapper * { touch-action: pan-y; }
+        .reviews-carousel.is-dragging .swipe-wrapper { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+        .reviews-carousel-controls {
+            position: absolute; left: 0; right: 0; top: 0; bottom: 1.5rem;
+            pointer-events: none; display: none; z-index: 20;
+        }
+        .reviews-carousel-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            display: flex; align-items: center; justify-content: center;
+            width: 48px; height: 48px; border-radius: 9999px;
+            border: 1px solid rgba(17, 17, 17, 0.14); background: #ffffff; color: #111111;
+            font-size: 1.25rem; cursor: pointer; pointer-events: auto;
+            box-shadow: 0 6px 18px -8px rgba(17, 17, 17, 0.25);
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+        }
+        .reviews-carousel-arrow:hover,
+        .reviews-carousel-arrow:active,
+        .reviews-carousel-arrow:focus-visible {
+            border-color: #be0509; background: #be0509; color: #ffffff;
+            box-shadow: 0 0 24px rgba(190, 5, 9, 0.35);
+        }
+        .reviews-carousel-arrow:focus-visible { outline: 2px solid #be0509; outline-offset: 3px; }
+        .reviews-carousel-prev { left: clamp(0.75rem, 1.5vw, 2rem); }
+        .reviews-carousel-next { right: clamp(0.75rem, 1.5vw, 2rem); }
+        @media (min-width: 768px) {
+            .reviews-carousel.is-js .reviews-carousel-controls { display: block; }
+        }
+        @media (min-width: 768px) and (max-width: 1279px) {
+            .reviews-carousel-arrow { width: 44px; height: 44px; font-size: 1.125rem; }
+        }
         @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         @keyframes scroll-right { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 
@@ -1287,7 +1326,8 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                 </div>
             </div>
 
-            <div class="marquee-desktop-left swipe-wrapper pb-6" data-direction="left" data-speed="0.08">
+            <div class="reviews-carousel" id="reviews-carousel">
+            <div class="marquee-desktop-left swipe-wrapper pb-6" id="reviews-track-viewport" data-direction="left" data-speed="0.08">
                 <!-- Wrapper for Infinite Loop, contains 2 identical blocks of 7 reviews -->
                 <div class="marquee-content flex w-max pr-6 lg:pr-8 gap-6 lg:gap-8"><?php if (($fdcList = fdc_list('review', '', 7)) !== null): ?>
 
@@ -1566,6 +1606,16 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
                     </div><?php endif; ?>
 
                 </div>
+            </div>
+            <!-- Desktop / tablet review arrows (hidden on phones, where the cards are swiped) -->
+            <div class="reviews-carousel-controls">
+                <button type="button" class="reviews-carousel-arrow reviews-carousel-prev" aria-label="Previous review" aria-controls="reviews-track-viewport">
+                    <i class="ph-bold ph-caret-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="reviews-carousel-arrow reviews-carousel-next" aria-label="Next review" aria-controls="reviews-track-viewport">
+                    <i class="ph-bold ph-caret-right" aria-hidden="true"></i>
+                </button>
+            </div>
             </div>
         </section>
 
@@ -1850,8 +1900,235 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
             });
         }
 
+        // -----------------------------------------------------------------
+        // Client Trust reviews: automatic float + arrows (desktop/tablet) + swipe (touch)
+        // -----------------------------------------------------------------
+        // One logical position (`pos`, px the track has moved left) drives everything:
+        //  - auto float adds the same speed the CSS marquee had (half the track per 50s);
+        //  - an arrow click or a swipe release eases `pos` to a card-aligned target;
+        //  - a touch drag sets `pos` straight from the finger.
+        // The track holds two identical blocks, so the drawn offset is `pos` modulo one block
+        // (+gap) and the loop is seamless both ways. One rAF loop runs, only while it has work
+        // and the section is on screen. Any interaction pauses the float; it resumes, from where
+        // it is, after 5s without interaction and while nothing is hovered or touched.
+        function initReviewsCarousel() {
+            const root = document.getElementById('reviews-carousel');
+            const viewport = document.getElementById('reviews-track-viewport');
+            const track = viewport && viewport.querySelector('.marquee-content');
+            const blocks = track ? Array.from(track.children).filter(el => el.nodeType === 1) : [];
+            if (!root || !track || blocks.length < 2) return;
+
+            const LOOP_SECONDS = 50;          // same as the CSS marquee (scroll-left 50s linear)
+            const IDLE_MS = 5000;             // resume after this much inactivity
+            const RAMP_MS = 700;              // ease the float back in, so it never lurches
+            const SNAP_MS = 520;
+            const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            let loop = 0, step = 0, cardW = 0, viewW = 0;
+            let pos = 0, speed = 0;          // speed: px per ms at full float
+            let anim = null;                  // { from, to, start, dur }
+            let drag = null;
+            let hovering = false, focused = false, onScreen = true;
+            let lastInteraction = -Infinity, resumeAt = 0;
+            let rafId = 0, lastTs = 0;
+
+            const mod = (n, m) => ((n % m) + m) % m;
+            const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+            function measure() {
+                const oldLoop = loop;
+                loop = blocks[1].offsetLeft - blocks[0].offsetLeft;
+                const cards = blocks[0].children;
+                cardW = cards[0] ? cards[0].offsetWidth : loop;
+                step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : loop;
+                viewW = viewport.clientWidth;
+                speed = loop / (LOOP_SECONDS * 1000);
+                if (oldLoop && loop && oldLoop !== loop) {
+                    // Keep the same place in the reviews when card sizes change (resize / rotate).
+                    const k = loop / oldLoop;
+                    pos *= k;
+                    if (anim) { anim.from *= k; anim.to *= k; }
+                }
+            }
+
+            // A "readable" position puts one card in the middle of the viewport.
+            const alignBase = () => cardW / 2 - viewW / 2;
+            const snapIndex = p => Math.round((p - alignBase()) / step);
+            const snapPos = i => alignBase() + i * step;
+
+            function render() {
+                track.style.transform = 'translate3d(' + (-mod(pos, loop)).toFixed(2) + 'px,0,0)';
+            }
+
+            const autoAllowed = () => !reduceMotionQuery.matches && !hovering && !focused && !drag && !anim;
+            const idleDone = now => now - lastInteraction >= IDLE_MS;
+            const needsFrames = () => onScreen && (anim || (autoAllowed() && !document.hidden));
+
+            function frame(ts) {
+                rafId = 0;
+                const now = performance.now();
+                const dt = lastTs ? Math.min(ts - lastTs, 50) : 0; // clamp: no jump after a stall
+                lastTs = ts;
+                if (anim) {
+                    const t = Math.min(1, (now - anim.start) / anim.dur);
+                    pos = anim.from + (anim.to - anim.from) * easeOutCubic(t);
+                    if (t >= 1) { pos = anim.to; anim = null; }
+                    render();
+                } else if (autoAllowed()) {
+                    if (idleDone(now)) {
+                        if (!resumeAt) resumeAt = now;
+                        const ramp = Math.min(1, (now - resumeAt) / RAMP_MS);
+                        pos += speed * dt * ramp * ramp;
+                        render();
+                    } else {
+                        // Waiting out the inactivity window: sleep until it ends instead of spinning.
+                        lastTs = 0;
+                        scheduleWake(lastInteraction + IDLE_MS - now);
+                        return;
+                    }
+                }
+                kick();
+            }
+
+            let wakeTimer = 0;
+            function scheduleWake(ms) {
+                clearTimeout(wakeTimer);
+                wakeTimer = setTimeout(() => { wakeTimer = 0; kick(); }, Math.max(0, ms) + 16);
+            }
+
+            function kick() {
+                if (rafId || !needsFrames()) { if (!rafId) lastTs = 0; return; }
+                rafId = requestAnimationFrame(frame);
+            }
+
+            function touchInteraction() {
+                lastInteraction = performance.now();
+                resumeAt = 0;
+                scheduleWake(IDLE_MS);
+            }
+
+            function goTo(target, dur) {
+                if (reduceMotionQuery.matches || dur <= 0) {
+                    anim = null; pos = target; render(); kick(); return;
+                }
+                anim = { from: pos, to: target, start: performance.now(), dur };
+                kick();
+            }
+
+            function navigate(dir) {
+                touchInteraction();
+                // Rapid clicks stack from the target already on its way, never from mid-flight,
+                // so each click is exactly one card and nothing overlaps.
+                const base = anim ? snapIndex(anim.to) : snapIndex(pos);
+                goTo(snapPos(base + dir), SNAP_MS);
+            }
+
+            // ---- Arrows (desktop / tablet) ----
+            const prev = root.querySelector('.reviews-carousel-prev');
+            const next = root.querySelector('.reviews-carousel-next');
+            if (prev) prev.addEventListener('click', () => navigate(-1));
+            if (next) next.addEventListener('click', () => navigate(1));
+            [prev, next].forEach(btn => btn && btn.addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1); prev && prev.focus(); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); navigate(1); next && next.focus(); }
+            }));
+
+            // ---- Hover pause (real mouse only, so a tap never leaves a sticky "hover") ----
+            root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; resumeAt = 0; } });
+            root.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; resumeAt = 0; kick(); } });
+
+            // Keyboard users: hold the float while an arrow has keyboard focus.
+            root.addEventListener('focusin', e => { focused = !!(e.target.matches && e.target.matches(':focus-visible')); resumeAt = 0; });
+            root.addEventListener('focusout', () => { focused = false; resumeAt = 0; kick(); });
+
+            // ---- Touch / pen drag ----
+            // touch-action: pan-y leaves vertical scrolling to the browser; we only take a gesture
+            // once it is clearly horizontal. Touch pointers are implicitly captured by the element
+            // they started on, and their events bubble here, so no explicit capture is needed.
+            viewport.addEventListener('pointerdown', e => {
+                if (e.pointerType === 'mouse' || !e.isPrimary) return;
+                touchInteraction();
+                anim = null;                       // stop exactly where it is, under the finger
+                drag = { id: e.pointerId, x: e.clientX, y: e.clientY, startPos: pos, decided: false, horizontal: false, samples: [{ t: e.timeStamp, x: e.clientX }] };
+                root.classList.add('is-touching');
+            });
+            viewport.addEventListener('pointermove', e => {
+                if (!drag || e.pointerId !== drag.id) return;
+                const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+                if (!drag.decided) {
+                    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+                    drag.decided = true;
+                    drag.horizontal = Math.abs(dx) > Math.abs(dy);
+                    if (!drag.horizontal) { endDrag(false); return; }
+                    root.classList.add('is-dragging');
+                }
+                pos = drag.startPos - dx;
+                drag.samples.push({ t: e.timeStamp, x: e.clientX });
+                if (drag.samples.length > 6) drag.samples.shift();
+                render();
+                lastInteraction = performance.now();
+            });
+            function endDrag(settle, e) {
+                const d = drag;
+                drag = null;
+                root.classList.remove('is-dragging', 'is-touching');
+                touchInteraction();
+                if (!d || !settle) { kick(); return; }
+                if (!d.horizontal) { goTo(snapPos(snapIndex(pos)), SNAP_MS); return; } // a tap: settle on the nearest card
+                // Release velocity from the last ~100ms of movement (px/ms, + = finger moving right).
+                const s = d.samples, lastS = s[s.length - 1];
+                let firstS = s[0];
+                for (let i = s.length - 1; i >= 0; i--) { if (lastS.t - s[i].t > 100) break; firstS = s[i]; }
+                const v = lastS.t > firstS.t ? (lastS.x - firstS.x) / (lastS.t - firstS.t) : 0;
+                const startIdx = snapIndex(d.startPos);
+                let idx = snapIndex(pos - v * 180);                       // project the fling a little
+                const moved = d.startPos - pos;                           // + = moved towards next
+                if (idx === startIdx && Math.abs(v) > 0.35) idx += v < 0 ? 1 : -1;   // quick flick
+                else if (idx === startIdx && Math.abs(moved) > step * 0.18) idx += moved > 0 ? 1 : -1;
+                const target = snapPos(idx);
+                const dist = Math.abs(target - pos);
+                goTo(target, Math.max(260, Math.min(SNAP_MS, dist / Math.max(Math.abs(v), 0.6) * 2.2)));
+            }
+            viewport.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) endDrag(true, e); });
+            viewport.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) endDrag(drag.horizontal, e); });
+            // Do not let a horizontal drag start a native image/text drag.
+            viewport.addEventListener('dragstart', e => e.preventDefault());
+
+            // ---- Visibility: no frames while the section is off screen or the tab is hidden ----
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(entries => {
+                    onScreen = entries[0].isIntersecting;
+                    if (onScreen) kick();
+                }, { rootMargin: '200px 0px' }).observe(viewport);
+            }
+            document.addEventListener('visibilitychange', () => { lastTs = 0; kick(); });
+            if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', () => { resumeAt = 0; kick(); });
+
+            let resizeRaf = 0;
+            window.addEventListener('resize', () => {
+                if (resizeRaf) return;
+                resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; measure(); render(); });
+            }, { passive: true });
+
+            // ---- Start: take over from the CSS marquee at the exact point it has reached ----
+            measure();
+            if (!loop || !step) return;
+            const m = getComputedStyle(track).transform;
+            if (m && m !== 'none') {
+                const parts = m.match(/matrix(3d)?\(([^)]+)\)/);
+                if (parts) {
+                    const v = parts[2].split(',').map(parseFloat);
+                    pos = -(parts[1] ? v[12] : v[4]) || 0;
+                }
+            }
+            root.classList.add('is-js');
+            render();
+            kick();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             pauseOffscreenAnimations();
+            initReviewsCarousel();
             initCityScreens();
             initTextReveal();
             initScrollAnimations();
