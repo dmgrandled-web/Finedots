@@ -210,15 +210,13 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
                         <?php include __DIR__ . '/../includes/blog-author.php'; ?>
 
-                        <!-- Share Component -->
-                        <div class="mt-16 pt-8 border-t border-brand-light/30 flex items-center justify-between reveal-up">
-                            <span class="text-brand-dark font-bold uppercase tracking-widest text-xs">Share this post</span>
-                            <div class="flex gap-3">
-                                <button type="button" onclick="sharePost('twitter')" aria-label="Share on X" class="w-10 h-10 rounded-full border border-brand-light/60 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all"><i class="ph-fill ph-twitter-logo text-lg"></i></button>
-                                <button type="button" onclick="sharePost('linkedin')" aria-label="Share on LinkedIn" class="w-10 h-10 rounded-full border border-brand-light/60 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all"><i class="ph-fill ph-linkedin-logo text-lg"></i></button>
-                                <button type="button" onclick="sharePost('copy', this)" aria-label="Copy link" class="w-10 h-10 rounded-full border border-brand-light/60 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all"><i class="ph-fill ph-link text-lg"></i></button>
-                            </div>
-                        </div>
+<?php
+                        $blogShareTitle = $post['title'];
+                        $blogSharePath = isset($post['cms']) ? fdb_path($post['cms']) : '/blogs/post?slug=' . rawurlencode($post['slug']);
+                        $blogShareCanonical = (string) ($post['cms']['data']['canonical'] ?? '');
+                        $blogSharePreview = !empty($post['cms']['preview']);
+                        include __DIR__ . '/../includes/blog-share.php';
+                        ?>
                     </div>
 
                     <?php include __DIR__ . '/../includes/blog-sidebar.php'; ?>
@@ -259,26 +257,6 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
 
 
     <script>
-        function sharePost(platform, btn) {
-            const url = encodeURIComponent(window.location.href);
-            const title = encodeURIComponent(document.title);
-            if (platform === 'twitter') {
-                window.open(`https://twitter.com/intent/tweet?url=${url}&text=${title}`, '_blank', 'noopener');
-            } else if (platform === 'linkedin') {
-                window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'noopener');
-            } else if (platform === 'copy' && navigator.clipboard) {
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    if (btn) {
-                        const icon = btn.querySelector('i');
-                        if (icon) {
-                            icon.classList.replace('ph-link', 'ph-check');
-                            setTimeout(() => icon.classList.replace('ph-check', 'ph-link'), 1500);
-                        }
-                    }
-                });
-            }
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
             gsap.registerPlugin(ScrollTrigger);
 
