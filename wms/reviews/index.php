@@ -24,7 +24,7 @@ echo page_head('Reviews & Testimonials', 'Website testimonials shown in the CLIE
   <?= note_box('Only add genuine customer testimonials. They are shown as website testimonials, never labelled as verified Google reviews.') ?>
   <?php content_listing('review', [
       'Rating' => static fn($r, $d) => $stars((int) ($d['rating'] ?? 5)),
-      'Review' => static fn($r, $d) => '<span class="review-text">' . e(dv($d, 'text')) . '</span>',
+      'Review' => static fn($r, $d) => '<span class="review-text">' . e(review_text_plain($d)) . '</span>',
   ], false); ?>
 </div>
 

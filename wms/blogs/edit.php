@@ -244,39 +244,6 @@ $errors = form_errors();
   <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Add author', ['variant' => 'primary', 'attrs' => 'data-author-save']) ?></div>
 </div></div>
 
-<div class="modal" id="modal-link" role="dialog" aria-modal="true" aria-labelledby="link-title" hidden><div class="modal-box modal-sm">
-  <div class="modal-head"><h2 id="link-title">Hyperlink</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
-  <div class="form-grid">
-    <?= field('Link address', 'link_url', '', ['wide' => true, 'placeholder' => 'https://… or /products/indoor-video-walls', 'attrs' => ' data-link-url']) ?>
-    <?= field('Text to show', 'link_text', '', ['wide' => true, 'attrs' => ' data-link-text']) ?>
-    <label class="check-row field-wide"><input type="checkbox" class="check" data-link-blank> Open in a new tab</label>
-  </div>
-  <div class="modal-actions"><?= btn('Remove link', ['variant' => 'danger-ghost', 'attrs' => 'data-link-remove']) ?><span class="grow"></span><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Apply', ['variant' => 'primary', 'attrs' => 'data-link-apply']) ?></div>
-</div></div>
-
-<div class="modal" id="modal-cta" role="dialog" aria-modal="true" aria-labelledby="cta-title" hidden><div class="modal-box modal-sm">
-  <div class="modal-head"><h2 id="cta-title">Call-to-action button</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
-  <div class="form-grid">
-    <?= field('Button text', 'cta_label', 'Get a Free Quote', ['wide' => true, 'max' => 60, 'attrs' => ' data-cta-label dir="auto"']) ?>
-    <?= field('Button link', 'cta_href', '/contact', ['wide' => true, 'attrs' => ' data-cta-href', 'placeholder' => '/contact or https://…']) ?>
-  </div>
-  <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Insert button', ['variant' => 'primary', 'attrs' => 'data-cta-insert']) ?></div>
-</div></div>
-
-<div class="modal" id="modal-table" role="dialog" aria-modal="true" aria-labelledby="table-title" hidden><div class="modal-box modal-sm">
-  <div class="modal-head"><h2 id="table-title">Insert table</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
-  <div class="form-grid">
-    <?= field('Rows', 'table_rows', '3', ['type' => 'number', 'attrs' => ' min="1" max="30" data-table-rows']) ?>
-    <?= field('Columns', 'table_cols', '3', ['type' => 'number', 'attrs' => ' min="1" max="8" data-table-cols']) ?>
-    <label class="check-row field-wide"><input type="checkbox" class="check" checked data-table-head> First row is a heading</label>
-  </div>
-  <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Insert table', ['variant' => 'primary', 'attrs' => 'data-table-insert']) ?></div>
-</div></div>
-
-<div class="modal" id="modal-video" role="dialog" aria-modal="true" aria-labelledby="video-title" hidden><div class="modal-box modal-sm">
-  <div class="modal-head"><h2 id="video-title">Embed YouTube video</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
-  <div class="form-grid"><?= field('YouTube link', 'video_url', '', ['wide' => true, 'placeholder' => 'https://www.youtube.com/watch?v=…', 'attrs' => ' data-video-url', 'help' => 'Only YouTube (and Vimeo) videos can be embedded. They load in privacy-enhanced mode.']) ?></div>
-  <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Embed video', ['variant' => 'primary', 'attrs' => 'data-video-insert']) ?></div>
-</div></div>
+<?= blog_rich_editor_modals() ?>
 <?php
 cms_footer();

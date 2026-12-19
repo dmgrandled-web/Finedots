@@ -588,10 +588,20 @@ function blog_thumb(string $path): string
 
 /**
  * The blog editor: a dependency-free contenteditable editor (assets/js/blog-editor.js, loaded
- * only on this page). Whatever the browser produces is sanitised again on the server.
+ * only on the pages that use it). Whatever the browser produces is sanitised again on the server.
  * $html must already be sanitised (it comes from clean_rich_html on save).
+ *
+ * Also used for the Review content of website testimonials (reviews/edit.php). $opt:
+ *   highlight      bool    add the Text highlight colour menu after Text colour (default false)
+ *   upload_folder  string  Media Library folder for images uploaded from the toolbar (default Blogs)
+ *   label          string  accessible name of the writing area (default Article content)
+ *   error          string  message under the editor when $invalid (default: the blog message)
+ *   help           string  help line under the editor (default: the blog paste tip)
+ *   class          string  extra class on the editor wrapper
+ *   readonly       bool    show the content without letting it be edited
+ * With no $opt the output is exactly the Blog Content editor.
  */
-function blog_rich_editor(string $name, string $html, bool $invalid = false): string
+function blog_rich_editor(string $name, string $html, bool $invalid = false, array $opt = []): string
 {
     $b = static fn(string $cmd, string $label, string $inner, string $extra = '') => '<button type="button" data-bcmd="' . e($cmd) . '" title="' . e($label) . '" aria-label="' . e($label) . '"' . $extra . '>' . $inner . '</button>';
     $sep = '<span class="sep" aria-hidden="true"></span>';
@@ -599,11 +609,20 @@ function blog_rich_editor(string $name, string $html, bool $invalid = false): st
     foreach (['#be0509' => 'FineDots red', '#111111' => 'Black', '#7a7b84' => 'FineDots grey', '#157f3d' => 'Green', '#1d5fad' => 'Blue', '#a15c00' => 'Amber'] as $hex => $label) {
         $swatches .= '<button type="button" class="swatch" style="background:' . $hex . '" data-color="' . $hex . '" title="' . e($label) . '" aria-label="' . e($label) . '"></button>';
     }
+    $hilite = '';
+    if (!empty($opt['highlight'])) {
+        $marks = '';
+        foreach (['#fff3a3' => 'Yellow highlight', '#c8f2d0' => 'Green highlight', '#cfe4ff' => 'Blue highlight', '#ffd6e0' => 'Pink highlight', '#ffe0b8' => 'Orange highlight', '#e6e6ea' => 'Grey highlight'] as $hex => $label) {
+            $marks .= '<button type="button" class="swatch" style="background:' . $hex . '" data-hilite="' . $hex . '" title="' . e($label) . '" aria-label="' . e($label) . '"></button>';
+        }
+        $hilite = '<span class="bte-pop"><button type="button" data-bcmd="color-menu" title="Text highlight colour" aria-label="Text highlight colour" aria-haspopup="true"><span class="bte-hilite">ab</span></button><span class="bte-pop-menu" hidden>' . $marks
+            . '<label class="swatch swatch-custom" title="Custom highlight">+<input type="color" value="#fff3a3" data-hilite-custom aria-label="Custom highlight colour"></label><button type="button" class="bte-pop-reset" data-hilite="">No highlight</button></span></span>';
+    }
     $tb = '<div class="rte-toolbar bte-toolbar" role="toolbar" aria-label="Formatting">'
         . '<select data-bcmd="block" aria-label="Text style"><option value="p">Paragraph</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option></select>' . $sep
         . $b('bold', 'Bold (Ctrl+B)', '<b>B</b>') . $b('italic', 'Italic (Ctrl+I)', '<i>I</i>') . $b('underline', 'Underline (Ctrl+U)', '<u>U</u>') . $b('strike', 'Strikethrough', '<s>S</s>')
         . '<span class="bte-pop"><button type="button" data-bcmd="color-menu" title="Text colour" aria-label="Text colour" aria-haspopup="true"><span class="bte-color">A</span></button><span class="bte-pop-menu" hidden>' . $swatches
-        . '<label class="swatch swatch-custom" title="Custom colour">+<input type="color" value="#be0509" data-color-custom aria-label="Custom colour"></label><button type="button" class="bte-pop-reset" data-color="">Default colour</button></span></span>' . $sep
+        . '<label class="swatch swatch-custom" title="Custom colour">+<input type="color" value="#be0509" data-color-custom aria-label="Custom colour"></label><button type="button" class="bte-pop-reset" data-color="">Default colour</button></span></span>' . $hilite . $sep
         . $b('justifyLeft', 'Align left', icon('align-left')) . $b('justifyCenter', 'Align centre', icon('align-center')) . $b('justifyRight', 'Align right', icon('align-right')) . $b('justifyFull', 'Justify', '<span class="bte-txt">≡</span>') . $sep
         . $b('insertUnorderedList', 'Bullet list', icon('list')) . $b('insertOrderedList', 'Numbered list', icon('list-ordered')) . $b('outdent', 'Decrease indent', '<span class="bte-txt">⇤</span>') . $b('indent', 'Increase indent', '<span class="bte-txt">⇥</span>') . $sep
         . $b('quote', 'Block quote', icon('quote')) . $b('hr', 'Horizontal divider', '<span class="bte-txt">—</span>') . $sep
@@ -623,9 +642,58 @@ function blog_rich_editor(string $name, string $html, bool $invalid = false): st
         . $b('row-add', 'Add row below', '<span class="bte-txt">+ Row</span>') . $b('col-add', 'Add column right', '<span class="bte-txt">+ Column</span>')
         . $b('row-del', 'Delete row', '<span class="bte-txt">− Row</span>') . $b('col-del', 'Delete column', '<span class="bte-txt">− Column</span>') . $b('table-del', 'Delete table', icon('trash')) . '</div>';
     $status = '<div class="bte-status"><span data-bte-words>0 words</span><span data-bte-read>0 min read</span><span class="grow"></span><span data-bte-dirty class="bte-dirty" hidden>Unsaved changes</span></div>';
-    return '<div class="rte bte' . ($invalid ? ' is-invalid' : '') . '" data-bte>' . $tb . $ctx
-        . '<div class="rte-body bte-body editorial-preview" contenteditable="true" spellcheck="true" dir="auto" data-rte-name="' . e($name) . '" aria-label="Article content" aria-multiline="true" role="textbox">' . wms_html_for_editor($html) . '</div>' . $status . '</div>'
+    $folder = (string) ($opt['upload_folder'] ?? '');
+    $ro = !empty($opt['readonly']);
+    return '<div class="rte bte' . ($invalid ? ' is-invalid' : '') . (!empty($opt['class']) ? ' ' . e((string) $opt['class']) : '') . '" data-bte'
+        . ($folder !== '' ? ' data-upload-folder="' . e($folder) . '"' : '') . ($ro ? ' data-readonly' : '') . '>' . $tb . $ctx
+        . '<div class="rte-body bte-body editorial-preview" contenteditable="' . ($ro ? 'false' : 'true') . '" spellcheck="true" dir="auto" data-rte-name="' . e($name) . '" aria-label="' . e((string) ($opt['label'] ?? 'Article content')) . '" aria-multiline="true" role="textbox">' . wms_html_for_editor($html) . '</div>' . $status . '</div>'
         . '<textarea name="' . e($name) . '" hidden data-rte-store>' . e($html) . '</textarea>'
-        . ($invalid ? '<small class="field-error">' . e(form_errors()[$name] ?? 'Article content is required before publishing.') . '</small>' : '')
-        . '<small class="help">Tip: paste directly from ChatGPT, Word or Google Docs. Headings, lists, tables and links are kept; fonts, colours from other apps and unsafe code are removed, and everything is checked again on the server.</small>';
+        . ($invalid ? '<small class="field-error">' . e(form_errors()[$name] ?? (string) ($opt['error'] ?? 'Article content is required before publishing.')) . '</small>' : '')
+        . '<small class="help">' . e((string) ($opt['help'] ?? 'Tip: paste directly from ChatGPT, Word or Google Docs. Headings, lists, tables and links are kept; fonts, colours from other apps and unsafe code are removed, and everything is checked again on the server.')) . '</small>';
+}
+
+/**
+ * The dialogs the rich-text editor's toolbar opens: hyperlink, call-to-action button, table and
+ * video. Output once on every page that shows blog_rich_editor().
+ */
+function blog_rich_editor_modals(): string
+{
+    ob_start();
+    ?>
+<div class="modal" id="modal-link" role="dialog" aria-modal="true" aria-labelledby="link-title" hidden><div class="modal-box modal-sm">
+  <div class="modal-head"><h2 id="link-title">Hyperlink</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
+  <div class="form-grid">
+    <?= field('Link address', 'link_url', '', ['wide' => true, 'placeholder' => 'https://… or /products/indoor-video-walls', 'attrs' => ' data-link-url']) ?>
+    <?= field('Text to show', 'link_text', '', ['wide' => true, 'attrs' => ' data-link-text']) ?>
+    <label class="check-row field-wide"><input type="checkbox" class="check" data-link-blank> Open in a new tab</label>
+  </div>
+  <div class="modal-actions"><?= btn('Remove link', ['variant' => 'danger-ghost', 'attrs' => 'data-link-remove']) ?><span class="grow"></span><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Apply', ['variant' => 'primary', 'attrs' => 'data-link-apply']) ?></div>
+</div></div>
+
+<div class="modal" id="modal-cta" role="dialog" aria-modal="true" aria-labelledby="cta-title" hidden><div class="modal-box modal-sm">
+  <div class="modal-head"><h2 id="cta-title">Call-to-action button</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
+  <div class="form-grid">
+    <?= field('Button text', 'cta_label', 'Get a Free Quote', ['wide' => true, 'max' => 60, 'attrs' => ' data-cta-label dir="auto"']) ?>
+    <?= field('Button link', 'cta_href', '/contact', ['wide' => true, 'attrs' => ' data-cta-href', 'placeholder' => '/contact or https://…']) ?>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Insert button', ['variant' => 'primary', 'attrs' => 'data-cta-insert']) ?></div>
+</div></div>
+
+<div class="modal" id="modal-table" role="dialog" aria-modal="true" aria-labelledby="table-title" hidden><div class="modal-box modal-sm">
+  <div class="modal-head"><h2 id="table-title">Insert table</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
+  <div class="form-grid">
+    <?= field('Rows', 'table_rows', '3', ['type' => 'number', 'attrs' => ' min="1" max="30" data-table-rows']) ?>
+    <?= field('Columns', 'table_cols', '3', ['type' => 'number', 'attrs' => ' min="1" max="8" data-table-cols']) ?>
+    <label class="check-row field-wide"><input type="checkbox" class="check" checked data-table-head> First row is a heading</label>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Insert table', ['variant' => 'primary', 'attrs' => 'data-table-insert']) ?></div>
+</div></div>
+
+<div class="modal" id="modal-video" role="dialog" aria-modal="true" aria-labelledby="video-title" hidden><div class="modal-box modal-sm">
+  <div class="modal-head"><h2 id="video-title">Embed YouTube video</h2><button type="button" class="btn btn-ghost btn-icon" data-modal-close aria-label="Close"><?= icon('x') ?></button></div>
+  <div class="form-grid"><?= field('YouTube link', 'video_url', '', ['wide' => true, 'placeholder' => 'https://www.youtube.com/watch?v=…', 'attrs' => ' data-video-url', 'help' => 'Only YouTube (and Vimeo) videos can be embedded. They load in privacy-enhanced mode.']) ?></div>
+  <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>Cancel</button><?= btn('Embed video', ['variant' => 'primary', 'attrs' => 'data-video-insert']) ?></div>
+</div></div>
+<?php
+    return (string) ob_get_clean();
 }

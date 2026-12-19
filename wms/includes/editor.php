@@ -38,13 +38,14 @@ function dv(array $d, string $key, string $default = ''): string
     return is_scalar($v) ? (string) $v : $default;
 }
 
-function editor_open(string $type, ?array $row, array $data, bool $readonly, array $sections, string $subtitle = ''): void
+/** $page: extra cms_header() settings for this editor, e.g. ['scripts' => ['js/blog-editor.js']]. */
+function editor_open(string $type, ?array $row, array $data, bool $readonly, array $sections, string $subtitle = '', array $page = []): void
 {
     $t = content_type($type);
     $m = $t['module'];
     $isNew = $row === null;
     $name = $isNew ? 'New ' . strtolower($t['label']) : (string) ($data['title'] ?? $row['title']);
-    cms_header(['title' => $isNew ? 'Add ' . strtolower($t['label']) : 'Edit ' . strtolower($t['label']), 'section' => $m, 'crumbs' => [[$t['plural'], url($m . '/index')], [$name, null]]]);
+    cms_header(['title' => $isNew ? 'Add ' . strtolower($t['label']) : 'Edit ' . strtolower($t['label']), 'section' => $m, 'crumbs' => [[$t['plural'], url($m . '/index')], [$name, null]]] + $page);
     $actions = '';
     if (!$isNew && can($m, 'create')) {
         $actions .= btn('Duplicate', ['icon' => 'copy', 'attrs' => post_attr(['do' => 'duplicate', 'type' => $type, 'id' => (int) $row['id']])]);
@@ -64,8 +65,9 @@ function editor_open(string $type, ?array $row, array $data, bool $readonly, arr
         . '<fieldset class="editor-main plain"' . ($readonly ? ' disabled' : '') . '>';
 }
 
-function editor_close(string $type, ?array $row): void
+/** $after: HTML printed after the form (e.g. dialogs that must not be inside it). */
+function editor_close(string $type, ?array $row, string $after = ''): void
 {
-    echo '</fieldset>' . editor_sidebar($type, $row) . '</form>' . history_modal($type, $row);
+    echo '</fieldset>' . editor_sidebar($type, $row) . '</form>' . history_modal($type, $row) . $after;
     cms_footer();
 }
