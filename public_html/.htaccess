@@ -7,11 +7,11 @@ DirectorySlash Off
 RewriteEngine On
  
 # ----------------------------------------------------------------------
-# 0b. Grand LED CPQ — serve the /quote folder completely untouched.
-#     [END] stops ALL further rewriting, so .html is never stripped here.
-#     This MUST be the first rule after RewriteEngine On.
+# 0b. Grand LED CPQ moved to its own site, https://cpq.finedots.in.
+#     Old links to /quote/... (bookmarks, shared quotes, search results)
+#     go there permanently. Keep this the first rule after RewriteEngine On.
 # ----------------------------------------------------------------------
-RewriteRule ^quote(/.*)?$ - [END]
+RewriteRule ^quote(/.*)?$ https://cpq.finedots.in/ [R=301,L]
 
 # ----------------------------------------------------------------------
 # 0c. WMS portal. public_html/wms/ is the document root of the subdomain

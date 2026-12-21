@@ -111,7 +111,6 @@ $siteExclude = [
     '#^website-manager/#' => 'old CMS location',
     '#^uploads/(?!cms/\.htaccess$)#' => 'uploaded media is never overwritten',
     '#^portal/data/(?!\.htaccess$)#' => 'employee portal data is never overwritten',
-    '#^quote/cpq/grandled/config\.js$#' => 'CPQ client configuration (the live copy is kept)',
     '#(^|/)\.gitignore$#' => 'Git file',
     '#(^|/)\.gitattributes$#' => 'Git file',
     '#(^|/)package(-lock)?\.json$#' => 'npm file',
@@ -443,7 +442,6 @@ $hiddenTxt
 - `public_html/uploads/` and everything under it (CMS media, blog images, brochures, documents), except
   `public_html/uploads/cms/.htaccess`, which blocks scripts in that folder and is refreshed
 - `public_html/portal/data/` (employee portal data), except its `.htaccess`
-- `public_html/quote/cpq/grandled/config.js` (CPQ client configuration)
 - `public_html/kpi/` (live KPI app build), `public_html/website-manager/` (old CMS, until step 9)
 - Any other file on the server that is not in the package: extracting a zip adds and replaces files but never deletes any
 - The database `u809267209_FineDots`: no table is dropped, emptied or recreated; administrator accounts and passwords are reused as they are
@@ -472,7 +470,7 @@ Only after the website and the WMS have both been verified (README-FIRST.md step
 - Development leftovers, if they are on the server: `public_html/oldcode/`, `public_html/php/`,
   `public_html/public_html/`, `public_html/scripts/`, `public_html/my-project/`, `public_html/.vscode/`,
   `public_html/winstall-PHP_PHP_8_2.exe`, `public_html/package.json`, `public_html/package-lock.json`,
-  `public_html/tailwind.config.js`, `public_html/*.md`, `public_html/quote/cpq/grandled/*.sql`,
+  `public_html/tailwind.config.js`, `public_html/*.md`, `public_html/quote/` (old CPQ, now at cpq.finedots.in),
   `public_html/portal/api/migrations/*.sql` (copies are in `migrations/portal/`)
 - Files that `tools/deploy-compare.php` reports as "only on the server" inside `public_html/wms/` (left from an older WMS build)
 - `_deploy/` and the uploaded zip itself
