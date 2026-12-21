@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="same-origin">
     <title>Newsletter Subscribers | FineDots Administration</title>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261219">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261221">
 </head>
 <body class="bg-brand-dark text-white">
     <?php include __DIR__ . '/includes/navbar.php'; ?>

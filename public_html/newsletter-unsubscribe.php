@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
     <title>Unsubscribe | FineDots Visual Technology</title>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261219">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261221">
 </head>
 <body class="bg-white text-brand-dark">
     <?php include __DIR__ . '/includes/navbar.php'; ?>

@@ -304,8 +304,24 @@
   text-shadow: 0 0 4px rgba(190, 5, 9, 0.45), 0 0 8px rgba(190, 5, 9, 0.2);
 }
 
+/* Mobile menu: Price link. Same type as the Home / About Us links (text-2xl, font-black, normal
+   tracking, set in navbar.php), in brand red with the same pulsing glow, and no background or border.
+   It stays red on tap/hover so it never flashes black on touch screens. Desktop .nav-price is unchanged. */
+.nav-price-mobile,
+.nav-price-mobile:hover,
+.nav-price-mobile:focus,
+.nav-price-mobile:active {
+  color: #BE0509;
+}
+
+.nav-price-mobile {
+  animation: fd-price-glow 1.6s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nav-price {
+  .nav-price,
+  .nav-price-mobile {
     animation: none;
     text-shadow: 0 0 4px rgba(190, 5, 9, 0.5), 0 0 8px rgba(190, 5, 9, 0.25);
   }

@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://finedots.in/privacy-policy">
     <link rel="icon" type="image/x-icon" href="/assets/images/Logos/FineDots-Logo.ico">
     <link rel="preload" href="/assets/fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261219">
+    <link rel="stylesheet" href="/assets/css/site.min.css?v=20261221">
 </head>
 <body class="privacy-policy-page selection:bg-brand-red selection:text-white">
     <?php include __DIR__ . '/includes/navbar.php'; ?>
