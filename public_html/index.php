@@ -50,7 +50,7 @@ src="https://www.facebook.com/tr?id=1675621163514282&ev=PageView&noscript=1"
          site.min.css, limited to the classes and icons this page uses), so the first paint does not wait
          for a stylesheet request. site.min.css is prefetched for the next page. -->
     <style id="fd-page-css"><?php readfile(__DIR__ . '/assets/css/home.min.css'); ?></style>
-    <link rel="prefetch" href="/assets/css/site.min.css?v=20261219" as="style">
+    <link rel="prefetch" href="/assets/css/site.min.css?v=20261221" as="style">
     
     <!-- ================= TAILWIND CSS ================= -->
 
